@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Kotlin / JVM
+*.class
+*.jar
+out/
+build/
+.gradle/
+
+# Editors and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
