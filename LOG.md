@@ -23,6 +23,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-06 | 189. Rotate Array (backfill) | Kotlin | Accepted | 5 ms | 285.1 MB | 0 |
 | 2026-12-06 | 55. Jump Game (backfill) | Kotlin | Accepted | 4 ms | 53.1 MB | 0 |
 | 2026-12-06 | 274. H-Index (backfill) | Kotlin | Accepted | 25 ms | 50.6 MB | 0 |
+| 2026-12-06 | 12. Integer to Roman | Python | Accepted | 8 ms | 19.27 MB | 2 |
+| 2026-12-06 | 12. Integer to Roman | Kotlin | Accepted | 7 ms | 50.31 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -32,4 +34,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-03 | 4 | 6 |
 | 2026-12-04 | 2 | 6 |
 | 2026-12-05 | 10 | 6 |
-| 2026-12-06 | 4 | 6 |
+| 2026-12-06 | 6 | 6 |
