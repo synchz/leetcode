@@ -18,6 +18,11 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-05 | 80. Remove Duplicates from Sorted Array II (backfill) | Python | Accepted | 1 ms | 20.92 MB | 0 |
 | 2026-12-05 | 122. Best Time to Buy and Sell Stock II (backfill) | Python | Accepted | 1 ms | 20.18 MB | 0 |
 | 2026-12-05 | 45. Jump Game II (backfill) | Python | Accepted | 5 ms | 19.96 MB | 0 |
+| 2026-12-06 | 42. Trapping Rain Water | Python | Accepted | 5 ms | 21.3 MB | 4 |
+| 2026-12-06 | 42. Trapping Rain Water | Kotlin | Accepted | 1 ms | 52.4 MB | 0 |
+| 2026-12-06 | 189. Rotate Array (backfill) | Kotlin | Accepted | 5 ms | 285.1 MB | 0 |
+| 2026-12-06 | 55. Jump Game (backfill) | Kotlin | Accepted | 4 ms | 53.1 MB | 0 |
+| 2026-12-06 | 274. H-Index (backfill) | Kotlin | Accepted | 25 ms | 50.6 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -27,3 +32,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-03 | 4 | 6 |
 | 2026-12-04 | 2 | 6 |
 | 2026-12-05 | 10 | 6 |
+| 2026-12-06 | 4 | 6 |
