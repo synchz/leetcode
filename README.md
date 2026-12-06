@@ -13,9 +13,9 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-03 | 55 | [Jump Game](https://leetcode.com/problems/jump-game/) | Medium | 2 | [Kotlin](kotlin/0055-jump-game.kt), [Python](python/0055-jump-game.py) |
 | 2026-12-03 | 45 | [Jump Game II](https://leetcode.com/problems/jump-game-ii/) | Medium | 0 | [Kotlin](kotlin/0045-jump-game-ii.kt), [Python](python/0045-jump-game-ii.py) |
 | 2026-12-04 | 274 | [H-Index](https://leetcode.com/problems/h-index/) | Medium | 2 | [Kotlin](kotlin/0274-h-index.kt), [Python](python/0274-h-index.py) |
-| 2026-12-05 | 380 | [Insert Delete GetRandom O(1)](https://leetcode.com/problems/insert-delete-getrandom-o1/) | Medium | 2 | [Python](python/0380-insert-delete-getrandom-o1.py) |
-| 2026-12-05 | 238 | [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) | Medium | 2 | [Kotlin](kotlin/0238-product-of-array-except-self.kt) |
-| 2026-12-05 | 134 | [Gas Station](https://leetcode.com/problems/gas-station/) | Medium | 2 | [Python](python/0134-gas-station.py) |
+| 2026-12-05 | 380 | [Insert Delete GetRandom O(1)](https://leetcode.com/problems/insert-delete-getrandom-o1/) | Medium | 2 | [Kotlin](kotlin/0380-insert-delete-getrandom-o1.kt), [Python](python/0380-insert-delete-getrandom-o1.py) |
+| 2026-12-05 | 238 | [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) | Medium | 2 | [Kotlin](kotlin/0238-product-of-array-except-self.kt), [Python](python/0238-product-of-array-except-self.py) |
+| 2026-12-05 | 134 | [Gas Station](https://leetcode.com/problems/gas-station/) | Medium | 2 | [Kotlin](kotlin/0134-gas-station.kt), [Python](python/0134-gas-station.py) |
 | 2026-12-05 | 135 | [Candy](https://leetcode.com/problems/candy/) | Hard | 4 | [Kotlin](kotlin/0135-candy.kt), [Python](python/0135-candy.py) |
 | 2026-12-06 | 42 | [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) | Hard | 4 | [Kotlin](kotlin/0042-trapping-rain-water.kt), [Python](python/0042-trapping-rain-water.py) |
 | 2026-12-06 | 12 | [Integer to Roman](https://leetcode.com/problems/integer-to-roman/) | Medium | 2 | [Kotlin](kotlin/0012-integer-to-roman.kt), [Python](python/0012-integer-to-roman.py) |

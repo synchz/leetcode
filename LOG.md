@@ -25,6 +25,9 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-06 | 274. H-Index (backfill) | Kotlin | Accepted | 25 ms | 50.6 MB | 0 |
 | 2026-12-06 | 12. Integer to Roman | Python | Accepted | 8 ms | 19.27 MB | 2 |
 | 2026-12-06 | 12. Integer to Roman | Kotlin | Accepted | 7 ms | 50.31 MB | 0 |
+| 2026-12-06 | 380. Insert Delete GetRandom O(1) (backfill) | Kotlin | Accepted | 102 ms | 122.97 MB | 0 |
+| 2026-12-06 | 238. Product of Array Except Self (backfill) | Python | Accepted | 28 ms | 25.27 MB | 0 |
+| 2026-12-06 | 134. Gas Station (backfill) | Kotlin | Accepted | 20 ms | 125.70 MB | 0 |
 
 ## Daily points (target 6)
 
