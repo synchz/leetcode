@@ -21,6 +21,7 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-06 | 12 | [Integer to Roman](https://leetcode.com/problems/integer-to-roman/) | Medium | 2 | [Kotlin](kotlin/0012-integer-to-roman.kt), [Python](python/0012-integer-to-roman.py) |
 | 2026-12-07 | 6 | [Zigzag Conversion](https://leetcode.com/problems/zigzag-conversion/) | Medium | 2 | [Kotlin](kotlin/0006-zigzag-conversion.kt), [Python](python/0006-zigzag-conversion.py) |
 | 2026-12-07 | 151 | [Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/) | Medium | 2 | [Kotlin](kotlin/0151-reverse-words-in-a-string.kt), [Python](python/0151-reverse-words-in-a-string.py) |
+| 2026-12-07 | 167 | [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) | Medium | 2 | [Kotlin](kotlin/0167-two-sum-ii-input-array-is-sorted.kt), [Python](python/0167-two-sum-ii-input-array-is-sorted.py) |
 
 ## License
 
