@@ -28,6 +28,10 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-06 | 380. Insert Delete GetRandom O(1) (backfill) | Kotlin | Accepted | 102 ms | 122.97 MB | 0 |
 | 2026-12-06 | 238. Product of Array Except Self (backfill) | Python | Accepted | 28 ms | 25.27 MB | 0 |
 | 2026-12-06 | 134. Gas Station (backfill) | Kotlin | Accepted | 20 ms | 125.70 MB | 0 |
+| 2026-12-07 | 6. Zigzag Conversion | Python | Accepted | 8 ms | 19.39 MB | 2 |
+| 2026-12-07 | 6. Zigzag Conversion | Kotlin | Accepted | 26 ms | 53.60 MB | 0 |
+| 2026-12-07 | 151. Reverse Words in a String | Python | Accepted | 0 ms | 19.40 MB | 2 |
+| 2026-12-07 | 151. Reverse Words in a String | Kotlin | Accepted | 22 ms | 49.50 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -38,3 +42,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-04 | 2 | 6 |
 | 2026-12-05 | 10 | 6 |
 | 2026-12-06 | 6 | 6 |
+| 2026-12-07 | 4 | 6 |
