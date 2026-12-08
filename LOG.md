@@ -34,6 +34,10 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-07 | 151. Reverse Words in a String | Kotlin | Accepted | 22 ms | 49.50 MB | 0 |
 | 2026-12-07 | 167. Two Sum II - Input Array Is Sorted | Python | Accepted | 8 ms | 22.32 MB | 2 |
 | 2026-12-07 | 167. Two Sum II - Input Array Is Sorted | Kotlin | Accepted | 2 ms | 53.85 MB | 0 |
+| 2026-12-08 | 11. Container With Most Water | Python | Accepted | 48 ms | 29.52 MB | 2 |
+| 2026-12-08 | 11. Container With Most Water | Kotlin | Accepted | 5 ms | 80.01 MB | 0 |
+| 2026-12-08 | 15. 3Sum | Kotlin | Accepted | 57 ms | 69.91 MB | 2 |
+| 2026-12-08 | 15. 3Sum | Python | Accepted | 488 ms | 22.37 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -45,3 +49,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-05 | 10 | 6 |
 | 2026-12-06 | 6 | 6 |
 | 2026-12-07 | 6 | 6 |
+| 2026-12-08 | 4 | 6 |

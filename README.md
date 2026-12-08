@@ -22,6 +22,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-07 | 6 | [Zigzag Conversion](https://leetcode.com/problems/zigzag-conversion/) | Medium | 2 | [Kotlin](kotlin/0006-zigzag-conversion.kt), [Python](python/0006-zigzag-conversion.py) |
 | 2026-12-07 | 151 | [Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/) | Medium | 2 | [Kotlin](kotlin/0151-reverse-words-in-a-string.kt), [Python](python/0151-reverse-words-in-a-string.py) |
 | 2026-12-07 | 167 | [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) | Medium | 2 | [Kotlin](kotlin/0167-two-sum-ii-input-array-is-sorted.kt), [Python](python/0167-two-sum-ii-input-array-is-sorted.py) |
+| 2026-12-08 | 11 | [Container With Most Water](https://leetcode.com/problems/container-with-most-water/) | Medium | 2 | [Kotlin](kotlin/0011-container-with-most-water.kt), [Python](python/0011-container-with-most-water.py) |
+| 2026-12-08 | 15 | [3Sum](https://leetcode.com/problems/3sum/) | Medium | 2 | [Kotlin](kotlin/0015-3sum.kt), [Python](python/0015-3sum.py) |
 
 ## License
 
