@@ -24,6 +24,7 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-07 | 167 | [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) | Medium | 2 | [Kotlin](kotlin/0167-two-sum-ii-input-array-is-sorted.kt), [Python](python/0167-two-sum-ii-input-array-is-sorted.py) |
 | 2026-12-08 | 11 | [Container With Most Water](https://leetcode.com/problems/container-with-most-water/) | Medium | 2 | [Kotlin](kotlin/0011-container-with-most-water.kt), [Python](python/0011-container-with-most-water.py) |
 | 2026-12-08 | 15 | [3Sum](https://leetcode.com/problems/3sum/) | Medium | 2 | [Kotlin](kotlin/0015-3sum.kt), [Python](python/0015-3sum.py) |
+| 2026-12-08 | 209 | [Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/) | Medium | 2 | [Kotlin](kotlin/0209-minimum-size-subarray-sum.kt), [Python](python/0209-minimum-size-subarray-sum.py) |
 
 ## License
 

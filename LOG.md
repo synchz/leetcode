@@ -38,6 +38,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-08 | 11. Container With Most Water | Kotlin | Accepted | 5 ms | 80.01 MB | 0 |
 | 2026-12-08 | 15. 3Sum | Kotlin | Accepted | 57 ms | 69.91 MB | 2 |
 | 2026-12-08 | 15. 3Sum | Python | Accepted | 488 ms | 22.37 MB | 0 |
+| 2026-12-08 | 209. Minimum Size Subarray Sum | Kotlin | Accepted | 2 ms | 73.56 MB | 2 |
+| 2026-12-08 | 209. Minimum Size Subarray Sum | Python | Accepted | 15 ms | 30.47 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -49,4 +51,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-05 | 10 | 6 |
 | 2026-12-06 | 6 | 6 |
 | 2026-12-07 | 6 | 6 |
-| 2026-12-08 | 4 | 6 |
+| 2026-12-08 | 6 | 6 |
