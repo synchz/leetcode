@@ -44,6 +44,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-09 | 3. Longest Substring Without Repeating Characters | Kotlin | Accepted | 58 ms | 55.12 MB | 0 |
 | 2026-12-09 | 30. Substring with Concatenation of All Words | Kotlin | Accepted | 21 ms | 52.07 MB | 4 |
 | 2026-12-09 | 30. Substring with Concatenation of All Words | Python | Accepted | 20 ms | 19.83 MB | 0 |
+| 2026-12-09 | 76. Minimum Window Substring | Kotlin | Accepted | 6 ms | 49.72 MB | 4 |
+| 2026-12-09 | 76. Minimum Window Substring | Python | Accepted | 52 ms | 19.48 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -56,4 +58,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-06 | 6 | 6 |
 | 2026-12-07 | 6 | 6 |
 | 2026-12-08 | 6 | 6 |
-| 2026-12-09 | 6 | 6 |
+| 2026-12-09 | 10 | 6 |
