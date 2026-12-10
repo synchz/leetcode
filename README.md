@@ -28,6 +28,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-09 | 3 | [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | Medium | 2 | [Kotlin](kotlin/0003-longest-substring-without-repeating-characters.kt), [Python](python/0003-longest-substring-without-repeating-characters.py) |
 | 2026-12-09 | 30 | [Substring with Concatenation of All Words](https://leetcode.com/problems/substring-with-concatenation-of-all-words/) | Hard | 4 | [Kotlin](kotlin/0030-substring-with-concatenation-of-all-words.kt), [Python](python/0030-substring-with-concatenation-of-all-words.py) |
 | 2026-12-09 | 76 | [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) | Hard | 4 | [Kotlin](kotlin/0076-minimum-window-substring.kt), [Python](python/0076-minimum-window-substring.py) |
+| 2026-12-10 | 36 | [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/) | Medium | 2 | [Kotlin](kotlin/0036-valid-sudoku.kt), [Python](python/0036-valid-sudoku.py) |
+| 2026-12-10 | 54 | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Medium | 2 | [Kotlin](kotlin/0054-spiral-matrix.kt), [Python](python/0054-spiral-matrix.py) |
 
 ## License
 

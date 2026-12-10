@@ -46,6 +46,10 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-09 | 30. Substring with Concatenation of All Words | Python | Accepted | 20 ms | 19.83 MB | 0 |
 | 2026-12-09 | 76. Minimum Window Substring | Kotlin | Accepted | 6 ms | 49.72 MB | 4 |
 | 2026-12-09 | 76. Minimum Window Substring | Python | Accepted | 52 ms | 19.48 MB | 0 |
+| 2026-12-10 | 36. Valid Sudoku | Python | Accepted | 1 ms | 19.30 MB | 2 |
+| 2026-12-10 | 36. Valid Sudoku | Kotlin | Accepted | 6 ms | 48.52 MB | 0 |
+| 2026-12-10 | 54. Spiral Matrix | Python | Accepted | 0 ms | 19.17 MB | 2 |
+| 2026-12-10 | 54. Spiral Matrix | Kotlin | Accepted | 0 ms | 45.25 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -59,3 +63,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-07 | 6 | 6 |
 | 2026-12-08 | 6 | 6 |
 | 2026-12-09 | 10 | 6 |
+| 2026-12-10 | 4 | 6 |
