@@ -30,6 +30,7 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-09 | 76 | [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) | Hard | 4 | [Kotlin](kotlin/0076-minimum-window-substring.kt), [Python](python/0076-minimum-window-substring.py) |
 | 2026-12-10 | 36 | [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/) | Medium | 2 | [Kotlin](kotlin/0036-valid-sudoku.kt), [Python](python/0036-valid-sudoku.py) |
 | 2026-12-10 | 54 | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | Medium | 2 | [Kotlin](kotlin/0054-spiral-matrix.kt), [Python](python/0054-spiral-matrix.py) |
+| 2026-12-10 | 48 | [Rotate Image](https://leetcode.com/problems/rotate-image/) | Medium | 2 | [Kotlin](kotlin/0048-rotate-image.kt), [Python](python/0048-rotate-image.py) |
 
 ## License
 

@@ -50,6 +50,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-10 | 36. Valid Sudoku | Kotlin | Accepted | 6 ms | 48.52 MB | 0 |
 | 2026-12-10 | 54. Spiral Matrix | Python | Accepted | 0 ms | 19.17 MB | 2 |
 | 2026-12-10 | 54. Spiral Matrix | Kotlin | Accepted | 0 ms | 45.25 MB | 0 |
+| 2026-12-10 | 48. Rotate Image | Kotlin | Accepted | 11 ms | 50.26 MB | 2 |
+| 2026-12-10 | 48. Rotate Image | Python | Accepted | 0 ms | 19.10 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -63,4 +65,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-07 | 6 | 6 |
 | 2026-12-08 | 6 | 6 |
 | 2026-12-09 | 10 | 6 |
-| 2026-12-10 | 4 | 6 |
+| 2026-12-10 | 6 | 6 |
