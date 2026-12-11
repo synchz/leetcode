@@ -56,6 +56,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-11 | 73. Set Matrix Zeroes | Kotlin | Accepted | 7 ms | 53.72 MB | 0 |
 | 2026-12-11 | 289. Game of Life | Python | Accepted | 0 ms | 19.27 MB | 2 |
 | 2026-12-11 | 289. Game of Life | Kotlin | Accepted | 0 ms | 45.67 MB | 0 |
+| 2026-12-11 | 49. Group Anagrams | Kotlin | Accepted | 29 ms | 56.36 MB | 2 |
+| 2026-12-11 | 49. Group Anagrams | Python | Accepted | 12 ms | 21.78 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -70,4 +72,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-08 | 6 | 6 |
 | 2026-12-09 | 10 | 6 |
 | 2026-12-10 | 6 | 6 |
-| 2026-12-11 | 4 | 6 |
+| 2026-12-11 | 6 | 6 |

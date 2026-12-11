@@ -33,6 +33,7 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-10 | 48 | [Rotate Image](https://leetcode.com/problems/rotate-image/) | Medium | 2 | [Kotlin](kotlin/0048-rotate-image.kt), [Python](python/0048-rotate-image.py) |
 | 2026-12-11 | 73 | [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | Medium | 2 | [Kotlin](kotlin/0073-set-matrix-zeroes.kt), [Python](python/0073-set-matrix-zeroes.py) |
 | 2026-12-11 | 289 | [Game of Life](https://leetcode.com/problems/game-of-life/) | Medium | 2 | [Kotlin](kotlin/0289-game-of-life.kt), [Python](python/0289-game-of-life.py) |
+| 2026-12-11 | 49 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) | Medium | 2 | [Kotlin](kotlin/0049-group-anagrams.kt), [Python](python/0049-group-anagrams.py) |
 
 ## License
 
