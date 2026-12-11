@@ -35,3 +35,5 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 ## License
 
 MIT, see [LICENSE](LICENSE).
+| 2026-12-11 | 73 | [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | Medium | 2 | [Kotlin](kotlin/0073-set-matrix-zeroes.kt), [Python](python/0073-set-matrix-zeroes.py) |
+| 2026-12-11 | 289 | [Game of Life](https://leetcode.com/problems/game-of-life/) | Medium | 2 | [Kotlin](kotlin/0289-game-of-life.kt), [Python](python/0289-game-of-life.py) |
