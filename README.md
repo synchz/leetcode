@@ -34,6 +34,9 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-11 | 73 | [Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | Medium | 2 | [Kotlin](kotlin/0073-set-matrix-zeroes.kt), [Python](python/0073-set-matrix-zeroes.py) |
 | 2026-12-11 | 289 | [Game of Life](https://leetcode.com/problems/game-of-life/) | Medium | 2 | [Kotlin](kotlin/0289-game-of-life.kt), [Python](python/0289-game-of-life.py) |
 | 2026-12-11 | 49 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) | Medium | 2 | [Kotlin](kotlin/0049-group-anagrams.kt), [Python](python/0049-group-anagrams.py) |
+| 2026-12-12 | 128 | [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) | Medium | 2 | [Kotlin](kotlin/0128-longest-consecutive-sequence.kt), [Python](python/0128-longest-consecutive-sequence.py) |
+| 2026-12-12 | 202 | [Happy Number](https://leetcode.com/problems/happy-number/) | Easy | 1 | [Kotlin](kotlin/0202-happy-number.kt), [Python](python/0202-happy-number.py) |
+| 2026-12-12 | 219 | [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/) | Easy | 1 | [Kotlin](kotlin/0219-contains-duplicate-ii.kt), [Python](python/0219-contains-duplicate-ii.py) |
 
 ## License
 
