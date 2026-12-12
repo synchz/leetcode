@@ -58,6 +58,14 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-11 | 289. Game of Life | Kotlin | Accepted | 0 ms | 45.67 MB | 0 |
 | 2026-12-11 | 49. Group Anagrams | Kotlin | Accepted | 29 ms | 56.36 MB | 2 |
 | 2026-12-11 | 49. Group Anagrams | Python | Accepted | 12 ms | 21.78 MB | 0 |
+| 2026-12-12 | 128. Longest Consecutive Sequence | Python | Accepted | 52 ms | 36.61 MB | 2 |
+| 2026-12-12 | 128. Longest Consecutive Sequence | Kotlin | Accepted | 49 ms | 104.54 MB | 0 |
+| 2026-12-12 | 202. Happy Number | Python | Accepted | 0 ms | 19.36 MB | 1 |
+| 2026-12-12 | 202. Happy Number | Kotlin | Accepted | 2 ms | 46.28 MB | 0 |
+| 2026-12-12 | 219. Contains Duplicate II | Python | Accepted | 54 ms | 39.13 MB | 1 |
+| 2026-12-12 | 219. Contains Duplicate II | Kotlin | Accepted | 38 ms | 130.68 MB | 0 |
+| 2026-12-12 | 56. Merge Intervals | Kotlin | Accepted | 25 ms | 58.85 MB | 2 |
+| 2026-12-12 | 56. Merge Intervals | Python | Accepted | 6 ms | 23.27 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -73,9 +81,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-09 | 10 | 6 |
 | 2026-12-10 | 6 | 6 |
 | 2026-12-11 | 6 | 6 |
-| 2026-12-12 | 128. Longest Consecutive Sequence | Python | Accepted | 52 ms | 36.61 MB | 2 |
-| 2026-12-12 | 128. Longest Consecutive Sequence | Kotlin | Accepted | 49 ms | 104.54 MB | 0 |
-| 2026-12-12 | 202. Happy Number | Python | Accepted | 0 ms | 19.36 MB | 1 |
-| 2026-12-12 | 202. Happy Number | Kotlin | Accepted | 2 ms | 46.28 MB | 0 |
-| 2026-12-12 | 219. Contains Duplicate II | Python | Accepted | 54 ms | 39.13 MB | 1 |
-| 2026-12-12 | 219. Contains Duplicate II | Kotlin | Accepted | 38 ms | 130.68 MB | 0 |
+| 2026-12-12 | 6 | 6 |
