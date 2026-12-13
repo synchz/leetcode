@@ -40,6 +40,7 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-12 | 56 | [Merge Intervals](https://leetcode.com/problems/merge-intervals/) | Medium | 2 | [Kotlin](kotlin/0056-merge-intervals.kt), [Python](python/0056-merge-intervals.py) |
 | 2026-12-13 | 57 | [Insert Interval](https://leetcode.com/problems/insert-interval/) | Medium | 2 | [Kotlin](kotlin/0057-insert-interval.kt), [Python](python/0057-insert-interval.py) |
 | 2026-12-13 | 452 | [Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) | Medium | 2 | [Kotlin](kotlin/0452-minimum-number-of-arrows-to-burst-balloons.kt), [Python](python/0452-minimum-number-of-arrows-to-burst-balloons.py) |
+| 2026-12-13 | 71 | [Simplify Path](https://leetcode.com/problems/simplify-path/) | Medium | 2 | [Kotlin](kotlin/0071-simplify-path.kt), [Python](python/0071-simplify-path.py) |
 
 ## License
 

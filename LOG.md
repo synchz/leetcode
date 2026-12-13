@@ -66,6 +66,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-12 | 219. Contains Duplicate II | Kotlin | Accepted | 38 ms | 130.68 MB | 0 |
 | 2026-12-12 | 56. Merge Intervals | Kotlin | Accepted | 25 ms | 58.85 MB | 2 |
 | 2026-12-12 | 56. Merge Intervals | Python | Accepted | 6 ms | 23.27 MB | 0 |
+| 2026-12-13 | 71. Simplify Path | Kotlin | Accepted | 31 ms | 52.39 MB | 2 |
+| 2026-12-13 | 71. Simplify Path | Python | Accepted | 0 ms | 19.23 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -82,4 +84,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-10 | 6 | 6 |
 | 2026-12-11 | 6 | 6 |
 | 2026-12-12 | 6 | 6 |
-| 2026-12-13 | 4 | 6 |
+| 2026-12-13 | 6 | 6 |
