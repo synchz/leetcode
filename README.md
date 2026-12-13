@@ -38,6 +38,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-12 | 202 | [Happy Number](https://leetcode.com/problems/happy-number/) | Easy | 1 | [Kotlin](kotlin/0202-happy-number.kt), [Python](python/0202-happy-number.py) |
 | 2026-12-12 | 219 | [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/) | Easy | 1 | [Kotlin](kotlin/0219-contains-duplicate-ii.kt), [Python](python/0219-contains-duplicate-ii.py) |
 | 2026-12-12 | 56 | [Merge Intervals](https://leetcode.com/problems/merge-intervals/) | Medium | 2 | [Kotlin](kotlin/0056-merge-intervals.kt), [Python](python/0056-merge-intervals.py) |
+| 2026-12-13 | 57 | [Insert Interval](https://leetcode.com/problems/insert-interval/) | Medium | 2 | [Kotlin](kotlin/0057-insert-interval.kt), [Python](python/0057-insert-interval.py) |
+| 2026-12-13 | 452 | [Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) | Medium | 2 | [Kotlin](kotlin/0452-minimum-number-of-arrows-to-burst-balloons.kt), [Python](python/0452-minimum-number-of-arrows-to-burst-balloons.py) |
 
 ## License
 
