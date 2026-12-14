@@ -91,4 +91,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-11 | 6 | 6 |
 | 2026-12-12 | 6 | 6 |
 | 2026-12-13 | 6 | 6 |
-| 2026-12-14 | 5 | 6 |
+| 2026-12-14 | 7 | 6 |
