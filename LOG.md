@@ -68,6 +68,12 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-12 | 56. Merge Intervals | Python | Accepted | 6 ms | 23.27 MB | 0 |
 | 2026-12-13 | 71. Simplify Path | Kotlin | Accepted | 31 ms | 52.39 MB | 2 |
 | 2026-12-13 | 71. Simplify Path | Python | Accepted | 0 ms | 19.23 MB | 0 |
+| 2026-12-14 | 20. Valid Parentheses | Kotlin | Accepted | 20 ms | 51.52 MB | 1 |
+| 2026-12-14 | 20. Valid Parentheses | Python | Accepted | 1 ms | 19.03 MB | 0 |
+| 2026-12-14 | 155. Min Stack | Kotlin | Accepted | 95 ms | 130.33 MB | 2 |
+| 2026-12-14 | 155. Min Stack | Python | Accepted | 315 ms | 30.84 MB | 0 |
+| 2026-12-14 | 150. Evaluate Reverse Polish Notation | Kotlin | Accepted | 25 ms | 52.77 MB | 2 |
+| 2026-12-14 | 150. Evaluate Reverse Polish Notation | Python | Accepted | 0 ms | 20.55 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -85,3 +91,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-11 | 6 | 6 |
 | 2026-12-12 | 6 | 6 |
 | 2026-12-13 | 6 | 6 |
+| 2026-12-14 | 5 | 6 |
