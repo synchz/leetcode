@@ -45,9 +45,9 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-14 | 155 | [Min Stack](https://leetcode.com/problems/min-stack/) | Medium | 2 | [Kotlin](kotlin/0155-min-stack.kt), [Python](python/0155-min-stack.py) |
 | 2026-12-14 | 150 | [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/) | Medium | 2 | [Kotlin](kotlin/0150-evaluate-reverse-polish-notation.kt), [Python](python/0150-evaluate-reverse-polish-notation.py) |
 | 2026-12-14 | 2 | [Add Two Numbers](https://leetcode.com/problems/add-two-numbers/) | Medium | 2 | [Kotlin](kotlin/0002-add-two-numbers.kt), [Python](python/0002-add-two-numbers.py) |
+| 2026-12-15 | 19 | [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) | Medium | 2 | [Kotlin](kotlin/0019-remove-nth-node-from-end-of-list.kt), [Python](python/0019-remove-nth-node-from-end-of-list.py) |
+| 2026-12-15 | 138 | [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) | Medium | 2 | [Kotlin](kotlin/0138-copy-list-with-random-pointer.kt), [Python](python/0138-copy-list-with-random-pointer.py) |
 
 ## License
 
 MIT, see [LICENSE](LICENSE).
-| 2026-12-15 | 19 | [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) | Medium | 2 | [Kotlin](kotlin/0019-remove-nth-node-from-end-of-list.kt), [Python](python/0019-remove-nth-node-from-end-of-list.py) |
-| 2026-12-15 | 138 | [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) | Medium | 2 | [Kotlin](kotlin/0138-copy-list-with-random-pointer.kt), [Python](python/0138-copy-list-with-random-pointer.py) |
