@@ -74,6 +74,12 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-14 | 155. Min Stack | Python | Accepted | 315 ms | 30.84 MB | 0 |
 | 2026-12-14 | 150. Evaluate Reverse Polish Notation | Kotlin | Accepted | 25 ms | 52.77 MB | 2 |
 | 2026-12-14 | 150. Evaluate Reverse Polish Notation | Python | Accepted | 0 ms | 20.55 MB | 0 |
+| 2026-12-14 | 2. Add Two Numbers | Kotlin | Accepted | 3 ms | 51.58 MB | 2 |
+| 2026-12-14 | 2. Add Two Numbers | Python | Accepted | 8 ms | 19.12 MB | 0 |
+| 2026-12-15 | 19. Remove Nth Node From End of List | Kotlin | Accepted | 0 ms | 46.45 MB | 2 |
+| 2026-12-15 | 19. Remove Nth Node From End of List | Python | Accepted | 0 ms | 19.04 MB | 0 |
+| 2026-12-15 | 138. Copy List with Random Pointer | Kotlin | Accepted | 143 ms | 49.15 MB | 2 |
+| 2026-12-15 | 138. Copy List with Random Pointer | Python | Accepted | 39 ms | 19.78 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -92,3 +98,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-12 | 6 | 6 |
 | 2026-12-13 | 6 | 6 |
 | 2026-12-14 | 7 | 6 |
+| 2026-12-15 | 4 | 6 |

@@ -49,3 +49,5 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 ## License
 
 MIT, see [LICENSE](LICENSE).
+| 2026-12-15 | 19 | [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) | Medium | 2 | [Kotlin](kotlin/0019-remove-nth-node-from-end-of-list.kt), [Python](python/0019-remove-nth-node-from-end-of-list.py) |
+| 2026-12-15 | 138 | [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) | Medium | 2 | [Kotlin](kotlin/0138-copy-list-with-random-pointer.kt), [Python](python/0138-copy-list-with-random-pointer.py) |
