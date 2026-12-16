@@ -48,6 +48,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-15 | 19 | [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) | Medium | 2 | [Kotlin](kotlin/0019-remove-nth-node-from-end-of-list.kt), [Python](python/0019-remove-nth-node-from-end-of-list.py) |
 | 2026-12-15 | 138 | [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) | Medium | 2 | [Kotlin](kotlin/0138-copy-list-with-random-pointer.kt), [Python](python/0138-copy-list-with-random-pointer.py) |
 | 2026-12-15 | 61 | [Rotate List](https://leetcode.com/problems/rotate-list/) | Medium | 2 | [Kotlin](kotlin/0061-rotate-list.kt), [Python](python/0061-rotate-list.py) |
+| 2026-12-16 | 92 | [Reverse Linked List II](https://leetcode.com/problems/reverse-linked-list-ii/) | Medium | 2 | [Kotlin](kotlin/0092-reverse-linked-list-ii.kt), [Python](python/0092-reverse-linked-list-ii.py) |
+| 2026-12-16 | 82 | [Remove Duplicates from Sorted List II](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/) | Medium | 2 | [Kotlin](kotlin/0082-remove-duplicates-from-sorted-list-ii.kt), [Python](python/0082-remove-duplicates-from-sorted-list-ii.py) |
 
 ## License
 
