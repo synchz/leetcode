@@ -88,6 +88,10 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-16 | 82. Remove Duplicates from Sorted List II | Kotlin | Accepted | 1 ms | 48.8 MB | 0 |
 | 2026-12-16 | 86. Partition List | Python | Accepted | 1 ms | 19.25 MB | 2 |
 | 2026-12-16 | 86. Partition List | Kotlin | Accepted | 0 ms | 46.99 MB | 0 |
+| 2026-12-17 | 146. LRU Cache | Kotlin | Accepted | 38 ms | 70.00 MB | 2 |
+| 2026-12-17 | 146. LRU Cache | Python | Accepted | 45 ms | 29.45 MB | 0 |
+| 2026-12-17 | 105. Construct Binary Tree from Preorder and Inorder Traversal | Kotlin | Accepted | 3 ms | 49.56 MB | 2 |
+| 2026-12-17 | 105. Construct Binary Tree from Preorder and Inorder Traversal | Python | Accepted | 3 ms | 20.74 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -108,3 +112,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-14 | 7 | 6 |
 | 2026-12-15 | 6 | 6 |
 | 2026-12-16 | 6 | 6 |
+| 2026-12-17 | 4 | 6 |
