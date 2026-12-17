@@ -92,6 +92,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-17 | 146. LRU Cache | Python | Accepted | 45 ms | 29.45 MB | 0 |
 | 2026-12-17 | 105. Construct Binary Tree from Preorder and Inorder Traversal | Kotlin | Accepted | 3 ms | 49.56 MB | 2 |
 | 2026-12-17 | 105. Construct Binary Tree from Preorder and Inorder Traversal | Python | Accepted | 3 ms | 20.74 MB | 0 |
+| 2026-12-17 | 106. Construct Binary Tree from Inorder and Postorder Traversal | Python | Accepted | 5 ms | 20.96 MB | 2 |
+| 2026-12-17 | 106. Construct Binary Tree from Inorder and Postorder Traversal | Kotlin | Accepted | 3 ms | 50.33 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -112,4 +114,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-14 | 7 | 6 |
 | 2026-12-15 | 6 | 6 |
 | 2026-12-16 | 6 | 6 |
-| 2026-12-17 | 4 | 6 |
+| 2026-12-17 | 6 | 6 |

@@ -53,6 +53,7 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-16 | 86 | [Partition List](https://leetcode.com/problems/partition-list/) | Medium | 2 | [Kotlin](kotlin/0086-partition-list.kt), [Python](python/0086-partition-list.py) |
 | 2026-12-17 | 146 | [LRU Cache](https://leetcode.com/problems/lru-cache/) | Medium | 2 | [Kotlin](kotlin/0146-lru-cache.kt), [Python](python/0146-lru-cache.py) |
 | 2026-12-17 | 105 | [Construct Binary Tree from Preorder and Inorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) | Medium | 2 | [Kotlin](kotlin/0105-construct-binary-tree-from-preorder-and-inorder-traversal.kt), [Python](python/0105-construct-binary-tree-from-preorder-and-inorder-traversal.py) |
+| 2026-12-17 | 106 | [Construct Binary Tree from Inorder and Postorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/) | Medium | 2 | [Kotlin](kotlin/0106-construct-binary-tree-from-inorder-and-postorder-traversal.kt), [Python](python/0106-construct-binary-tree-from-inorder-and-postorder-traversal.py) |
 
 ## License
 
