@@ -94,6 +94,10 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-17 | 105. Construct Binary Tree from Preorder and Inorder Traversal | Python | Accepted | 3 ms | 20.74 MB | 0 |
 | 2026-12-17 | 106. Construct Binary Tree from Inorder and Postorder Traversal | Python | Accepted | 5 ms | 20.96 MB | 2 |
 | 2026-12-17 | 106. Construct Binary Tree from Inorder and Postorder Traversal | Kotlin | Accepted | 3 ms | 50.33 MB | 0 |
+| 2026-12-18 | 117. Populating Next Right Pointers in Each Node II | Python | Accepted | 61 ms | 19.94 MB | 2 |
+| 2026-12-18 | 117. Populating Next Right Pointers in Each Node II | Kotlin | Accepted | 136 ms | 48.68 MB | 0 |
+| 2026-12-18 | 114. Flatten Binary Tree to Linked List | Python | Accepted | 0 ms | 19.25 MB | 2 |
+| 2026-12-18 | 114. Flatten Binary Tree to Linked List | Kotlin | Accepted | 1 ms | 46.90 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -115,3 +119,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-15 | 6 | 6 |
 | 2026-12-16 | 6 | 6 |
 | 2026-12-17 | 6 | 6 |
+| 2026-12-18 | 4 | 6 |
