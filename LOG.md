@@ -98,6 +98,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-18 | 117. Populating Next Right Pointers in Each Node II | Kotlin | Accepted | 136 ms | 48.68 MB | 0 |
 | 2026-12-18 | 114. Flatten Binary Tree to Linked List | Python | Accepted | 0 ms | 19.25 MB | 2 |
 | 2026-12-18 | 114. Flatten Binary Tree to Linked List | Kotlin | Accepted | 1 ms | 46.90 MB | 0 |
+| 2026-12-18 | 129. Sum Root to Leaf Numbers | Python | Accepted | 0 ms | 19.30 MB | 2 |
+| 2026-12-18 | 129. Sum Root to Leaf Numbers | Kotlin | Accepted | 10 ms | 47.33 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -119,4 +121,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-15 | 6 | 6 |
 | 2026-12-16 | 6 | 6 |
 | 2026-12-17 | 6 | 6 |
-| 2026-12-18 | 4 | 6 |
+| 2026-12-18 | 6 | 6 |
