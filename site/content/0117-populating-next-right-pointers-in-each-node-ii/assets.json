@@ -1,0 +1,15 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "level-construction-static.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "level-construction.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:level-construction-static.png"
+  }
+}

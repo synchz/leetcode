@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>106. Construct Binary Tree from Inorder and Postorder Traversal · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 106. Construct Binary Tree from Inorder and Postorder Traversal (Medium) solved in Kotlin and Python. Reading postorder from the back, each value is the root of the current subtree. Find its position in inorder with a hash map; values to its right form the right subtree and values to...">
+<meta name="description" content="Medium · Top Interview 150 · Tree · Hash Table · Divide and Conquer">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="106. Construct Binary Tree from Inorder and Postorder Traversal · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 106. Construct Binary Tree from Inorder and Postorder Traversal (Medium) solved in Kotlin and Python. Reading postorder from the back, each value is the root of the current subtree. Find its position in inorder with a hash map; values to its right form the right subtree and values to...">
+<meta property="og:description" content="Medium · Top Interview 150 · Tree · Hash Table · Divide and Conquer">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">106. Construct Binary Tree from Inorder and Postorder Traversal</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#106</p>
   <h1>Construct Binary Tree from Inorder and Postorder Traversal</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-17">2026-12-17</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,350 @@
   <dl><div><dt>Runtime</dt><dd>5 ms</dd></div><div><dt>Memory</dt><dd>20.96 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Reading postorder from the back, each value is the root of the current subtree. Find its position in inorder with a hash map; values to its right form the right subtree and values to its left the left subtree. Recurse right first, then left.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(n)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Medium · Top Interview 150 · Tree · Hash Table · Divide and Conquer</strong></p>
+<figure class="figure"><a href="assets/lc106-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lc106-cover.png" alt="LeetCode 106 cover: read postorder backward, split inorder at the root, and build the right subtree before the left."></a><figcaption>Reading postorder backward selects each subtree root. The inorder index splits its left and right ranges.</figcaption></figure>
+<p>The easy part is identifying the root. The part that usually causes bugs is consuming the remaining postorder values in the correct order.</p>
+<p>Given the inorder and postorder traversals of the same binary tree, reconstruct the original tree. The implementation below uses a hash map to locate each root in inorder and a single cursor that moves backward through postorder.</p>
+<p>The important detail is the order of recursive calls: <strong>right first, then left</strong>. That order is not a stylistic choice. It follows directly from reading postorder backward.</p>
+<h2 id="problem-statement"><a class="anchor" href="#problem-statement" aria-label="Link to this section">#</a>Problem statement</h2>
+<p>You receive two integer arrays:</p>
+<ul>
+<li><code>inorder</code>, the tree visited as left subtree, root, right subtree.</li>
+<li><code>postorder</code>, the tree visited as left subtree, right subtree, root.</li>
+</ul>
+<p>Return the binary tree represented by those traversals.</p>
+<p>Example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">inorder   = [9, 3, 15, 20, 7]</span>
+<span class="ln">postorder = [9, 15, 7, 20, 3]</span>
+<span class="ln"></span>
+<span class="ln">Output:</span>
+<span class="ln">       3</span>
+<span class="ln">      / \</span>
+<span class="ln">     9   20</span>
+<span class="ln">        /  \</span>
+<span class="ln">       15   7</span></code></pre></div>
+<p>The constraints matter:</p>
+<ul>
+<li><code>1 &lt;= inorder.length &lt;= 3000</code></li>
+<li>Both arrays have the same length.</li>
+<li>Values are unique.</li>
+<li>Every postorder value also appears in inorder.</li>
+<li>Both arrays are valid traversals of the same tree.</li>
+</ul>
+<p>Unique values let us map each node value to exactly one inorder position. We do not need to search the active inorder range at every recursive call.</p>
+<p>Problem: <a href="https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/" target="_blank" rel="noopener">LeetCode 106</a>.</p>
+<h2 id="the-traversal-relationship-gives-us-the-algorithm"><a class="anchor" href="#the-traversal-relationship-gives-us-the-algorithm" aria-label="Link to this section">#</a>The traversal relationship gives us the algorithm</h2>
+<p>Inorder has this structure:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">left subtree | root | right subtree</span></code></pre></div>
+<p>Postorder has this structure:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">left subtree | right subtree | root</span></code></pre></div>
+<p>The final postorder element is therefore the root of the current subtree. Once we find that value in inorder, its position divides the current inorder interval into two independent ranges.</p>
+<p>For the example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">inorder   = [9, 3, 15, 20, 7]</span>
+<span class="ln">                         ^</span>
+<span class="ln">postorder = [9, 15, 7, 20, 3]</span>
+<span class="ln">                              ^</span></code></pre></div>
+<p>The root is <code>3</code>. Its inorder position gives us:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">left inorder  = [9]</span>
+<span class="ln">root          = 3</span>
+<span class="ln">right inorder = [15, 20, 7]</span></code></pre></div>
+<p>The postorder values before the root contain both subtrees, but the reverse cursor sees the right subtree first.</p>
+<p>That is the reason this implementation constructs the right child before the left child.</p>
+<h2 id="why-a-left-first-recursive-call-fails"><a class="anchor" href="#why-a-left-first-recursive-call-fails" aria-label="Link to this section">#</a>Why a left-first recursive call fails</h2>
+<p>A tempting implementation reads the final postorder value as the root and then calls <code>build(left)</code> before <code>build(right)</code>. That call order does not match the direction in which the shared postorder cursor is moving.</p>
+<p>For the example, the cursor initially points to <code>3</code>. After consuming it, the next value from the end is <code>20</code>, the root of the right subtree. If the code tries to build the left subtree first, it consumes <code>20</code> as though it belonged to the left interval. The inorder lookup and active interval no longer describe the same subtree.</p>
+<p>There are two ways to avoid this mismatch:</p>
+<ol>
+<li>Keep a forward postorder cursor and calculate the exact postorder subranges for each recursive call.</li>
+<li>Keep a reverse cursor and construct the right subtree before the left subtree.</li>
+</ol>
+<p>The supplied Kotlin and Python implementations use the second option. It avoids passing postorder boundaries through every call.</p>
+<h2 id="data-structures-and-state"><a class="anchor" href="#data-structures-and-state" aria-label="Link to this section">#</a>Data structures and state</h2>
+<p>The implementation maintains three pieces of state.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+<th>Why it is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index</code></td>
+<td>Maps a node value to its position in inorder</td>
+<td>Finds the root split in average O(1) lookup time</td>
+</tr>
+<tr>
+<td><code>post</code></td>
+<td>Index of the next postorder value to consume, moving backward</td>
+<td>Selects the current subtree root</td>
+</tr>
+<tr>
+<td><code>lo</code>, <code>hi</code></td>
+<td>Inclusive inorder bounds for the current subtree</td>
+<td>Defines which values belong to this subtree</td>
+</tr>
+</tbody>
+</table></div>
+<p>The recursive function <code>build(lo, hi)</code> returns the root of the subtree represented by the inorder interval from <code>lo</code> through <code>hi</code>.</p>
+<p>Its invariant is:</p>
+<blockquote>
+<p>At entry, the unconsumed prefix <code>postorder[0..post]</code> ends with the root of the subtree represented by <code>inorder[lo..hi]</code>. The cursor points to that root. The function consumes exactly the values belonging to that subtree and returns its reconstructed root.</p>
+</blockquote>
+<p>The base case is <code>lo &gt; hi</code>. There are no values in the interval, so the subtree is empty and the function returns <code>null</code>.</p>
+<p>For a nonempty interval:</p>
+<ol>
+<li>Read <code>postorder[post]</code> and decrement the cursor.</li>
+<li>Create a node for that value.</li>
+<li>Look up its inorder position, <code>mid</code>.</li>
+<li>Build the right interval <code>[mid + 1, hi]</code>.</li>
+<li>Build the left interval <code>[lo, mid - 1]</code>.</li>
+<li>Return the node.</li>
+</ol>
+<p>The order of steps 4 and 5 is essential.</p>
+<h2 id="walk-through-the-example"><a class="anchor" href="#walk-through-the-example" aria-label="Link to this section">#</a>Walk through the example</h2>
+<p>Start with:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">inorder   = [9, 3, 15, 20, 7]</span>
+<span class="ln">postorder = [9, 15, 7, 20, 3]</span>
+<span class="ln">post      = 4</span></code></pre></div>
+<p>The hash map is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">value -&gt; inorder index</span>
+<span class="ln">9     -&gt; 0</span>
+<span class="ln">3     -&gt; 1</span>
+<span class="ln">15    -&gt; 2</span>
+<span class="ln">20    -&gt; 3</span>
+<span class="ln">7     -&gt; 4</span></code></pre></div>
+<p>The recursive construction consumes values in this order:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Inorder interval</th>
+<th style="text-align: right">Value consumed</th>
+<th>Recursive work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build(0, 4)</code></td>
+<td><code>[9, 3, 15, 20, 7]</code></td>
+<td style="text-align: right">3</td>
+<td>Build right <code>[15, 20, 7]</code></td>
+</tr>
+<tr>
+<td><code>build(2, 4)</code></td>
+<td><code>[15, 20, 7]</code></td>
+<td style="text-align: right">20</td>
+<td>Build right <code>[7]</code></td>
+</tr>
+<tr>
+<td><code>build(4, 4)</code></td>
+<td><code>[7]</code></td>
+<td style="text-align: right">7</td>
+<td>Both children are empty</td>
+</tr>
+<tr>
+<td><code>build(2, 2)</code></td>
+<td><code>[15]</code></td>
+<td style="text-align: right">15</td>
+<td>Both children are empty</td>
+</tr>
+<tr>
+<td><code>build(0, 0)</code></td>
+<td><code>[9]</code></td>
+<td style="text-align: right">9</td>
+<td>Both children are empty</td>
+</tr>
+</tbody>
+</table></div>
+<p>The cursor moves from index 4 to 0. The recursive call stack returns in the opposite direction, attaching the completed children to their parent nodes.</p>
+<figure class="figure"><a href="assets/lc106-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc106-operation-flow.gif" alt="Animated flowchart showing reverse postorder consumption and the right-before-left recursive construction for the example tree."></a><figcaption>The cursor selects 3, then 20, 7, 15 and 9. The right subtree is completed before control returns to build the left subtree.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc106-flow-trace.png" class="zoom"><img src="assets/lc106-flow-trace.png" alt="Five-step static trace of LeetCode 106. The cursor reads 3, 20, 7, 15 and 9 from postorder indices 4 through 0. The resulting tree has root 3, left child 9 and right child 20, with 15 and 7 as the left and right children of 20." width="1440" height="1080" loading="lazy" decoding="async"></a><figcaption>The complete reverse-cursor trace shows every selected root and the subtree interval being built.</figcaption></figure>
+
+<p>At the end, the structure is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">       3</span>
+<span class="ln">      / \</span>
+<span class="ln">     9   20</span>
+<span class="ln">        /  \</span>
+<span class="ln">       15   7</span></code></pre></div>
+<p>The reconstructed tree produces the original traversals:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">inorder   = [9, 3, 15, 20, 7]</span>
+<span class="ln">postorder = [9, 15, 7, 20, 3]</span></code></pre></div>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>Repository source: <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0106-construct-binary-tree-from-inorder-and-postorder-traversal.kt" target="_blank" rel="noopener">0106-construct-binary-tree-from-inorder-and-postorder-traversal.kt</a>.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">var</span> post = <span class="tok-n">0</span></span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">lateinit</span> <span class="tok-k">var</span> postorder: <span class="tok-t">IntArray</span></span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">val</span> index = <span class="tok-t">HashMap</span>&lt;<span class="tok-t">Int</span>, <span class="tok-t">Int</span>&gt;()</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">buildTree</span>(inorder: <span class="tok-t">IntArray</span>, postorder: <span class="tok-t">IntArray</span>): <span class="tok-t">TreeNode</span>? {</span>
+<span class="ln">        <span class="tok-k">this</span>.postorder = postorder</span>
+<span class="ln">        post = postorder.size - <span class="tok-n">1</span></span>
+<span class="ln">        index.<span class="tok-f">clear</span>()</span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> inorder.indices) index[inorder[i]] = i</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-f">build</span>(<span class="tok-n">0</span>, inorder.size - <span class="tok-n">1</span>)</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">fun</span> <span class="tok-f">build</span>(lo: <span class="tok-t">Int</span>, hi: <span class="tok-t">Int</span>): <span class="tok-t">TreeNode</span>? {</span>
+<span class="ln">        <span class="tok-k">if</span> (lo &gt; hi) <span class="tok-k">return</span> <span class="tok-l">null</span></span>
+<span class="ln">        <span class="tok-k">val</span> v = postorder[post--]</span>
+<span class="ln">        <span class="tok-k">val</span> root = <span class="tok-t">TreeNode</span>(v)</span>
+<span class="ln">        <span class="tok-k">val</span> mid = index[v]!!</span>
+<span class="ln">        root.right = <span class="tok-f">build</span>(mid + <span class="tok-n">1</span>, hi)</span>
+<span class="ln">        root.left = <span class="tok-f">build</span>(lo, mid - <span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> root</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>A few lines carry most of the algorithm.</p>
+<ul>
+<li><code>post = postorder.size - 1</code> starts at the final postorder element, which is the root.</li>
+<li>The loop builds the value-to-index map once. This prevents a linear scan of inorder for every node.</li>
+<li><code>val v = postorder[post--]</code> reads the current root and moves the cursor left.</li>
+<li><code>val mid = index[v]!!</code> finds the root's position. The non-null assertion is safe under the problem guarantee that each postorder value appears in inorder.</li>
+<li><code>root.right</code> is assigned before <code>root.left</code>, matching the reverse traversal order.</li>
+<li><code>lo &gt; hi</code> handles empty subtrees. A leaf reaches this base case for both children.</li>
+</ul>
+<p>The <code>index</code> map is cleared at the start of each public call because it is an instance field. The cursor and stored postorder reference are also reset, so reusing the same <code>Solution</code> instance does not retain the previous invocation's traversal state.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>Repository source: <a href="https://github.com/synchz/leetcode/blob/main/python/0106-construct-binary-tree-from-inorder-and-postorder-traversal.py" target="_blank" rel="noopener">0106-construct-binary-tree-from-inorder-and-postorder-traversal.py</a>.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">buildTree</span>(<span class="tok-l">self</span>, inorder: <span class="tok-t">List</span>[int], postorder: <span class="tok-t">List</span>[int]) -&gt; <span class="tok-t">Optional</span>[<span class="tok-t">TreeNode</span>]:</span>
+<span class="ln">        index = {v: i <span class="tok-k">for</span> i, v <span class="tok-k">in</span> <span class="tok-b">enumerate</span>(inorder)}</span>
+<span class="ln">        post = <span class="tok-b">len</span>(postorder) - <span class="tok-n">1</span></span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">def</span> <span class="tok-f">build</span>(lo, hi):</span>
+<span class="ln">            <span class="tok-k">nonlocal</span> post</span>
+<span class="ln">            <span class="tok-k">if</span> lo &gt; hi:</span>
+<span class="ln">                <span class="tok-k">return</span> <span class="tok-l">None</span></span>
+<span class="ln">            v = postorder[post]</span>
+<span class="ln">            post -= <span class="tok-n">1</span></span>
+<span class="ln">            root = <span class="tok-t">TreeNode</span>(v)</span>
+<span class="ln">            mid = index[v]</span>
+<span class="ln">            root.right = <span class="tok-f">build</span>(mid + <span class="tok-n">1</span>, hi)</span>
+<span class="ln">            root.left = <span class="tok-f">build</span>(lo, mid - <span class="tok-n">1</span>)</span>
+<span class="ln">            <span class="tok-k">return</span> root</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-f">build</span>(<span class="tok-n">0</span>, <span class="tok-b">len</span>(inorder) - <span class="tok-n">1</span>)</span></code></pre></div>
+<p>Python keeps the traversal state local to <code>buildTree</code>. The nested <code>build</code> function uses <code>nonlocal post</code> because it reads and updates the cursor defined in the enclosing function.</p>
+<p>This also means independent calls do not share mutable traversal state. The dictionary comprehension builds the same value-to-inorder-index lookup as the Kotlin loop.</p>
+<p>The two implementations use the same inclusive interval boundaries and the same right-before-left update order. The only meaningful language difference here is how the cursor is scoped.</p>
+<h2 id="correctness-argument"><a class="anchor" href="#correctness-argument" aria-label="Link to this section">#</a>Correctness argument</h2>
+<p>We can prove the recursive function correct by induction on the number of nodes in its inorder interval.</p>
+<p><strong>Base case:</strong> If <code>lo &gt; hi</code>, the interval is empty. The represented subtree has no nodes, and returning <code>null</code> is correct.</p>
+<p><strong>Inductive step:</strong> Assume the function correctly reconstructs every valid subtree with fewer than <code>m</code> nodes. Consider a valid subtree with <code>m</code> nodes.</p>
+<p>Its final postorder value is its root, so reading <code>postorder[post]</code> selects the correct root. The root's unique position <code>mid</code> in inorder divides the subtree into exactly two ranges: <code>[lo, mid - 1]</code> for the left subtree and <code>[mid + 1, hi]</code> for the right subtree.</p>
+<p>Because postorder lists the right subtree immediately before the root when read backward, the reverse cursor encounters the right subtree's root and descendants before it encounters the left subtree. Calling <code>build(mid + 1, hi)</code> first therefore consumes exactly the right subtree's postorder values. By the induction hypothesis, it reconstructs the right subtree correctly.</p>
+<p>The remaining cursor now points at the root of the left subtree. The second call reconstructs that interval correctly by the same induction hypothesis.</p>
+<p>Attaching those two returned subtrees to the selected root gives the unique tree represented by the current inorder and postorder intervals. Therefore the function is correct for <code>m</code> nodes.</p>
+<p>By induction, the initial call reconstructs the entire tree.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>n</code> be the number of nodes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th style="text-align: right">Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build the inorder index map</td>
+<td style="text-align: right">O(n) average</td>
+</tr>
+<tr>
+<td>Consume each postorder value once</td>
+<td style="text-align: right">O(n)</td>
+</tr>
+<tr>
+<td>Perform one hash-map lookup per node</td>
+<td style="text-align: right">O(n) average total</td>
+</tr>
+<tr>
+<td>Create and attach each tree node once</td>
+<td style="text-align: right">O(n)</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right"><strong>O(n) average</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The hash map provides average O(1) lookup per value. Under pathological hash collisions, individual lookups can be slower, so the linear time bound is the expected bound for the standard hash-map implementation.</p>
+<p>Space usage:</p>
+<ul>
+<li>The inorder index map stores <code>n</code> entries: O(n).</li>
+<li>The recursive call stack is O(h), where <code>h</code> is the tree height. It is O(log n) for a balanced tree and O(n) for a completely skewed tree.</li>
+<li>The reconstructed tree contains <code>n</code> nodes: O(n) output storage.</li>
+</ul>
+<p>Therefore, total auxiliary space is <strong>O(n)</strong>, including the map and worst-case recursion stack. The returned tree itself also requires O(n) storage. If output storage is excluded, auxiliary space remains O(n).</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Shape or condition</th>
+<th>Inorder</th>
+<th>Postorder</th>
+<th>Expected structure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single node</td>
+<td><code>[-1]</code></td>
+<td><code>[-1]</code></td>
+<td>One node, no children</td>
+</tr>
+<tr>
+<td>Only left children</td>
+<td><code>[3, 2, 1]</code></td>
+<td><code>[3, 2, 1]</code></td>
+<td>Root 1, then left 2, then left 3</td>
+</tr>
+<tr>
+<td>Only right children</td>
+<td><code>[1, 2, 3]</code></td>
+<td><code>[3, 2, 1]</code></td>
+<td>Root 3, then right 2, then right 1</td>
+</tr>
+<tr>
+<td>Root with two children</td>
+<td><code>[1, 2, 3]</code></td>
+<td><code>[1, 3, 2]</code></td>
+<td>Root 2, left 1, right 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The skewed cases matter because they exercise the maximum recursion depth. With the problem's maximum of 3000 nodes, a highly skewed tree can create a deep recursive call chain. The provided recursive implementation follows the requested interface and standard solution pattern, but recursion-depth limits are worth considering when adapting the algorithm outside LeetCode.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<p><strong>1. Building the left subtree first</strong></p>
+<p>The cursor moves backward through postorder. The next root belongs to the right subtree, not the left.</p>
+<p><strong>2. Mixing inclusive and exclusive interval boundaries</strong></p>
+<p>The code uses inclusive bounds. The left range ends at <code>mid - 1</code>, and the right range starts at <code>mid + 1</code>. Using <code>mid</code> in either range would include the root twice.</p>
+<p><strong>3. Searching inorder on every recursive call</strong></p>
+<p>A linear scan for each root can make the worst-case time O(n²), especially for a skewed tree. Build the index map once.</p>
+<p><strong>4. Forgetting to decrement the cursor</strong></p>
+<p>Every nonempty recursive call must consume exactly one root. If the cursor is not decremented, recursion repeatedly selects the same value.</p>
+<p><strong>5. Assuming duplicate values are supported</strong></p>
+<p>The map stores one index per value. This relies on the problem's uniqueness constraint. If duplicates were allowed, a value alone would not identify the root's position, and the traversal pair might not uniquely determine a tree.</p>
+<h2 id="when-to-use-this-pattern"><a class="anchor" href="#when-to-use-this-pattern" aria-label="Link to this section">#</a>When to use this pattern</h2>
+<p>This approach is useful whenever two traversal orders expose complementary information:</p>
+<ul>
+<li>One traversal identifies the next root.</li>
+<li>Another traversal identifies where that root divides the current subtree.</li>
+<li>A cursor or explicit subarray boundaries keep the two traversals synchronized.</li>
+</ul>
+<p>For preorder plus inorder, the cursor moves forward and the left subtree is built first. For postorder plus inorder, the cursor moves backward and the right subtree is built first.</p>
+<p>The broader lesson is to derive recursive call order from the direction in which the traversal cursor is consumed. The tree split tells us which values belong to each child. The traversal order tells us which child must be constructed next.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/" target="_blank" rel="noopener">LeetCode 106: Construct Binary Tree from Inorder and Postorder Traversal</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0106-construct-binary-tree-from-inorder-and-postorder-traversal.kt" target="_blank" rel="noopener">Kotlin solution in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0106-construct-binary-tree-from-inorder-and-postorder-traversal.py" target="_blank" rel="noopener">Python solution in synchz/leetcode</a></li>
+</ul>
+<p>The Kotlin and Python code in this article matches the repository implementations linked above. The walkthrough is derived from the official example and the stated traversal constraints.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -156,7 +495,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0105-construct-binary-tree-from-preorder-and-inorder-traversal/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">105. Construct Binary Tree from Preorder and Inorder Traversal</span></a><a class="pn-link pn-next" href="../../problems/0114-flatten-binary-tree-to-linked-list/" rel="next"><span class="pn-label">Next</span><span class="pn-title">114. Flatten Binary Tree to Linked List</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#problem-statement">Problem statement</a></li><li class="toc-l2"><a href="#the-traversal-relationship-gives-us-the-algorithm">The traversal relationship gives us the algorithm</a></li><li class="toc-l2"><a href="#why-a-left-first-recursive-call-fails">Why a left-first recursive call fails</a></li><li class="toc-l2"><a href="#data-structures-and-state">Data structures and state</a></li><li class="toc-l2"><a href="#walk-through-the-example">Walk through the example</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#correctness-argument">Correctness argument</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#when-to-use-this-pattern">When to use this pattern</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

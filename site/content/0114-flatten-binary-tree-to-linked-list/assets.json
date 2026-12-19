@@ -1,0 +1,15 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "flatten-preorder-flow-fallback.png": {
+    "role": "gallery",
+    "placement": "gallery"
+  },
+  "flatten-preorder-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:flatten-preorder-flow-fallback.png"
+  }
+}

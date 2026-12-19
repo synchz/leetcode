@@ -1,0 +1,19 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "maximum-path-sum-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:maximum-path-sum-flow.png"
+  },
+  "maximum-path-sum-flow.png": {
+    "role": "gallery",
+    "placement": "gallery"
+  },
+  "path-shapes.png": {
+    "role": "inline",
+    "placement": "inline"
+  }
+}

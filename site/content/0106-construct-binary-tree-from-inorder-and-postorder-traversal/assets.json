@@ -1,0 +1,21 @@
+{
+  "lc106-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 106 tree reconstruction. Inorder is 9, 3, 15, 20, 7 and postorder is 9, 15, 7, 20, 3. The reconstructed tree has root 3, left child 9 and right child 20; node 20 has children 15 and 7. The solution uses a hash map and a reverse postorder cursor in O(n) average time and O(n) space.",
+    "caption": "Reading postorder backward selects each subtree root. The inorder index splits its left and right ranges."
+  },
+  "lc106-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Five-step static trace of LeetCode 106. The cursor reads 3, 20, 7, 15 and 9 from postorder indices 4 through 0. The resulting tree has root 3, left child 9 and right child 20, with 15 and 7 as the left and right children of 20.",
+    "caption": "The complete reverse-cursor trace shows every selected root and the subtree interval being built."
+  },
+  "lc106-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc106-flow-trace.png",
+    "alt": "Animated flowchart for LeetCode 106. It highlights the empty-interval base case, reads the next postorder value from right to left, finds its inorder index, constructs the right interval, constructs the left interval, and returns the root. The example creates root 3, right child 20, children 7 and 15 under 20, and left child 9.",
+    "caption": "The reverse cursor consumes roots in the order 3, 20, 7, 15 and 9. The right subtree is constructed before the left subtree."
+  }
+}

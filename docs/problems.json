@@ -221,7 +221,7 @@
     "difficulty": "Medium",
     "date": "2026-12-17",
     "slug": "0106-construct-binary-tree-from-inorder-and-postorder-traversal",
-    "article": false
+    "article": true
   },
   {
     "number": 114,
@@ -229,7 +229,7 @@
     "difficulty": "Medium",
     "date": "2026-12-18",
     "slug": "0114-flatten-binary-tree-to-linked-list",
-    "article": false
+    "article": true
   },
   {
     "number": 117,
@@ -237,7 +237,7 @@
     "difficulty": "Medium",
     "date": "2026-12-18",
     "slug": "0117-populating-next-right-pointers-in-each-node-ii",
-    "article": false
+    "article": true
   },
   {
     "number": 122,
@@ -253,7 +253,7 @@
     "difficulty": "Hard",
     "date": "2026-12-19",
     "slug": "0124-binary-tree-maximum-path-sum",
-    "article": false
+    "article": true
   },
   {
     "number": 128,

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>117. Populating Next Right Pointers in Each Node II · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 117. Populating Next Right Pointers in Each Node II (Medium) solved in Kotlin and Python. Walk each level from left to right using the next pointers already set on it. While walking, chain the children into the level below behind a dummy head, then move down to the first node of that...">
+<meta name="description" content="Medium · Top Interview 150 · Binary Tree · Breadth-First Search · Linked List">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="117. Populating Next Right Pointers in Each Node II · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 117. Populating Next Right Pointers in Each Node II (Medium) solved in Kotlin and Python. Walk each level from left to right using the next pointers already set on it. While walking, chain the children into the level below behind a dummy head, then move down to the first node of that...">
+<meta property="og:description" content="Medium · Top Interview 150 · Binary Tree · Breadth-First Search · Linked List">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">117. Populating Next Right Pointers in Each Node II</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#117</p>
   <h1>Populating Next Right Pointers in Each Node II</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-18">2026-12-18</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,315 @@
   <dl><div><dt>Runtime</dt><dd>61 ms</dd></div><div><dt>Memory</dt><dd>19.94 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Walk each level from left to right using the next pointers already set on it. While walking, chain the children into the level below behind a dummy head, then move down to the first node of that new chain. No queue is needed.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Medium · Top Interview 150 · Binary Tree · Breadth-First Search · Linked List</strong></p>
+<p><a href="https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/" target="_blank" rel="noopener">Problem statement</a> · <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0117-populating-next-right-pointers-in-each-node-ii.kt" target="_blank" rel="noopener">Kotlin solution</a> · <a href="https://github.com/synchz/leetcode/blob/main/python/0117-populating-next-right-pointers-in-each-node-ii.py" target="_blank" rel="noopener">Python solution</a></p>
+<figure class="figure"><a href="assets/cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/cover.png" alt="LeetCode 117 cover: connect a sparse binary tree without a queue"></a></figure>
+<p>The interesting part of this problem is not connecting two children. It is connecting nodes that belong to the same level when their parents are separated by missing children.</p>
+<p>A normal breadth-first search solves the problem with a queue. The follow-up asks for constant extra space. We can meet that requirement by using the <code>next</code> pointers already built for the current level to traverse it, while constructing the next level in place.</p>
+<h2 id="1-understand-the-task"><a class="anchor" href="#1-understand-the-task" aria-label="Link to this section">#</a>1. Understand the task</h2>
+<p>Each tree node has four fields:</p>
+<ul>
+<li><code>val</code>: the node value.</li>
+<li><code>left</code> and <code>right</code>: its children.</li>
+<li><code>next</code>: the node immediately to its right on the same level, or <code>null</code> if there is no such node.</li>
+</ul>
+<p>The input tree is not necessarily perfect. A node can have only a left child, only a right child, both children, or no children.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:</span>
+<span class="ln">             1</span>
+<span class="ln">           /   \</span>
+<span class="ln">          2     3</span>
+<span class="ln">         / \     \</span>
+<span class="ln">        4   5     7</span>
+<span class="ln"></span>
+<span class="ln">Expected next chains:</span>
+<span class="ln">Level 0: 1 → null</span>
+<span class="ln">Level 1: 2 → 3 → null</span>
+<span class="ln">Level 2: 4 → 5 → 7 → null</span></code></pre></div>
+<p>The serialized output for the official example is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  [1,2,3,4,5,null,7]</span>
+<span class="ln">Output: [1,#,2,3,#,4,5,7,#]</span></code></pre></div>
+<p>The <code>#</code> marker represents the end of a level. Notice that <code>5</code> must point to <code>7</code>, even though <code>5</code> and <code>7</code> are not siblings.</p>
+<p>The constraints are small enough for several approaches, but the follow-up is the important design constraint: use only constant auxiliary space. The tree contains between 0 and 6,000 nodes, and each value is between -100 and 100.</p>
+<h2 id="2-a-straightforward-solution-breadth-first-search"><a class="anchor" href="#2-a-straightforward-solution-breadth-first-search" aria-label="Link to this section">#</a>2. A straightforward solution: breadth-first search</h2>
+<p>The natural approach is level-order traversal:</p>
+<ol>
+<li>Put the root in a queue.</li>
+<li>Record the number of nodes currently in the queue. That is the width of this level.</li>
+<li>Remove exactly that many nodes.</li>
+<li>Link each removed node to the next removed node.</li>
+<li>Add each non-null child to the queue.</li>
+<li>Repeat for the next level.</li>
+</ol>
+<p>The queue gives us a clean boundary between levels. A <code>previous</code> pointer connects adjacent nodes as they leave the queue.</p>
+<p>This approach takes <strong>O(n) time</strong> because each node is enqueued and dequeued once. Its auxiliary space is <strong>O(w)</strong>, where <code>w</code> is the maximum width of the tree. In the worst case, a level can contain O(n) nodes, so the worst-case auxiliary space is O(n).</p>
+<p>That is correct, but it stores information that the node structure can already represent. Once a level has been connected, its <code>next</code> pointers form the traversal structure we need.</p>
+<h2 id="3-reuse-the-current-level-as-the-queue"><a class="anchor" href="#3-reuse-the-current-level-as-the-queue" aria-label="Link to this section">#</a>3. Reuse the current level as the queue</h2>
+<p>The key observation is:</p>
+<p><strong>After a level has been connected, its <code>next</code> pointers are a linked list from left to right.</strong></p>
+<p>We can walk that linked list directly. While visiting each node, append its non-null left child and then its non-null right child to a linked list for the next level.</p>
+<p>This creates a two-level process:</p>
+<ul>
+<li><code>head</code> points to the first node of the current level.</li>
+<li><code>cur</code> walks across the current level using <code>cur.next</code>.</li>
+<li><code>dummy</code> is a temporary anchor for the next level.</li>
+<li><code>tail</code> points to the last child appended to that next-level chain.</li>
+</ul>
+<p>At the end of the pass, <code>dummy.next</code> is the first node of the next level. We assign it to <code>head</code> and repeat.</p>
+<h3 id="why-use-a-dummy-node"><a class="anchor" href="#why-use-a-dummy-node" aria-label="Link to this section">#</a>Why use a dummy node?</h3>
+<p>The first child in a level needs special treatment if we do not use a dummy node. We would need a conditional to decide whether the child becomes the head or follows an existing tail.</p>
+<p>The dummy node removes that branch.</p>
+<p>Initially, <code>tail</code> points to <code>dummy</code>. Appending any child follows the same two assignments:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">tail.next = child</span>
+<span class="ln">tail = child</span></code></pre></div>
+<p>The first append sets <code>dummy.next</code>. Every later append extends the chain.</p>
+<p>The dummy node is not part of the input tree. It is a single temporary helper object reused for every level.</p>
+<h2 id="4-walk-through-the-pointer-updates"><a class="anchor" href="#4-walk-through-the-pointer-updates" aria-label="Link to this section">#</a>4. Walk through the pointer updates</h2>
+<p>Use this tree:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">             1</span>
+<span class="ln">           /   \</span>
+<span class="ln">          2     3</span>
+<span class="ln">         / \     \</span>
+<span class="ln">        4   5     7</span></code></pre></div>
+<p>All <code>next</code> pointers start as <code>null</code>.</p>
+<h3 id="pass-1-construct-level-1"><a class="anchor" href="#pass-1-construct-level-1" aria-label="Link to this section">#</a>Pass 1: construct level 1</h3>
+<p><code>head</code> is node <code>1</code>. Reset <code>dummy.next</code> to <code>null</code>, set <code>tail = dummy</code>, and set <code>cur = head</code>.</p>
+<p>Node <code>1</code> has two children. Process them in left-to-right order:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right"><code>dummy.next</code></th>
+<th style="text-align: right"><code>tail</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial state</td>
+<td style="text-align: right">null</td>
+<td style="text-align: right">dummy</td>
+</tr>
+<tr>
+<td>Append left child 2</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">2</td>
+</tr>
+<tr>
+<td>Append right child 3</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The next-level chain is now:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">dummy → 2 → 3 → null</span></code></pre></div>
+<p>The inner loop ends because node <code>1</code> has no <code>next</code> neighbor. Set <code>head = dummy.next</code>, which moves the traversal to node <code>2</code>.</p>
+<h3 id="pass-2-construct-level-2"><a class="anchor" href="#pass-2-construct-level-2" aria-label="Link to this section">#</a>Pass 2: construct level 2</h3>
+<p>The current level is already linked:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">2 → 3 → null</span></code></pre></div>
+<p>Reset the dummy pointer and tail before building the next chain.</p>
+<p>First, visit node <code>2</code>:</p>
+<ul>
+<li>Append its left child <code>4</code>.</li>
+<li>Append its right child <code>5</code>.</li>
+</ul>
+<p>Then <code>cur = cur.next</code> moves to node <code>3</code>.</p>
+<p>Node <code>3</code> has no left child and has right child <code>7</code>:</p>
+<ul>
+<li>The left-child check does nothing.</li>
+<li>Append <code>7</code> after <code>5</code>.</li>
+</ul>
+<p>The chain becomes:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">dummy → 4 → 5 → 7 → null</span></code></pre></div>
+<p>The important detail is that the algorithm does not try to connect siblings directly. It visits every parent in the current level and appends all existing children in traversal order.</p>
+<h3 id="pass-3-process-the-leaves"><a class="anchor" href="#pass-3-process-the-leaves" aria-label="Link to this section">#</a>Pass 3: process the leaves</h3>
+<p><code>head</code> is now node <code>4</code>. The current level is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">4 → 5 → 7 → null</span></code></pre></div>
+<p>None of these nodes has children. The dummy node receives no child, so <code>dummy.next</code> remains <code>null</code>.</p>
+<p>The outer loop terminates.</p>
+<p>The completed chains are:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">1 → null</span>
+<span class="ln">2 → 3 → null</span>
+<span class="ln">4 → 5 → 7 → null</span></code></pre></div>
+<h3 id="animated-pointer-trace"><a class="anchor" href="#animated-pointer-trace" aria-label="Link to this section">#</a>Animated pointer trace</h3>
+<p>The animation follows the same example and operation order as the code.</p>
+<figure class="figure"><a href="assets/level-construction.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/level-construction.gif" alt="Animated level construction: append non-null children in left-to-right order"></a></figure>
+<p>If the GIF does not play in a preview, use the static trace:</p>
+<figure class="figure"><a href="assets/level-construction-static.png" class="zoom"><img loading="lazy" decoding="async" src="assets/level-construction-static.png" alt="Static fallback showing the three completed levels"></a></figure>
+<h2 id="5-kotlin-implementation"><a class="anchor" href="#5-kotlin-implementation" aria-label="Link to this section">#</a>5. Kotlin implementation</h2>
+<p>The following is the verified repository implementation.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">connect</span>(root: <span class="tok-t">Node</span>?): <span class="tok-t">Node</span>? {</span>
+<span class="ln">        <span class="tok-k">val</span> dummy = <span class="tok-t">Node</span>(<span class="tok-n">0</span>)</span>
+<span class="ln">        <span class="tok-k">var</span> head = root</span>
+<span class="ln">        <span class="tok-k">while</span> (head != <span class="tok-l">null</span>) {</span>
+<span class="ln">            dummy.next = <span class="tok-l">null</span></span>
+<span class="ln">            <span class="tok-k">var</span> tail = dummy</span>
+<span class="ln">            <span class="tok-k">var</span> cur = head</span>
+<span class="ln">            <span class="tok-k">while</span> (cur != <span class="tok-l">null</span>) {</span>
+<span class="ln">                cur.left?.let { tail.next = <span class="tok-l">it</span>; tail = <span class="tok-l">it</span> }</span>
+<span class="ln">                cur.right?.let { tail.next = <span class="tok-l">it</span>; tail = <span class="tok-l">it</span> }</span>
+<span class="ln">                cur = cur.next</span>
+<span class="ln">            }</span>
+<span class="ln">            head = dummy.next</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> root</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>A few lines carry most of the algorithm:</p>
+<ul>
+<li><code>dummy.next = null</code> resets the next-level head before each pass. This is essential because the same dummy node is reused.</li>
+<li><code>var tail = dummy</code> makes the first append use the same logic as every later append.</li>
+<li><code>cur.left?.let { ... }</code> appends the left child only when it exists.</li>
+<li><code>cur.right?.let { ... }</code> appends the right child after the left child, preserving level order.</li>
+<li><code>cur = cur.next</code> traverses the current level using links established by the previous outer-loop iteration.</li>
+<li><code>head = dummy.next</code> advances to the next level. If no children were found, it becomes <code>null</code> and the loop ends.</li>
+</ul>
+<p>The <code>let</code> blocks update the tail immediately after assigning the previous tail's <code>next</code>. That update order is important: the next child must be linked after the most recently appended node, not after the dummy or an earlier child.</p>
+<h2 id="6-python-implementation"><a class="anchor" href="#6-python-implementation" aria-label="Link to this section">#</a>6. Python implementation</h2>
+<p>The Python version uses the same pointer strategy and the same order of operations.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">connect</span>(<span class="tok-l">self</span>, root: <span class="tok-s">&#x27;Node&#x27;</span>) -&gt; <span class="tok-s">&#x27;Node&#x27;</span>:</span>
+<span class="ln">        dummy = <span class="tok-t">Node</span>(<span class="tok-n">0</span>)</span>
+<span class="ln">        head = root</span>
+<span class="ln">        <span class="tok-k">while</span> head:</span>
+<span class="ln">            dummy.next = <span class="tok-l">None</span></span>
+<span class="ln">            tail = dummy</span>
+<span class="ln">            cur = head</span>
+<span class="ln">            <span class="tok-k">while</span> cur:</span>
+<span class="ln">                <span class="tok-k">if</span> cur.left:</span>
+<span class="ln">                    tail.next = cur.left</span>
+<span class="ln">                    tail = tail.next</span>
+<span class="ln">                <span class="tok-k">if</span> cur.right:</span>
+<span class="ln">                    tail.next = cur.right</span>
+<span class="ln">                    tail = tail.next</span>
+<span class="ln">                cur = cur.next</span>
+<span class="ln">            head = dummy.next</span>
+<span class="ln">        <span class="tok-k">return</span> root</span></code></pre></div>
+<p>Python spells out the two append operations. The logic is identical to Kotlin.</p>
+<p>The type annotation accepts the LeetCode-provided <code>Node</code> type. The platform supplies the node definition, so a separate class definition is not required in the submitted solution.</p>
+<p>Both implementations mutate the existing <code>next</code> pointers and return the original root. They do not create replacement tree nodes. The one dummy node is only a temporary linked-list anchor.</p>
+<h2 id="7-correctness-argument"><a class="anchor" href="#7-correctness-argument" aria-label="Link to this section">#</a>7. Correctness argument</h2>
+<p>We can prove correctness by induction over tree levels.</p>
+<p><strong>Invariant:</strong> At the start of each outer-loop iteration, <code>head</code> is the first node of the current level, and following <code>next</code> visits every node on that level exactly once in left-to-right order. The current level's final node has <code>next = null</code>.</p>
+<p><strong>Base case:</strong> The first level contains only the root. Its <code>next</code> pointer is initially <code>null</code>, so the invariant holds. For an empty tree, <code>head</code> is <code>null</code> and the algorithm returns immediately.</p>
+<p><strong>Inductive step:</strong> Assume the invariant holds for the current level. The inner loop visits each node exactly once from left to right. For each node, it considers the left child before the right child and skips missing children. Therefore, the appended sequence contains every existing child of the current level exactly once, in left-to-right level order.</p>
+<p>The dummy node identifies the first appended child. Each append links the new child after the previous tail and advances the tail. Consequently, the constructed chain contains exactly the next level's nodes in the required order.</p>
+<p>The last appended node is not assigned a successor during this pass. Its <code>next</code> pointer is therefore <code>null</code> under the problem's initial-null assumption. The next outer iteration starts at <code>dummy.next</code>, so the invariant holds for the next level.</p>
+<p><strong>Termination:</strong> Each outer iteration processes one tree level. A finite tree has finite height, and a leaf level produces no children. The next <code>head</code> becomes <code>null</code>, so the algorithm terminates.</p>
+<p>Thus, every node's <code>next</code> pointer references its immediate right neighbor on the same level, or <code>null</code> when no such neighbor exists.</p>
+<h2 id="8-complexity-analysis"><a class="anchor" href="#8-complexity-analysis" aria-label="Link to this section">#</a>8. Complexity analysis</h2>
+<p>Let:</p>
+<ul>
+<li><code>n</code> be the total number of nodes.</li>
+<li><code>h</code> be the height of the tree.</li>
+<li><code>w</code> be the maximum number of nodes on any one level.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cost</th>
+<th style="text-align: right">Complexity</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time</td>
+<td style="text-align: right">O(n)</td>
+<td>Every node is visited once by the inner loop.</td>
+</tr>
+<tr>
+<td>Auxiliary space</td>
+<td style="text-align: right">O(1)</td>
+<td>One dummy node and a fixed number of references.</td>
+</tr>
+<tr>
+<td>Queue storage</td>
+<td style="text-align: right">O(1)</td>
+<td>No queue is used.</td>
+</tr>
+<tr>
+<td>Recursion stack</td>
+<td style="text-align: right">O(1)</td>
+<td>The algorithm is iterative.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The total work across all levels is O(n), not O(nh). Although there is an outer loop per level, the inner loop visits only the nodes belonging to that particular level. Every node belongs to exactly one level.</p>
+<p>The temporary dummy node does not grow with the input. The algorithm also does not allocate a collection proportional to the width or height of the tree.</p>
+<p>The O(1) auxiliary-space claim excludes the input tree itself, which is modified in place.</p>
+<h2 id="9-edge-cases-worth-checking"><a class="anchor" href="#9-edge-cases-worth-checking" aria-label="Link to this section">#</a>9. Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input shape</th>
+<th>Expected next chains</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty tree</td>
+<td>No chains</td>
+<td>The outer loop is skipped.</td>
+</tr>
+<tr>
+<td>Single node</td>
+<td><code>1</code></td>
+<td>No children are appended.</td>
+</tr>
+<tr>
+<td>Only left children</td>
+<td><code>1</code>, <code>2</code>, <code>3</code></td>
+<td>The algorithm does not require right children.</td>
+</tr>
+<tr>
+<td>Only right children</td>
+<td><code>1</code>, <code>2</code>, <code>3</code></td>
+<td>The algorithm does not require left children.</td>
+</tr>
+<tr>
+<td>Missing child between parents</td>
+<td><code>2 → 3</code>, then <code>4 → 7</code></td>
+<td>Children from different parents are connected.</td>
+</tr>
+<tr>
+<td>Multiple sparse levels</td>
+<td>Each level linked left to right</td>
+<td>The current-level traversal uses the previously built links.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A particularly useful test is a tree where the first parent has no children but a later parent does. The next level's head must be the first child found anywhere in the current level, not necessarily the left child of the first parent.</p>
+<p>Another useful test is a level containing a mixture of left-only, right-only, and two-child parents. This checks that child order is preserved across parent boundaries.</p>
+<h2 id="10-common-mistakes"><a class="anchor" href="#10-common-mistakes" aria-label="Link to this section">#</a>10. Common mistakes</h2>
+<p><strong>Connecting only siblings.</strong> A parent's right child is not necessarily the next node on the level. The next node may be a child of a later parent.</p>
+<p><strong>Assuming every parent has two children.</strong> That assumption works for Problem 116's perfect binary tree, not this problem. Check each child independently.</p>
+<p><strong>Forgetting to reset <code>dummy.next</code>.</strong> The dummy node is reused. Without resetting it, a later level with no children could accidentally reuse a stale head.</p>
+<p><strong>Moving <code>tail</code> before linking the child.</strong> The correct order is to link the child through the existing tail, then advance the tail to that child.</p>
+<p><strong>Using the new level to continue the current pass.</strong> The inner loop must traverse <code>cur.next</code>, which belongs to the current level. Only after that pass ends should <code>head</code> move to <code>dummy.next</code>.</p>
+<p><strong>Leaving stale <code>next</code> pointers on a reused or modified tree.</strong> LeetCode's input contract states that the initial <code>next</code> pointers are null. If adapting this algorithm to arbitrary pre-populated structures, explicitly define how stale links are cleared. The current implementation relies on the stated input contract.</p>
+<h2 id="11-when-this-pattern-is-useful"><a class="anchor" href="#11-when-this-pattern-is-useful" aria-label="Link to this section">#</a>11. When this pattern is useful</h2>
+<p>This is a useful example of reusing links that an algorithm has already established.</p>
+<p>The current level acts as a traversal structure. The next level is built as a second linked list. The algorithm never needs to hold all nodes of a level in a separate queue.</p>
+<p>The same reasoning is useful whenever a data structure contains enough connectivity to drive the next phase of traversal. Before introducing another collection, check whether the current structure can safely serve as the worklist.</p>
+<p>The trade-off is that the implementation depends on a clear invariant: the current level's <code>next</code> pointers must already be correct. If that invariant is not available, a conventional queue is simpler and less error-prone.</p>
+<h2 id="12-interview-follow-ups"><a class="anchor" href="#12-interview-follow-ups" aria-label="Link to this section">#</a>12. Interview follow-ups</h2>
+<p><strong>Can this be solved with BFS?</strong> Yes. A queue-based level-order traversal is straightforward and takes O(n) worst-case auxiliary space.</p>
+<p><strong>Why is the current-level traversal safe?</strong> The current level was fully connected during the previous iteration. The algorithm modifies children-level <code>next</code> pointers, not the <code>next</code> chain it is currently following.</p>
+<p><strong>Why is the dummy node outside the tree?</strong> It is only a temporary anchor. It is never assigned as a child and is never returned.</p>
+<p><strong>Could recursion solve it?</strong> Yes, but a recursive implementation needs careful right-to-left ordering or additional tracking to find the next available node across sparse branches. The iterative version makes the constant-space behavior explicit.</p>
+<p><strong>What changes if the tree is perfect?</strong> Problem 116 can use the parent-child relationships more directly because every internal node has both children and all leaves share a level. Problem 117 removes those assumptions, so the algorithm must search across the entire current level for the next available children.</p>
+<h2 id="13-source-and-implementation"><a class="anchor" href="#13-source-and-implementation" aria-label="Link to this section">#</a>13. Source and implementation</h2>
+<ul>
+<li>Official problem: <a href="https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/" target="_blank" rel="noopener">LeetCode 117</a></li>
+<li>Kotlin: <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0117-populating-next-right-pointers-in-each-node-ii.kt" target="_blank" rel="noopener"><code>kotlin/0117-populating-next-right-pointers-in-each-node-ii.kt</code></a></li>
+<li>Python: <a href="https://github.com/synchz/leetcode/blob/main/python/0117-populating-next-right-pointers-in-each-node-ii.py" target="_blank" rel="noopener"><code>python/0117-populating-next-right-pointers-in-each-node-ii.py</code></a></li>
+</ul>
+<p>The repository implementations linked above are the implementations explained in this article.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -154,7 +458,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0114-flatten-binary-tree-to-linked-list/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">114. Flatten Binary Tree to Linked List</span></a><a class="pn-link pn-next" href="../../problems/0122-best-time-to-buy-and-sell-stock-ii/" rel="next"><span class="pn-label">Next</span><span class="pn-title">122. Best Time to Buy and Sell Stock II</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#1-understand-the-task">1. Understand the task</a></li><li class="toc-l2"><a href="#2-a-straightforward-solution-breadth-first-search">2. A straightforward solution: breadth-first search</a></li><li class="toc-l2"><a href="#3-reuse-the-current-level-as-the-queue">3. Reuse the current level as the queue</a></li><li class="toc-l3"><a href="#why-use-a-dummy-node">Why use a dummy node?</a></li><li class="toc-l2"><a href="#4-walk-through-the-pointer-updates">4. Walk through the pointer updates</a></li><li class="toc-l3"><a href="#pass-1-construct-level-1">Pass 1: construct level 1</a></li><li class="toc-l3"><a href="#pass-2-construct-level-2">Pass 2: construct level 2</a></li><li class="toc-l3"><a href="#pass-3-process-the-leaves">Pass 3: process the leaves</a></li><li class="toc-l3"><a href="#animated-pointer-trace">Animated pointer trace</a></li><li class="toc-l2"><a href="#5-kotlin-implementation">5. Kotlin implementation</a></li><li class="toc-l2"><a href="#6-python-implementation">6. Python implementation</a></li><li class="toc-l2"><a href="#7-correctness-argument">7. Correctness argument</a></li><li class="toc-l2"><a href="#8-complexity-analysis">8. Complexity analysis</a></li><li class="toc-l2"><a href="#9-edge-cases-worth-checking">9. Edge cases worth checking</a></li><li class="toc-l2"><a href="#10-common-mistakes">10. Common mistakes</a></li><li class="toc-l2"><a href="#11-when-this-pattern-is-useful">11. When this pattern is useful</a></li><li class="toc-l2"><a href="#12-interview-follow-ups">12. Interview follow-ups</a></li><li class="toc-l2"><a href="#13-source-and-implementation">13. Source and implementation</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>
