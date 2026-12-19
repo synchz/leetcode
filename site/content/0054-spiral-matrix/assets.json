@@ -1,0 +1,14 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "spiral-traversal-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "spiral-traversal.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "merge-intervals-walkthrough.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:merge-intervals-walkthrough.png"
+  },
+  "merge-intervals-walkthrough.png": {
+    "role": "inline",
+    "placement": "inline"
+  }
+}

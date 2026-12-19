@@ -1,0 +1,21 @@
+{
+  "lc49-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 49, Group Anagrams. The input words eat, tea, tan, ate, nat and bat are normalized to sorted keys aet, ant and abt. Words with key aet form one group, words with key ant form another, and bat remains alone.",
+    "caption": "Anagrams share the same sorted-character key, so the map can append each original word to its group."
+  },
+  "lc49-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static execution trace for Group Anagrams. Rows show eat to aet, tea to aet, tan to ant, ate to aet, nat to ant and bat to abt. The final groups are eat, tea, ate; tan, nat; and bat.",
+    "caption": "The six-row trace shows the sorted key and map contents after every input word."
+  },
+  "lc49-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc49-flow-trace.png",
+    "alt": "Animated Group Anagrams walkthrough for eat, tea, tan, ate, nat and bat. It highlights reading each word, sorting its characters, using the sorted word as a key, creating or retrieving a group, and appending the original word. The map ends with aet mapped to eat, tea and ate; ant mapped to tan and nat; and abt mapped to bat.",
+    "caption": "Each word is sorted into a canonical key, then appended to the matching map entry. The map changes only for the current key."
+  }
+}

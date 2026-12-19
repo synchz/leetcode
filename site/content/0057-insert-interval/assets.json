@@ -1,0 +1,15 @@
+{
+  "lc57-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "lc57-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "lc57-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc57-flow-trace.png"
+  }
+}

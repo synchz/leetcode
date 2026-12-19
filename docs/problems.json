@@ -109,7 +109,7 @@
     "difficulty": "Medium",
     "date": "2026-12-11",
     "slug": "0049-group-anagrams",
-    "article": false
+    "article": true
   },
   {
     "number": 54,
@@ -117,7 +117,7 @@
     "difficulty": "Medium",
     "date": "2026-12-10",
     "slug": "0054-spiral-matrix",
-    "article": false
+    "article": true
   },
   {
     "number": 55,
@@ -133,7 +133,7 @@
     "difficulty": "Medium",
     "date": "2026-12-12",
     "slug": "0056-merge-intervals",
-    "article": false
+    "article": true
   },
   {
     "number": 57,
@@ -141,7 +141,7 @@
     "difficulty": "Medium",
     "date": "2026-12-13",
     "slug": "0057-insert-interval",
-    "article": false
+    "article": true
   },
   {
     "number": 61,
