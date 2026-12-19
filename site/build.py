@@ -1094,6 +1094,11 @@ ICON_ARROW = (
     '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" '
     'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4"/></svg>'
 )
+ICON_STAR = (
+    '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" '
+    'stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.19L12 17.2l-5.56 2.91 '
+    '1.06-6.19L3 9.53l6.22-.9L12 3Z"/></svg>'
+)
 ICON_ARTICLE = (
     '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 '
     "3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75"
@@ -1361,6 +1366,15 @@ def code_section(p: Problem) -> str:
 </section>"""
 
 
+def star_cta() -> str:
+    """Closing note on every problem page inviting readers to star the repository."""
+    return f"""<aside class="star-cta" aria-label="Support this project">
+  <span class="star-cta-icon">{ICON_STAR}</span>
+  <p class="star-cta-text"><strong>Found this solution helpful?</strong> A star on GitHub is appreciated.</p>
+  <a class="btn star-cta-btn" href="{GITHUB_URL}" target="_blank" rel="noopener">{ICON_GITHUB}Star on GitHub</a>
+</aside>"""
+
+
 def build_problem(p: Problem, prev: Problem | None, nxt: Problem | None) -> str:
     root = "../../"
     art = p.article
@@ -1461,6 +1475,7 @@ def build_problem(p: Problem, prev: Problem | None, nxt: Problem | None) -> str:
 {main_html}
 {gallery_html}
 {code_section(p)}
+{star_cta()}
 <nav class="prev-next" aria-label="Problem navigation">{nav_link(prev, 'prev')}{nav_link(nxt, 'next')}</nav>
   </div>
   {('<aside class="toc-wrap">' + toc_html + '</aside>') if toc_html else ''}
