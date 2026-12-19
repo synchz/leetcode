@@ -1,0 +1,15 @@
+{
+  "add-two-numbers-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "add-two-numbers-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:add-two-numbers-flow-fallback.png"
+  },
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  }
+}

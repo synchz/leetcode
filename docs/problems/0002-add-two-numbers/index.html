@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2. Add Two Numbers · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 2. Add Two Numbers (Medium) solved in Kotlin and Python. Walk both lists together with a carry. Add the two digits and the carry, append the last digit to a new list behind a dummy head, and carry the rest. Keep going until both lists and the carry are used up.">
+<meta name="description" content="Medium · Top Interview 150 · Linked List · Math">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="2. Add Two Numbers · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 2. Add Two Numbers (Medium) solved in Kotlin and Python. Walk both lists together with a carry. Add the two digits and the carry, append the last digit to a new list behind a dummy head, and carry the rest. Keep going until both lists and the carry are used up.">
+<meta property="og:description" content="Medium · Top Interview 150 · Linked List · Math">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">2. Add Two Numbers</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#2</p>
   <h1>Add Two Numbers</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-14">2026-12-14</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/add-two-numbers/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,328 @@
   <dl><div><dt>Runtime</dt><dd>8 ms</dd></div><div><dt>Memory</dt><dd>19.12 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Walk both lists together with a carry. Add the two digits and the carry, append the last digit to a new list behind a dummy head, and carry the rest. Keep going until both lists and the carry are used up.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(max(m, n))</code></li><li><span class="cx-label">Space</span><code class="cx">O(max(m, n))</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Medium · Top Interview 150 · Linked List · Math</strong></p>
+<p>Two linked lists represent non-negative integers. Each node stores one decimal digit, and the digits appear in reverse order. Return a new linked list containing their sum in the same reversed representation.</p>
+<p>The useful observation is that the lists already put the least significant digit first. We can perform ordinary column addition while walking forward through both lists.</p>
+<figure class="figure"><a href="assets/cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/cover.png" alt="Add Two Numbers cover"></a></figure>
+<h2 id="problem-statement"><a class="anchor" href="#problem-statement" aria-label="Link to this section">#</a>Problem statement</h2>
+<p>Given two non-empty linked lists <code>l1</code> and <code>l2</code>, add the numbers they represent and return the sum as a linked list. Each node contains one digit from <code>0</code> through <code>9</code>. The most significant digit is at the tail.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">l1 = [2, 4, 3]   represents 342</span>
+<span class="ln">l2 = [5, 6, 4]   represents 465</span>
+<span class="ln"></span>
+<span class="ln">342 + 465 = 807</span>
+<span class="ln">result = [7, 0, 8]</span></code></pre></div>
+<p>The output is also reversed. The first result node stores the ones digit, <code>7</code>.</p>
+<p><strong>Constraints</strong></p>
+<ul>
+<li>Each input list contains between 1 and 100 nodes.</li>
+<li><code>0 &lt;= Node.val &lt;= 9</code>.</li>
+<li>Neither represented number has leading zeroes, except the number zero itself.</li>
+</ul>
+<p>The maximum length matters when considering integer conversion, but the linked-list solution does not depend on a language's integer width.</p>
+<p>Official problem: <a href="https://leetcode.com/problems/add-two-numbers/" target="_blank" rel="noopener">LeetCode 2. Add Two Numbers</a>.</p>
+<h2 id="recognize-the-useful-property"><a class="anchor" href="#recognize-the-useful-property" aria-label="Link to this section">#</a>Recognize the useful property</h2>
+<p>A normal written number places its most significant digit first. These lists do the opposite:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Number:  342</span>
+<span class="ln">List:    2 -&gt; 4 -&gt; 3</span>
+<span class="ln">Place:   1s   10s  100s</span></code></pre></div>
+<p>Addition starts at the ones place and moves left. The list already exposes digits in exactly that order. At each position, only three values matter: the current digit from the first list, the current digit from the second list, and the carry from the previous position. A missing input node contributes zero.</p>
+<p>Let <code>a</code> and <code>b</code> be the current digits and <code>carry</code> the incoming carry.</p>
+<p>[
+s = a + b + carry
+]</p>
+<p>[
+digit = s \bmod 10
+]</p>
+<p>[
+carry = \lfloor s / 10 \rfloor
+]</p>
+<p>Since each input digit is at most 9 and the incoming carry is at most 1, the largest possible sum is 19. Therefore, each output digit is between 0 and 9, and the carry is either 0 or 1.</p>
+<h2 id="why-integer-conversion-is-not-the-best-fit"><a class="anchor" href="#why-integer-conversion-is-not-the-best-fit" aria-label="Link to this section">#</a>Why integer conversion is not the best fit</h2>
+<p>A tempting approach is to read each list into an integer, add the integers, and convert the result back into a list. That discards the useful representation the problem already provides.</p>
+<p>It also makes correctness depend on numeric representation. Python integers grow as needed, but fixed-width integer types in languages such as Kotlin can overflow for sufficiently long inputs. The constraint allows up to 100 digits, far beyond a 32-bit integer and beyond a 64-bit signed integer.</p>
+<p>Digit-by-digit addition avoids that issue. It uses constant-sized arithmetic values and works directly with the linked lists.</p>
+<h2 id="build-the-result-with-a-dummy-head"><a class="anchor" href="#build-the-result-with-a-dummy-head" aria-label="Link to this section">#</a>Build the result with a dummy head</h2>
+<p>The output list does not exist yet. A dummy node gives us a stable starting point:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">dummy -&gt; null</span>
+<span class="ln">          ^</span>
+<span class="ln">         tail</span></code></pre></div>
+<p><code>tail</code> always points to the last node in the result. When a digit is ready, append it through <code>tail.next</code>, then move <code>tail</code> to the node just created. The first append is no different from every later append.</p>
+<p>Without the dummy node, the implementation would need a separate branch to initialize the result head and another path for subsequent nodes. The dummy node is not part of the returned answer. Return <code>dummy.next</code>.</p>
+<h2 id="algorithm"><a class="anchor" href="#algorithm" aria-label="Link to this section">#</a>Algorithm</h2>
+<p>Initialize two traversal references, one for each input list, and set <code>carry</code> to zero.</p>
+<p>Repeat while at least one input node remains or the carry is nonzero:</p>
+<ol>
+<li>Read each available node value. Treat a missing node as zero.</li>
+<li>Add both values and the incoming carry.</li>
+<li>Calculate the next carry and the output digit.</li>
+<li>Append a new node containing that digit.</li>
+<li>Advance each input reference if it currently points to a node.</li>
+</ol>
+<p>When both input lists are exhausted and no carry remains, return <code>dummy.next</code>.</p>
+<p>The loop condition is part of the algorithm, not just a convenient guard. If it checked only the two input references, it would stop before writing a final carry.</p>
+<h2 id="worked-example-342-465"><a class="anchor" href="#worked-example-342-465" aria-label="Link to this section">#</a>Worked example: 342 + 465</h2>
+<p>Input lists:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">l1: 2 -&gt; 4 -&gt; 3</span>
+<span class="ln">l2: 5 -&gt; 6 -&gt; 4</span></code></pre></div>
+<p>The animation follows the same addition order as the implementation. It shows the active operation, carry and output list as each digit is appended.</p>
+<figure class="figure"><a href="assets/add-two-numbers-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/add-two-numbers-flow.gif" alt="Animated addition flow"></a></figure>
+<p>If your Markdown renderer does not animate GIFs, use the <a href="assets/add-two-numbers-flow-fallback.png">static flowchart fallback</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Position</th>
+<th style="text-align: right">First digit</th>
+<th style="text-align: right">Second digit</th>
+<th style="text-align: right">Carry in</th>
+<th style="text-align: right">Sum</th>
+<th style="text-align: right">Output digit</th>
+<th style="text-align: right">Carry out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ones</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">7</td>
+<td style="text-align: right">7</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>Tens</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">6</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">10</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>Hundreds</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">8</td>
+<td style="text-align: right">8</td>
+<td style="text-align: right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>After the ones position, the result is <code>7</code>.</p>
+<p>At the tens position, <code>4 + 6</code> produces 10. The current node must contain <code>0</code>, while the carry <code>1</code> moves to the hundreds position. Appending 10 directly would violate the one-digit-per-node representation.</p>
+<p>At the hundreds position, the carry is included: <code>3 + 4 + 1 = 8</code>. Both lists are now exhausted and the carry is zero, so the algorithm stops. The returned list is <code>7 -&gt; 0 -&gt; 8</code>, representing 807.</p>
+<h2 id="the-important-boundary-case-a-carry-after-both-lists-end"><a class="anchor" href="#the-important-boundary-case-a-carry-after-both-lists-end" aria-label="Link to this section">#</a>The important boundary case: a carry after both lists end</h2>
+<p>Consider:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">l1 = [9, 9, 9]</span>
+<span class="ln">l2 = [1]</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Iteration</th>
+<th style="text-align: right">First digit</th>
+<th style="text-align: right">Second digit</th>
+<th style="text-align: right">Carry in</th>
+<th style="text-align: right">Sum</th>
+<th style="text-align: right">Appended</th>
+<th style="text-align: right">Carry out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right">9</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">10</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right">9</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">10</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right">9</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">10</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>After the third iteration, both input references are null. The result is not complete because <code>carry</code> is still 1. The fourth iteration appends the final node.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  9 -&gt; 9 -&gt; 9</span>
+<span class="ln">        1</span>
+<span class="ln"></span>
+<span class="ln">Output: 0 -&gt; 0 -&gt; 0 -&gt; 1</span></code></pre></div>
+<p>This is why the loop must include <code>carry != 0</code>.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>The following is the supplied repository implementation. The code is kept unchanged.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">addTwoNumbers</span>(l1: <span class="tok-t">ListNode</span>?, l2: <span class="tok-t">ListNode</span>?): <span class="tok-t">ListNode</span>? {</span>
+<span class="ln">        <span class="tok-k">val</span> dummy = <span class="tok-t">ListNode</span>(<span class="tok-n">0</span>)</span>
+<span class="ln">        <span class="tok-k">var</span> tail = dummy</span>
+<span class="ln">        <span class="tok-k">var</span> a = l1</span>
+<span class="ln">        <span class="tok-k">var</span> b = l2</span>
+<span class="ln">        <span class="tok-k">var</span> carry = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">while</span> (a != <span class="tok-l">null</span> || b != <span class="tok-l">null</span> || carry != <span class="tok-n">0</span>) {</span>
+<span class="ln">            <span class="tok-k">val</span> sum = (a?.<span class="tok-s">`val`</span> ?: <span class="tok-n">0</span>) + (b?.<span class="tok-s">`val`</span> ?: <span class="tok-n">0</span>) + carry</span>
+<span class="ln">            carry = sum / <span class="tok-n">10</span></span>
+<span class="ln">            tail.next = <span class="tok-t">ListNode</span>(sum % <span class="tok-n">10</span>)</span>
+<span class="ln">            tail = tail.next!!</span>
+<span class="ln">            a = a?.next</span>
+<span class="ln">            b = b?.next</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> dummy.next</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<h3 id="kotlin-details-worth-noticing"><a class="anchor" href="#kotlin-details-worth-noticing" aria-label="Link to this section">#</a>Kotlin details worth noticing</h3>
+<ul>
+<li><code>ListNode?</code> makes the traversal references nullable. The input nodes are not modified.</li>
+<li><code>a?.</code>val<code>?: 0</code> reads the node value when <code>a</code> exists and substitutes zero otherwise. The backticks are required because the node property is named <code>val</code>, a Kotlin keyword.</li>
+<li><code>sum / 10</code> performs integer division because <code>sum</code> is an integer. It produces the carry.</li>
+<li><code>sum % 10</code> produces the digit stored in the new node.</li>
+<li><code>tail.next!!</code> asserts that the assignment just made produced a non-null next node. It is safe under this local sequence: the code assigns a <code>ListNode</code> immediately before dereferencing <code>tail.next</code>.</li>
+<li><code>a = a?.next</code> and <code>b = b?.next</code> advance each list independently. Advancing a list that has ended leaves its reference null.</li>
+</ul>
+<p>The order of operations is deliberate. The sum uses the incoming carry. The new carry is calculated before the next iteration, and the output node is linked before <code>tail</code> advances.</p>
+<p>Repository file: <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0002-add-two-numbers.kt" target="_blank" rel="noopener">kotlin/0002-add-two-numbers.kt</a>.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>The following is the supplied repository implementation. The code is kept unchanged.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">addTwoNumbers</span>(<span class="tok-l">self</span>, l1: <span class="tok-t">Optional</span>[<span class="tok-t">ListNode</span>], l2: <span class="tok-t">Optional</span>[<span class="tok-t">ListNode</span>]) -&gt; <span class="tok-t">Optional</span>[<span class="tok-t">ListNode</span>]:</span>
+<span class="ln">        dummy = <span class="tok-t">ListNode</span>(<span class="tok-n">0</span>)</span>
+<span class="ln">        tail = dummy</span>
+<span class="ln">        carry = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">while</span> l1 <span class="tok-k">or</span> l2 <span class="tok-k">or</span> carry:</span>
+<span class="ln">            total = (l1.val <span class="tok-k">if</span> l1 <span class="tok-k">else</span> <span class="tok-n">0</span>) + (l2.val <span class="tok-k">if</span> l2 <span class="tok-k">else</span> <span class="tok-n">0</span>) + carry</span>
+<span class="ln">            carry, digit = <span class="tok-b">divmod</span>(total, <span class="tok-n">10</span>)</span>
+<span class="ln">            tail.next = <span class="tok-t">ListNode</span>(digit)</span>
+<span class="ln">            tail = tail.next</span>
+<span class="ln">            l1 = l1.next <span class="tok-k">if</span> l1 <span class="tok-k">else</span> <span class="tok-l">None</span></span>
+<span class="ln">            l2 = l2.next <span class="tok-k">if</span> l2 <span class="tok-k">else</span> <span class="tok-l">None</span></span>
+<span class="ln">        <span class="tok-k">return</span> dummy.next</span></code></pre></div>
+<h3 id="python-details-worth-noticing"><a class="anchor" href="#python-details-worth-noticing" aria-label="Link to this section">#</a>Python details worth noticing</h3>
+<ul>
+<li><code>Optional[ListNode]</code> describes a reference that may contain a node or <code>None</code>. LeetCode supplies the <code>ListNode</code> definition and required imports in its execution environment.</li>
+<li><code>l1.val if l1 else 0</code> handles a list that has already ended. The same expression is used for <code>l2</code>.</li>
+<li><code>divmod(total, 10)</code> returns the quotient and remainder together. The assignment <code>carry, digit = ...</code> matches that order.</li>
+<li>Python integers do not overflow at the 32-bit or 64-bit boundaries, but this solution does not need to construct the represented integer at all.</li>
+<li>The traversal advances each reference only when it is non-null. Once a reference becomes <code>None</code>, it remains there.</li>
+</ul>
+<p>Repository file: <a href="https://github.com/synchz/leetcode/blob/main/python/0002-add-two-numbers.py" target="_blank" rel="noopener">python/0002-add-two-numbers.py</a>.</p>
+<h2 id="correctness-argument"><a class="anchor" href="#correctness-argument" aria-label="Link to this section">#</a>Correctness argument</h2>
+<p>We can establish correctness with a loop invariant.</p>
+<p><strong>Invariant:</strong> At the start of each iteration, the result list contains exactly the digits already computed for the lower decimal positions, in reverse order. <code>carry</code> is the carry produced by adding those processed positions. The two traversal references point to the next unprocessed positions in their respective inputs.</p>
+<p>Initially, no positions have been processed. The result list is empty and the carry is zero, so the invariant holds.</p>
+<p>For the next position, a missing input node contributes zero. The algorithm adds the two current digits and the incoming carry. By decimal division, <code>sum % 10</code> is exactly the digit for this position, and integer division by ten is exactly the carry for the next position. Appending that digit and advancing the input references therefore preserves the invariant.</p>
+<p>The loop terminates only when both inputs are exhausted and the carry is zero. At that point, every input position has been processed and no higher position remains to be written. By the invariant, the result list contains every digit of the sum in reverse order. Returning <code>dummy.next</code> returns exactly that list.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>m</code> be the number of nodes in <code>l1</code>, <code>n</code> the number of nodes in <code>l2</code>, and <code>k</code> the number of nodes in the output.</p>
+<p>The loop processes the longer input and may execute one extra time for a final carry:</p>
+<p>[
+T(m,n) = O(\max(m,n) + 1) = O(\max(m,n))
+]</p>
+<p>Each iteration performs a fixed number of arithmetic operations, pointer reads and pointer assignments. Appending a node is constant time because the <code>tail</code> reference is maintained. There is no repeated traversal of the output list.</p>
+<p>The output contains at most:</p>
+<p>[
+k \leq \max(m,n) + 1
+]</p>
+<p>nodes. The extra node is needed only when the final addition produces a carry.</p>
+<p><strong>Auxiliary space:</strong> (O(1)). The algorithm uses a fixed number of references and integer variables, independent of input length.</p>
+<p><strong>Output space:</strong> (O(\max(m,n))). The newly allocated result list stores the sum. Some interview explanations report (O(1)) auxiliary space while excluding the required output; others include the returned list and report (O(\max(m,n))) total space. State which convention you are using.</p>
+<p>The input lists are not changed, and the output is built using new nodes.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<ul>
+<li><strong>Stopping when both lists end.</strong> This loses the final carry. Include <code>carry</code> in the loop condition.</li>
+<li><strong>Appending the full sum.</strong> A node stores one digit, not a two-digit value. Append <code>sum % 10</code> and propagate <code>sum / 10</code>.</li>
+<li><strong>Forgetting the incoming carry.</strong> The carry belongs to the current column's sum.</li>
+<li><strong>Assuming equal list lengths.</strong> The shorter list contributes zero after it ends. Keep traversing the longer list.</li>
+<li><strong>Returning the dummy node.</strong> The dummy node is only a construction aid. Return <code>dummy.next</code>.</li>
+<li><strong>Moving the tail before linking.</strong> Append through the current tail first, then advance it.</li>
+</ul>
+<h2 id="edge-cases-to-check"><a class="anchor" href="#edge-cases-to-check" aria-label="Link to this section">#</a>Edge cases to check</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input <code>l1</code></th>
+<th>Input <code>l2</code></th>
+<th>Expected output</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[0]</code></td>
+<td><code>[0]</code></td>
+<td><code>[0]</code></td>
+<td>Zero plus zero</td>
+</tr>
+<tr>
+<td><code>[9]</code></td>
+<td><code>[1]</code></td>
+<td><code>[0, 1]</code></td>
+<td>Final carry creates a node</td>
+</tr>
+<tr>
+<td><code>[1, 8]</code></td>
+<td><code>[0]</code></td>
+<td><code>[1, 8]</code></td>
+<td>One list is longer</td>
+</tr>
+<tr>
+<td><code>[9, 9, 9]</code></td>
+<td><code>[1]</code></td>
+<td><code>[0, 0, 0, 1]</code></td>
+<td>Carry propagates across positions</td>
+</tr>
+<tr>
+<td><code>[2, 4, 3]</code></td>
+<td><code>[5, 6, 4]</code></td>
+<td><code>[7, 0, 8]</code></td>
+<td>Standard example</td>
+</tr>
+</tbody>
+</table></div>
+<p>The official third example also exercises unequal lengths and a carry that propagates through several positions:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">l1 = [9, 9, 9, 9, 9, 9, 9]</span>
+<span class="ln">l2 = [9, 9, 9, 9]</span>
+<span class="ln">output = [8, 9, 9, 9, 0, 0, 0, 1]</span></code></pre></div>
+<h2 id="interview-follow-up-what-if-the-digits-are-not-reversed"><a class="anchor" href="#interview-follow-up-what-if-the-digits-are-not-reversed" aria-label="Link to this section">#</a>Interview follow-up: what if the digits are not reversed?</h2>
+<p>LeetCode 445, <a href="https://leetcode.com/problems/add-two-numbers-ii/" target="_blank" rel="noopener">Add Two Numbers II</a>, stores the most significant digit first.</p>
+<p>That changes the traversal problem. A singly linked list cannot move backward from the tail, so the ones digit is no longer available at the head.</p>
+<p>A common solution uses stacks. Push the digits from both lists, then pop from the stacks to process the least significant digits first. Build the answer by prepending each new digit. The carry calculation is unchanged; only the way digits are accessed and the result is assembled changes.</p>
+<p>The arithmetic is the same, but the representation determines the data structure needed to process digits in the correct order.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/add-two-numbers/" target="_blank" rel="noopener">LeetCode 2: Add Two Numbers</a></li>
+<li><a href="https://leetcode.com/problems/add-two-numbers-ii/" target="_blank" rel="noopener">LeetCode 445: Add Two Numbers II</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0002-add-two-numbers.kt" target="_blank" rel="noopener">Kotlin solution in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0002-add-two-numbers.py" target="_blank" rel="noopener">Python solution in synchz/leetcode</a></li>
+<li><a href="https://leetcode.com/problems/add-two-numbers/editorial/" target="_blank" rel="noopener">LeetCode official editorial</a></li>
+</ul>
+<hr>
+<p><em>Article package for synchz.github.io/leetcode. The solution code blocks above match the supplied Kotlin and Python implementations.</em></p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -131,7 +448,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><span class="pn-link pn-prev is-empty"></span><a class="pn-link pn-next" href="../../problems/0003-longest-substring-without-repeating-characters/" rel="next"><span class="pn-label">Next</span><span class="pn-title">3. Longest Substring Without Repeating Characters</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#problem-statement">Problem statement</a></li><li class="toc-l2"><a href="#recognize-the-useful-property">Recognize the useful property</a></li><li class="toc-l2"><a href="#why-integer-conversion-is-not-the-best-fit">Why integer conversion is not the best fit</a></li><li class="toc-l2"><a href="#build-the-result-with-a-dummy-head">Build the result with a dummy head</a></li><li class="toc-l2"><a href="#algorithm">Algorithm</a></li><li class="toc-l2"><a href="#worked-example-342-465">Worked example: 342 + 465</a></li><li class="toc-l2"><a href="#the-important-boundary-case-a-carry-after-both-lists-end">The important boundary case: a carry after both lists end</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l3"><a href="#kotlin-details-worth-noticing">Kotlin details worth noticing</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l3"><a href="#python-details-worth-noticing">Python details worth noticing</a></li><li class="toc-l2"><a href="#correctness-argument">Correctness argument</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#edge-cases-to-check">Edge cases to check</a></li><li class="toc-l2"><a href="#interview-follow-up-what-if-the-digits-are-not-reversed">Interview follow-up: what if the digits are not reversed?</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>
