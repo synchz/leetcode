@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>61. Rotate List · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 61. Rotate List (Medium) solved in Kotlin and Python. Walk to the tail to get the length, then link the tail to the head to make a ring. Cut the ring after node n - (k % n) so the next node becomes the new head.">
+<meta name="description" content="Problem: 61. Rotate List Difficulty: Medium Study plan: Top Interview 150 Topics: Linked List, Two Pointers">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="61. Rotate List · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 61. Rotate List (Medium) solved in Kotlin and Python. Walk to the tail to get the length, then link the tail to the head to make a ring. Cut the ring after node n - (k % n) so the next node becomes the new head.">
+<meta property="og:description" content="Problem: 61. Rotate List Difficulty: Medium Study plan: Top Interview 150 Topics: Linked List, Two Pointers">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">61. Rotate List</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#61</p>
   <h1>Rotate List</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-15">2026-12-15</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/rotate-list/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,12 +51,276 @@
   <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>19.19 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Walk to the tail to get the length, then link the tail to the head to make a ring. Cut the ring after node n - (k % n) so the next node becomes the new head.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<figure class="figure"><a href="assets/lc61-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lc61-cover.png" alt="LeetCode 61 cover. A list 1, 2, 3, 4, 5 is rotated right by two positions to become 4, 5, 1, 2, 3. The effective shift is k modulo n, and the algorithm uses O(n) time and O(1) auxiliary space."></a><figcaption>A right rotation by two moves the final two nodes to the front.</figcaption></figure>
+<p><strong>Problem:</strong> <a href="https://leetcode.com/problems/rotate-list/" target="_blank" rel="noopener">61. Rotate List</a>
+<strong>Difficulty:</strong> Medium
+<strong>Study plan:</strong> Top Interview 150
+<strong>Topics:</strong> Linked List, Two Pointers</p>
+<h2 id="the-problem"><a class="anchor" href="#the-problem" aria-label="Link to this section">#</a>The problem</h2>
+<p>Given the head of a singly linked list and a non-negative integer <code>k</code>, rotate the list to the right by <code>k</code> positions. Every node must remain in the result, and the relative order of nodes must be preserved within the two resulting parts.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  head = [1, 2, 3, 4, 5], k = 2</span>
+<span class="ln">Output:       [4, 5, 1, 2, 3]</span></code></pre></div>
+<p>The final two nodes move to the front. The important constraint is that <code>k</code> can be as large as <code>2 * 10^9</code>, while the list can contain at most 500 nodes. A solution that performs one complete rotation per unit of <code>k</code> does unnecessary work.</p>
+<p>The official constraints are:</p>
+<ul>
+<li>The number of nodes is between <code>0</code> and <code>500</code>.</li>
+<li>Each node value is between <code>-100</code> and <code>100</code>.</li>
+<li><code>0 &lt;= k &lt;= 2 * 10^9</code>.</li>
+</ul>
+<h2 id="start-with-the-position-of-the-new-head"><a class="anchor" href="#start-with-the-position-of-the-new-head" aria-label="Link to this section">#</a>Start with the position of the new head</h2>
+<p>A right rotation moves the last <code>k</code> nodes in front of the original head. If the list has <code>n</code> nodes, rotating by <code>n</code> positions returns the original list. The same is true for any multiple of <code>n</code>.</p>
+<p>That gives the first reduction:</p>
+<p>[
+\text{shift} = k \bmod n
+]</p>
+<p>Only <code>shift</code> matters. If it is zero, the list is already in the required order and the method can return the original head.</p>
+<p>For a non-zero shift, the new head is the node at zero-based position <code>n - shift</code>. The node immediately before it, at position <code>n - shift - 1</code>, becomes the new tail.</p>
+<p>For <code>[1, 2, 3, 4, 5]</code> and <code>k = 2</code>:</p>
+<ul>
+<li><code>n = 5</code></li>
+<li><code>shift = 2 % 5 = 2</code></li>
+<li>New tail index = <code>5 - 2 - 1 = 2</code>, which contains <code>3</code>.</li>
+<li>New head is the next node, which contains <code>4</code>.</li>
+</ul>
+<p>We only need to locate that cut and reconnect the list.</p>
+<h2 id="why-the-temporary-cycle-helps"><a class="anchor" href="#why-the-temporary-cycle-helps" aria-label="Link to this section">#</a>Why the temporary cycle helps</h2>
+<p>The old tail is already the node that must point to the old head after rotation. Connecting <code>tail.next = head</code> makes the list circular for a moment.</p>
+<p>Once the cycle exists, the nodes are in a continuous ring. We can walk from the old head to the new tail, save <code>newTail.next</code> as the new head, and set <code>newTail.next = null</code> to restore a normal singly linked list.</p>
+<p>The operation order matters:</p>
+<ol>
+<li>Find the old tail and count the nodes in the same traversal.</li>
+<li>Normalize <code>k</code> with modulo and return early if the effective shift is zero.</li>
+<li>Connect the old tail to the old head.</li>
+<li>Walk to index <code>n - shift - 1</code>.</li>
+<li>Save the next node as the new head, then cut the link after the new tail.</li>
+</ol>
+<p>The temporary cycle is safe because the algorithm has already found the exact cut point before it returns. The list is not left circular.</p>
+<h2 id="walk-through-the-example"><a class="anchor" href="#walk-through-the-example" aria-label="Link to this section">#</a>Walk through the example</h2>
+<p>Input: <code>[1, 2, 3, 4, 5]</code>, <code>k = 2</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th><code>tail</code> / <code>newTail</code></th>
+<th>Pointer operation</th>
+<th>List state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Count</td>
+<td><code>tail = 5</code>, <code>n = 5</code></td>
+<td>Walk to the final node</td>
+<td><code>1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null</code></td>
+</tr>
+<tr>
+<td>Normalize</td>
+<td><code>shift = 2</code></td>
+<td><code>2 % 5</code></td>
+<td>No pointer changes</td>
+</tr>
+<tr>
+<td>Close</td>
+<td><code>tail = 5</code></td>
+<td><code>5.next = 1</code></td>
+<td><code>1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 1 ...</code></td>
+</tr>
+<tr>
+<td>Find cut</td>
+<td><code>newTail = 3</code></td>
+<td>Advance two links from node <code>1</code></td>
+<td>Cycle remains intact</td>
+</tr>
+<tr>
+<td>Save head</td>
+<td><code>newHead = 4</code></td>
+<td>Read <code>newTail.next</code></td>
+<td>Cycle remains intact</td>
+</tr>
+<tr>
+<td>Cut</td>
+<td><code>newTail = 3</code></td>
+<td><code>3.next = null</code></td>
+<td><code>4 -&gt; 5 -&gt; 1 -&gt; 2 -&gt; 3 -&gt; null</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure"><a href="assets/lc61-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc61-operation-flow.gif" alt="Animated flow of Rotate List. The list is counted, closed into a cycle, traversed to the new tail, and cut to return the new head."></a><figcaption>The highlighted node marks the current pointer target. The cycle is temporary, and the final frame shows the restored list.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc61-flow-trace.png" class="zoom"><img src="assets/lc61-flow-trace.png" alt="Five stages of rotating 1, 2, 3, 4, 5 by two. The original list is counted, the old tail links to the head, node 3 is selected as the new tail, node 4 is saved as the new head, and the cut produces 4, 5, 1, 2, 3." width="1600" height="1180" loading="lazy" decoding="async"></a><figcaption>The pointer trace shows the temporary cycle and the final null-terminated list.</figcaption></figure>
 
+<p>The key index is zero-based. Starting at node <code>1</code>, the loop runs <code>n - shift - 1 = 2</code> times, so <code>newTail</code> ends at node <code>3</code>. The next node is saved before the link is removed. If the code cut first, it would lose the reference to the new head.</p>
+<h2 id="kotlin-solution"><a class="anchor" href="#kotlin-solution" aria-label="Link to this section">#</a>Kotlin solution</h2>
+<p>File: <code>kotlin/0061-rotate-list.kt</code></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">rotateRight</span>(head: <span class="tok-t">ListNode</span>?, k: <span class="tok-t">Int</span>): <span class="tok-t">ListNode</span>? {</span>
+<span class="ln">        <span class="tok-k">if</span> (head == <span class="tok-l">null</span> || head.next == <span class="tok-l">null</span> || k == <span class="tok-n">0</span>) <span class="tok-k">return</span> head</span>
+<span class="ln">        <span class="tok-k">var</span> n = <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">var</span> tail: <span class="tok-t">ListNode</span> = head</span>
+<span class="ln">        <span class="tok-k">while</span> (tail.next != <span class="tok-l">null</span>) {</span>
+<span class="ln">            tail = tail.next!!</span>
+<span class="ln">            n++</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">val</span> shift = k % n</span>
+<span class="ln">        <span class="tok-k">if</span> (shift == <span class="tok-n">0</span>) <span class="tok-k">return</span> head</span>
+<span class="ln">        tail.next = head</span>
+<span class="ln">        <span class="tok-k">var</span> newTail: <span class="tok-t">ListNode</span> = head</span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> <span class="tok-n">0</span> until n - shift - <span class="tok-n">1</span>) {</span>
+<span class="ln">            newTail = newTail.next!!</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">val</span> newHead = newTail.next</span>
+<span class="ln">        newTail.next = <span class="tok-l">null</span></span>
+<span class="ln">        <span class="tok-k">return</span> newHead</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The initial guard handles an empty list, a one-node list, and <code>k == 0</code>. These cases do not need a traversal or any pointer updates.</p>
+<p><code>n</code> starts at one because <code>head</code> is already the first node. The traversal advances <code>tail</code> until its <code>next</code> reference is null, counting each additional node. At that point, <code>tail</code> is the original final node.</p>
+<p>Kotlin's <code>k</code> is an <code>Int</code>, and the problem's upper bound of two billion fits in that type. The modulo operation also keeps the number of pointer advances bounded by the list length.</p>
+<p>The non-null assertions in the two traversal loops are safe under the loop bounds and the established list structure. The first loop checks <code>tail.next != null</code> before advancing. The second loop advances at most <code>n - shift - 1</code> links, which stops at a node that exists in a list of length <code>n</code>.</p>
+<h2 id="python-solution"><a class="anchor" href="#python-solution" aria-label="Link to this section">#</a>Python solution</h2>
+<p>File: <code>python/0061-rotate-list.py</code></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">rotateRight</span>(<span class="tok-l">self</span>, head: <span class="tok-t">Optional</span>[<span class="tok-t">ListNode</span>], k: int) -&gt; <span class="tok-t">Optional</span>[<span class="tok-t">ListNode</span>]:</span>
+<span class="ln">        <span class="tok-k">if</span> <span class="tok-k">not</span> head <span class="tok-k">or</span> <span class="tok-k">not</span> head.next <span class="tok-k">or</span> k == <span class="tok-n">0</span>:</span>
+<span class="ln">            <span class="tok-k">return</span> head</span>
+<span class="ln">        n = <span class="tok-n">1</span></span>
+<span class="ln">        tail = head</span>
+<span class="ln">        <span class="tok-k">while</span> tail.next:</span>
+<span class="ln">            tail = tail.next</span>
+<span class="ln">            n += <span class="tok-n">1</span></span>
+<span class="ln">        k %= n</span>
+<span class="ln">        <span class="tok-k">if</span> k == <span class="tok-n">0</span>:</span>
+<span class="ln">            <span class="tok-k">return</span> head</span>
+<span class="ln">        tail.next = head</span>
+<span class="ln">        new_tail = head</span>
+<span class="ln">        <span class="tok-k">for</span> _ <span class="tok-k">in</span> <span class="tok-b">range</span>(n - k - <span class="tok-n">1</span>):</span>
+<span class="ln">            new_tail = new_tail.next</span>
+<span class="ln">        new_head = new_tail.next</span>
+<span class="ln">        new_tail.next = <span class="tok-l">None</span></span>
+<span class="ln">        <span class="tok-k">return</span> new_head</span></code></pre></div>
+<p>LeetCode supplies <code>ListNode</code> and the <code>Optional</code> annotation in its Python environment. A standalone file needs the corresponding imports and node definition, but they are not part of the submitted method here.</p>
+<p>The Python implementation follows the same pointer order. <code>k %= n</code> updates <code>k</code> to the effective shift, while Kotlin stores the normalized value in <code>shift</code>. This difference does not change the algorithm.</p>
+<h2 id="correctness"><a class="anchor" href="#correctness" aria-label="Link to this section">#</a>Correctness</h2>
+<p>Let the original list contain <code>n</code> nodes, and let <code>shift = k % n</code>.</p>
+<p>If <code>shift == 0</code>, a right rotation by <code>k</code> positions is a rotation by a whole number of list lengths. Returning the original head is correct.</p>
+<p>Otherwise, the first <code>n - shift</code> nodes must appear after the final <code>shift</code> nodes. The node at index <code>n - shift - 1</code> is therefore the last node of the first part. The node after it is the first node of the final part, so that node must become the new head.</p>
+<p>After the first traversal, <code>tail</code> is the original final node. Setting <code>tail.next = head</code> joins the two parts into one cycle without dropping or duplicating a node. The second traversal advances exactly <code>n - shift - 1</code> links, placing <code>newTail</code> at the last node of the first part. Saving <code>newTail.next</code> therefore saves the first node of the final part. Setting <code>newTail.next = null</code> separates the cycle at the required boundary.</p>
+<p>The resulting list starts at the old node at index <code>n - shift</code>, continues through the old tail, then continues from the old head through index <code>n - shift - 1</code>. That is exactly a right rotation by <code>shift</code>, and because <code>shift</code> is congruent to <code>k</code> modulo <code>n</code>, it is the required rotation by <code>k</code>.</p>
+<p>Every original node remains reachable exactly once from the returned head, and the final tail points to null. The algorithm is correct.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>n</code> be the number of nodes in the list.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Work</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early guard</td>
+<td>Check empty, singleton, or zero rotation</td>
+<td><code class="cx">O(1)</code></td>
+</tr>
+<tr>
+<td>Count and find tail</td>
+<td>Visit each link once</td>
+<td><code class="cx">O(n)</code></td>
+</tr>
+<tr>
+<td>Normalize rotation</td>
+<td>One modulo operation</td>
+<td><code class="cx">O(1)</code></td>
+</tr>
+<tr>
+<td>Find new tail</td>
+<td>Advance <code>n - shift - 1</code> links</td>
+<td><code class="cx">O(n)</code></td>
+</tr>
+<tr>
+<td>Reconnect and cut</td>
+<td>Two pointer assignments</td>
+<td><code class="cx">O(1)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The total time is <code class="cx">O(n)</code>. The list is traversed at most twice, regardless of how large <code>k</code> is.</p>
+<p>The algorithm stores a fixed number of references and integers. It does not allocate an array, create new list nodes, or use recursion. Auxiliary space is <code class="cx">O(1)</code>. The returned list reuses the original nodes, so output storage is not additional space.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input list</th>
+<th style="text-align: right"><code>k</code></th>
+<th>Expected result</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[]</code></td>
+<td style="text-align: right"><code>7</code></td>
+<td><code>[]</code></td>
+<td>Empty list returns immediately</td>
+</tr>
+<tr>
+<td><code>[1]</code></td>
+<td style="text-align: right"><code>9</code></td>
+<td><code>[1]</code></td>
+<td>A single node cannot change order</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3]</code></td>
+<td style="text-align: right"><code>0</code></td>
+<td><code>[1, 2, 3]</code></td>
+<td>No rotation requested</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3]</code></td>
+<td style="text-align: right"><code>3</code></td>
+<td><code>[1, 2, 3]</code></td>
+<td>Full-length rotation</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3]</code></td>
+<td style="text-align: right"><code>4</code></td>
+<td><code>[3, 1, 2]</code></td>
+<td><code>4 % 3 = 1</code></td>
+</tr>
+<tr>
+<td><code>[1, 2, 3, 4, 5]</code></td>
+<td style="text-align: right"><code>2</code></td>
+<td><code>[4, 5, 1, 2, 3]</code></td>
+<td>Standard example</td>
+</tr>
+</tbody>
+</table></div>
+<p>The second official example is <code>[0, 1, 2]</code> with <code>k = 4</code>. Its length is three, so the effective shift is one. The new tail is node <code>1</code>, and the returned list is <code>[2, 0, 1]</code>.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<p><strong>Rotating one step at a time.</strong> This repeats pointer work for every unit of <code>k</code>. Since <code>k</code> can reach two billion, normalize it with modulo before changing links.</p>
+<p><strong>Using <code>n - shift</code> as the number of loop advances.</strong> That lands on the new head rather than the new tail. The loop must stop one node earlier, at <code>n - shift - 1</code>.</p>
+<p><strong>Cutting before saving the new head.</strong> Once <code>newTail.next</code> is set to null, the remainder of the cycle is no longer reachable from <code>newTail</code>. Save the reference first.</p>
+<p><strong>Forgetting to close the list.</strong> Without <code>tail.next = head</code>, the old tail cannot connect to the original prefix after the cut.</p>
+<p><strong>Returning the old head.</strong> The returned reference must be <code>newHead</code>, because the head changes whenever <code>shift</code> is non-zero.</p>
+<h2 id="a-useful-alternative-two-pointers-with-a-fixed-gap"><a class="anchor" href="#a-useful-alternative-two-pointers-with-a-fixed-gap" aria-label="Link to this section">#</a>A useful alternative: two pointers with a fixed gap</h2>
+<p>After finding the length and reducing <code>k</code>, another implementation can place a fast pointer <code>shift</code> nodes ahead of a slow pointer. Move both until fast reaches the old tail. The slow pointer then sits at the new tail. This avoids a second traversal from the original head, but it still needs the length pass and careful pointer handling.</p>
+<p>The supplied implementation is straightforward because the cut position follows directly from the length. It is also easy to audit: close the cycle, locate the new tail, save the new head, and cut. For this problem, the extra simplicity is worth the short second walk.</p>
+<h2 id="related-problems"><a class="anchor" href="#related-problems" aria-label="Link to this section">#</a>Related problems</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/" target="_blank" rel="noopener">19. Remove Nth Node From End of List</a>: locate a cut point using list length or a fixed pointer gap.</li>
+<li><a href="https://leetcode.com/problems/reverse-linked-list-ii/" target="_blank" rel="noopener">92. Reverse Linked List II</a>: change links within a bounded section of a singly linked list.</li>
+<li><a href="https://leetcode.com/problems/rotate-array/" target="_blank" rel="noopener">189. Rotate Array</a>: the same modulo reduction applies to a contiguous array, although the in-place reversal technique is different.</li>
+</ul>
+<h2 id="source-code-and-references"><a class="anchor" href="#source-code-and-references" aria-label="Link to this section">#</a>Source code and references</h2>
+<ul>
+<li>Problem statement and constraints: <a href="https://leetcode.com/problems/rotate-list/" target="_blank" rel="noopener">LeetCode 61</a>.</li>
+<li>Source file locations supplied for this article: <code>kotlin/0061-rotate-list.kt</code> and <code>python/0061-rotate-list.py</code>.</li>
+</ul>
+<p>The Kotlin and Python snippets above are the exact implementations supplied for this article. The repository files could not be independently fetched during preparation, so no direct source-file links or repository verification claim are made.</p>
+</article>
+<section class="gallery-section" aria-labelledby="gallery"><h2 id="gallery">Visuals</h2><div class="gallery"><figure><a href="assets/gif-contact-sheet.png" class="zoom"><img src="assets/gif-contact-sheet.png" alt="Rotate List illustration" width="1440" height="900" loading="lazy" decoding="async"></a></figure></div></section>
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
   <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
@@ -140,7 +404,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0057-insert-interval/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">57. Insert Interval</span></a><a class="pn-link pn-next" href="../../problems/0071-simplify-path/" rel="next"><span class="pn-label">Next</span><span class="pn-title">71. Simplify Path</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-problem">The problem</a></li><li class="toc-l2"><a href="#start-with-the-position-of-the-new-head">Start with the position of the new head</a></li><li class="toc-l2"><a href="#why-the-temporary-cycle-helps">Why the temporary cycle helps</a></li><li class="toc-l2"><a href="#walk-through-the-example">Walk through the example</a></li><li class="toc-l2"><a href="#kotlin-solution">Kotlin solution</a></li><li class="toc-l2"><a href="#python-solution">Python solution</a></li><li class="toc-l2"><a href="#correctness">Correctness</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#a-useful-alternative-two-pointers-with-a-fixed-gap">A useful alternative: two pointers with a fixed gap</a></li><li class="toc-l2"><a href="#related-problems">Related problems</a></li><li class="toc-l2"><a href="#source-code-and-references">Source code and references</a></li><li class="toc-l2"><a href="#gallery">Visuals</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>71. Simplify Path · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 71. Simplify Path (Medium) solved in Kotlin and Python. Split the path on slashes and walk the parts with a stack. Skip empty parts and &quot;.&quot;, pop on &quot;..&quot; when the stack has something, and push anything else. Join the stack back with slashes after a leading one.">
+<meta name="description" content="Difficulty: Medium Study list: Top Interview 150 Pattern: Stack / path parsing Implementations: Kotlin · Python Problem: LeetCode 71">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="71. Simplify Path · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 71. Simplify Path (Medium) solved in Kotlin and Python. Split the path on slashes and walk the parts with a stack. Skip empty parts and &quot;.&quot;, pop on &quot;..&quot; when the stack has something, and push anything else. Join the stack back with slashes after a leading one.">
+<meta property="og:description" content="Difficulty: Medium Study list: Top Interview 150 Pattern: Stack / path parsing Implementations: Kotlin · Python Problem: LeetCode 71">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">71. Simplify Path</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#71</p>
   <h1>Simplify Path</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-13">2026-12-13</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/simplify-path/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -50,13 +50,291 @@
   <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
   <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>19.23 MB</dd></div></dl>
 </div></section>
-
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Split the path on slashes and walk the parts with a stack. Skip empty parts and &quot;.&quot;, pop on &quot;..&quot; when the stack has something, and push anything else. Join the stack back with slashes after a leading one.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(n)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
-
+<figure class="cover"><a href="assets/cover.png" class="zoom"><img src="assets/cover.png" alt="Simplify Path cover image" width="1600" height="900" decoding="async" fetchpriority="high"></a></figure>
+<article class="prose article-body">
+<p><strong>Difficulty:</strong> Medium
+<strong>Study list:</strong> Top Interview 150
+<strong>Pattern:</strong> Stack / path parsing
+<strong>Implementations:</strong> <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0071-simplify-path.kt" target="_blank" rel="noopener">Kotlin</a> · <a href="https://github.com/synchz/leetcode/blob/main/python/0071-simplify-path.py" target="_blank" rel="noopener">Python</a>
+<strong>Problem:</strong> <a href="https://leetcode.com/problems/simplify-path/" target="_blank" rel="noopener">LeetCode 71</a></p>
+<h2 id="the-decision-keep-only-the-directories-that-survive-navigation"><a class="anchor" href="#the-decision-keep-only-the-directories-that-survive-navigation" aria-label="Link to this section">#</a>The decision: keep only the directories that survive navigation</h2>
+<p>A path can contain repeated separators, references to the current directory, and instructions to move to a parent directory. Replacing these strings independently is awkward because a <code>..</code> component depends on the directory immediately before it after all earlier operations have been applied.</p>
+<p>A stack matches that behavior. A normal directory name adds one level. A <code>..</code> component removes the most recent level when one exists. Empty components and <code>.</code> do not change the current location.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  /home//user/Documents/../Pictures/./</span>
+<span class="ln">Output: /home/user/Pictures</span></code></pre></div>
+<p>The input is an absolute Unix-style path. The canonical result starts with one slash, uses one slash between directory names, has no trailing slash unless it is <code>/</code>, and contains no navigation components.</p>
+<p>The important constraint is <code>1 &lt;= path.length &lt;= 3000</code>. A single pass over the components is sufficient. The solution does not need filesystem access or to resolve whether any directory exists.</p>
+<h2 id="what-each-component-means"><a class="anchor" href="#what-each-component-means" aria-label="Link to this section">#</a>What each component means</h2>
+<p>Splitting on <code>/</code> turns the path into independent tokens. The tokens fall into three groups:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Meaning</th>
+<th>Stack operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td>A repeated slash or a leading/trailing separator</td>
+<td>Ignore</td>
+</tr>
+<tr>
+<td><code>&quot;.&quot;</code></td>
+<td>Current directory</td>
+<td>Ignore</td>
+</tr>
+<tr>
+<td><code>&quot;..&quot;</code></td>
+<td>Parent directory</td>
+<td>Pop if the stack is not empty</td>
+</tr>
+<tr>
+<td>Any other token</td>
+<td>A directory name, including <code>&quot;...&quot;</code></td>
+<td>Push</td>
+</tr>
+</tbody>
+</table></div>
+<p>The distinction between <code>.</code> and <code>...</code> matters. Only the exact tokens <code>.</code> and <code>..</code> have navigation semantics. A name such as <code>...</code> is an ordinary directory name and must remain in the result.</p>
+<h2 id="why-a-stack-fits"><a class="anchor" href="#why-a-stack-fits" aria-label="Link to this section">#</a>Why a stack fits</h2>
+<p>The stack represents the directory sequence from the root to the current location.</p>
+<p>Suppose the processed components are <code>home</code>, <code>user</code>, and <code>Documents</code>. The stack is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">bottom                         top</span>
+<span class="ln">[ home | user | Documents ]</span></code></pre></div>
+<p>Processing <code>..</code> removes <code>Documents</code>. The previous directory, <code>user</code>, becomes the current location. This is precisely last-in, first-out behavior.</p>
+<p>The root boundary is represented by an empty stack. If another <code>..</code> arrives while the stack is empty, it cannot move above <code>/</code>, so the operation is ignored. Checking before popping is what prevents an invalid result.</p>
+<h2 id="algorithm"><a class="anchor" href="#algorithm" aria-label="Link to this section">#</a>Algorithm</h2>
+<ol>
+<li>Split the absolute path on <code>/</code>.</li>
+<li>Create an empty stack of directory names.</li>
+<li>For each component, in input order:
+<ul>
+<li>Ignore it if it is empty or exactly <code>.</code>.</li>
+<li>If it is <code>..</code>, remove the last stack entry only when the stack is non-empty.</li>
+<li>Otherwise, append the component to the stack.</li>
+</ul></li>
+<li>Join the remaining names with <code>/</code> and prepend one leading <code>/</code>.</li>
+</ol>
+<p>The final construction handles both cases. An empty stack joins to an empty string, so the result is <code>/</code>. A non-empty stack becomes a slash-separated path with no trailing slash.</p>
+<h2 id="dry-run"><a class="anchor" href="#dry-run" aria-label="Link to this section">#</a>Dry run</h2>
+<p>Use this input to exercise all three operations:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">/home//user/Documents/../Pictures/./2024/../../Pictures</span></code></pre></div>
+<p>The table omits empty tokens from the display only after recording that they are ignored. The stack is shown from bottom to top.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Decision</th>
+<th>Stack after processing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>home</code></td>
+<td>Push</td>
+<td><code>[home]</code></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>Push</td>
+<td><code>[home, user]</code></td>
+</tr>
+<tr>
+<td><code>Documents</code></td>
+<td>Push</td>
+<td><code>[home, user, Documents]</code></td>
+</tr>
+<tr>
+<td><code>..</code></td>
+<td>Pop <code>Documents</code></td>
+<td><code>[home, user]</code></td>
+</tr>
+<tr>
+<td><code>Pictures</code></td>
+<td>Push</td>
+<td><code>[home, user, Pictures]</code></td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Ignore</td>
+<td><code>[home, user, Pictures]</code></td>
+</tr>
+<tr>
+<td><code>2024</code></td>
+<td>Push</td>
+<td><code>[home, user, Pictures, 2024]</code></td>
+</tr>
+<tr>
+<td><code>..</code></td>
+<td>Pop <code>2024</code></td>
+<td><code>[home, user, Pictures]</code></td>
+</tr>
+<tr>
+<td><code>..</code></td>
+<td>Pop <code>Pictures</code></td>
+<td><code>[home, user]</code></td>
+</tr>
+<tr>
+<td><code>Pictures</code></td>
+<td>Push</td>
+<td><code>[home, user, Pictures]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The repeated slash creates an empty component, and that component is ignored. The trailing result is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">/home/user/Pictures</span></code></pre></div>
+<p>The useful question while tracing is: after this token, which directory names are still on the route from root to the current location? That is exactly what the stack stores.</p>
+<figure class="figure"><a href="assets/simplify-path-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/simplify-path-flow.gif" alt="Animated walkthrough of path components being pushed, popped, or ignored."></a></figure>
+<p><sub>Static fallback: <code>assets/simplify-path-flow-fallback.png</code>.</sub></p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>File: <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0071-simplify-path.kt" target="_blank" rel="noopener"><code>kotlin/0071-simplify-path.kt</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">simplifyPath</span>(path: <span class="tok-t">String</span>): <span class="tok-t">String</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> stack = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">String</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">for</span> (part <span class="tok-k">in</span> path.<span class="tok-f">split</span>(<span class="tok-s">&quot;/&quot;</span>)) {</span>
+<span class="ln">            <span class="tok-k">when</span> (part) {</span>
+<span class="ln">                <span class="tok-s">&quot;&quot;</span>, <span class="tok-s">&quot;.&quot;</span> -&gt; <span class="tok-k">continue</span></span>
+<span class="ln">                <span class="tok-s">&quot;..&quot;</span> -&gt; <span class="tok-k">if</span> (stack.<span class="tok-f">isNotEmpty</span>()) stack.<span class="tok-f">removeLast</span>()</span>
+<span class="ln">                <span class="tok-k">else</span> -&gt; stack.<span class="tok-f">addLast</span>(part)</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-s">&quot;/&quot;</span> + stack.<span class="tok-f">joinToString</span>(<span class="tok-s">&quot;/&quot;</span>)</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>ArrayDeque</code> provides operations at the end of the collection. <code>addLast</code> appends a directory, and <code>removeLast</code> removes the most recently added directory. <code>isNotEmpty()</code> protects the root boundary.</p>
+<p>The <code>when</code> branches use exact string matches. This is important because <code>...</code> and <code>....</code> fall through to the ordinary-name branch. The final <code>joinToString(&quot;/&quot;)</code> preserves the stack order and the explicit leading slash makes the root case work without a separate conditional.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>File: <a href="https://github.com/synchz/leetcode/blob/main/python/0071-simplify-path.py" target="_blank" rel="noopener"><code>python/0071-simplify-path.py</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">simplifyPath</span>(<span class="tok-l">self</span>, path: str) -&gt; str:</span>
+<span class="ln">        stack = []</span>
+<span class="ln">        <span class="tok-k">for</span> part <span class="tok-k">in</span> path.<span class="tok-f">split</span>(<span class="tok-s">&quot;/&quot;</span>):</span>
+<span class="ln">            <span class="tok-k">if</span> part == <span class="tok-s">&quot;&quot;</span> <span class="tok-k">or</span> part == <span class="tok-s">&quot;.&quot;</span>:</span>
+<span class="ln">                <span class="tok-k">continue</span></span>
+<span class="ln">            <span class="tok-k">if</span> part == <span class="tok-s">&quot;..&quot;</span>:</span>
+<span class="ln">                <span class="tok-k">if</span> stack:</span>
+<span class="ln">                    stack.<span class="tok-f">pop</span>()</span>
+<span class="ln">            <span class="tok-k">else</span>:</span>
+<span class="ln">                stack.<span class="tok-f">append</span>(part)</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-s">&quot;/&quot;</span> + <span class="tok-s">&quot;/&quot;</span>.<span class="tok-f">join</span>(stack)</span></code></pre></div>
+<p>Python lists work as stacks here. <code>append</code> adds a directory and <code>pop</code> removes the last one. The truthiness check <code>if stack</code> avoids popping an empty list. <code>join</code> reconstructs the surviving components in their original order.</p>
+<p>Both implementations use the same decisions and operation order. The Kotlin version makes the deque operations explicit; Python uses the list operations commonly used for stack problems.</p>
+<h2 id="correctness"><a class="anchor" href="#correctness" aria-label="Link to this section">#</a>Correctness</h2>
+<p>The key invariant is:</p>
+<blockquote>
+<p>After processing any prefix of the split path, the stack contains exactly the directory names on the canonical route from <code>/</code> to the location represented by that prefix.</p>
+</blockquote>
+<p>We can establish the invariant by induction over the processed components.</p>
+<p><strong>Initially</strong>, no components have been processed. The current location is the root, and the empty stack correctly represents the route from root to root.</p>
+<p><strong>For an empty component or <code>.</code></strong>, the represented location does not change. Leaving the stack unchanged preserves the invariant.</p>
+<p><strong>For <code>..</code></strong>, the represented location moves to its parent. If the stack is non-empty, removing its last name removes exactly the current directory. If it is empty, the current location is already root, and ignoring the operation keeps the location at root.</p>
+<p><strong>For any other component</strong>, the component names a child directory. Appending it extends the route by exactly one directory, so the stack remains the canonical route.</p>
+<p>Every component belongs to one of these cases, so the invariant holds after the final component. Joining the stack with single slashes and adding one leading slash produces the required canonical representation.</p>
+<p>The loop processes one component per iteration and therefore terminates after the finite split result has been exhausted.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>n</code> be the number of characters in <code>path</code>, and let <code>k</code> be the number of components produced by splitting on <code>/</code>. Since every component consumes at least one input character or is separated by a slash, <code>k</code> is <code class="cx">O(n)</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right">Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Split the path</td>
+<td style="text-align: right"><code class="cx">O(n)</code> time and <code class="cx">O(n)</code> storage</td>
+</tr>
+<tr>
+<td>Process all components</td>
+<td style="text-align: right"><code class="cx">O(k)</code> stack operations, hence <code class="cx">O(n)</code> time</td>
+</tr>
+<tr>
+<td>Join the surviving names</td>
+<td style="text-align: right"><code class="cx">O(n)</code> time in the worst case</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right"><code class="cx">O(n)</code> time and <code class="cx">O(n)</code> auxiliary space</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each component is pushed at most once and popped at most once. The total stack work is therefore linear, not <code class="cx">O(n)</code> per component. The output string can itself contain <code class="cx">O(n)</code> characters. The split components and stack also require linear storage; the overall auxiliary-space bound remains <code class="cx">O(n)</code>.</p>
+<p>The bound is worst-case <code class="cx">O(n)</code>. It does not rely on average-case hash behavior or recursion.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td><code>/</code></td>
+<td>The stack remains empty.</td>
+</tr>
+<tr>
+<td><code>/../</code></td>
+<td><code>/</code></td>
+<td>The root cannot be popped.</td>
+</tr>
+<tr>
+<td><code>/home/</code></td>
+<td><code>/home</code></td>
+<td>The trailing empty component is ignored.</td>
+</tr>
+<tr>
+<td><code>/home//foo/</code></td>
+<td><code>/home/foo</code></td>
+<td>Empty components collapse repeated slashes.</td>
+</tr>
+<tr>
+<td><code>/a/./b</code></td>
+<td><code>/a/b</code></td>
+<td><code>.</code> does not change the location.</td>
+</tr>
+<tr>
+<td><code>/a/../../b</code></td>
+<td><code>/b</code></td>
+<td>The second parent operation at root is ignored.</td>
+</tr>
+<tr>
+<td><code>/.../a/../b</code></td>
+<td><code>/.../b</code></td>
+<td><code>...</code> is a valid name, not a navigation token.</td>
+</tr>
+<tr>
+<td><code>/a/..</code></td>
+<td><code>/</code></td>
+<td>Removing the only directory returns to root.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<p><strong>Treating every dot-prefixed name as navigation.</strong> Only exact <code>.</code> and <code>..</code> tokens have special meaning. Treating <code>...</code> as a parent operation loses a valid directory.</p>
+<p><strong>Popping without checking the root boundary.</strong> A path can contain more parent operations than directory names. An empty stack means the path is already at root; another pop must do nothing.</p>
+<p><strong>Removing slashes with string replacements.</strong> Repeated separators, current-directory tokens, and parent-directory tokens interact. A replacement sequence has to account for changing neighbors and is harder to reason about than processing tokens in order.</p>
+<p><strong>Reversing the stack during output.</strong> The stack already stores directories from root to current location. Joining it in iteration order is correct.</p>
+<h2 id="trade-offs-and-follow-up-questions"><a class="anchor" href="#trade-offs-and-follow-up-questions" aria-label="Link to this section">#</a>Trade-offs and follow-up questions</h2>
+<p>The stack approach uses <code class="cx">O(n)</code> extra space, but it is simple to audit because each token has one local effect. A streaming parser could avoid allocating the full split list, but the stack still needs space for the surviving directory names. With the given input limit of 3000 characters, that extra parser complexity does not improve the asymptotic bound.</p>
+<p>A useful follow-up is to ask what changes for relative paths. This problem guarantees an absolute path and defines root as the boundary. Relative paths need a different policy for leading <code>..</code> components because there may be no known root to clamp against. That is a change in the problem semantics, not a small implementation detail.</p>
+<p>Another follow-up is whether a component such as <code>...</code> should be normalized. Under this problem statement, it must be preserved as an ordinary name. Do not substitute a platform path library unless its semantics are known to match the problem exactly.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/simplify-path/" target="_blank" rel="noopener">LeetCode 71: Simplify Path</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0071-simplify-path.kt" target="_blank" rel="noopener">Kotlin solution in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0071-simplify-path.py" target="_blank" rel="noopener">Python solution in synchz/leetcode</a></li>
+</ul>
+<hr>
+<p><strong>Author:</strong> Prikshit Chaudhary</p>
+</article>
+<section class="gallery-section" aria-labelledby="gallery"><h2 id="gallery">Visuals</h2><div class="gallery"><figure><a href="assets/simplify-path-flow-fallback.png" class="zoom"><img src="assets/simplify-path-flow-fallback.png" alt="Simplify Path illustration" width="1280" height="1800" loading="lazy" decoding="async"></a></figure></div></section>
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
   <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
@@ -125,7 +403,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0061-rotate-list/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">61. Rotate List</span></a><a class="pn-link pn-next" href="../../problems/0073-set-matrix-zeroes/" rel="next"><span class="pn-label">Next</span><span class="pn-title">73. Set Matrix Zeroes</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-decision-keep-only-the-directories-that-survive-navigation">The decision: keep only the directories that survive navigation</a></li><li class="toc-l2"><a href="#what-each-component-means">What each component means</a></li><li class="toc-l2"><a href="#why-a-stack-fits">Why a stack fits</a></li><li class="toc-l2"><a href="#algorithm">Algorithm</a></li><li class="toc-l2"><a href="#dry-run">Dry run</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#correctness">Correctness</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#trade-offs-and-follow-up-questions">Trade-offs and follow-up questions</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#gallery">Visuals</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

@@ -149,7 +149,7 @@
     "difficulty": "Medium",
     "date": "2026-12-15",
     "slug": "0061-rotate-list",
-    "article": false
+    "article": true
   },
   {
     "number": 71,
@@ -157,7 +157,7 @@
     "difficulty": "Medium",
     "date": "2026-12-13",
     "slug": "0071-simplify-path",
-    "article": false
+    "article": true
   },
   {
     "number": 73,
@@ -165,7 +165,7 @@
     "difficulty": "Medium",
     "date": "2026-12-11",
     "slug": "0073-set-matrix-zeroes",
-    "article": false
+    "article": true
   },
   {
     "number": 76,
@@ -173,7 +173,7 @@
     "difficulty": "Hard",
     "date": "2026-12-09",
     "slug": "0076-minimum-window-substring",
-    "article": false
+    "article": true
   },
   {
     "number": 80,

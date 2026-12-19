@@ -1,0 +1,21 @@
+{
+  "lc076-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 76, Minimum Window Substring. The source string ADOBECODEBANC is shown as character tiles, with BANC highlighted as the minimum window for target ABC. The algorithm uses a sliding window and runs in O(m + n) time with O(1) auxiliary space for the fixed English-letter alphabet.",
+    "caption": "The source string contains the target characters in several places, but the shortest valid window is `BANC`."
+  },
+  "lc076-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static four-stage trace of Minimum Window Substring. The first valid window is ADOBEC, then the scan reaches a later valid range and removes surplus characters until BANC remains at indices 9 through 12. The target is ABC and the final window length is 4.",
+    "caption": "The four stages show how the window shrinks from the first valid range to BANC."
+  },
+  "lc076-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc076-flow-trace.png",
+    "alt": "Animated sliding-window trace for ADOBECODEBANC with target ABC. The right pointer advances through the source string. Once missing reaches zero, the left pointer removes unnecessary characters and surplus copies. The best window changes from ADOBEC of length 6 to BANC of length 4.",
+    "caption": "The right boundary expands until all target occurrences are present. The left boundary then removes surplus characters while `missing` remains zero."
+  }
+}

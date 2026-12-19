@@ -1,0 +1,15 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "simplify-path-flow-fallback.png": {
+    "role": "gallery",
+    "placement": "gallery"
+  },
+  "simplify-path-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:simplify-path-flow-fallback.png"
+  }
+}

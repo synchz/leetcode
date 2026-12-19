@@ -1,0 +1,8 @@
+{
+  "cover.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "A four-by-four matrix with zeroed rows and columns, illustrating first-row and first-column marker storage.",
+    "caption": "The first row and first column store the markers needed to zero the matrix in place."
+  }
+}

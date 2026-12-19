@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>76. Minimum Window Substring · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 76. Minimum Window Substring (Hard) solved in Kotlin and Python. Count the characters needed from t, then grow a window over s from the right. Track how many needed characters are still missing. Once none are missing, shrink from the left while the window stays valid and keep the...">
+<meta name="description" content="Hard · Top Interview 150 · Sliding Window · Hash Table · Two Pointers">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="76. Minimum Window Substring · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 76. Minimum Window Substring (Hard) solved in Kotlin and Python. Count the characters needed from t, then grow a window over s from the right. Track how many needed characters are still missing. Once none are missing, shrink from the left while the window stays valid and keep the...">
+<meta property="og:description" content="Hard · Top Interview 150 · Sliding Window · Hash Table · Two Pointers">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">76. Minimum Window Substring</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#76</p>
   <h1>Minimum Window Substring</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-hard">Hard</span>
+    <span class="badge diff diff-hard">Hard</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-09">2026-12-09</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/minimum-window-substring/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,287 @@
   <dl><div><dt>Runtime</dt><dd>52 ms</dd></div><div><dt>Memory</dt><dd>19.48 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Count the characters needed from t, then grow a window over s from the right. Track how many needed characters are still missing. Once none are missing, shrink from the left while the window stays valid and keep the shortest one.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(m + n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(size of the character set)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Hard · Top Interview 150 · Sliding Window · Hash Table · Two Pointers</strong></p>
+<p>The hard part of Minimum Window Substring is not moving two pointers. It is deciding exactly when a window has enough copies of every required character, and knowing which removal makes it invalid.</p>
+<p>The implementation below tracks that condition with one counter: <code>missing</code>. It starts at the length of <code>t</code>, decreases only when an incoming character satisfies an outstanding requirement, and increases when removing a character makes a requirement unsatisfied. That lets the algorithm process the source string in linear time.</p>
+<figure class="figure"><a href="assets/lc076-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lc076-cover.png" alt="LeetCode 76 cover: a source string with the minimum window BANC highlighted."></a><figcaption>The source string contains the target characters in several places, but the shortest valid window is `BANC`.</figcaption></figure>
+<h2 id="problem-statement"><a class="anchor" href="#problem-statement" aria-label="Link to this section">#</a>Problem statement</h2>
+<p>Given two strings, <code>s</code> and <code>t</code>, return the shortest contiguous substring of <code>s</code> that contains every character in <code>t</code>, including duplicate occurrences. Return an empty string if no such substring exists.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">s = &quot;ADOBECODEBANC&quot;</span>
+<span class="ln">t = &quot;ABC&quot;</span>
+<span class="ln"></span>
+<span class="ln">output = &quot;BANC&quot;</span></code></pre></div>
+<p>The window must contain the required frequency of each character. If <code>t</code> is <code>&quot;AABC&quot;</code>, a valid window needs at least two <code>A</code> characters, one <code>B</code>, and one <code>C</code>. A window with only one <code>A</code> is not valid.</p>
+<p>The official constraints allow both strings to contain up to 100,000 uppercase and lowercase English letters. That rules out checking every possible substring and rescanning it for validity. The follow-up asks for an <code class="cx">O(m + n)</code> algorithm, where <code>m = s.length</code> and <code>n = t.length</code>.</p>
+<p>Problem: <a href="https://leetcode.com/problems/minimum-window-substring/" target="_blank" rel="noopener">LeetCode 76, Minimum Window Substring</a></p>
+<h2 id="why-checking-every-substring-is-too-expensive"><a class="anchor" href="#why-checking-every-substring-is-too-expensive" aria-label="Link to this section">#</a>Why checking every substring is too expensive</h2>
+<p>A direct solution can enumerate every start and end position, then count the characters in each candidate substring. There are <code>m(m + 1) / 2</code> possible substrings. If each candidate is checked by scanning its contents, the total work can reach cubic time. Even if a frequency structure makes each validity check cheaper, enumerating all ranges still costs quadratic time.</p>
+<p>The repeated work is the problem. Adjacent candidates overlap heavily. When the right boundary moves by one character, most of the previous window remains unchanged. When a valid window is shortened from the left, only one character leaves.</p>
+<p>The sliding-window solution reuses that state. It keeps one mutable frequency balance and moves each boundary only forward.</p>
+<h2 id="the-frequency-balance"><a class="anchor" href="#the-frequency-balance" aria-label="Link to this section">#</a>The frequency balance</h2>
+<p>Build a frequency count from <code>t</code>. For every character <code>c</code>, <code>need[c]</code> initially stores how many copies are required.</p>
+<p>The same structure is then adjusted as the window moves:</p>
+<ul>
+<li>A positive value means the current window is still missing that many copies of <code>c</code>.</li>
+<li>Zero means the window has exactly enough copies.</li>
+<li>A negative value means the window contains extra copies.</li>
+</ul>
+<p>This is why the map is called <code>need</code>, even though some values become negative. It is a balance between the target frequency and the current window frequency, not a count of the window alone.</p>
+<p>The second piece of state is <code>missing</code>. It counts the total number of required character occurrences that have not yet been supplied by the current window. It begins at <code>t.length</code>, not at the number of distinct characters in <code>t</code>.</p>
+<p>That distinction handles duplicates without another loop or a separate count of matched character types.</p>
+<h3 id="adding-a-character"><a class="anchor" href="#adding-a-character" aria-label="Link to this section">#</a>Adding a character</h3>
+<p>Suppose the next source character is <code>c</code>.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">if need[c] &gt; 0:</span>
+<span class="ln">    missing -= 1</span>
+<span class="ln">need[c] -= 1</span></code></pre></div>
+<p>Check the balance before decrementing it. If <code>need[c]</code> is positive, the window still needs this occurrence, so the new character satisfies one requirement. If the value is zero or negative, the character is extra and does not change <code>missing</code>.</p>
+<p>The balance is decremented in both cases because the character is now part of the window.</p>
+<h3 id="removing-a-character"><a class="anchor" href="#removing-a-character" aria-label="Link to this section">#</a>Removing a character</h3>
+<p>When the window is valid, try removing its leftmost character:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">need[leftChar] += 1</span>
+<span class="ln">if need[leftChar] &gt; 0:</span>
+<span class="ln">    missing += 1</span>
+<span class="ln">left += 1</span></code></pre></div>
+<p>The increment restores one unit of the target balance. If the resulting value becomes positive, the window no longer contains enough copies of that character. <code>missing</code> increases, and the contraction loop stops.</p>
+<p>If the value remains zero or negative, the window still has enough copies. The left boundary can move again.</p>
+<h2 id="the-invariant-that-makes-the-loop-work"><a class="anchor" href="#the-invariant-that-makes-the-loop-work" aria-label="Link to this section">#</a>The invariant that makes the loop work</h2>
+<p>At the start of each outer-loop iteration, the current window is the range from <code>left</code> through the previous right index. After adding <code>s[right]</code>, the balance represents the target frequency minus the frequency inside the updated window.</p>
+<p>The key invariant is:</p>
+<blockquote>
+<p><code>missing</code> equals the number of target character occurrences that the current window still lacks.</p>
+</blockquote>
+<p>Therefore:</p>
+<ul>
+<li><code>missing &gt; 0</code> means the window is invalid.</li>
+<li><code>missing == 0</code> means the window covers all of <code>t</code>.</li>
+<li><code>missing</code> never becomes negative.</li>
+</ul>
+<p>The algorithm records a candidate only while <code>missing == 0</code>. It then removes characters from the left until one required occurrence is lost. The next outer iteration expands the right boundary again.</p>
+<p>The window is allowed to contain unrelated characters and surplus copies. Those characters are precisely what the contraction loop tries to discard.</p>
+<h2 id="walk-through-the-example"><a class="anchor" href="#walk-through-the-example" aria-label="Link to this section">#</a>Walk through the example</h2>
+<p>Use the official example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">s = &quot;ADOBECODEBANC&quot;</span>
+<span class="ln">t = &quot;ABC&quot;</span></code></pre></div>
+<p>The target needs one <code>A</code>, one <code>B</code>, and one <code>C</code>. Initially, <code>missing = 3</code>.</p>
+<p>The first valid window appears when the scan reaches index 5:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">A D O B E C</span></code></pre></div>
+<p>It has length 6. Removing the first <code>A</code> makes the window invalid, so the left boundary advances to index 1.</p>
+<p>The scan continues until it reaches the second <code>A</code> at index 10 and the next <code>C</code> at index 12. The window becomes valid again. The earlier <code>B</code> at index 3 can be removed because another <code>B</code> at index 9 is already inside the window. The earlier <code>C</code> can also be removed because the final <code>C</code> is present.</p>
+<p>The contraction continues until the window is <code>BANC</code>. Removing its <code>B</code> would leave no required <code>B</code>, so the loop stops.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Current valid window</th>
+<th style="text-align: right">Range</th>
+<th style="text-align: right">Length</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First coverage</td>
+<td><code>ADOBEC</code></td>
+<td style="text-align: right"><code>[0, 5]</code></td>
+<td style="text-align: right">6</td>
+<td>Record, then remove <code>A</code></td>
+</tr>
+<tr>
+<td>Second coverage</td>
+<td><code>DOBECODEBA</code></td>
+<td style="text-align: right"><code>[1, 10]</code></td>
+<td style="text-align: right">10</td>
+<td>Remove surplus <code>D</code>, <code>O</code>, and the earlier <code>B</code></td>
+</tr>
+<tr>
+<td>Final coverage</td>
+<td><code>ECODEBANC</code></td>
+<td style="text-align: right"><code>[4, 12]</code></td>
+<td style="text-align: right">9</td>
+<td>Remove surplus <code>E</code>, <code>C</code>, <code>O</code>, <code>D</code>, <code>E</code></td>
+</tr>
+<tr>
+<td>Minimum</td>
+<td><code>BANC</code></td>
+<td style="text-align: right"><code>[9, 12]</code></td>
+<td style="text-align: right">4</td>
+<td>Record, then removing <code>B</code> makes it invalid</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure"><a href="assets/lc076-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc076-operation-flow.gif" alt="Animated walkthrough of the right expansion and left contraction."></a><figcaption>The right boundary adds one character at a time. When <code>missing</code> reaches zero, the left boundary moves while the window remains valid. The best window is updated before each removal.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc076-flow-trace.png" class="zoom"><img src="assets/lc076-flow-trace.png" alt="Static four-stage trace of Minimum Window Substring. The first valid window is ADOBEC, then the scan reaches a later valid range and removes surplus characters until BANC remains at indices 9 through 12. The target is ABC and the final window length is 4." width="1400" height="1000" loading="lazy" decoding="async"></a><figcaption>The four stages show how the window shrinks from the first valid range to BANC.</figcaption></figure>
+
+<p>The smallest window is <code>s[9..12]</code>, which is <code>&quot;BANC&quot;</code>.</p>
+<h2 id="kotlin-solution"><a class="anchor" href="#kotlin-solution" aria-label="Link to this section">#</a>Kotlin solution</h2>
+<p>The Kotlin implementation uses an <code>IntArray(128)</code> because the problem restricts input to uppercase and lowercase English letters. The array gives direct constant-time access to each ASCII character count.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">minWindow</span>(s: <span class="tok-t">String</span>, t: <span class="tok-t">String</span>): <span class="tok-t">String</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> need = <span class="tok-t">IntArray</span>(<span class="tok-n">128</span>)</span>
+<span class="ln">        <span class="tok-k">for</span> (c <span class="tok-k">in</span> t) need[c.code]++</span>
+<span class="ln">        <span class="tok-k">var</span> missing = t.length</span>
+<span class="ln">        <span class="tok-k">var</span> left = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> bestStart = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> bestLen = s.length + <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">for</span> (right <span class="tok-k">in</span> s.indices) {</span>
+<span class="ln">            <span class="tok-k">val</span> c = s[right].code</span>
+<span class="ln">            <span class="tok-k">if</span> (need[c] &gt; <span class="tok-n">0</span>) missing--</span>
+<span class="ln">            need[c]--</span>
+<span class="ln">            <span class="tok-k">while</span> (missing == <span class="tok-n">0</span>) {</span>
+<span class="ln">                <span class="tok-k">if</span> (right - left + <span class="tok-n">1</span> &lt; bestLen) {</span>
+<span class="ln">                    bestLen = right - left + <span class="tok-n">1</span></span>
+<span class="ln">                    bestStart = left</span>
+<span class="ln">                }</span>
+<span class="ln">                <span class="tok-k">val</span> leftChar = s[left].code</span>
+<span class="ln">                need[leftChar]++</span>
+<span class="ln">                <span class="tok-k">if</span> (need[leftChar] &gt; <span class="tok-n">0</span>) missing++</span>
+<span class="ln">                left++</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-k">if</span> (bestLen &gt; s.length) <span class="tok-s">&quot;&quot;</span> <span class="tok-k">else</span> s.<span class="tok-f">substring</span>(bestStart, bestStart + bestLen)</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The initial pass over <code>t</code> builds the required counts. The outer loop visits every index of <code>s</code> once. The <code>if (need[c] &gt; 0)</code> check must happen before <code>need[c]--</code>, because it determines whether this incoming occurrence satisfies a missing requirement.</p>
+<p>Inside the contraction loop, the candidate length is checked before removing the leftmost character. This ordering matters: the current window is valid at that point, and it may be the shortest one seen so far. The left character is then restored to the balance. If its count becomes positive, a required occurrence is missing and the loop ends.</p>
+<p><code>bestLen</code> starts at <code>s.length + 1</code>. If it still exceeds the source length after scanning, no valid window was found. Otherwise, the saved start and length identify the answer.</p>
+<h2 id="python-solution"><a class="anchor" href="#python-solution" aria-label="Link to this section">#</a>Python solution</h2>
+<p>Python uses a dictionary because it does not need a fixed-size character array. The logic and update order are the same.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">minWindow</span>(<span class="tok-l">self</span>, s: str, t: str) -&gt; str:</span>
+<span class="ln">        need = {}</span>
+<span class="ln">        <span class="tok-k">for</span> c <span class="tok-k">in</span> t:</span>
+<span class="ln">            need[c] = need.<span class="tok-f">get</span>(c, <span class="tok-n">0</span>) + <span class="tok-n">1</span></span>
+<span class="ln">        missing = <span class="tok-b">len</span>(t)</span>
+<span class="ln">        left = <span class="tok-n">0</span></span>
+<span class="ln">        best_start = <span class="tok-n">0</span></span>
+<span class="ln">        best_len = <span class="tok-b">len</span>(s) + <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">for</span> right, c <span class="tok-k">in</span> <span class="tok-b">enumerate</span>(s):</span>
+<span class="ln">            <span class="tok-k">if</span> need.<span class="tok-f">get</span>(c, <span class="tok-n">0</span>) &gt; <span class="tok-n">0</span>:</span>
+<span class="ln">                missing -= <span class="tok-n">1</span></span>
+<span class="ln">            need[c] = need.<span class="tok-f">get</span>(c, <span class="tok-n">0</span>) - <span class="tok-n">1</span></span>
+<span class="ln">            <span class="tok-k">while</span> missing == <span class="tok-n">0</span>:</span>
+<span class="ln">                <span class="tok-k">if</span> right - left + <span class="tok-n">1</span> &lt; best_len:</span>
+<span class="ln">                    best_len = right - left + <span class="tok-n">1</span></span>
+<span class="ln">                    best_start = left</span>
+<span class="ln">                left_char = s[left]</span>
+<span class="ln">                need[left_char] += <span class="tok-n">1</span></span>
+<span class="ln">                <span class="tok-k">if</span> need[left_char] &gt; <span class="tok-n">0</span>:</span>
+<span class="ln">                    missing += <span class="tok-n">1</span></span>
+<span class="ln">                left += <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-s">&quot;&quot;</span> <span class="tok-k">if</span> best_len &gt; <span class="tok-b">len</span>(s) <span class="tok-k">else</span> s[best_start:best_start + best_len]</span></code></pre></div>
+<p><code>need.get(c, 0)</code> returns zero for a character that has not appeared in <code>t</code>. Decrementing that value makes it negative, which records an extra character in the window. When the character is removed, incrementing the same key brings the balance back toward zero.</p>
+<p>The dictionary entry exists for every character removed from the window because every character was added during the right-boundary scan first. The slice at the end creates the returned substring.</p>
+<h2 id="correctness-argument"><a class="anchor" href="#correctness-argument" aria-label="Link to this section">#</a>Correctness argument</h2>
+<p>Consider any valid window ending at a fixed right index <code>r</code>.</p>
+<p>The outer loop reaches <code>r</code> and adds <code>s[r]</code>. Before this addition, the balance describes the previous window. The add operation decrements <code>missing</code> exactly when the incoming character fills one outstanding target occurrence. Therefore, after the update, <code>missing == 0</code> if and only if the window contains at least the required frequency of every character in <code>t</code>.</p>
+<p>While the window is valid, the algorithm records its length and then removes the leftmost character. If <code>missing</code> remains zero, the reduced window is also valid and is shorter, so it is the only candidate worth considering for that same right boundary. If <code>missing</code> becomes positive, removing any additional character cannot restore validity, because further removals cannot add a missing occurrence. The contraction loop therefore stops at the shortest valid window ending at <code>r</code>.</p>
+<p>Every possible right boundary is processed. For each one, the algorithm examines the shortest valid window ending there, if one exists. Any globally minimum valid window has some right boundary <code>r</code>; the algorithm considers a window ending at <code>r</code> that is no longer than it. Thus the recorded minimum is no longer than any valid candidate. Since every recorded candidate is itself valid, the returned window is a minimum valid window.</p>
+<p>If no candidate is recorded, no valid window exists and the function returns an empty string.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let:</p>
+<ul>
+<li><code>m</code> be the length of <code>s</code>.</li>
+<li><code>n</code> be the length of <code>t</code>.</li>
+<li><code>k</code> be the number of distinct characters represented in the frequency structure.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right">Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build target frequencies</td>
+<td style="text-align: right"><code class="cx">O(n)</code></td>
+</tr>
+<tr>
+<td>Expand the right boundary</td>
+<td style="text-align: right"><code class="cx">O(m)</code> total</td>
+</tr>
+<tr>
+<td>Contract the left boundary</td>
+<td style="text-align: right"><code class="cx">O(m)</code> total</td>
+</tr>
+<tr>
+<td>Return the selected substring</td>
+<td style="text-align: right"><code class="cx">O(L)</code> for result length <code>L</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Total time: <code class="cx">O(m + n)</code>.</strong> Each source index is added once. Each source index can be removed from the left at most once. The nested <code>while</code> loop does not make the algorithm quadratic because <code>left</code> only moves forward and can advance at most <code>m</code> times.</p>
+<p><strong>Auxiliary space: <code class="cx">O(1)</code> for this problem's fixed alphabet.</strong> Kotlin allocates 128 integer counters. Python stores at most the distinct characters encountered from the fixed English-letter alphabet, so its dictionary is also bounded by a constant for the stated constraints. The returned substring requires <code class="cx">O(L)</code> output storage; that is separate from auxiliary algorithm state.</p>
+<p>If the problem allowed an unbounded Unicode character set, the Python dictionary would use <code class="cx">O(k)</code> auxiliary space. The fixed ASCII array in this Kotlin implementation would also need to be replaced or guarded for code points outside its supported range.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>s = &quot;a&quot;, t = &quot;a&quot;</code></td>
+<td><code>&quot;a&quot;</code></td>
+<td>The only character satisfies the target</td>
+</tr>
+<tr>
+<td><code>s = &quot;a&quot;, t = &quot;aa&quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>One occurrence cannot satisfy two required copies</td>
+</tr>
+<tr>
+<td><code>s = &quot;abc&quot;, t = &quot;d&quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>A required character never appears</td>
+</tr>
+<tr>
+<td><code>s = &quot;aa&quot;, t = &quot;aa&quot;</code></td>
+<td><code>&quot;aa&quot;</code></td>
+<td>Duplicate target characters must both be present</td>
+</tr>
+<tr>
+<td><code>s = &quot;ab&quot;, t = &quot;b&quot;</code></td>
+<td><code>&quot;b&quot;</code></td>
+<td>The best window can be at the end</td>
+</tr>
+<tr>
+<td><code>s = &quot;bba&quot;, t = &quot;ab&quot;</code></td>
+<td><code>&quot;ba&quot;</code></td>
+<td>The extra leading <code>b</code> must be removed</td>
+</tr>
+<tr>
+<td><code>s = &quot;ADOBECODEBANC&quot;, t = &quot;ABC&quot;</code></td>
+<td><code>&quot;BANC&quot;</code></td>
+<td>The official example</td>
+</tr>
+</tbody>
+</table></div>
+<p>A useful extra check is a target containing repeated letters, such as <code>t = &quot;AABC&quot;</code>. This catches implementations that track only how many distinct target characters have appeared rather than how many required occurrences remain.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<p><strong>Counting matched character types instead of required occurrences.</strong> A counter of distinct characters can say that <code>A</code> is present even when the target requires two copies. Here, <code>missing</code> counts occurrences, so duplicates are handled naturally.</p>
+<p><strong>Decrementing <code>missing</code> for every incoming character.</strong> Extra characters do not satisfy new requirements. Check whether <code>need[c]</code> is positive before decrementing the balance.</p>
+<p><strong>Incrementing <code>missing</code> whenever a character leaves.</strong> Removing an extra copy does not make a valid window invalid. Increment the counter only when the restored balance becomes positive.</p>
+<p><strong>Updating the answer after removing the left character.</strong> The candidate is valid before removal. Record its length first, then remove the character and decide whether contraction can continue.</p>
+<p><strong>Using <code>&lt;=</code> when comparing candidate lengths.</strong> The official test data guarantees a unique minimum window. The supplied code uses <code>&lt;</code>, preserving the first window if equal-length candidates are encountered. This is a sensible tie behavior and does not affect the unique-answer requirement.</p>
+<h2 id="trade-offs-and-interview-follow-ups"><a class="anchor" href="#trade-offs-and-interview-follow-ups" aria-label="Link to this section">#</a>Trade-offs and interview follow-ups</h2>
+<p>The <code>missing</code> counter is compact because the problem asks for the total required multiplicity. Another common implementation tracks how many distinct characters have reached their required frequency, often using <code>have</code> and <code>formed</code>. That version is useful when the validity condition is based on per-character thresholds or when you want to expose which distinct requirements are satisfied. It needs a separate count of distinct target characters and careful threshold-crossing checks.</p>
+<p>For this problem, tracking missing occurrences makes the removal logic especially direct. I prefer it because the invariant maps exactly to the number of target characters still absent, including duplicates.</p>
+<p>A natural follow-up is to return the start and end indices instead of the substring. That avoids allocating the result until the caller needs it. Another is to adapt the solution to a larger character domain. The sliding-window reasoning stays the same, but the frequency structure must support the input's actual character range.</p>
+<h2 id="source-code"><a class="anchor" href="#source-code" aria-label="Link to this section">#</a>Source code</h2>
+<p>The article explains the committed implementations:</p>
+<ul>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0076-minimum-window-substring.kt" target="_blank" rel="noopener">Kotlin source: <code>0076-minimum-window-substring.kt</code></a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0076-minimum-window-substring.py" target="_blank" rel="noopener">Python source: <code>0076-minimum-window-substring.py</code></a></li>
+<li><a href="https://leetcode.com/problems/minimum-window-substring/" target="_blank" rel="noopener">Official problem statement</a></li>
+</ul>
+<p>Both repository implementations use the same <code>need</code> balance, <code>missing</code> occurrence count, left contraction condition, and best-window update order described above.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -148,7 +424,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0073-set-matrix-zeroes/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">73. Set Matrix Zeroes</span></a><a class="pn-link pn-next" href="../../problems/0080-remove-duplicates-from-sorted-array-ii/" rel="next"><span class="pn-label">Next</span><span class="pn-title">80. Remove Duplicates from Sorted Array II</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#problem-statement">Problem statement</a></li><li class="toc-l2"><a href="#why-checking-every-substring-is-too-expensive">Why checking every substring is too expensive</a></li><li class="toc-l2"><a href="#the-frequency-balance">The frequency balance</a></li><li class="toc-l3"><a href="#adding-a-character">Adding a character</a></li><li class="toc-l3"><a href="#removing-a-character">Removing a character</a></li><li class="toc-l2"><a href="#the-invariant-that-makes-the-loop-work">The invariant that makes the loop work</a></li><li class="toc-l2"><a href="#walk-through-the-example">Walk through the example</a></li><li class="toc-l2"><a href="#kotlin-solution">Kotlin solution</a></li><li class="toc-l2"><a href="#python-solution">Python solution</a></li><li class="toc-l2"><a href="#correctness-argument">Correctness argument</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#trade-offs-and-interview-follow-ups">Trade-offs and interview follow-ups</a></li><li class="toc-l2"><a href="#source-code">Source code</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

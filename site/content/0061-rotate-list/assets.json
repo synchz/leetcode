@@ -1,0 +1,21 @@
+{
+  "lc61-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 61 Rotate List. The list 1, 2, 3, 4, 5 is rotated right by two to become 4, 5, 1, 2, 3. The effective shift is k modulo n, and the algorithm uses O(n) time and O(1) auxiliary space.",
+    "caption": "A right rotation by two moves the final two nodes to the front."
+  },
+  "lc61-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Five stages of rotating 1, 2, 3, 4, 5 by two. The original list is counted, the old tail links to the head, node 3 is selected as the new tail, node 4 is saved as the new head, and the cut produces 4, 5, 1, 2, 3.",
+    "caption": "The pointer trace shows the temporary cycle and the final null-terminated list."
+  },
+  "lc61-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc61-flow-trace.png",
+    "alt": "Animated flowchart for Rotate List using 1, 2, 3, 4, 5 and k equal to 2. It counts five nodes, normalizes the shift to two, links node 5 to node 1, advances to node 3, saves node 4, sets node 3.next to null, and returns 4, 5, 1, 2, 3.",
+    "caption": "The algorithm closes the list into a cycle, finds node 3 as the new tail, saves node 4 as the new head, and cuts the cycle."
+  }
+}
