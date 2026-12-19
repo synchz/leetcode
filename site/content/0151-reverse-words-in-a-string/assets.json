@@ -1,0 +1,15 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "reverse-words-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "reverse-words-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:reverse-words-flow-fallback.png"
+  }
+}

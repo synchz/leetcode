@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>155. Min Stack · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 155. Min Stack (Medium) solved in Kotlin and Python. Keep a second stack where each entry is the smallest value seen so far at that depth. Push the smaller of the new value and the current minimum, pop both together, and read the minimum from the top of the second stack.">
+<meta name="description" content="Medium · Top Interview 150 · Stack / Design">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="155. Min Stack · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 155. Min Stack (Medium) solved in Kotlin and Python. Keep a second stack where each entry is the smallest value seen so far at that depth. Push the smaller of the new value and the current minimum, pop both together, and read the minimum from the top of the second stack.">
+<meta property="og:description" content="Medium · Top Interview 150 · Stack / Design">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">155. Min Stack</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#155</p>
   <h1>Min Stack</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-14">2026-12-14</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/min-stack/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,249 @@
   <dl><div><dt>Runtime</dt><dd>315 ms</dd></div><div><dt>Memory</dt><dd>30.84 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Keep a second stack where each entry is the smallest value seen so far at that depth. Push the smaller of the new value and the current minimum, pop both together, and read the minimum from the top of the second stack.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(1)</code><span class="cx-detail">per operation</span></li><li><span class="cx-label">Space</span><code class="cx">O(n)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Medium · Top Interview 150 · Stack / Design</strong></p>
+<p>A normal stack can return its top element in constant time. The difficulty in Min Stack is keeping the smallest value available in constant time too, even after the current minimum is removed.</p>
+<figure class="figure"><a href="assets/cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/cover.png" alt="Min Stack cover"></a></figure>
+<h2 id="the-requirement-changes-the-data-structure"><a class="anchor" href="#the-requirement-changes-the-data-structure" aria-label="Link to this section">#</a>The requirement changes the data structure</h2>
+<p>LeetCode 155 asks us to design a <code>MinStack</code> with four operations:</p>
+<ul>
+<li><code>push(value)</code>: add a value to the top.</li>
+<li><code>pop()</code>: remove the top value.</li>
+<li><code>top()</code>: return the top value.</li>
+<li><code>getMin()</code>: return the smallest value currently stored.</li>
+</ul>
+<p>Every operation must run in <strong>O(1)</strong> time. The input values can range from <code>-2^31</code> to <code>2^31 - 1</code>. The problem also guarantees that <code>pop</code>, <code>top</code>, and <code>getMin</code> are called only when the stack is non-empty, and there can be up to <code>3 * 10^4</code> operations.</p>
+<p>The official example is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Operations:</span>
+<span class="ln">[&quot;MinStack&quot;,&quot;push&quot;,&quot;push&quot;,&quot;push&quot;,&quot;getMin&quot;,&quot;pop&quot;,&quot;top&quot;,&quot;getMin&quot;]</span>
+<span class="ln">Arguments:</span>
+<span class="ln">[[],[-2],[0],[-3],[],[],[],[]]</span>
+<span class="ln"></span>
+<span class="ln">Output:</span>
+<span class="ln">[null,null,null,null,-3,null,0,-2]</span></code></pre></div>
+<p>The important detail is the final <code>getMin()</code>. After <code>-3</code> is removed, the minimum must return to <code>-2</code>. Remembering only the current minimum is not enough unless we also remember what the minimum was before <code>-3</code> arrived.</p>
+<h2 id="why-a-normal-stack-is-not-enough"><a class="anchor" href="#why-a-normal-stack-is-not-enough" aria-label="Link to this section">#</a>Why a normal stack is not enough</h2>
+<p>A stack already gives us O(1) <code>push</code>, <code>pop</code>, and <code>top</code>. We could implement <code>getMin()</code> by scanning every value and tracking the smallest one.</p>
+<p>That scan takes O(n) time for a stack containing n elements. It also repeats work every time the caller asks for the minimum. With up to 30,000 operations, a sequence containing many minimum queries can repeatedly traverse the same values.</p>
+<p>We need to preserve enough information during <code>push</code> so that <code>getMin()</code> does not have to search later.</p>
+<h2 id="keep-a-minimum-for-every-stack-depth"><a class="anchor" href="#keep-a-minimum-for-every-stack-depth" aria-label="Link to this section">#</a>Keep a minimum for every stack depth</h2>
+<p>Use two stacks:</p>
+<ol>
+<li><code>stack</code> stores the values pushed by the caller.</li>
+<li><code>mins</code> stores the minimum value at each corresponding depth.</li>
+</ol>
+<p>When a value <code>x</code> is pushed, calculate:</p>
+<p>[
+mins[i] = \min(x, mins[i-1])
+]</p>
+<p>For the first element, the minimum is simply <code>x</code>.</p>
+<p>The two stacks always have the same size. At every valid depth <code>i</code>, <code>mins[i]</code> is the smallest value in <code>stack[0..i]</code>. Because the top of <code>mins</code> represents the minimum across the entire current stack, <code>getMin()</code> only needs to read that top value.</p>
+<p>When we pop, we remove one value from each stack. The previous minimum is already stored one position below the new top. There is no recalculation and no scan.</p>
+<p>This is a useful pattern: store the answer to a repeated query as state while processing each update.</p>
+<h2 id="walk-through-the-example"><a class="anchor" href="#walk-through-the-example" aria-label="Link to this section">#</a>Walk through the example</h2>
+<p>Start with two empty stacks. The top of each stack is shown on the right.</p>
+<figure class="figure"><a href="assets/min-stack-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/min-stack-flow.gif" alt="Animated Min Stack operation trace"></a></figure>
+<p>The static version below shows the main state transitions if animation is unavailable.</p>
+<figure class="figure"><a href="assets/min-stack-flow.png" class="zoom"><img loading="lazy" decoding="async" src="assets/min-stack-flow.png" alt="Static Min Stack state transitions"></a></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th><code>stack</code></th>
+<th><code>mins</code></th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>push(-2)</code></td>
+<td><code>[-2]</code></td>
+<td><code>[-2]</code></td>
+<td>First value is the minimum</td>
+</tr>
+<tr>
+<td><code>push(0)</code></td>
+<td><code>[-2, 0]</code></td>
+<td><code>[-2, -2]</code></td>
+<td>Minimum remains <code>-2</code></td>
+</tr>
+<tr>
+<td><code>push(-3)</code></td>
+<td><code>[-2, 0, -3]</code></td>
+<td><code>[-2, -2, -3]</code></td>
+<td>Minimum becomes <code>-3</code></td>
+</tr>
+<tr>
+<td><code>getMin()</code></td>
+<td><code>[-2, 0, -3]</code></td>
+<td><code>[-2, -2, -3]</code></td>
+<td>Returns <code>-3</code></td>
+</tr>
+<tr>
+<td><code>pop()</code></td>
+<td><code>[-2, 0]</code></td>
+<td><code>[-2, -2]</code></td>
+<td>Both top entries are removed</td>
+</tr>
+<tr>
+<td><code>top()</code></td>
+<td><code>[-2, 0]</code></td>
+<td><code>[-2, -2]</code></td>
+<td>Returns <code>0</code></td>
+</tr>
+<tr>
+<td><code>getMin()</code></td>
+<td><code>[-2, 0]</code></td>
+<td><code>[-2, -2]</code></td>
+<td>Returns <code>-2</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice what happens at <code>push(0)</code>. The auxiliary stack stores <code>-2</code>, not <code>0</code>. Each entry in <code>mins</code> is a prefix minimum, not a copy of the value at the same position.</p>
+<p>At <code>push(-3)</code>, the new minimum becomes <code>-3</code>. When that entry is popped, the previous prefix minimum is exposed automatically. This is why the minimum can move backward correctly.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>Source: <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0155-min-stack.kt" target="_blank" rel="noopener"><code>kotlin/0155-min-stack.kt</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 155. Min Stack</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/min-stack/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Keep a second stack where each entry is the smallest value seen so far at that</span></span>
+<span class="ln"><span class="tok-c">//   depth. Push the smaller of the new value and the current minimum, pop both</span></span>
+<span class="ln"><span class="tok-c">//   together, and read the minimum from the top of the second stack.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: time O(1) per operation, space O(n)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">MinStack</span>() {</span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">val</span> stack = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">Int</span>&gt;()</span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">val</span> mins = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">Int</span>&gt;()</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">push</span>(<span class="tok-s">`val`</span>: <span class="tok-t">Int</span>) {</span>
+<span class="ln">        stack.<span class="tok-f">addLast</span>(<span class="tok-s">`val`</span>)</span>
+<span class="ln">        mins.<span class="tok-f">addLast</span>(<span class="tok-k">if</span> (mins.<span class="tok-f">isEmpty</span>()) <span class="tok-s">`val`</span> <span class="tok-k">else</span> <span class="tok-f">minOf</span>(<span class="tok-s">`val`</span>, mins.<span class="tok-f">last</span>()))</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">pop</span>() {</span>
+<span class="ln">        stack.<span class="tok-f">removeLast</span>()</span>
+<span class="ln">        mins.<span class="tok-f">removeLast</span>()</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">top</span>(): <span class="tok-t">Int</span> = stack.<span class="tok-f">last</span>()</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">getMin</span>(): <span class="tok-t">Int</span> = mins.<span class="tok-f">last</span>()</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>stack.addLast</code> and <code>mins.addLast</code> both append at the top. The first <code>push</code> initializes the minimum stack. Every later push compares the incoming value with <code>mins.last()</code> and records the smaller value.</p>
+<p>The backtick around <code>val</code> is Kotlin syntax for using a keyword as an identifier. <code>ArrayDeque</code> provides efficient operations at both ends; this implementation consistently uses the last element as the stack top.</p>
+<p><code>pop()</code> removes from both deques in the same operation. <code>top()</code> reads the last value from the main stack, while <code>getMin()</code> reads the last prefix minimum. The class relies on the problem's non-empty-operation guarantee, so it does not add empty-stack checks.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>Source: <a href="https://github.com/synchz/leetcode/blob/main/python/0155-min-stack.py" target="_blank" rel="noopener"><code>python/0155-min-stack.py</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 155. Min Stack</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/min-stack/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Keep a second stack where each entry is the smallest value seen so far at that</span></span>
+<span class="ln"><span class="tok-c">#   depth. Push the smaller of the new value and the current minimum, pop both</span></span>
+<span class="ln"><span class="tok-c">#   together, and read the minimum from the top of the second stack.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: time O(1) per operation, space O(n)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">MinStack</span>:</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">__init__</span>(<span class="tok-l">self</span>):</span>
+<span class="ln">        <span class="tok-l">self</span>.stack = []</span>
+<span class="ln">        <span class="tok-l">self</span>.mins = []</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">push</span>(<span class="tok-l">self</span>, val: int) -&gt; <span class="tok-l">None</span>:</span>
+<span class="ln">        <span class="tok-l">self</span>.stack.<span class="tok-f">append</span>(val)</span>
+<span class="ln">        <span class="tok-l">self</span>.mins.<span class="tok-f">append</span>(val <span class="tok-k">if</span> <span class="tok-k">not</span> <span class="tok-l">self</span>.mins <span class="tok-k">else</span> <span class="tok-b">min</span>(val, <span class="tok-l">self</span>.mins[-<span class="tok-n">1</span>]))</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">pop</span>(<span class="tok-l">self</span>) -&gt; <span class="tok-l">None</span>:</span>
+<span class="ln">        <span class="tok-l">self</span>.stack.<span class="tok-f">pop</span>()</span>
+<span class="ln">        <span class="tok-l">self</span>.mins.<span class="tok-f">pop</span>()</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">top</span>(<span class="tok-l">self</span>) -&gt; int:</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-l">self</span>.stack[-<span class="tok-n">1</span>]</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">getMin</span>(<span class="tok-l">self</span>) -&gt; int:</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-l">self</span>.mins[-<span class="tok-n">1</span>]</span></code></pre></div>
+<p>Python lists support amortized O(1) append and pop at the end. The minimum lookup uses <code>self.mins[-1]</code>, which reads the last element directly.</p>
+<p>The conditional expression in <code>push</code> handles the empty state without a sentinel value. Once the first element is stored, every later entry compares the new value with the previous prefix minimum. <code>pop()</code> keeps both lists synchronized.</p>
+<h2 id="the-invariant-that-makes-it-correct"><a class="anchor" href="#the-invariant-that-makes-it-correct" aria-label="Link to this section">#</a>The invariant that makes it correct</h2>
+<p>After every completed operation, the following invariant holds:</p>
+<blockquote>
+<p>The two stacks have equal lengths, and for every index <code>i</code>, <code>mins[i]</code> equals the minimum value in <code>stack[0..i]</code>.</p>
+</blockquote>
+<p>We can establish this by induction.</p>
+<p><strong>Base case:</strong> Both stacks start empty. They have equal lengths, and there is no index for which the invariant could fail.</p>
+<p><strong>Push:</strong> Assume the invariant holds before pushing <code>x</code>. The implementation appends <code>x</code> to <code>stack</code>. It appends <code>x</code> to <code>mins</code> if the stack was empty; otherwise, it appends the smaller of <code>x</code> and the previous minimum. That value is exactly the minimum of the extended prefix. Earlier entries are unchanged, so the invariant still holds.</p>
+<p><strong>Pop:</strong> The implementation removes the last element from both stacks. Every remaining prefix is unchanged, and the corresponding minimum entry remains correct. Their lengths are still equal.</p>
+<p><strong>Read operations:</strong> <code>top()</code> returns the final element of <code>stack</code>. By the invariant, the final element of <code>mins</code> is the minimum of the entire current stack. Therefore, <code>getMin()</code> returns the correct minimum.</p>
+<p>The invariant holds after every update, so both read operations return the required values.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>n</code> be the number of elements currently stored in the Min Stack.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right">Time</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>push</code></td>
+<td style="text-align: right">O(1)</td>
+<td>Append one value and one prefix minimum</td>
+</tr>
+<tr>
+<td><code>pop</code></td>
+<td style="text-align: right">O(1)</td>
+<td>Remove one value from each stack</td>
+</tr>
+<tr>
+<td><code>top</code></td>
+<td style="text-align: right">O(1)</td>
+<td>Read the final element</td>
+</tr>
+<tr>
+<td><code>getMin</code></td>
+<td style="text-align: right">O(1)</td>
+<td>Read the final prefix minimum</td>
+</tr>
+</tbody>
+</table></div>
+<p>The auxiliary space is <strong>O(n)</strong>. The main stack stores n values and the minimum stack stores n prefix minima, so the implementation uses two linear-size arrays/deques. The total storage remains O(n), not O(2n) in asymptotic notation.</p>
+<p>For Python, list append is amortized O(1), so an individual append can occasionally trigger a resize. The operation is O(1) amortized. Kotlin's deque end operations provide constant-time access and updates for this usage.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<ul>
+<li><strong>One element:</strong> <code>push(7)</code>, <code>getMin()</code> returns <code>7</code>. After <code>pop()</code>, the stack is empty.</li>
+<li><strong>Increasing values:</strong> <code>push(1)</code>, <code>push(2)</code>, <code>push(3)</code> produces <code>mins = [1, 1, 1]</code>. The minimum stays <code>1</code>.</li>
+<li><strong>Decreasing values:</strong> <code>push(3)</code>, <code>push(2)</code>, <code>push(1)</code> produces <code>mins = [3, 2, 1]</code>. Each new value becomes the minimum.</li>
+<li><strong>Duplicate minimums:</strong> <code>push(2)</code>, <code>push(1)</code>, <code>push(1)</code>, <code>pop()</code> must still return <code>1</code> from <code>getMin()</code>. This implementation stores a minimum at every depth, so duplicates are handled naturally.</li>
+<li><strong>Negative values and integer boundaries:</strong> The comparison uses the actual values and does not rely on a sentinel such as <code>Int.MAX_VALUE</code>. The full stated integer range is supported.</li>
+</ul>
+<h2 id="a-common-mistake-storing-only-the-current-minimum"><a class="anchor" href="#a-common-mistake-storing-only-the-current-minimum" aria-label="Link to this section">#</a>A common mistake: storing only the current minimum</h2>
+<p>A tempting implementation keeps one variable named <code>minimum</code>. When a smaller value arrives, it updates that variable. The problem appears when the current minimum is popped.</p>
+<p>For example, push <code>5</code>, then <code>2</code>, then <code>1</code>. The current minimum is <code>1</code>. After popping <code>1</code>, the correct minimum is <code>2</code>, but a single variable does not contain enough information to recover it.</p>
+<p>The auxiliary stack solves this by preserving the minimum at every depth. Removing the current top restores the previous state without extra work.</p>
+<h2 id="an-alternative-store-only-minimum-changes"><a class="anchor" href="#an-alternative-store-only-minimum-changes" aria-label="Link to this section">#</a>An alternative: store only minimum changes</h2>
+<p>We can reduce auxiliary storage by keeping a second stack only when a new value is less than or equal to the current minimum. On pop, we compare the removed value with the current minimum and pop the auxiliary stack when they match.</p>
+<p>That approach can use less space when minimum values change rarely. However, it needs careful handling of duplicate minimum values. The <code>&lt;=</code> comparison is important: if the same minimum is pushed twice, both occurrences need to be represented so that popping one does not lose the other.</p>
+<p>The prefix-minimum approach used here stores one extra integer per element. It is simpler to reason about because the two stacks always have the same size and are always popped together. For an interview implementation, I prefer that direct invariant over saving a few auxiliary entries.</p>
+<h2 id="takeaway"><a class="anchor" href="#takeaway" aria-label="Link to this section">#</a>Takeaway</h2>
+<p>The key decision is to maintain information when the stack changes, rather than reconstructing it when a query arrives. A prefix minimum turns <code>getMin()</code> into a direct stack read, and synchronized pushes and pops make rollback automatic.</p>
+<p>The same idea applies whenever a query depends on the current prefix of a sequence and updates arrive at one end. What other state could you cache alongside a stack to make a repeated query constant time?</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/min-stack/" target="_blank" rel="noopener">LeetCode 155: Min Stack</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0155-min-stack.kt" target="_blank" rel="noopener">Kotlin solution in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0155-min-stack.py" target="_blank" rel="noopener">Python solution in synchz/leetcode</a></li>
+</ul>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -137,7 +375,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0151-reverse-words-in-a-string/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">151. Reverse Words in a String</span></a><a class="pn-link pn-next" href="../../problems/0167-two-sum-ii-input-array-is-sorted/" rel="next"><span class="pn-label">Next</span><span class="pn-title">167. Two Sum II - Input Array Is Sorted</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-requirement-changes-the-data-structure">The requirement changes the data structure</a></li><li class="toc-l2"><a href="#why-a-normal-stack-is-not-enough">Why a normal stack is not enough</a></li><li class="toc-l2"><a href="#keep-a-minimum-for-every-stack-depth">Keep a minimum for every stack depth</a></li><li class="toc-l2"><a href="#walk-through-the-example">Walk through the example</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#the-invariant-that-makes-it-correct">The invariant that makes it correct</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#a-common-mistake-storing-only-the-current-minimum">A common mistake: storing only the current minimum</a></li><li class="toc-l2"><a href="#an-alternative-store-only-minimum-changes">An alternative: store only minimum changes</a></li><li class="toc-l2"><a href="#takeaway">Takeaway</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

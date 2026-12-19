@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>151. Reverse Words in a String · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 151. Reverse Words in a String (Medium) solved in Kotlin and Python. Split the string on whitespace, which drops extra spaces, reverse the list of words and join them with a single space.">
+<meta name="description" content="Medium · Top Interview 150 · Strings">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="151. Reverse Words in a String · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 151. Reverse Words in a String (Medium) solved in Kotlin and Python. Split the string on whitespace, which drops extra spaces, reverse the list of words and join them with a single space.">
+<meta property="og:description" content="Medium · Top Interview 150 · Strings">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">151. Reverse Words in a String</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#151</p>
   <h1>Reverse Words in a String</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-07">2026-12-07</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/reverse-words-in-a-string/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,228 @@
   <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>19.40 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Split the string on whitespace, which drops extra spaces, reverse the list of words and join them with a single space.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(n)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Medium · Top Interview 150 · Strings</strong></p>
+<p>Reverse the order of words, remove redundant spaces, and keep the original characters inside each word unchanged.</p>
+<figure class="figure"><a href="assets/cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/cover.png" alt="Cover: Reverse Words in a String"></a></figure>
+<figure class="figure figure-wide"><a href="assets/reverse-words-flow-fallback.png" class="zoom"><img src="assets/reverse-words-flow-fallback.png" alt="Reverse Words in a String illustration" width="1600" height="1350" loading="lazy" decoding="async"></a></figure>
+
+<p>The interesting part of this problem is not reversing a string. It is deciding what counts as a word boundary and producing a normalized result at the same time.</p>
+<p>Given <code>&quot;  the   sky is blue  &quot;</code>, the expected result is <code>&quot;blue is sky the&quot;</code>. The leading spaces, trailing spaces, and repeated spaces between words disappear. The characters inside each word keep their original order.</p>
+<p>The input length is at most <code>10^4</code>, and the statement guarantees at least one word. The input contains English letters, digits, and ordinary space characters. Those constraints make a built-in whitespace split a good fit for both Kotlin and Python.</p>
+<h2 id="understand-the-transformation"><a class="anchor" href="#understand-the-transformation" aria-label="Link to this section">#</a>Understand the transformation</h2>
+<p>There are two independent requirements:</p>
+<ol>
+<li>Reverse the sequence of words.</li>
+<li>Normalize the separators so that exactly one space appears between adjacent output words, with no leading or trailing space.</li>
+</ol>
+<p>Do not reverse the characters in each word. For example, <code>&quot;blue&quot;</code> remains <code>&quot;blue&quot;</code>; only its position relative to <code>&quot;the&quot;</code>, <code>&quot;sky&quot;</code>, and <code>&quot;is&quot;</code> changes.</p>
+<p>A useful way to describe the transformation is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:   &quot;  the   sky is blue  &quot;</span>
+<span class="ln">Words:   [&quot;the&quot;, &quot;sky&quot;, &quot;is&quot;, &quot;blue&quot;]</span>
+<span class="ln">Reverse: [&quot;blue&quot;, &quot;is&quot;, &quot;sky&quot;, &quot;the&quot;]</span>
+<span class="ln">Output:  &quot;blue is sky the&quot;</span></code></pre></div>
+<p>The intermediate word list is the important abstraction. Once the input is represented as words rather than characters and separators, the remaining work is straightforward.</p>
+<h2 id="why-split-reverse-and-join-works"><a class="anchor" href="#why-split-reverse-and-join-works" aria-label="Link to this section">#</a>Why split, reverse, and join works</h2>
+<p>A manual scan can find each word by skipping spaces, recording the next non-space range, and moving to the next separator. That approach is useful when the language does not provide a suitable split operation or when the interviewer asks for tighter control over allocations.</p>
+<p>For this problem, a manual scan adds index bookkeeping without changing the asymptotic complexity. The built-in split operation already handles the whitespace normalization needed by the statement.</p>
+<p>The solution has three stages:</p>
+<ul>
+<li><strong>Split:</strong> turn the input into a sequence of words. Leading, trailing, and repeated whitespace does not create empty words.</li>
+<li><strong>Reverse:</strong> read that sequence from the last word to the first.</li>
+<li><strong>Join:</strong> construct one output string with a single space between words.</li>
+</ul>
+<p>The order matters. Joining before reversing would preserve the original word order. Reversing individual characters would solve a different problem.</p>
+<h2 id="kotlin-solution"><a class="anchor" href="#kotlin-solution" aria-label="Link to this section">#</a>Kotlin solution</h2>
+<p>The Kotlin implementation trims the input, splits it with a whitespace regular expression, reverses the resulting list, and joins the words with one literal space.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 151. Reverse Words in a String</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/reverse-words-in-a-string/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Split the string on whitespace, which drops extra spaces, reverse the</span></span>
+<span class="ln"><span class="tok-c">//   list of words and join them with a single space.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: time O(n), space O(n)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">reverseWords</span>(s: <span class="tok-t">String</span>): <span class="tok-t">String</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> words = s.<span class="tok-f">trim</span>().<span class="tok-f">split</span>(<span class="tok-t">Regex</span>(<span class="tok-s">&quot;\\s+&quot;</span>))</span>
+<span class="ln">        <span class="tok-k">return</span> words.<span class="tok-f">reversed</span>().<span class="tok-f">joinToString</span>(<span class="tok-s">&quot; &quot;</span>)</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>trim()</code> removes whitespace at the two ends. <code>Regex(&quot;\\s+&quot;)</code> represents one or more whitespace characters, so a run of spaces between words acts as one delimiter. <code>reversed()</code> returns the words in reverse order. <code>joinToString(&quot; &quot;)</code> inserts exactly one space between adjacent entries and does not add a separator at either end.</p>
+<p>The escaped backslash is worth noticing. The Kotlin string literal contains <code>\\s+</code> in source form so that the regular-expression engine receives <code>\s+</code>.</p>
+<h2 id="python-solution"><a class="anchor" href="#python-solution" aria-label="Link to this section">#</a>Python solution</h2>
+<p>Python's <code>str.split()</code> with no separator has the whitespace behavior this problem needs. It splits on runs of whitespace and does not return empty entries for leading or trailing whitespace.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 151. Reverse Words in a String</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/reverse-words-in-a-string/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Split the string on whitespace, which drops extra spaces, reverse the</span></span>
+<span class="ln"><span class="tok-c">#   list of words and join them with a single space.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: time O(n), space O(n)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">reverseWords</span>(<span class="tok-l">self</span>, s: str) -&gt; str:</span>
+<span class="ln">        words = s.<span class="tok-f">split</span>()</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-s">&quot; &quot;</span>.<span class="tok-f">join</span>(<span class="tok-b">reversed</span>(words))</span></code></pre></div>
+<p><code>words</code> contains only the non-empty words. <code>reversed(words)</code> returns an iterator that visits the list from right to left; it does not create another reversed list. The join operation consumes that iterator and builds the result string.</p>
+<p>The Python and Kotlin implementations use different APIs, but their data flow is the same: normalize into words, traverse those words in reverse order, and serialize them with one separator.</p>
+<h2 id="walk-through-one-input"><a class="anchor" href="#walk-through-one-input" aria-label="Link to this section">#</a>Walk through one input</h2>
+<p>Consider this input:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">s = &quot;  the   sky is blue  &quot;</span></code></pre></div>
+<p>After splitting, the sequence is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">words = [&quot;the&quot;, &quot;sky&quot;, &quot;is&quot;, &quot;blue&quot;]</span></code></pre></div>
+<p>The reverse traversal visits <code>blue</code>, <code>is</code>, <code>sky</code>, and <code>the</code>. The join operation places a single space between each adjacent pair.</p>
+<figure>
+  <img loading="lazy" decoding="async" src="assets/reverse-words-flow.gif" alt="Animated trace of splitting the input into four words, traversing the words in reverse order, and building the normalized output blue is sky the." />
+  <figcaption>The word list stays unchanged. The output is assembled by visiting it from right to left.</figcaption>
+</figure>
+<p>The changing output is:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Reverse step</th>
+<th>Word visited</th>
+<th>Output so far</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">1</td>
+<td><code>blue</code></td>
+<td><code>blue</code></td>
+</tr>
+<tr>
+<td style="text-align: right">2</td>
+<td><code>is</code></td>
+<td><code>blue is</code></td>
+</tr>
+<tr>
+<td style="text-align: right">3</td>
+<td><code>sky</code></td>
+<td><code>blue is sky</code></td>
+</tr>
+<tr>
+<td style="text-align: right">4</td>
+<td><code>the</code></td>
+<td><code>blue is sky the</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice that the first word appended does not need a leading separator. The join operation handles separators between elements rather than appending one before every word and removing it later.</p>
+<h2 id="correctness"><a class="anchor" href="#correctness" aria-label="Link to this section">#</a>Correctness</h2>
+<p>Let the split result be the sequence of words <code>W = [w0, w1, ..., wk-1]</code> in their original left-to-right order.</p>
+<p>The split operation produces exactly the input's words because each word is a maximal run of non-space characters. Runs of spaces are delimiters, not words. Trimming in Kotlin removes any whitespace at the ends; Python's separator-free <code>split()</code> ignores those ends as part of its normal behavior.</p>
+<p>The reverse traversal visits the indices <code>k-1, k-2, ..., 0</code>. Therefore, every input word appears exactly once, and the output order is the reverse of the input order. No operation changes the characters within a word.</p>
+<p>Finally, joining with the literal separator <code>&quot; &quot;</code> places one space between each consecutive pair of visited words. It adds no separator before the first word or after the last word. Thus the result contains all original words in reverse order, preserves each word's spelling, and has exactly the required spacing.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>n</code> be the number of characters in the input string, including spaces, and let <code>k</code> be the number of words.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th style="text-align: right">Time</th>
+<th style="text-align: right">Additional storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Split</td>
+<td style="text-align: right"><code class="cx">O(n)</code></td>
+<td style="text-align: right"><code class="cx">O(n)</code> for word data and list entries</td>
+</tr>
+<tr>
+<td>Reverse traversal</td>
+<td style="text-align: right"><code class="cx">O(k)</code></td>
+<td style="text-align: right">Kotlin <code>reversed()</code> uses <code class="cx">O(k)</code> references; Python <code>reversed()</code> uses an iterator</td>
+</tr>
+<tr>
+<td>Join</td>
+<td style="text-align: right"><code class="cx">O(n)</code></td>
+<td style="text-align: right"><code class="cx">O(n)</code> for the output string</td>
+</tr>
+<tr>
+<td><strong>Overall</strong></td>
+<td style="text-align: right"><strong><code class="cx">O(n)</code></strong></td>
+<td style="text-align: right"><strong><code class="cx">O(n)</code></strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Every input character is examined a constant number of times by splitting, and the total number of characters copied into the output is at most <code>n</code>. Since <code>k &lt;= n</code>, reversing the word order does not change the linear time bound.</p>
+<p>The auxiliary space is <code class="cx">O(n)</code> because the words and the output require storage proportional to the input. The Kotlin implementation also creates a reversed list of references. Python avoids that extra reversed list by using an iterator, but it still stores the split words and the returned string. The output itself is also <code class="cx">O(n)</code> and should not be confused with the temporary word storage.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected output</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;a&quot;</code></td>
+<td><code>&quot;a&quot;</code></td>
+<td>One word, no separator needed</td>
+</tr>
+<tr>
+<td><code>&quot;  hello world  &quot;</code></td>
+<td><code>&quot;world hello&quot;</code></td>
+<td>Leading and trailing spaces</td>
+</tr>
+<tr>
+<td><code>&quot;a   good    example&quot;</code></td>
+<td><code>&quot;example good a&quot;</code></td>
+<td>Runs of repeated spaces</td>
+</tr>
+<tr>
+<td><code>&quot;Bob Loves Alice&quot;</code></td>
+<td><code>&quot;Alice Loves Bob&quot;</code></td>
+<td>Word order changes, spelling does not</td>
+</tr>
+<tr>
+<td><code>&quot;one 2 three&quot;</code></td>
+<td><code>&quot;three 2 one&quot;</code></td>
+<td>Digits are valid word characters</td>
+</tr>
+</tbody>
+</table></div>
+<p>The statement guarantees at least one word, so an empty input or an all-space input is outside the specified input domain. A defensive general-purpose utility could still define behavior for those inputs, but that is not required by this interface.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<p><strong>Reversing the whole string.</strong> This also reverses the characters inside every word. The required operation changes word order only.</p>
+<p><strong>Using a split mode that preserves empty fields.</strong> Splitting on one literal space can produce empty entries when there are repeated spaces. Those entries can leak into the output unless they are filtered out.</p>
+<p><strong>Joining with the original separator runs.</strong> The output must use one ordinary space between words, regardless of how many spaces appeared in the input.</p>
+<p><strong>Adding a trailing space during a manual build.</strong> If you implement the join yourself, decide whether the separator belongs before each word after the first or after each word except the last. Do not leave cleanup as an accidental final step.</p>
+<h2 id="the-in-place-follow-up"><a class="anchor" href="#the-in-place-follow-up" aria-label="Link to this section">#</a>The in-place follow-up</h2>
+<p>The problem asks whether a mutable string can be processed in place with <code class="cx">O(1)</code> extra space. That is a different implementation constraint from the Kotlin and Python solutions above. Both supplied languages expose immutable <code>String</code> values through this interface, and both implementations allocate a word list and a result string.</p>
+<p>For a mutable character array, the standard approach is:</p>
+<ol>
+<li>Compact the array from left to right, removing leading and trailing spaces and reducing each internal run of spaces to one.</li>
+<li>Reverse the entire compacted character range.</li>
+<li>Reverse each word range independently.</li>
+</ol>
+<p>Why does the last step work? Reversing the full sequence reverses both word order and the characters within each word. Reversing each word a second time restores its internal character order while leaving the word order reversed.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Compacted:          the sky is blue</span>
+<span class="ln">Reverse all:        eulb si yks eht</span>
+<span class="ln">Reverse each word:  blue is sky the</span></code></pre></div>
+<p>With a mutable array and careful read/write indices, compaction and both reversal passes take <code class="cx">O(n)</code> time and <code class="cx">O(1)</code> auxiliary space. This is not a drop-in replacement for the supplied Kotlin or Python signatures, because their input strings cannot be modified in place.</p>
+<h2 id="when-to-use-this-pattern"><a class="anchor" href="#when-to-use-this-pattern" aria-label="Link to this section">#</a>When to use this pattern</h2>
+<p>Use split, reverse, and join when the task is fundamentally about reordering tokens and normalizing delimiters, and the input size makes a linear auxiliary allocation acceptable. It keeps the implementation short and makes the intended transformation easy to review.</p>
+<p>Switch to a manual two-pointer scan when you need explicit control over token boundaries, want to avoid a regular expression, or are working with a mutable buffer and an in-place space requirement. The important interview decision is to separate word order from character order, then choose the implementation that matches the language and the space constraint.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/reverse-words-in-a-string/" target="_blank" rel="noopener">LeetCode 151: Reverse Words in a String</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0151-reverse-words-in-a-string.kt" target="_blank" rel="noopener">Kotlin implementation in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0151-reverse-words-in-a-string.py" target="_blank" rel="noopener">Python implementation in synchz/leetcode</a></li>
+</ul>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -107,7 +324,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0150-evaluate-reverse-polish-notation/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">150. Evaluate Reverse Polish Notation</span></a><a class="pn-link pn-next" href="../../problems/0155-min-stack/" rel="next"><span class="pn-label">Next</span><span class="pn-title">155. Min Stack</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#understand-the-transformation">Understand the transformation</a></li><li class="toc-l2"><a href="#why-split-reverse-and-join-works">Why split, reverse, and join works</a></li><li class="toc-l2"><a href="#kotlin-solution">Kotlin solution</a></li><li class="toc-l2"><a href="#python-solution">Python solution</a></li><li class="toc-l2"><a href="#walk-through-one-input">Walk through one input</a></li><li class="toc-l2"><a href="#correctness">Correctness</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#the-in-place-follow-up">The in-place follow-up</a></li><li class="toc-l2"><a href="#when-to-use-this-pattern">When to use this pattern</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

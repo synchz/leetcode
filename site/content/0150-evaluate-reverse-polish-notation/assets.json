@@ -1,0 +1,15 @@
+{
+  "cover.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "rpn-evaluation-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "rpn-evaluation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:rpn-evaluation-flow-fallback.png"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "min-stack-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough"
+  },
+  "min-stack-flow.png": {
+    "role": "inline",
+    "placement": "inline"
+  }
+}

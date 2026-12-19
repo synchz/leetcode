@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>146. LRU Cache · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 146. LRU Cache (Medium) solved in Kotlin and Python. Keep a hash map from key to node in a doubly linked list with dummy head and tail. The node right after head is the most recently used, the one before tail the least. get and put move the touched node to the front; when put goes over...">
+<meta name="description" content="Problem: 146. LRU Cache Difficulty: Medium Study list: Top Interview 150 Topics: Hash table, linked list, design">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="146. LRU Cache · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 146. LRU Cache (Medium) solved in Kotlin and Python. Keep a hash map from key to node in a doubly linked list with dummy head and tail. The node right after head is the most recently used, the one before tail the least. get and put move the touched node to the front; when put goes over...">
+<meta property="og:description" content="Problem: 146. LRU Cache Difficulty: Medium Study list: Top Interview 150 Topics: Hash table, linked list, design">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">146. LRU Cache</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#146</p>
   <h1>LRU Cache</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-17">2026-12-17</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/lru-cache/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,405 @@
   <dl><div><dt>Runtime</dt><dd>45 ms</dd></div><div><dt>Memory</dt><dd>29.45 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Keep a hash map from key to node in a doubly linked list with dummy head and tail. The node right after head is the most recently used, the one before tail the least. get and put move the touched node to the front; when put goes over capacity, drop the node before tail and remove its key from the map.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(1)</code><span class="cx-detail">average per get and put</span></li><li><span class="cx-label">Space</span><code class="cx">O(capacity)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<figure class="figure"><a href="assets/lru-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lru-cover.png" alt="LeetCode 146 LRU Cache cover. A hash map points to nodes in a recency-ordered doubly linked list; the head side is MRU and the tail side is LRU."></a><figcaption>A hash map provides direct access to nodes in a recency-ordered doubly linked list.</figcaption></figure>
+<p><strong>Problem:</strong> <a href="https://leetcode.com/problems/lru-cache/" target="_blank" rel="noopener">146. LRU Cache</a>
+<strong>Difficulty:</strong> Medium
+<strong>Study list:</strong> Top Interview 150
+<strong>Topics:</strong> Hash table, linked list, design</p>
+<p>An LRU cache needs to answer two questions quickly: where is a key, and which key was used least recently? A hash map handles the first question. A doubly linked list handles the second.</p>
+<p>The important part is making both structures point to the same entries. The map gives direct access to a list node, and the list gives constant-time access to the entry that should be evicted. With that combination, <code>get</code> and <code>put</code> can both meet the required average O(1) time.</p>
+<h2 id="the-task-and-the-constraint-that-shapes-the-design"><a class="anchor" href="#the-task-and-the-constraint-that-shapes-the-design" aria-label="Link to this section">#</a>The task and the constraint that shapes the design</h2>
+<p>Implement a cache with a fixed positive capacity:</p>
+<ul>
+<li><code>get(key)</code> returns the stored value and marks the entry as recently used. If the key is absent, it returns <code>-1</code>.</li>
+<li><code>put(key, value)</code> inserts a new entry or updates an existing one. Either way, that key becomes the most recently used.</li>
+<li>If a new insertion makes the cache larger than its capacity, remove the least recently used entry.</li>
+</ul>
+<p>The official constraint allows up to 200,000 calls to <code>get</code> and <code>put</code>, with capacity between 1 and 3,000. The required average O(1) time for both operations rules out scanning the cache to find a key or to locate the least recently used entry. See the <a href="https://leetcode.com/problems/lru-cache/" target="_blank" rel="noopener">official statement and constraints</a>.</p>
+<p>For capacity 2, the official example produces:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Operations:</span>
+<span class="ln">put(1, 1), put(2, 2), get(1), put(3, 3), get(2),</span>
+<span class="ln">put(4, 4), get(1), get(3), get(4)</span>
+<span class="ln"></span>
+<span class="ln">Results:</span>
+<span class="ln">null, null, 1, null, -1, null, -1, 3, 4</span></code></pre></div>
+<p>The cache order below is always written from most recently used (MRU) to least recently used (LRU).</p>
+<h2 id="why-a-single-structure-is-not-enough"><a class="anchor" href="#why-a-single-structure-is-not-enough" aria-label="Link to this section">#</a>Why a single structure is not enough</h2>
+<p>A plain hash map can find a key in average O(1), but it does not tell us which entry was used least recently. Its iteration order is not a substitute for an explicit recency policy.</p>
+<p>A list can preserve recency order. However, finding a key in a regular list takes O(n). Moving an element also takes O(n) if the implementation must search for its current position or shift array elements.</p>
+<p>The doubly linked list solves the movement problem only when we already have a reference to the node. Each node has <code>prev</code> and <code>next</code> references, so unlinking it and reconnecting it elsewhere requires a fixed number of pointer updates. The hash map supplies that node reference directly.</p>
+<p>The combined representation is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">map[key] ───────────────► node(key, value)</span>
+<span class="ln"></span>
+<span class="ln">HEAD ⇄ [MRU node] ⇄ ... ⇄ [LRU node] ⇄ TAIL</span></code></pre></div>
+<p>The map stores one entry for every real list node. The dummy head and tail are list sentinels; they are not cache entries and are never stored in the map.</p>
+<h2 id="data-structure-responsibilities"><a class="anchor" href="#data-structure-responsibilities" aria-label="Link to this section">#</a>Data structure responsibilities</h2>
+<h3 id="hash-map-key-to-node"><a class="anchor" href="#hash-map-key-to-node" aria-label="Link to this section">#</a>Hash map: key to node</h3>
+<p><code>map[key]</code> returns the exact node containing that key. It avoids a list traversal. The node stores the key as well as the value. Keeping the key in the node matters during eviction: after unlinking the LRU node, the implementation must also remove its key from the map.</p>
+<h3 id="doubly-linked-list-recency-order"><a class="anchor" href="#doubly-linked-list-recency-order" aria-label="Link to this section">#</a>Doubly linked list: recency order</h3>
+<p>The list stores real entries between two sentinel nodes:</p>
+<ul>
+<li><code>head.next</code> is the MRU entry.</li>
+<li><code>tail.prev</code> is the LRU entry.</li>
+<li>Every real node has both a predecessor and a successor.</li>
+<li>An empty cache is represented by <code>head.next == tail</code> and <code>tail.prev == head</code>.</li>
+</ul>
+<p>The list direction is a convention. This implementation puts the most recently used entry at the front. A design that puts it at the back can also work, as long as every operation follows the same convention.</p>
+<h3 id="two-pointer-helpers"><a class="anchor" href="#two-pointer-helpers" aria-label="Link to this section">#</a>Two pointer helpers</h3>
+<p><code>remove(node)</code> reconnects the node's predecessor and successor. It assumes the node is a real list node with both neighbors.</p>
+<p><code>addFront(node)</code> connects a detached node immediately after <code>head</code>. It updates four links: the new node's predecessor and successor, the former first node's predecessor, and <code>head.next</code>.</p>
+<p>Keeping these operations separate is useful because <code>get</code>, update, insertion and eviction all rely on the same pointer manipulation. It also gives us one place to review when debugging a broken list.</p>
+<h2 id="deriving-the-operations"><a class="anchor" href="#deriving-the-operations" aria-label="Link to this section">#</a>Deriving the operations</h2>
+<h3 id="getkey"><a class="anchor" href="#getkey" aria-label="Link to this section">#</a><code>get(key)</code></h3>
+<ol>
+<li>Look up the key in the map.</li>
+<li>If it is absent, return <code>-1</code>. A miss does not change recency.</li>
+<li>If it exists, detach the node from its current position.</li>
+<li>Add it immediately after <code>head</code>.</li>
+<li>Return its value.</li>
+</ol>
+<p>The move happens even if the node was already first. The helper sequence remains valid in that case: <code>remove</code> reconnects its neighbors, and <code>addFront</code> puts it back at the front.</p>
+<h3 id="putkey-value"><a class="anchor" href="#putkey-value" aria-label="Link to this section">#</a><code>put(key, value)</code></h3>
+<p>There are two distinct paths.</p>
+<p><strong>The key already exists.</strong> Update the value in the existing node, detach that node, and add it at the front. The map does not need a new entry because the key still points to the same node. The early return prevents the insertion and eviction path from running.</p>
+<p><strong>The key is new.</strong> Create a node, put its reference in the map, and add it at the front. Then check whether the map size exceeds capacity. If it does, the node immediately before <code>tail</code> is the LRU entry. Remove it from the list and delete its key from the map.</p>
+<p>The supplied implementation inserts first and evicts second. That means the structures temporarily contain <code>capacity + 1</code> real entries during the operation. This is safe because the capacity check and eviction happen before <code>put</code> returns. The public state after each operation is within the configured capacity.</p>
+<h2 id="the-pointer-updates-that-make-the-list-constant-time"><a class="anchor" href="#the-pointer-updates-that-make-the-list-constant-time" aria-label="Link to this section">#</a>The pointer updates that make the list constant-time</h2>
+<p>For a node <code>x</code> between <code>a</code> and <code>b</code>, removal performs:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">a.next = b</span>
+<span class="ln">b.prev = a</span></code></pre></div>
+<p>The detached node's own links are overwritten when it is inserted elsewhere. There is no need to walk the list or shift any other entry.</p>
+<p>To insert <code>x</code> between <code>head</code> and the current first node <code>f</code>:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">x.prev = head</span>
+<span class="ln">x.next = f</span>
+<span class="ln">f.prev = x</span>
+<span class="ln">head.next = x</span></code></pre></div>
+<p>The order matters. Save the old first node in <code>x.next</code> before changing <code>head.next</code>. Then repair the old first node's <code>prev</code> link before publishing <code>x</code> as the new first node.</p>
+<p>The dummy nodes remove special cases. The same <code>remove</code> logic works for the first and last real entries because their neighbors are always present. Likewise, <code>addFront</code> works when the list is empty because the old first node is then <code>tail</code>.</p>
+<h2 id="walk-through-the-official-example"><a class="anchor" href="#walk-through-the-official-example" aria-label="Link to this section">#</a>Walk through the official example</h2>
+<p>The following trace uses capacity 2. Each list state is MRU first.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right">Result</th>
+<th>List after operation</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>put(1, 1)</code></td>
+<td style="text-align: right">null</td>
+<td><code>1</code></td>
+<td>Insert key 1</td>
+</tr>
+<tr>
+<td><code>put(2, 2)</code></td>
+<td style="text-align: right">null</td>
+<td><code>2, 1</code></td>
+<td>Insert key 2 at the front</td>
+</tr>
+<tr>
+<td><code>get(1)</code></td>
+<td style="text-align: right">1</td>
+<td><code>1, 2</code></td>
+<td>Hit moves key 1 to the front</td>
+</tr>
+<tr>
+<td><code>put(3, 3)</code></td>
+<td style="text-align: right">null</td>
+<td><code>3, 1</code></td>
+<td>Insert key 3, then evict key 2</td>
+</tr>
+<tr>
+<td><code>get(2)</code></td>
+<td style="text-align: right">-1</td>
+<td><code>3, 1</code></td>
+<td>Miss; order is unchanged</td>
+</tr>
+<tr>
+<td><code>put(4, 4)</code></td>
+<td style="text-align: right">null</td>
+<td><code>4, 3</code></td>
+<td>Insert key 4, then evict key 1</td>
+</tr>
+<tr>
+<td><code>get(1)</code></td>
+<td style="text-align: right">-1</td>
+<td><code>4, 3</code></td>
+<td>Miss; order is unchanged</td>
+</tr>
+<tr>
+<td><code>get(3)</code></td>
+<td style="text-align: right">3</td>
+<td><code>3, 4</code></td>
+<td>Hit moves key 3 to the front</td>
+</tr>
+<tr>
+<td><code>get(4)</code></td>
+<td style="text-align: right">4</td>
+<td><code>4, 3</code></td>
+<td>Hit moves key 4 to the front</td>
+</tr>
+</tbody>
+</table></div>
+<p>The key detail is the first eviction. After <code>get(1)</code>, key 1 is newer than key 2, so adding key 3 must remove key 2. A cache that only tracks insertion order would get this wrong because the read changed recency.</p>
+<figure class="figure"><a href="assets/lru-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lru-operation-flow.gif" alt="Animated LRU cache operation trace. The active operation and decision path are highlighted alongside the map and MRU-to-LRU list state."></a><figcaption>The animation follows the official capacity-two example. Hits move nodes to the front, misses leave the list unchanged, and new insertions evict the tail predecessor when needed.</figcaption></figure>
+<p>If animation is unavailable in the destination preview, use <a href="assets/lru-flow-trace.png">the static operation and state trace</a> in the same position. It contains the same decisions and all completed example states.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>The Kotlin implementation uses <code>HashMap&lt;Int, Node&gt;</code> and <code>ArrayDeque</code> is not needed because the cache requires arbitrary node removal. The custom doubly linked list gives direct control over each link.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 146. LRU Cache</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/lru-cache/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Keep a hash map from key to node in a doubly linked list with dummy head and</span></span>
+<span class="ln"><span class="tok-c">//   tail. The node right after head is the most recently used, the one before tail</span></span>
+<span class="ln"><span class="tok-c">//   the least. get and put move the touched node to the front; when put goes over</span></span>
+<span class="ln"><span class="tok-c">//   capacity, drop the node before tail and remove its key from the map.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: time O(1) average per get and put, space O(capacity)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">LRUCache</span>(<span class="tok-k">private</span> <span class="tok-k">val</span> capacity: <span class="tok-t">Int</span>) {</span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">class</span> <span class="tok-t">Node</span>(<span class="tok-k">val</span> key: <span class="tok-t">Int</span>, <span class="tok-k">var</span> <span class="tok-k">value</span>: <span class="tok-t">Int</span>) {</span>
+<span class="ln">        <span class="tok-k">var</span> prev: <span class="tok-t">Node</span>? = <span class="tok-l">null</span></span>
+<span class="ln">        <span class="tok-k">var</span> next: <span class="tok-t">Node</span>? = <span class="tok-l">null</span></span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">val</span> map = <span class="tok-t">HashMap</span>&lt;<span class="tok-t">Int</span>, <span class="tok-t">Node</span>&gt;()</span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">val</span> head = <span class="tok-t">Node</span>(<span class="tok-n">0</span>, <span class="tok-n">0</span>)</span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">val</span> tail = <span class="tok-t">Node</span>(<span class="tok-n">0</span>, <span class="tok-n">0</span>)</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">init</span> {</span>
+<span class="ln">        head.next = tail</span>
+<span class="ln">        tail.prev = head</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">fun</span> <span class="tok-f">remove</span>(node: <span class="tok-t">Node</span>) {</span>
+<span class="ln">        node.prev!!.next = node.next</span>
+<span class="ln">        node.next!!.prev = node.prev</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">fun</span> <span class="tok-f">addFront</span>(node: <span class="tok-t">Node</span>) {</span>
+<span class="ln">        node.prev = head</span>
+<span class="ln">        node.next = head.next</span>
+<span class="ln">        head.next!!.prev = node</span>
+<span class="ln">        head.next = node</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-k">get</span>(key: <span class="tok-t">Int</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> node = map[key] ?: <span class="tok-k">return</span> -<span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-f">remove</span>(node)</span>
+<span class="ln">        <span class="tok-f">addFront</span>(node)</span>
+<span class="ln">        <span class="tok-k">return</span> node.<span class="tok-k">value</span></span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">put</span>(key: <span class="tok-t">Int</span>, <span class="tok-k">value</span>: <span class="tok-t">Int</span>) {</span>
+<span class="ln">        <span class="tok-k">val</span> existing = map[key]</span>
+<span class="ln">        <span class="tok-k">if</span> (existing != <span class="tok-l">null</span>) {</span>
+<span class="ln">            existing.<span class="tok-k">value</span> = <span class="tok-k">value</span></span>
+<span class="ln">            <span class="tok-f">remove</span>(existing)</span>
+<span class="ln">            <span class="tok-f">addFront</span>(existing)</span>
+<span class="ln">            <span class="tok-k">return</span></span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">val</span> node = <span class="tok-t">Node</span>(key, <span class="tok-k">value</span>)</span>
+<span class="ln">        map[key] = node</span>
+<span class="ln">        <span class="tok-f">addFront</span>(node)</span>
+<span class="ln">        <span class="tok-k">if</span> (map.size &gt; capacity) {</span>
+<span class="ln">            <span class="tok-k">val</span> lru = tail.prev!!</span>
+<span class="ln">            <span class="tok-f">remove</span>(lru)</span>
+<span class="ln">            map.<span class="tok-f">remove</span>(lru.key)</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>A few details are worth checking:</p>
+<ul>
+<li><code>map[key] ?: return -1</code> exits on a miss before touching the list.</li>
+<li><code>remove(node)</code> followed by <code>addFront(node)</code> makes a hit the newest entry.</li>
+<li>Updating an existing node preserves its identity, so the map entry remains valid.</li>
+<li>For a new key, the map is updated before the node is linked into the list. The capacity check then removes the tail predecessor and its map entry.</li>
+<li><code>!!</code> is safe under the list invariant: every real node is linked between two sentinels. If that invariant is broken elsewhere, these assertions will expose the problem rather than silently continue.</li>
+</ul>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>The Python version follows the same structure and operation order. The dictionary maps keys to <code>Node</code> objects, while the helper methods own all list rewiring.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 146. LRU Cache</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/lru-cache/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Keep a hash map from key to node in a doubly linked list with dummy head and</span></span>
+<span class="ln"><span class="tok-c">#   tail. The node right after head is the most recently used, the one before tail</span></span>
+<span class="ln"><span class="tok-c">#   the least. get and put move the touched node to the front; when put goes over</span></span>
+<span class="ln"><span class="tok-c">#   capacity, drop the node before tail and remove its key from the map.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: time O(1) average per get and put, space O(capacity)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Node</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">__init__</span>(<span class="tok-l">self</span>, key=<span class="tok-n">0</span>, value=<span class="tok-n">0</span>):</span>
+<span class="ln">        <span class="tok-l">self</span>.key = key</span>
+<span class="ln">        <span class="tok-l">self</span>.value = value</span>
+<span class="ln">        <span class="tok-l">self</span>.prev = <span class="tok-l">None</span></span>
+<span class="ln">        <span class="tok-l">self</span>.next = <span class="tok-l">None</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">LRUCache</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">__init__</span>(<span class="tok-l">self</span>, capacity: int):</span>
+<span class="ln">        <span class="tok-l">self</span>.capacity = capacity</span>
+<span class="ln">        <span class="tok-l">self</span>.map = {}</span>
+<span class="ln">        <span class="tok-l">self</span>.head = <span class="tok-t">Node</span>()</span>
+<span class="ln">        <span class="tok-l">self</span>.tail = <span class="tok-t">Node</span>()</span>
+<span class="ln">        <span class="tok-l">self</span>.head.next = <span class="tok-l">self</span>.tail</span>
+<span class="ln">        <span class="tok-l">self</span>.tail.prev = <span class="tok-l">self</span>.head</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">_remove</span>(<span class="tok-l">self</span>, node):</span>
+<span class="ln">        node.prev.next = node.next</span>
+<span class="ln">        node.next.prev = node.prev</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">_add_front</span>(<span class="tok-l">self</span>, node):</span>
+<span class="ln">        node.prev = <span class="tok-l">self</span>.head</span>
+<span class="ln">        node.next = <span class="tok-l">self</span>.head.next</span>
+<span class="ln">        <span class="tok-l">self</span>.head.next.prev = node</span>
+<span class="ln">        <span class="tok-l">self</span>.head.next = node</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">get</span>(<span class="tok-l">self</span>, key: int) -&gt; int:</span>
+<span class="ln">        node = <span class="tok-l">self</span>.map.<span class="tok-f">get</span>(key)</span>
+<span class="ln">        <span class="tok-k">if</span> node <span class="tok-k">is</span> <span class="tok-l">None</span>:</span>
+<span class="ln">            <span class="tok-k">return</span> -<span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-l">self</span>.<span class="tok-f">_remove</span>(node)</span>
+<span class="ln">        <span class="tok-l">self</span>.<span class="tok-f">_add_front</span>(node)</span>
+<span class="ln">        <span class="tok-k">return</span> node.value</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">put</span>(<span class="tok-l">self</span>, key: int, value: int) -&gt; <span class="tok-l">None</span>:</span>
+<span class="ln">        node = <span class="tok-l">self</span>.map.<span class="tok-f">get</span>(key)</span>
+<span class="ln">        <span class="tok-k">if</span> node:</span>
+<span class="ln">            node.value = value</span>
+<span class="ln">            <span class="tok-l">self</span>.<span class="tok-f">_remove</span>(node)</span>
+<span class="ln">            <span class="tok-l">self</span>.<span class="tok-f">_add_front</span>(node)</span>
+<span class="ln">            <span class="tok-k">return</span></span>
+<span class="ln">        node = <span class="tok-t">Node</span>(key, value)</span>
+<span class="ln">        <span class="tok-l">self</span>.map[key] = node</span>
+<span class="ln">        <span class="tok-l">self</span>.<span class="tok-f">_add_front</span>(node)</span>
+<span class="ln">        <span class="tok-k">if</span> <span class="tok-b">len</span>(<span class="tok-l">self</span>.map) &gt; <span class="tok-l">self</span>.capacity:</span>
+<span class="ln">            lru = <span class="tok-l">self</span>.tail.prev</span>
+<span class="ln">            <span class="tok-l">self</span>.<span class="tok-f">_remove</span>(lru)</span>
+<span class="ln">            <span class="tok-k">del</span> <span class="tok-l">self</span>.map[lru.key]</span></code></pre></div>
+<p><code>dict.get</code> returns <code>None</code> for a missing key in this implementation because every stored value is a <code>Node</code>, never <code>None</code>. The <code>if node:</code> branch in <code>put</code> is therefore safe. The map is keyed by integers, so a stored node's truth value does not depend on its key or cached value.</p>
+<h2 id="correctness-the-map-and-list-stay-in-sync"><a class="anchor" href="#correctness-the-map-and-list-stay-in-sync" aria-label="Link to this section">#</a>Correctness: the map and list stay in sync</h2>
+<p>We can reason about the implementation using one invariant:</p>
+<p><strong>After every completed public operation, every cache key appears exactly once in the map and exactly once as a real node in the list; the list is ordered from MRU to LRU; and the map size equals the number of real list nodes.</strong></p>
+<p>Initialization satisfies the invariant. The map is empty, and the two sentinels point to each other.</p>
+<p>For a successful <code>get</code>, the map finds the unique node. Removing and reinserting that node changes only its position, placing it at the MRU end. The key and value do not change, and the map still points to the same node. The invariant holds. A failed <code>get</code> changes nothing, so the invariant also holds.</p>
+<p>For an update to an existing key, the value changes in the node already referenced by the map. Moving that node to the front makes it MRU. No entry is added or removed, so the map and list still contain the same keys.</p>
+<p>For a new <code>put</code>, the new node is added to both structures. At that moment both contain one additional key. If the size is within capacity, the invariant is restored immediately. If the size exceeds capacity, <code>tail.prev</code> identifies the LRU node by list order. Removing that node and deleting its key from the map removes the same entry from both structures. The final size is capacity, and the remaining order is correct.</p>
+<p>Each operation performs a bounded number of map operations and pointer updates. The implementation therefore meets the required average O(1) time per <code>get</code> and <code>put</code>.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>C</code> be the configured cache capacity.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation or resource</th>
+<th>Complexity</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get</code></td>
+<td>Average O(1)</td>
+<td>One hash lookup, two list helper calls, one value read</td>
+</tr>
+<tr>
+<td><code>put</code> for existing key</td>
+<td>Average O(1)</td>
+<td>One hash lookup, value update, fixed pointer updates</td>
+</tr>
+<tr>
+<td><code>put</code> for new key</td>
+<td>Average O(1)</td>
+<td>One map insertion, fixed pointer updates, optional map deletion</td>
+</tr>
+<tr>
+<td>Cache storage</td>
+<td>O(C)</td>
+<td>At most C real nodes and C map entries after an operation</td>
+</tr>
+<tr>
+<td>Auxiliary work per operation</td>
+<td>O(1)</td>
+<td>No traversal, sorting or temporary collection</td>
+</tr>
+</tbody>
+</table></div>
+<p>The hash map's O(1) bound is an average-case bound, not a strict worst-case guarantee. Hash collisions can make an individual lookup or update more expensive. The linked-list work itself is worst-case O(1), because each helper changes a fixed number of references.</p>
+<p>The two sentinel nodes add constant storage. The map and real nodes grow with the number of cached entries, which is bounded by <code>C</code> after each completed operation. During a new insertion, the supplied code briefly allocates one extra node before eviction, so peak transient storage is still O(C).</p>
+<h2 id="edge-cases-worth-testing"><a class="anchor" href="#edge-cases-worth-testing" aria-label="Link to this section">#</a>Edge cases worth testing</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Operations</th>
+<th>Expected behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capacity one</td>
+<td><code>put(7, 70)</code>, <code>put(8, 80)</code>, <code>get(7)</code>, <code>get(8)</code></td>
+<td>Key 7 is evicted; results <code>-1</code>, <code>80</code></td>
+</tr>
+<tr>
+<td>Update existing key</td>
+<td><code>put(1, 10)</code>, <code>put(1, 99)</code>, <code>get(1)</code></td>
+<td>One entry remains; returns <code>99</code></td>
+</tr>
+<tr>
+<td>Read changes eviction</td>
+<td><code>put(1, 1)</code>, <code>put(2, 2)</code>, <code>get(1)</code>, <code>put(3, 3)</code></td>
+<td>Key 2 is evicted</td>
+</tr>
+<tr>
+<td>Miss does not change recency</td>
+<td><code>put(1, 1)</code>, <code>put(2, 2)</code>, <code>get(9)</code>, <code>put(3, 3)</code></td>
+<td>Key 1 is evicted; key 2 remains</td>
+</tr>
+<tr>
+<td>Value zero</td>
+<td><code>put(0, 0)</code>, <code>get(0)</code></td>
+<td>Returns <code>0</code>, not <code>-1</code></td>
+</tr>
+<tr>
+<td>Repeated access</td>
+<td><code>put(1, 1)</code>, <code>get(1)</code>, <code>get(1)</code></td>
+<td>Both reads return 1; key 1 stays MRU</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common mistake is to update recency only for <code>get</code>. The problem treats <code>put</code> on an existing key as use too. Another mistake is to remove the LRU node from the list but leave its key in the map. That stale map entry can return a node that is no longer part of the cache.</p>
+<h2 id="trade-offs-and-follow-up-questions"><a class="anchor" href="#trade-offs-and-follow-up-questions" aria-label="Link to this section">#</a>Trade-offs and follow-up questions</h2>
+<p>Python's <code>OrderedDict</code> can express an LRU cache with less custom pointer code. It offers <code>move_to_end</code> and <code>popitem(last=False)</code>, which cover recency updates and oldest-entry removal. That is a useful production option when standard-library clarity matters more than showing the underlying structure. The custom list is useful in an interview because it makes the required data-structure behavior explicit.</p>
+<p>In a production cache, this implementation would need additional decisions that the coding problem does not ask for:</p>
+<ul>
+<li><strong>Concurrency:</strong> a shared cache needs synchronization around the map and list. Protecting only the map is not enough because a single logical operation changes both structures.</li>
+<li><strong>Expiration:</strong> time-to-live is a separate policy. Expired entries may need lazy removal on access or an expiry structure.</li>
+<li><strong>Memory pressure:</strong> capacity by entry count assumes entries have similar cost. Real caches may need a weight budget and an eviction policy based on bytes.</li>
+<li><strong>Metrics:</strong> hit rate, miss rate, eviction count and operation latency help determine whether the cache is useful.</li>
+<li><strong>Admission policy:</strong> pure LRU can be polluted by one-time scans. Some systems use admission rules or policies such as segmented LRU to reduce that effect.</li>
+</ul>
+<p>The core structure remains a good baseline when the requirement is exact LRU behavior with average constant-time access and eviction.</p>
+<h2 id="source-files"><a class="anchor" href="#source-files" aria-label="Link to this section">#</a>Source files</h2>
+<p>The article explains the implementations in the repository. The code links below point to the verified source files:</p>
+<ul>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0146-lru-cache.kt" target="_blank" rel="noopener">Kotlin: <code>kotlin/0146-lru-cache.kt</code></a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0146-lru-cache.py" target="_blank" rel="noopener">Python: <code>python/0146-lru-cache.py</code></a></li>
+<li><a href="https://leetcode.com/problems/lru-cache/" target="_blank" rel="noopener">Official LeetCode problem</a></li>
+</ul>
+<h2 id="final-takeaway"><a class="anchor" href="#final-takeaway" aria-label="Link to this section">#</a>Final takeaway</h2>
+<p>The design works because each data structure has one job. The map answers where a key is. The doubly linked list answers which entry is newest and which one should leave next. Since the map points directly to list nodes, recency updates and eviction do not require a scan.</p>
+<p>When reviewing an LRU implementation, check the synchronization invariant first: every real node must have exactly one map entry, and every map entry must point to a node that is still linked into the list.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -215,7 +609,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0138-copy-list-with-random-pointer/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">138. Copy List with Random Pointer</span></a><a class="pn-link pn-next" href="../../problems/0150-evaluate-reverse-polish-notation/" rel="next"><span class="pn-label">Next</span><span class="pn-title">150. Evaluate Reverse Polish Notation</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-task-and-the-constraint-that-shapes-the-design">The task and the constraint that shapes the design</a></li><li class="toc-l2"><a href="#why-a-single-structure-is-not-enough">Why a single structure is not enough</a></li><li class="toc-l2"><a href="#data-structure-responsibilities">Data structure responsibilities</a></li><li class="toc-l3"><a href="#hash-map-key-to-node">Hash map: key to node</a></li><li class="toc-l3"><a href="#doubly-linked-list-recency-order">Doubly linked list: recency order</a></li><li class="toc-l3"><a href="#two-pointer-helpers">Two pointer helpers</a></li><li class="toc-l2"><a href="#deriving-the-operations">Deriving the operations</a></li><li class="toc-l3"><a href="#getkey">get(key)</a></li><li class="toc-l3"><a href="#putkey-value">put(key, value)</a></li><li class="toc-l2"><a href="#the-pointer-updates-that-make-the-list-constant-time">The pointer updates that make the list constant-time</a></li><li class="toc-l2"><a href="#walk-through-the-official-example">Walk through the official example</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#correctness-the-map-and-list-stay-in-sync">Correctness: the map and list stay in sync</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-testing">Edge cases worth testing</a></li><li class="toc-l2"><a href="#trade-offs-and-follow-up-questions">Trade-offs and follow-up questions</a></li><li class="toc-l2"><a href="#source-files">Source files</a></li><li class="toc-l2"><a href="#final-takeaway">Final takeaway</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

@@ -1,0 +1,21 @@
+{
+  "lru-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 146, LRU Cache. A hash map maps keys to nodes in a doubly linked list between head and tail. The list places the most recently used entry next to head and the least recently used entry next to tail. Both get and put take average O(1) time.",
+    "caption": "A hash map provides direct access to nodes in a recency-ordered doubly linked list."
+  },
+  "lru-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static LRU decision guide and operation trace. A get miss returns -1 without changing order; a get hit moves the node to the front. An existing-key put updates and moves the node. A new-key put inserts at the front and evicts tail.prev if over capacity. The official example ends with MRU-to-LRU order 4,3.",
+    "caption": "The flow rules and all nine completed operations from the official capacity-two example."
+  },
+  "lru-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lru-flow-trace.png",
+    "alt": "Animated LRU cache walkthrough for the official capacity-two example. It traces put(1,1), put(2,2), get(1), put(3,3), get(2), put(4,4), get(1), get(3) and get(4). The map and MRU-to-LRU list update after every operation; key 2 and then key 1 are evicted.",
+    "caption": "Each operation highlights its decision path and the resulting map/list state. Hits move a node to the front, misses leave recency unchanged, and insertions evict the tail predecessor when capacity is exceeded."
+  }
+}
