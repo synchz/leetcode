@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>106. Construct Binary Tree from Inorder and Postorder Traversal · Kotlin &amp; Python DSA</title>
+<meta name="description" content="LeetCode 106. Construct Binary Tree from Inorder and Postorder Traversal (Medium) solved in Kotlin and Python. Reading postorder from the back, each value is the root of the current subtree. Find its position in inorder with a hash map; values to its right form the right subtree and values to...">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="106. Construct Binary Tree from Inorder and Postorder Traversal · Kotlin &amp; Python DSA">
+<meta property="og:description" content="LeetCode 106. Construct Binary Tree from Inorder and Postorder Traversal (Medium) solved in Kotlin and Python. Reading postorder from the back, each value is the root of the current subtree. Find its position in inorder with a hash map; values to its right form the right subtree and values to...">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}document.documentElement.classList.add('js');})();</script>
+</head>
+<body class="page-problem">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">{ }</span>
+      <span class="brand-text"><span class="brand-title">Kotlin &amp; Python DSA</span><span class="brand-sub">LeetCode Top Interview 150</span></span>
+    </a>
+    <nav class="header-actions" aria-label="Site">
+      <a class="icon-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="icon-btn-label">GitHub</span></a>
+      <a class="icon-btn" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" aria-label="Articles on Medium" title="Articles on Medium"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg><span class="icon-btn-label">Medium</span></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></svg><span class="icon-btn-label">LinkedIn</span></a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="container problem-layout">
+  <div class="problem-main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">106. Construct Binary Tree from Inorder and Postorder Traversal</li></ol></nav>
+<header class="problem-head">
+  <p class="problem-num">#106</p>
+  <h1>Construct Binary Tree from Inorder and Postorder Traversal</h1>
+  <div class="problem-meta">
+    <span class="badge diff diff-medium">Medium</span>
+    <span class="meta-item">Solved <time datetime="2026-12-17">2026-12-17</time></span>
+  </div>
+  <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
+</header>
+<section class="lang-stats" aria-label="Submission stats"><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin<span class="result ok">Accepted</span></div>
+  <dl><div><dt>Runtime</dt><dd>3 ms</dd></div><div><dt>Memory</dt><dd>50.33 MB</dd></div></dl>
+</div><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
+  <dl><div><dt>Runtime</dt><dd>5 ms</dd></div><div><dt>Memory</dt><dd>20.96 MB</dd></div></dl>
+</div></section>
+
+<section class="prose notes" aria-labelledby="approach">
+<h2 id="approach">Approach</h2>
+<p>Reading postorder from the back, each value is the root of the current subtree. Find its position in inorder with a hash map; values to its right form the right subtree and values to its left the left subtree. Recurse right first, then left.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(n)</code></li></ul>
+<p class="notes-src">From the header notes in the solution files.</p>
+</section>
+
+<section class="code-section" id="code" aria-labelledby="code-heading">
+  <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
+  <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
+  <div class="tabpanel" role="tabpanel" id="code-kotlin" aria-labelledby="tab-kotlin">
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0106-construct-binary-tree-from-inorder-and-postorder-traversal.kt</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/kotlin/0106-construct-binary-tree-from-inorder-and-postorder-traversal.kt" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-kotlin"><span class="ln"><span class="tok-c">// 106. Construct Binary Tree from Inorder and Postorder Traversal</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Reading postorder from the back, each value is the root of the current subtree.</span></span>
+<span class="ln"><span class="tok-c">//   Find its position in inorder with a hash map; values to its right form the right</span></span>
+<span class="ln"><span class="tok-c">//   subtree and values to its left the left subtree. Recurse right first, then left.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: time O(n), space O(n)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c">/**</span></span>
+<span class="ln"><span class="tok-c"> * Example:</span></span>
+<span class="ln"><span class="tok-c"> * var ti = TreeNode(5)</span></span>
+<span class="ln"><span class="tok-c"> * var v = ti.`val`</span></span>
+<span class="ln"><span class="tok-c"> * Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"> * class TreeNode(var `val`: Int) {</span></span>
+<span class="ln"><span class="tok-c"> *     var left: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> *     var right: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> * }</span></span>
+<span class="ln"><span class="tok-c"> */</span></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">var</span> post = <span class="tok-n">0</span></span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">lateinit</span> <span class="tok-k">var</span> postorder: <span class="tok-t">IntArray</span></span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">val</span> index = <span class="tok-t">HashMap</span>&lt;<span class="tok-t">Int</span>, <span class="tok-t">Int</span>&gt;()</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">buildTree</span>(inorder: <span class="tok-t">IntArray</span>, postorder: <span class="tok-t">IntArray</span>): <span class="tok-t">TreeNode</span>? {</span>
+<span class="ln">        <span class="tok-k">this</span>.postorder = postorder</span>
+<span class="ln">        post = postorder.size - <span class="tok-n">1</span></span>
+<span class="ln">        index.<span class="tok-f">clear</span>()</span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> inorder.indices) index[inorder[i]] = i</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-f">build</span>(<span class="tok-n">0</span>, inorder.size - <span class="tok-n">1</span>)</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">fun</span> <span class="tok-f">build</span>(lo: <span class="tok-t">Int</span>, hi: <span class="tok-t">Int</span>): <span class="tok-t">TreeNode</span>? {</span>
+<span class="ln">        <span class="tok-k">if</span> (lo &gt; hi) <span class="tok-k">return</span> <span class="tok-l">null</span></span>
+<span class="ln">        <span class="tok-k">val</span> v = postorder[post--]</span>
+<span class="ln">        <span class="tok-k">val</span> root = <span class="tok-t">TreeNode</span>(v)</span>
+<span class="ln">        <span class="tok-k">val</span> mid = index[v]!!</span>
+<span class="ln">        root.right = <span class="tok-f">build</span>(mid + <span class="tok-n">1</span>, hi)</span>
+<span class="ln">        root.left = <span class="tok-f">build</span>(lo, mid - <span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> root</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+</div><div class="tabpanel" role="tabpanel" id="code-python" aria-labelledby="tab-python" data-inactive>
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0106-construct-binary-tree-from-inorder-and-postorder-traversal.py</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/python/0106-construct-binary-tree-from-inorder-and-postorder-traversal.py" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-python"><span class="ln"><span class="tok-c"># 106. Construct Binary Tree from Inorder and Postorder Traversal</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Reading postorder from the back, each value is the root of the current subtree.</span></span>
+<span class="ln"><span class="tok-c">#   Find its position in inorder with a hash map; values to its right form the right</span></span>
+<span class="ln"><span class="tok-c">#   subtree and values to its left the left subtree. Recurse right first, then left.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: time O(n), space O(n)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c"># Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"># class TreeNode:</span></span>
+<span class="ln"><span class="tok-c">#     def __init__(self, val=0, left=None, right=None):</span></span>
+<span class="ln"><span class="tok-c">#         self.val = val</span></span>
+<span class="ln"><span class="tok-c">#         self.left = left</span></span>
+<span class="ln"><span class="tok-c">#         self.right = right</span></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">buildTree</span>(<span class="tok-l">self</span>, inorder: <span class="tok-t">List</span>[int], postorder: <span class="tok-t">List</span>[int]) -&gt; <span class="tok-t">Optional</span>[<span class="tok-t">TreeNode</span>]:</span>
+<span class="ln">        index = {v: i <span class="tok-k">for</span> i, v <span class="tok-k">in</span> <span class="tok-b">enumerate</span>(inorder)}</span>
+<span class="ln">        post = <span class="tok-b">len</span>(postorder) - <span class="tok-n">1</span></span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">def</span> <span class="tok-f">build</span>(lo, hi):</span>
+<span class="ln">            <span class="tok-k">nonlocal</span> post</span>
+<span class="ln">            <span class="tok-k">if</span> lo &gt; hi:</span>
+<span class="ln">                <span class="tok-k">return</span> <span class="tok-l">None</span></span>
+<span class="ln">            v = postorder[post]</span>
+<span class="ln">            post -= <span class="tok-n">1</span></span>
+<span class="ln">            root = <span class="tok-t">TreeNode</span>(v)</span>
+<span class="ln">            mid = index[v]</span>
+<span class="ln">            root.right = <span class="tok-f">build</span>(mid + <span class="tok-n">1</span>, hi)</span>
+<span class="ln">            root.left = <span class="tok-f">build</span>(lo, mid - <span class="tok-n">1</span>)</span>
+<span class="ln">            <span class="tok-k">return</span> root</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-f">build</span>(<span class="tok-n">0</span>, <span class="tok-b">len</span>(inorder) - <span class="tok-n">1</span>)</span></code></pre></div>
+</div>
+</section>
+<nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0105-construct-binary-tree-from-preorder-and-inorder-traversal/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">105. Construct Binary Tree from Preorder and Inorder Traversal</span></a><a class="pn-link pn-next" href="../../problems/0114-flatten-binary-tree-to-linked-list/" rel="next"><span class="pn-label">Next</span><span class="pn-title">114. Flatten Binary Tree to Linked List</span></a></nav>
+  </div>
+  
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Kotlin &amp; Python DSA · LeetCode Top Interview 150</p>
+    <p><a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · Solutions in Kotlin &amp; Python</p>
+  </div>
+</footer>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+  <img alt="">
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

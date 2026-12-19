@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>80. Remove Duplicates from Sorted Array II · Kotlin &amp; Python DSA</title>
+<meta name="description" content="For [1, 1, 1, 2, 2, 3], we need to skip the third 1 without shifting the rest of the array. LeetCode 80 gives us sorted input, so we can decide whether to retain a value by looking at just one element in the part of the array we have already compacted.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="80. Remove Duplicates from Sorted Array II · Kotlin &amp; Python DSA">
+<meta property="og:description" content="For [1, 1, 1, 2, 2, 3], we need to skip the third 1 without shifting the rest of the array. LeetCode 80 gives us sorted input, so we can decide whether to retain a value by looking at just one element in the part of the array we have already compacted.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}document.documentElement.classList.add('js');})();</script>
+</head>
+<body class="page-problem">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">{ }</span>
+      <span class="brand-text"><span class="brand-title">Kotlin &amp; Python DSA</span><span class="brand-sub">LeetCode Top Interview 150</span></span>
+    </a>
+    <nav class="header-actions" aria-label="Site">
+      <a class="icon-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="icon-btn-label">GitHub</span></a>
+      <a class="icon-btn" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" aria-label="Articles on Medium" title="Articles on Medium"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg><span class="icon-btn-label">Medium</span></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></svg><span class="icon-btn-label">LinkedIn</span></a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="container problem-layout with-toc">
+  <div class="problem-main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">80. Remove Duplicates from Sorted Array II</li></ol></nav>
+<header class="problem-head">
+  <p class="problem-num">#80</p>
+  <h1>Remove Duplicates from Sorted Array II</h1>
+  <div class="problem-meta">
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
+    <span class="meta-item">Solved <time datetime="2026-12-02">2026-12-02</time></span>
+  </div>
+  <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
+</header>
+<section class="lang-stats" aria-label="Submission stats"><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin<span class="result ok">Accepted</span></div>
+  <dl><div><dt>Runtime</dt><dd>158 ms</dd></div><div><dt>Memory</dt><dd>52.7 MB</dd></div></dl>
+</div><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
+  <dl><div><dt>Runtime</dt><dd>1 ms</dd></div><div><dt>Memory</dt><dd>20.92 MB</dd></div></dl>
+</div></section>
+<figure class="cover"><a href="assets/lc80-cover.png" class="zoom"><img src="assets/lc80-cover.png" alt="LeetCode 80, Remove Duplicates from Sorted Array II. The input is 1, 1, 1, 2, 2, 3. The compacted array is 1, 1, 2, 2, 3, 3, with the first five entries highlighted and the last ignored. O(N) time and O(1) extra space." width="2000" height="600" decoding="async" fetchpriority="high"></a><figcaption>The first five positions form the result; the last array entry is outside the valid prefix.</figcaption></figure>
+<article class="prose article-body">
+<p>For <code>[1, 1, 1, 2, 2, 3]</code>, we need to skip the third 1 without shifting the rest of the array. LeetCode 80 gives us sorted input, so we can decide whether to retain a value by looking at just one element in the part of the array we have already compacted.</p>
+<h2 id="what-the-problem-requires"><a class="anchor" href="#what-the-problem-requires" aria-label="Link to this section">#</a>What the problem requires</h2>
+<p><a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/" target="_blank" rel="noopener">Remove Duplicates from Sorted Array II</a> is a Medium problem. Given a sorted integer array, retain at most two copies of each distinct value while preserving their order. Modify the original array and return the number of retained elements, <code>k</code>.</p>
+<p>The judge reads only the first <code>k</code> positions. The physical array length stays the same, and the remaining positions can contain anything.</p>
+<p>Take the first example from the problem:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:    [1, 1, 1, 2, 2, 3]</span>
+<span class="ln">Return:   5</span>
+<span class="ln">Prefix:   [1, 1, 2, 2, 3]</span></code></pre></div>
+<p>The input has between 1 and 30,000 elements, each between -10,000 and 10,000, inclusive. The important requirements are sorted input and constant extra memory.</p>
+<h2 id="start-with-a-separate-result-array"><a class="anchor" href="#start-with-a-separate-result-array" aria-label="Link to this section">#</a>Start with a separate result array</h2>
+<p>A straightforward approach scans the input and appends each value to a new list unless that list already ends with two copies of the value.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln">kept = []</span>
+<span class="ln"><span class="tok-k">for</span> n <span class="tok-k">in</span> nums:</span>
+<span class="ln">    <span class="tok-k">if</span> <span class="tok-b">len</span>(kept) &lt; <span class="tok-n">2</span> <span class="tok-k">or</span> n != kept[-<span class="tok-n">2</span>]:</span>
+<span class="ln">        kept.<span class="tok-f">append</span>(n)</span></code></pre></div>
+<p>This produces the correct sequence. However, if every value is distinct, the new list contains as many elements as the input. Even if we copy it back into <code>nums</code> afterward, we still need linear extra storage.</p>
+<p>Repeatedly deleting the third occurrence directly from an array-backed list also has a cost. Every deletion can shift the remaining elements. For an input with many duplicates, repeatedly shifting the suffix can make the total work quadratic.</p>
+<p>There is already enough room in <code>nums</code> to hold the result. We can use its front portion as the output list.</p>
+<h2 id="use-the-written-prefix-to-make-the-decision"><a class="anchor" href="#use-the-written-prefix-to-make-the-decision" aria-label="Link to this section">#</a>Use the written prefix to make the decision</h2>
+<p>We scan each value <code>n</code> from left to right. A write index <code>k</code> is also the number of elements retained so far. Positions before <code>k</code> form the valid output prefix; position <code>k</code> is where the next retained value goes.</p>
+<p>When fewer than two elements have been retained, we can always keep the next value. Otherwise, compare the current value with <code>nums[k - 2]</code>, the second-to-last retained element.</p>
+<p>Why does this work? The prefix is sorted, so if the current value equals its second-to-last element, the last element must have the same value too. Keeping the current value would introduce a third copy.</p>
+<p>If the values differ, at most one copy of the current value can be at the end of the prefix, so there is room for another.</p>
+<p>The condition is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">k &lt; 2 or n != nums[k - 2]</span></code></pre></div>
+<p>When it is true, write <code>n</code> to <code>nums[k]</code> and increment <code>k</code>. Otherwise, leave the prefix unchanged and continue reading.</p>
+<p>This is a two-pointer pattern even though the read index is implicit in the loop. I prefer it to tracking a separate run length for this problem because the output prefix already contains the evidence needed for the decision.</p>
+<figure class="figure"><a href="assets/lc80-flow-trace.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lc80-flow-trace.png" alt="Flowchart of the in-place duplicate filter, with a trace of all six input values and the final retained prefix."></a><figcaption>The read position moves every iteration. The write position advances only when the current value is retained.</figcaption></figure>
+<h2 id="walk-through-the-first-example"><a class="anchor" href="#walk-through-the-first-example" aria-label="Link to this section">#</a>Walk through the first example</h2>
+<p>Start with <code>nums = [1, 1, 1, 2, 2, 3]</code> and <code>k = 0</code>. The read index below identifies the current loop value, while <code>k</code> is the write index before the decision.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Read  n  k before  Action   k after  Valid prefix</span>
+<span class="ln">  0   1     0       Keep       1     [1]</span>
+<span class="ln">  1   1     1       Keep       2     [1, 1]</span>
+<span class="ln">  2   1     2       Skip       2     [1, 1]</span>
+<span class="ln">  3   2     2       Keep       3     [1, 1, 2]</span>
+<span class="ln">  4   2     3       Keep       4     [1, 1, 2, 2]</span>
+<span class="ln">  5   3     4       Keep       5     [1, 1, 2, 2, 3]</span></code></pre></div>
+<p>At read index 2, the current value is 1. Because <code>k = 2</code>, we compare it with <code>nums[0]</code>, which is also 1. Skip this value; the first two copies are already in the valid prefix.</p>
+<p>At read index 3, we encounter 2. It differs from <code>nums[0]</code>, so we overwrite position 2 with 2. Now <code>k = 3</code>.</p>
+<p>Pause before the next iteration. The next value is also 2. Which element should we compare against to decide whether to keep it?</p>
+<p>We compare with <code>nums[1]</code>, which is 1. The values differ, so we retain the second 2. Comparing with the previous retained element instead would reject this valid duplicate.</p>
+<p>At the end, the physical array is <code>[1, 1, 2, 2, 3, 3]</code>. Return 5. The final 3 lies outside the valid prefix and is irrelevant to the judge.</p>
+<figure class="figure figure-wide"><a href="assets/lc80-operation-flow.gif" class="zoom"><img src="assets/lc80-operation-flow.gif" alt="Animated duplicate filter follows each of the six read positions, compares the second-to-last retained entry once available, keeps or skips the current value, and shows the changing array and k. It ends with k equal to 5 and the prefix [1, 1, 2, 2, 3]." width="1200" height="1080" loading="lazy" decoding="async"></a><figcaption>Follow the decision and write index while the third 1 is skipped and the remaining values are compacted.</figcaption></figure>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">removeDuplicates</span>(nums: <span class="tok-t">IntArray</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">var</span> k = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> (n <span class="tok-k">in</span> nums) {</span>
+<span class="ln">            <span class="tok-c">// keep a number if fewer than two copies are already kept</span></span>
+<span class="ln">            <span class="tok-k">if</span> (k &lt; <span class="tok-n">2</span> || n != nums[k - <span class="tok-n">2</span>]) {</span>
+<span class="ln">                nums[k] = n</span>
+<span class="ln">                k++</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> k</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The <code>||</code> operator short-circuits. If <code>k &lt; 2</code>, Kotlin never evaluates the second operand, avoiding an invalid negative index.</p>
+<p>The write occurs before incrementing <code>k</code> because <code>k</code> points to the first available output position. With <code>IntArray</code>, assigning to an existing index changes the underlying array without allocating a replacement array.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">from</span> typing <span class="tok-k">import</span> <span class="tok-t">List</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">removeDuplicates</span>(<span class="tok-l">self</span>, nums: <span class="tok-t">List</span>[int]) -&gt; int:</span>
+<span class="ln">        k = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> n <span class="tok-k">in</span> nums:</span>
+<span class="ln">            <span class="tok-k">if</span> k &lt; <span class="tok-n">2</span> <span class="tok-k">or</span> n != nums[k - <span class="tok-n">2</span>]:</span>
+<span class="ln">                nums[k] = n</span>
+<span class="ln">                k += <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">return</span> k</span></code></pre></div>
+<p>Python's <code>or</code> short-circuits as well. Unlike Kotlin, a negative list index can refer to an element near the end of the list, which is another reason to keep the guard first.</p>
+<p>The loop safely modifies list elements by index because it does not change the list length and never writes into a future unread position. Avoid using <code>nums[:k]</code> as the return value. That creates a new list and returns the wrong type for the judge.</p>
+<p>Both implementations are available in the <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0080-remove-duplicates-from-sorted-array-ii.kt" target="_blank" rel="noopener">Kotlin solution</a> and <a href="https://github.com/synchz/leetcode/blob/main/python/0080-remove-duplicates-from-sorted-array-ii.py" target="_blank" rel="noopener">Python solution</a> in my public practice repository. The Python version above includes an explicit standard-library type import for use outside LeetCode.</p>
+<h2 id="why-the-algorithm-is-correct"><a class="anchor" href="#why-the-algorithm-is-correct" aria-label="Link to this section">#</a>Why the algorithm is correct</h2>
+<p>Let <code>r</code> be the number of input elements already processed. Before every iteration, maintain this invariant:</p>
+<ul>
+<li>The first <code>k</code> positions contain exactly the valid, ordered result for the first <code>r</code> original input elements, with every value retained at most twice.</li>
+<li><code>0 &lt;= k &lt;= r</code>. Therefore, all positions from <code>r</code> onward still contain the original unread values.</li>
+</ul>
+<p>Initially both counts are zero, so the invariant holds.</p>
+<p>Assume it holds before reading the next value <code>n</code>. If <code>k &lt; 2</code>, there cannot already be two copies. If <code>k &gt;= 2</code>, sorted order ensures that every retained copy of <code>n</code> is at the end of the prefix. Equality with <code>nums[k - 2]</code> means there are already two copies; skipping is required. Inequality means there are fewer than two, so appending is correct.</p>
+<p>On a keep, writing to <code>nums[k]</code> cannot destroy a future unread value because <code>k &lt;= r</code> and the current value has already been read. Incrementing <code>k</code> extends the valid prefix by exactly one element. On a skip, the prefix is unchanged. In either case, advancing the read position preserves the invariant.</p>
+<p>The loop processes one input element per iteration, so it terminates after reading the entire array. The invariant then gives the required prefix, and <code>k</code> gives its length.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let <code>N</code> be the initial length of <code>nums</code>, and let <code>k</code> be the final number retained.</p>
+<ul>
+<li>Separate output list: O(N) time for one scan with amortized O(1) append, plus O(k) if the result is copied back. Extra storage is O(k), or O(N) in the worst case.</li>
+<li>Repeated individual deletion from an array-backed list: O(N²) worst-case time due to suffix shifts, and O(1) auxiliary space when the existing list is mutated directly.</li>
+<li>In-place compaction: O(N) time in the worst case and O(1) auxiliary space. Each element is read once, each iteration performs a constant number of index operations, and there are exactly k writes (including possible self-assignments).</li>
+</ul>
+<p>The retained prefix occupies O(k) positions within the original array. It is not newly allocated output storage. No hashing, sorting, recursion, or copying is required.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<ul>
+<li><code>[7]</code> returns 1, with prefix <code>[7]</code>. The short-circuit guard prevents an invalid lookup.</li>
+<li><code>[4, 4]</code> returns 2, with prefix <code>[4, 4]</code>. Two copies are allowed.</li>
+<li><code>[5, 5, 5, 5]</code> returns 2, with prefix <code>[5, 5]</code>. Additional copies do not advance the write index.</li>
+<li><code>[-3, -1, 0, 2]</code> returns 4, with all values retained.</li>
+<li>The second official example, <code>[0, 0, 1, 1, 1, 1, 2, 3, 3]</code>, returns 7 with prefix <code>[0, 0, 1, 1, 2, 3, 3]</code>.</li>
+</ul>
+<p>A common implementation mistake is comparing against <code>nums[readIndex - 2]</code>. After a skip, the read and write positions diverge, and only the retained prefix reliably describes what has been accepted. For example, on <code>[0, 0, 0, 1, 1]</code>, skipping the third 0 and writing the first 1 changes position 2 to 1. At read index 4, comparing with position 2 incorrectly rejects the second 1. Comparing with <code>k - 2 = 1</code> instead reads 0 and correctly keeps it. The invariant is simpler and stronger when the comparison depends on <code>k</code>.</p>
+<h2 id="an-interview-follow-up"><a class="anchor" href="#an-interview-follow-up" aria-label="Link to this section">#</a>An interview follow-up</h2>
+<p>Suppose the requirement changes from two copies to a positive limit <code>m</code>. Replace 2 in the condition with <code>m</code>:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">k &lt; m or n != nums[k - m]</span></code></pre></div>
+<p>The same proof applies because a sorted prefix ending in at least <code>m</code> copies must have the current value at position <code>k - m</code>. A zero limit needs a separate return of 0. The scan still takes O(N) time and O(1) auxiliary space.</p>
+<p>Without sorted input, the same look-back rule is insufficient because repeated values may be separated by other values. An explicit count structure would be one alternative, with additional storage proportional to the number of distinct values.</p>
+<p>For sorted input, using the compacted prefix as state avoids an extra data structure and preserves the order of every retained element.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/" target="_blank" rel="noopener">LeetCode 80: Remove Duplicates from Sorted Array II</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0080-remove-duplicates-from-sorted-array-ii.kt" target="_blank" rel="noopener">Kotlin source</a> and <a href="https://github.com/synchz/leetcode/blob/main/python/0080-remove-duplicates-from-sorted-array-ii.py" target="_blank" rel="noopener">Python source</a>, copyright 2026 synchz, <a href="https://github.com/synchz/leetcode/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</li>
+</ul>
+</article>
+
+<section class="code-section" id="code" aria-labelledby="code-heading">
+  <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
+  <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
+  <div class="tabpanel" role="tabpanel" id="code-kotlin" aria-labelledby="tab-kotlin">
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0080-remove-duplicates-from-sorted-array-ii.kt</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/kotlin/0080-remove-duplicates-from-sorted-array-ii.kt" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-kotlin"><span class="ln"><span class="tok-c">// 80. Remove Duplicates from Sorted Array II</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Two pointers: k marks the end of the kept prefix.</span></span>
+<span class="ln"><span class="tok-c">//   A value is kept if fewer than two items are kept so far, or if it</span></span>
+<span class="ln"><span class="tok-c">//   differs from the value two slots back in the kept prefix.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: time O(n), space O(1)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">removeDuplicates</span>(nums: <span class="tok-t">IntArray</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">var</span> k = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> (n <span class="tok-k">in</span> nums) {</span>
+<span class="ln">            <span class="tok-c">// keep a number if fewer than two copies are already kept</span></span>
+<span class="ln">            <span class="tok-k">if</span> (k &lt; <span class="tok-n">2</span> || n != nums[k - <span class="tok-n">2</span>]) {</span>
+<span class="ln">                nums[k] = n</span>
+<span class="ln">                k++</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> k</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+</div><div class="tabpanel" role="tabpanel" id="code-python" aria-labelledby="tab-python" data-inactive>
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0080-remove-duplicates-from-sorted-array-ii.py</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/python/0080-remove-duplicates-from-sorted-array-ii.py" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-python"><span class="ln"><span class="tok-c"># 80. Remove Duplicates from Sorted Array II</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Two pointers: k marks the end of the kept prefix.</span></span>
+<span class="ln"><span class="tok-c">#   A value is kept if fewer than two items are kept so far, or if it</span></span>
+<span class="ln"><span class="tok-c">#   differs from the value two slots back in the kept prefix.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: time O(n), space O(1)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">removeDuplicates</span>(<span class="tok-l">self</span>, nums: <span class="tok-t">List</span>[int]) -&gt; int:</span>
+<span class="ln">        k = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> n <span class="tok-k">in</span> nums:</span>
+<span class="ln">            <span class="tok-k">if</span> k &lt; <span class="tok-n">2</span> <span class="tok-k">or</span> n != nums[k - <span class="tok-n">2</span>]:</span>
+<span class="ln">                nums[k] = n</span>
+<span class="ln">                k += <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">return</span> k</span></code></pre></div>
+</div>
+</section>
+<nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0076-minimum-window-substring/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">76. Minimum Window Substring</span></a><a class="pn-link pn-next" href="../../problems/0082-remove-duplicates-from-sorted-list-ii/" rel="next"><span class="pn-label">Next</span><span class="pn-title">82. Remove Duplicates from Sorted List II</span></a></nav>
+  </div>
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#what-the-problem-requires">What the problem requires</a></li><li class="toc-l2"><a href="#start-with-a-separate-result-array">Start with a separate result array</a></li><li class="toc-l2"><a href="#use-the-written-prefix-to-make-the-decision">Use the written prefix to make the decision</a></li><li class="toc-l2"><a href="#walk-through-the-first-example">Walk through the first example</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-algorithm-is-correct">Why the algorithm is correct</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#an-interview-follow-up">An interview follow-up</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Kotlin &amp; Python DSA · LeetCode Top Interview 150</p>
+    <p><a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · Solutions in Kotlin &amp; Python</p>
+  </div>
+</footer>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+  <img alt="">
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

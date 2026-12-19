@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>202. Happy Number · Kotlin &amp; Python DSA</title>
+<meta name="description" content="LeetCode 202. Happy Number (Easy) solved in Kotlin and Python. Repeatedly replace the number with the sum of squares of its digits. Keep a set of values already seen; if we reach 1 the number is happy, and if a value repeats we are in a cycle and it is not.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="202. Happy Number · Kotlin &amp; Python DSA">
+<meta property="og:description" content="LeetCode 202. Happy Number (Easy) solved in Kotlin and Python. Repeatedly replace the number with the sum of squares of its digits. Keep a set of values already seen; if we reach 1 the number is happy, and if a value repeats we are in a cycle and it is not.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}document.documentElement.classList.add('js');})();</script>
+</head>
+<body class="page-problem">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">{ }</span>
+      <span class="brand-text"><span class="brand-title">Kotlin &amp; Python DSA</span><span class="brand-sub">LeetCode Top Interview 150</span></span>
+    </a>
+    <nav class="header-actions" aria-label="Site">
+      <a class="icon-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="icon-btn-label">GitHub</span></a>
+      <a class="icon-btn" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" aria-label="Articles on Medium" title="Articles on Medium"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg><span class="icon-btn-label">Medium</span></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></svg><span class="icon-btn-label">LinkedIn</span></a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="container problem-layout">
+  <div class="problem-main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">202. Happy Number</li></ol></nav>
+<header class="problem-head">
+  <p class="problem-num">#202</p>
+  <h1>Happy Number</h1>
+  <div class="problem-meta">
+    <span class="badge diff diff-easy">Easy</span>
+    <span class="meta-item">Solved <time datetime="2026-12-12">2026-12-12</time></span>
+  </div>
+  <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/happy-number/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
+</header>
+<section class="lang-stats" aria-label="Submission stats"><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin<span class="result ok">Accepted</span></div>
+  <dl><div><dt>Runtime</dt><dd>2 ms</dd></div><div><dt>Memory</dt><dd>46.28 MB</dd></div></dl>
+</div><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
+  <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>19.36 MB</dd></div></dl>
+</div></section>
+
+<section class="prose notes" aria-labelledby="approach">
+<h2 id="approach">Approach</h2>
+<p>Repeatedly replace the number with the sum of squares of its digits. Keep a set of values already seen; if we reach 1 the number is happy, and if a value repeats we are in a cycle and it is not.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(log n)</code><span class="cx-detail">per step with a short cycle</span></li><li><span class="cx-label">Space</span><code class="cx">O(log n)</code></li></ul>
+<p class="notes-src">From the header notes in the solution files.</p>
+</section>
+
+<section class="code-section" id="code" aria-labelledby="code-heading">
+  <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
+  <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
+  <div class="tabpanel" role="tabpanel" id="code-kotlin" aria-labelledby="tab-kotlin">
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0202-happy-number.kt</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/kotlin/0202-happy-number.kt" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-kotlin"><span class="ln"><span class="tok-c">// 202. Happy Number</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/happy-number/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Easy</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Repeatedly replace the number with the sum of squares of its digits.</span></span>
+<span class="ln"><span class="tok-c">//   Keep a set of values already seen; if we reach 1 the number is happy,</span></span>
+<span class="ln"><span class="tok-c">//   and if a value repeats we are in a cycle and it is not.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: time O(log n) per step with a short cycle, space O(log n)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">isHappy</span>(n: <span class="tok-t">Int</span>): <span class="tok-t">Boolean</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> seen = <span class="tok-t">HashSet</span>&lt;<span class="tok-t">Int</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">var</span> current = n</span>
+<span class="ln">        <span class="tok-k">while</span> (current != <span class="tok-n">1</span> &amp;&amp; seen.<span class="tok-f">add</span>(current)) {</span>
+<span class="ln">            <span class="tok-k">var</span> sum = <span class="tok-n">0</span></span>
+<span class="ln">            <span class="tok-k">var</span> rest = current</span>
+<span class="ln">            <span class="tok-k">while</span> (rest &gt; <span class="tok-n">0</span>) {</span>
+<span class="ln">                <span class="tok-k">val</span> digit = rest % <span class="tok-n">10</span></span>
+<span class="ln">                sum += digit * digit</span>
+<span class="ln">                rest /= <span class="tok-n">10</span></span>
+<span class="ln">            }</span>
+<span class="ln">            current = sum</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> current == <span class="tok-n">1</span></span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+</div><div class="tabpanel" role="tabpanel" id="code-python" aria-labelledby="tab-python" data-inactive>
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0202-happy-number.py</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/python/0202-happy-number.py" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-python"><span class="ln"><span class="tok-c"># 202. Happy Number</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/happy-number/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Easy</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Repeatedly replace the number with the sum of squares of its digits.</span></span>
+<span class="ln"><span class="tok-c">#   Keep a set of values already seen; if we reach 1 the number is happy,</span></span>
+<span class="ln"><span class="tok-c">#   and if a value repeats we are in a cycle and it is not.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: time O(log n) per step with a short cycle, space O(log n)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">isHappy</span>(<span class="tok-l">self</span>, n: int) -&gt; bool:</span>
+<span class="ln">        seen = <span class="tok-b">set</span>()</span>
+<span class="ln">        current = n</span>
+<span class="ln">        <span class="tok-k">while</span> current != <span class="tok-n">1</span> <span class="tok-k">and</span> current <span class="tok-k">not</span> <span class="tok-k">in</span> seen:</span>
+<span class="ln">            seen.<span class="tok-f">add</span>(current)</span>
+<span class="ln">            total = <span class="tok-n">0</span></span>
+<span class="ln">            <span class="tok-k">while</span> current &gt; <span class="tok-n">0</span>:</span>
+<span class="ln">                digit = current % <span class="tok-n">10</span></span>
+<span class="ln">                total += digit * digit</span>
+<span class="ln">                current //= <span class="tok-n">10</span></span>
+<span class="ln">            current = total</span>
+<span class="ln">        <span class="tok-k">return</span> current == <span class="tok-n">1</span></span></code></pre></div>
+</div>
+</section>
+<nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0189-rotate-array/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">189. Rotate Array</span></a><a class="pn-link pn-next" href="../../problems/0209-minimum-size-subarray-sum/" rel="next"><span class="pn-label">Next</span><span class="pn-title">209. Minimum Size Subarray Sum</span></a></nav>
+  </div>
+  
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Kotlin &amp; Python DSA · LeetCode Top Interview 150</p>
+    <p><a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · Solutions in Kotlin &amp; Python</p>
+  </div>
+</footer>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+  <img alt="">
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
