@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>274. H-Index · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 274. H-Index (Medium) solved in Kotlin and Python. Sort citations in descending order. The paper at position i (0-based) supports h = i + 1 while its count is at least i + 1; stop at the first miss.">
+<meta name="description" content="A paper with 1,000 citations cannot give a researcher an H-index of 1,000 unless there are also enough other papers to support that number. This is what makes LeetCode 274 different from finding a maximum or adding citations.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="274. H-Index · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 274. H-Index (Medium) solved in Kotlin and Python. Sort citations in descending order. The paper at position i (0-based) supports h = i + 1 while its count is at least i + 1; stop at the first miss.">
+<meta property="og:description" content="A paper with 1,000 citations cannot give a researcher an H-index of 1,000 unless there are also enough other papers to support that number. This is what makes LeetCode 274 different from finding a maximum or adding citations.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">274. H-Index</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#274</p>
   <h1>H-Index</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-04">2026-12-04</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/h-index/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,235 @@
   <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>19.3 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Sort citations in descending order. The paper at position i (0-based) supports h = i + 1 while its count is at least i + 1; stop at the first miss.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n log n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(n)</code><span class="cx-detail">for the sort</span></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<figure class="figure"><a href="assets/lc274-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lc274-cover.png" alt="H-Index cover showing sorted citation counts 6, 5, 3, 1 and 0 against ranks 1 through 5. Three ranks qualify."></a><figcaption>Sorted citations are compared with their one-based ranks. The third rank qualifies and the fourth fails.</figcaption></figure>
+<p>A paper with 1,000 citations cannot give a researcher an H-index of 1,000 unless there are also enough other papers to support that number. This is what makes LeetCode 274 different from finding a maximum or adding citations.</p>
+<p>The useful decision is to compare each paper's citation count with its rank after sorting. Once a rank fails, every higher rank fails too.</p>
+<h2 id="what-the-problem-asks"><a class="anchor" href="#what-the-problem-asks" aria-label="Link to this section">#</a>What the problem asks</h2>
+<p>Given an integer array <code>citations</code>, each entry records how many citations one research paper received. Return the greatest integer <code>h</code> for which there are at least <code>h</code> papers with <code>h</code> or more citations each.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">citations = [3, 0, 6, 1, 5]</span>
+<span class="ln">Expected output = 3</span></code></pre></div>
+<p>Three papers have at least three citations (3, 6 and 5). Only two have at least four citations, so four is not a valid answer.</p>
+<p>LeetCode classifies the problem as Medium. There are between 1 and 5,000 papers, and each citation count is between 0 and 1,000. The input is not guaranteed to be sorted.</p>
+<p>Let <code>n = citations.length</code> (or <code>len(citations)</code> in Python). An important bound follows: <code>0 &lt;= h &lt;= n</code>. There cannot be more qualifying papers than there are papers in total.</p>
+<h2 id="start-with-the-direct-approach"><a class="anchor" href="#start-with-the-direct-approach" aria-label="Link to this section">#</a>Start with the direct approach</h2>
+<p>Try every candidate <code>h</code> from <code>n</code> down to zero. For each candidate, scan the entire input and count the papers with at least <code>h</code> citations.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">for h from n down to 0:</span>
+<span class="ln">    count = number of citations &gt;= h</span>
+<span class="ln">    if count &gt;= h:</span>
+<span class="ln">        return h</span></code></pre></div>
+<p>The first valid candidate is the answer, because candidates are tested largest first. This works, but the same papers are scanned repeatedly. For an array of zeros, the method may check every positive candidate before reaching zero.</p>
+<p>With up to <code>n + 1</code> scans over <code>n</code> papers, the worst-case time is O(n²). The count and candidate require O(1) auxiliary space.</p>
+<h2 id="replace-repeated-counts-with-ranks"><a class="anchor" href="#replace-repeated-counts-with-ranks" aria-label="Link to this section">#</a>Replace repeated counts with ranks</h2>
+<p>Sort the citations in descending order.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Original: [3, 0, 6, 1, 5]</span>
+<span class="ln">Sorted:   [6, 5, 3, 1, 0]</span></code></pre></div>
+<p>At zero-based index <code>i</code>, the candidate is <code>i + 1</code>, the number of papers in the prefix ending at that index. The current citation count is the smallest in that prefix.</p>
+<p>If <code>sorted[i] &gt;= i + 1</code>, every paper before that index also has at least <code>i + 1</code> citations. Record that rank as the best valid <code>h</code>.</p>
+<p>If the comparison fails, the remaining values can only stay the same or decrease while the required rank increases. There is no reason to scan further.</p>
+<p>The Kotlin solution keeps a new sorted list, and the Python solution sorts the input list directly. Neither needs a separate frequency map for this approach.</p>
+<h2 id="walk-through-the-example"><a class="anchor" href="#walk-through-the-example" aria-label="Link to this section">#</a>Walk through the example</h2>
+<p>Both implementations start with <code>h = 0</code>. They compare the current citation count, labeled <code>c</code> in the flowchart, with its one-based rank.</p>
+<figure class="figure"><a href="assets/lc274-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc274-operation-flow.gif" alt="Animated flowchart of sorting and scanning citations 3, 0, 6, 1, 5. Ranks 1, 2 and 3 pass, rank 4 fails, and the algorithm returns 3."></a><figcaption>Sorting the citations exposes the rank condition. The algorithm accepts ranks 1, 2 and 3, then stops when 1 fails the rank-four threshold.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc274-flow-trace.png" class="zoom"><img src="assets/lc274-flow-trace.png" alt="Flowchart and completed trace of sorted citations 6, 5, 3, 1 and 0. Ranks 1, 2 and 3 pass, rank 4 fails, and rank 5 is skipped. The returned H-index is 3." width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>The completed descending scan shows the first failed rank and the returned H-index.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Index <code>i</code></th>
+<th style="text-align: right">Rank <code>i + 1</code></th>
+<th style="text-align: right">Citation count</th>
+<th>Comparison</th>
+<th style="text-align: right"><code>h</code> after check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">6</td>
+<td>6 &gt;= 1, pass</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">5</td>
+<td>5 &gt;= 2, pass</td>
+<td style="text-align: right">2</td>
+</tr>
+<tr>
+<td style="text-align: right">2</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">3</td>
+<td>3 &gt;= 3, pass</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td style="text-align: right">3</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">1</td>
+<td>1 &gt;= 4, fail</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td style="text-align: right">4</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">0</td>
+<td>Not visited</td>
+<td style="text-align: right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pause at index 2. If the current paper has exactly three citations, should we increase <code>h</code>?</p>
+<p>Yes. Equality qualifies. The first three values are 6, 5 and 3, so all three papers satisfy the threshold of three. At index 3, the fourth paper has only one citation. The loop stops and returns the previously recorded value, 3.</p>
+<h2 id="kotlin-solution"><a class="anchor" href="#kotlin-solution" aria-label="Link to this section">#</a>Kotlin solution</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">hIndex</span>(citations: <span class="tok-t">IntArray</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> sorted = citations.<span class="tok-f">sortedDescending</span>()</span>
+<span class="ln">        <span class="tok-k">var</span> h = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> sorted.indices) {</span>
+<span class="ln">            <span class="tok-k">if</span> (sorted[i] &gt;= i + <span class="tok-n">1</span>) {</span>
+<span class="ln">                h = i + <span class="tok-n">1</span></span>
+<span class="ln">            } <span class="tok-k">else</span> {</span>
+<span class="ln">                <span class="tok-k">break</span></span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> h</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>sortedDescending()</code> on an <code>IntArray</code> returns a sorted <code>List&lt;Int&gt;</code> without rearranging the caller's input. <code>sorted.indices</code> supplies zero-based positions. The value <code>i + 1</code> represents a count of papers, not an array index.</p>
+<p>The assignment to <code>h</code> must occur only after the comparison succeeds. If every comparison passes, the loop naturally finishes with <code>h = n</code>.</p>
+<h2 id="python-solution"><a class="anchor" href="#python-solution" aria-label="Link to this section">#</a>Python solution</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">hIndex</span>(<span class="tok-l">self</span>, citations):</span>
+<span class="ln">        citations.<span class="tok-f">sort</span>(reverse=<span class="tok-l">True</span>)</span>
+<span class="ln">        h = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> i, c <span class="tok-k">in</span> <span class="tok-b">enumerate</span>(citations):</span>
+<span class="ln">            <span class="tok-k">if</span> c &gt;= i + <span class="tok-n">1</span>:</span>
+<span class="ln">                h = i + <span class="tok-n">1</span></span>
+<span class="ln">            <span class="tok-k">else</span>:</span>
+<span class="ln">                <span class="tok-k">break</span></span>
+<span class="ln">        <span class="tok-k">return</span> h</span></code></pre></div>
+<p><code>citations.sort(reverse=True)</code> rearranges the caller's list in place. <code>enumerate(citations)</code> yields the zero-based index and its citation count. The same threshold and early break apply.</p>
+<p>If the input order matters to a caller, use <code>sorted(citations, reverse=True)</code> instead and iterate over that new list. That is a proposed non-mutating variant, not a change to the repository solution.</p>
+<h2 id="why-stopping-early-is-correct"><a class="anchor" href="#why-stopping-early-is-correct" aria-label="Link to this section">#</a>Why stopping early is correct</h2>
+<p>Let the sorted sequence be <code>s[0], s[1], ..., s[n - 1]</code>. A positive candidate <code>k</code> is feasible exactly when <code>s[k - 1] &gt;= k</code>.</p>
+<p>If this inequality holds, at least the first <code>k</code> papers meet the threshold. If it fails, at most <code>k - 1</code> papers can meet that threshold, since every later citation count is no larger.</p>
+<p>The loop maintains the invariant that <code>h</code> is the greatest feasible rank checked so far. It updates <code>h</code> when the next comparison passes and leaves it unchanged when a comparison fails.</p>
+<p>Suppose rank <code>k</code> fails. For any rank <code>j &gt; k</code>, the descending ordering gives <code>s[j - 1] &lt;= s[k - 1] &lt; k &lt; j</code>. Therefore rank <code>j</code> fails as well. No later rank can improve the answer.</p>
+<p>The loop either encounters that first failure or runs out of papers. In both cases, <code>h</code> is the maximum feasible value. The initial value zero covers the case where no positive rank qualifies.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Worst-case time</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test every candidate</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Sort and scan (Kotlin)</td>
+<td>O(n log n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Sort and scan (Python)</td>
+<td>O(n log n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Count capped citation buckets</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sorting dominates the scan, which makes at most <code>n</code> comparisons and uses only a constant amount of additional state. The time bounds in the table use the standard worst-case sorting cost on modern Kotlin/JVM and CPython.</p>
+<p>Kotlin's sorted list requires O(n) extra storage, including the sorted result and any sorting workspace; the conversion can also box integer values. Python's <code>list.sort</code> mutates the input but can still require O(n) temporary storage in the worst case. In-place sorting does not automatically mean constant auxiliary space.</p>
+<p>The returned answer is one integer in all approaches, so output storage is O(1).</p>
+<h2 id="can-the-answer-be-found-without-sorting"><a class="anchor" href="#can-the-answer-be-found-without-sorting" aria-label="Link to this section">#</a>Can the answer be found without sorting?</h2>
+<p>The bound <code>h &lt;= n</code> lets us use an array of <code>n + 1</code> counters.</p>
+<p>For each citation count <code>c</code>, increment <code>buckets[min(c, n)]</code>. Bucket <code>n</code> includes every paper with at least <code>n</code> citations. We lose no information relevant to the answer by grouping them together: no candidate can exceed <code>n</code>.</p>
+<p>Scan the buckets from <code>n</code> down to zero while accumulating their frequencies.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">buckets = n + 1 zero counters</span>
+<span class="ln">for c in citations:</span>
+<span class="ln">    buckets[min(c, n)] += 1</span>
+<span class="ln"></span>
+<span class="ln">total = 0</span>
+<span class="ln">for h from n down to 0:</span>
+<span class="ln">    total += buckets[h]</span>
+<span class="ln">    if total &gt;= h:</span>
+<span class="ln">        return h</span></code></pre></div>
+<p>When bucket <code>h</code> has been added, <code>total</code> equals the number of papers with at least <code>h</code> citations. Returning the first valid candidate therefore returns the largest feasible H-index.</p>
+<p>For the same example, <code>n = 5</code> and the buckets are <code>[1, 1, 0, 1, 0, 2]</code>. The descending totals at candidates 5, 4 and 3 are 2, 2 and 3. Candidate 3 is the first to qualify.</p>
+<p>The counting pass takes O(n), initializing the counters takes O(n), and the descending pass takes O(n). The total is O(n) time and O(n) auxiliary space. The input order is preserved.</p>
+<p>For an interview, the rank-based solution is a good starting point because the proof is short and the implementation is easy to inspect. When linear time is required, the bucket approach makes better use of the bounded answer. If the input is already sorted in ascending order, as in H-Index II, the rank condition also supports binary search in O(log n) time.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align: right">Expected H-index</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[0]</code></td>
+<td style="text-align: right">0</td>
+<td>No positive threshold qualifies.</td>
+</tr>
+<tr>
+<td><code>[1]</code></td>
+<td style="text-align: right">1</td>
+<td>Equality must count.</td>
+</tr>
+<tr>
+<td><code>[1, 3, 1]</code></td>
+<td style="text-align: right">1</td>
+<td>Only one paper reaches two citations.</td>
+</tr>
+<tr>
+<td><code>[0, 0, 0]</code></td>
+<td style="text-align: right">0</td>
+<td>First rank fails.</td>
+</tr>
+<tr>
+<td><code>[2, 2, 2]</code></td>
+<td style="text-align: right">2</td>
+<td>Rank three fails.</td>
+</tr>
+<tr>
+<td><code>[1000, 1000, 1000]</code></td>
+<td style="text-align: right">3</td>
+<td>The answer is bounded by the paper count.</td>
+</tr>
+<tr>
+<td><code>[5, 4, 3, 2, 1]</code></td>
+<td style="text-align: right">3</td>
+<td>Stops at rank four.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common mistake is testing <code>c &gt;= i</code> instead of <code>c &gt;= i + 1</code>. On <code>[0]</code>, this would let the first paper qualify even though it has no citations. Another mistake is using strict greater-than, which rejects valid equality cases such as <code>[1]</code>.</p>
+<h2 id="references-and-implementations"><a class="anchor" href="#references-and-implementations" aria-label="Link to this section">#</a>References and implementations</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/h-index/" target="_blank" rel="noopener">LeetCode 274. H-Index</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0274-h-index.kt" target="_blank" rel="noopener">Kotlin repository solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0274-h-index.py" target="_blank" rel="noopener">Python repository solution</a></li>
+<li><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/sorted-descending.html" target="_blank" rel="noopener">Kotlin sortedDescending API</a></li>
+<li><a href="https://leetcode.com/problems/h-index-ii/" target="_blank" rel="noopener">LeetCode 275. H-Index II</a></li>
+</ul>
+<p>The Kotlin and Python implementations are reproduced from the public repository <code>synchz/leetcode</code>, licensed under the <a href="https://github.com/synchz/leetcode/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> (Copyright (c) 2026 synchz). The bucket alternative is provided as explanatory pseudocode.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -116,7 +340,7 @@
 </section>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0238-product-of-array-except-self/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">238. Product of Array Except Self</span></a><a class="pn-link pn-next" href="../../problems/0289-game-of-life/" rel="next"><span class="pn-label">Next</span><span class="pn-title">289. Game of Life</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#what-the-problem-asks">What the problem asks</a></li><li class="toc-l2"><a href="#start-with-the-direct-approach">Start with the direct approach</a></li><li class="toc-l2"><a href="#replace-repeated-counts-with-ranks">Replace repeated counts with ranks</a></li><li class="toc-l2"><a href="#walk-through-the-example">Walk through the example</a></li><li class="toc-l2"><a href="#kotlin-solution">Kotlin solution</a></li><li class="toc-l2"><a href="#python-solution">Python solution</a></li><li class="toc-l2"><a href="#why-stopping-early-is-correct">Why stopping early is correct</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#can-the-answer-be-found-without-sorting">Can the answer be found without sorting?</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#references-and-implementations">References and implementations</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

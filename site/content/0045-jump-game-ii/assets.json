@@ -1,0 +1,21 @@
+{
+  "lc45-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "Jump Game II cover with the array [3, 2, 1, 4, 0, 1, 2, 0, 0]. The three horizontal ranges extend to indices 3, 7, and 8. A shortest route visits indices 0, 3, 6, and 8.",
+    "caption": "The reachable prefix expands to indices 3, 7, and 8 in three jumps."
+  },
+  "lc45-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static trace of the same array shows each candidate, farthest, currentEnd before and after the scan, and jump count. At i = 0, 3, and 7 the boundary is reached; the final count is three.",
+    "caption": "All eight scan iterations and the three boundary hits."
+  },
+  "lc45-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc45-flow-trace.png",
+    "alt": "Animated flowchart scans indices 0 through 7, updates farthest, and increments jumps when i equals currentEnd. Boundaries advance from 0 to 3, 7, and 8. It returns three jumps.",
+    "caption": "The active flowchart step follows the loop as each boundary is reached. The final target is index 8."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "lc274-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "H-Index cover showing sorted citation counts 6, 5, 3, 1 and 0 against ranks 1 through 5. Three ranks qualify; rank four fails and rank five is skipped.",
+    "caption": "Sorted citations are compared with their one-based ranks. The third rank qualifies and the fourth fails."
+  },
+  "lc274-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Flowchart and completed trace of sorted citations 6, 5, 3, 1 and 0. Ranks 1, 2 and 3 pass, rank 4 fails, and rank 5 is skipped. The returned H-index is 3.",
+    "caption": "The completed descending scan shows the first failed rank and the returned H-index."
+  },
+  "lc274-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc274-flow-trace.png",
+    "alt": "Animated flowchart of sorting and scanning citations 3, 0, 6, 1, 5. Ranks 1, 2 and 3 pass, rank 4 fails, and the algorithm returns 3.",
+    "caption": "Sorting the citations exposes the rank condition. The algorithm accepts ranks 1, 2 and 3, then stops when 1 fails the rank-four threshold."
+  }
+}

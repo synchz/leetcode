@@ -208,7 +208,7 @@ def strip_leading_h1(text: str) -> tuple[str, str]:
 def collect_assets(pkg: Path) -> dict[str, Path]:
     assets: dict[str, Path] = {}
     for f in sorted(pkg.rglob("*")):
-        if not f.is_file() or f.suffix.lower() not in IMAGE_EXTS:
+        if not f.is_file() or f.suffix.lower() not in IMAGE_EXTS or is_license_file(f):
             continue
         if any(part.startswith(".") for part in f.relative_to(pkg).parts):
             continue
@@ -350,6 +350,13 @@ AUX_NAME_RE = re.compile(
     re.I,
 )
 PLACEMENT_NAME_RE = re.compile(r"placement|asset", re.I)
+# License texts (CODE-LICENSE.txt, PAGES-LC-0274-source-license.txt, LICENSE.md, ...) are never
+# article, guide or asset input, whatever their extension.
+LICENSE_NAME_RE = re.compile(r"licen[cs]e|^copying$", re.I)
+
+
+def is_license_file(f: Path) -> bool:
+    return bool(LICENSE_NAME_RE.search(f.stem)) or bool(LICENSE_NAME_RE.search(f.name))
 
 
 def markdown_files(pkg: Path) -> list[Path]:
@@ -358,7 +365,16 @@ def markdown_files(pkg: Path) -> list[Path]:
         for f in sorted(pkg.rglob("*"))
         if f.is_file()
         and f.suffix.lower() in MD_EXTS
+        and not is_license_file(f)
         and not any(part.startswith(".") for part in f.relative_to(pkg).parts)
+    ]
+
+
+def license_files(pkg: Path) -> list[Path]:
+    return [
+        f
+        for f in sorted(pkg.rglob("*"))
+        if f.is_file() and is_license_file(f) and not any(part.startswith(".") for part in f.relative_to(pkg).parts)
     ]
 
 
@@ -383,70 +399,267 @@ def pick_markdown(pkg: Path) -> Path:
 
 
 def find_placement_guide(pkg: Path, article_md: Path) -> Path | None:
-    for f in markdown_files(pkg):
-        if f != article_md and PLACEMENT_NAME_RE.search(f.stem):
-            return f
+    files = [f for f in markdown_files(pkg) if f != article_md]
+    for pattern in (re.compile(r"placement", re.I), PLACEMENT_NAME_RE):
+        for f in files:
+            if pattern.search(f.stem):
+                return f
     return None
 
 
-IMAGE_NAME = r"[^\s`*()\[\]]+\.(?:png|gif|webp|svg|jpe?g)"
+IMAGE_NAME = r"[^\s`*()\[\]|\"'“”‘’<>]+\.(?:png|gif|webp|svg|jpe?g)"
+
+QUOTE_PAIRS = {'"': '"', "'": "'", "“": "”", "‘": "’", "`": "`", "«": "»"}
+FIELD_LINE_RE = re.compile(r"^\s*(?:[-*+]\s+|\d+[.)]\s+)?(.*)$")
+FALLBACK_KIND_RE = re.compile(r"fallback|static|replacement|alternative|trace", re.I)
+COVER_KIND_RE = re.compile(r"\b(cover|hero|banner)\b", re.I)
+ANIMATED_KIND_RE = re.compile(r"animat|motion", re.I)
+INLINE_KIND_RE = re.compile(r"inline|flow|diagram|walkthrough|figure", re.I)
+
+
+def clean_value(value: str) -> str:
+    """Strip markdown emphasis, surrounding quotes/backticks and trailing line-break spaces."""
+    v = value.strip()
+    v = re.sub(r"^(?:\*\*|__)\s*|\s*(?:\*\*|__)$", "", v).strip()
+    for _ in range(2):
+        if len(v) >= 2 and v[0] in QUOTE_PAIRS:
+            close = QUOTE_PAIRS[v[0]]
+            inner = v[1:-1]
+            if v[-1] == close and close not in inner and (close == v[0] or v[0] not in inner):
+                v = inner.strip()
+                continue
+        break
+    return v
+
+
+def parse_field(line: str) -> tuple[str, str] | None:
+    """Parse a 'Label: value' line (bullet, numbered or plain; label may be bold).
+
+    Returns (normalised label, cleaned value). Parentheticals and ', if ...' clauses are
+    dropped from the label: 'Caption, if the destination supports one' -> 'caption'.
+    """
+    m = FIELD_LINE_RE.match(line)
+    body = m.group(1) if m else line
+    if ":" not in body:
+        return None
+    raw_label, _, value = body.partition(":")
+    label = re.sub(r"[*_`]", "", raw_label).strip()
+    if not label or len(label) > 80 or not re.match(r"^[A-Za-z][A-Za-z0-9 ,'’()/\-]*$", label):
+        return None
+    label = re.sub(r"\([^)]*\)", " ", label)
+    label = label.split(",")[0]
+    label = re.sub(r"\s+", " ", label).strip().lower()
+    value = clean_value(value)
+    if not label or not value:
+        return None
+    return label, value
+
+
+def field_kind(label: str) -> tuple[str, str] | None:
+    """Map a normalised label to (scope, key); scope is 'self' or 'fallback'."""
+    scope = "self"
+    lab = re.sub(r"^(?:exact|replacement)\s+", "", label)
+    lab = re.sub(r"^(?:exact|replacement)\s+", "", lab)
+    if re.match(r"^(?:static\s+)?(?:alternative|fallback)(?:\s+(?:file\s*name|file|image|asset))?$", lab) or re.match(
+        r"^static (?:file\s*name|file|image)$", lab
+    ):
+        return "fallback", "file"
+    if lab.startswith("fallback "):
+        scope, lab = "fallback", lab[len("fallback "):]
+    if re.match(r"^(?:[a-z]+\s+)?(?:file\s*name|file)$", lab):
+        return scope, "file"
+    if lab in ("alt text", "alt", "alt-text", "alternative text", "image alt text"):
+        return scope, "alt"
+    if lab in ("caption", "figure caption", "image caption"):
+        return scope, "caption"
+    return None
+
+
+@dataclass
+class AssetDesc:
+    name: str
+    kind: str
+    order: int
+    source: str  # "section" or "table"
+    alt: str = ""
+    caption: str = ""
+    static: str = ""  # explicit static alternative for an animated asset
+
+    def score(self) -> tuple:
+        return (self.source == "section", bool(self.alt) + bool(self.caption), -self.order)
 
 
 def parse_placement_guide(text: str, assets: dict[str, Path], referenced: set[str]) -> dict[str, dict]:
-    """Extract per-asset role, alt text and caption from an asset placement guide.
+    """Extract per-asset role, placement, alt text and caption from an asset placement guide.
 
-    Recognised shape (headings at any level):
-        ### Cover: lc80-cover.png
-        - Caption (if supported): ...
-        - Alt text: ...
-        - Static alternative: other.png
+    Recognised shapes (headings at any level, optionally numbered):
+        ### Cover: lc80-cover.png                ## Cover / ## 1. Cover (header)
+        - Caption (if supported): ...            - Filename: `lc55-cover.png`
+        - Alt text: ...                          **Alt text:** "..."
+        - Static alternative: other.png          Fallback filename / Fallback caption / ...
+    A section that names exactly one asset (in its heading or in a Filename/File/Exact ... file
+    field) describes that asset. Overview tables are only used for assets no section describes.
+    Roles and placements follow the site convention regardless of guide wording:
+      cover -> cover/top; animated GIF -> inline/after-walkthrough with an after-image fallback on
+      its static trace; anything else referenced in the article or acting as a static fallback ->
+      inline/inline.
     """
     lines = text.replace("\r\n", "\n").splitlines()
     hs = headings(lines)
     by_lower = {name.lower(): name for name in assets}
     by_lower.update({src.name.lower(): name for name, src in assets.items()})
-    out: dict[str, dict] = {}
+
+    def lookup(s: str) -> str | None:
+        for m in re.finditer(IMAGE_NAME, s, re.I):
+            name = by_lower.get(Path(m.group(0).replace("\\", "/")).name.lower())
+            if name:
+                return name
+        return None
+
+    def all_names(s: str) -> list[str]:
+        out = []
+        for m in re.finditer(IMAGE_NAME, s, re.I):
+            name = by_lower.get(Path(m.group(0).replace("\\", "/")).name.lower())
+            if name and name not in out:
+                out.append(name)
+        return out
+
+    fenced = [False] * len(lines)
+    fence = None
+    for i, line in enumerate(lines):
+        fm_ = FENCE_RE.match(line)
+        if fm_:
+            if fence is None:
+                fence = fm_.group(1)[0] * len(fm_.group(1))
+            elif line.strip().startswith(fence) and set(line.strip()) <= {fence[0]}:
+                fence = None
+            fenced[i] = True
+        elif fence:
+            fenced[i] = True
+
+    descs: dict[str, list[AssetDesc]] = {}
+    order = 0
+
+    def add(desc: AssetDesc) -> None:
+        descs.setdefault(desc.name, []).append(desc)
+
+    # Per-asset sections.
     for k, (idx, level, title) in enumerate(hs):
-        label = clean_heading(title)
-        m = re.match(rf"^(.*?)\s*[:\-–—]\s*`?({IMAGE_NAME})`?\s*$", label, re.I)
-        if not m:
-            continue
-        name = by_lower.get(Path(m.group(2)).name.lower())
-        if not name:
-            continue
-        kind = m.group(1).strip().lower()
         end = hs[k + 1][0] if k + 1 < len(hs) else len(lines)
-        fields: dict[str, str] = {}
-        for line in lines[idx + 1:end]:
-            fm_ = re.match(r"^\s*[-*]\s+\**([A-Za-z][A-Za-z \-]*?)\**\s*(?:\([^)]*\))?\s*:\s*(.+?)\s*$", line)
-            if fm_:
-                fields.setdefault(fm_.group(1).strip().lower(), fm_.group(2).strip())
-        entry: dict[str, str] = {}
-        alt = fields.get("alt text") or fields.get("alt")
-        caption = fields.get("caption")
-        if alt:
-            entry["alt"] = alt
-        if caption:
-            entry["caption"] = caption
-        animated = name.lower().endswith(".gif") or "animat" in kind or "motion" in kind
-        if name in referenced:
-            entry["role"] = "inline"
-            entry["placement"] = "inline"
-        elif "cover" in kind or "hero" in kind or "banner" in kind:
-            entry["role"] = "cover"
-            entry["placement"] = "top"
-        elif animated or "inline" in kind or "flow" in kind or "diagram" in kind:
-            entry["role"] = "inline"
-            entry["placement"] = "after-walkthrough"
-            alt_static = fields.get("static alternative") or fields.get("static fallback")
-            if alt_static:
-                sm = re.search(IMAGE_NAME, alt_static, re.I)
-                static = by_lower.get(Path(sm.group(0)).name.lower()) if sm else None
-                if static:
-                    entry["fallback"] = f"after-image:{static}"
+        label = clean_heading(title)
+        heading_names = all_names(label)
+        self_fields: dict[str, str] = {}
+        fb_fields: dict[str, str] = {}
+        for i in range(idx + 1, end):
+            line = lines[i]
+            if fenced[i] or line.lstrip().startswith("|"):
+                continue
+            parsed = parse_field(line)
+            if not parsed:
+                continue
+            fk = field_kind(parsed[0])
+            if not fk:
+                continue
+            scope, key = fk
+            value = parsed[1]
+            if key == "file":
+                value = lookup(value) or ""
+                if not value:
+                    continue
+            (fb_fields if scope == "fallback" else self_fields).setdefault(key, value)
+        if len(heading_names) == 1:
+            name = heading_names[0]
+            kind = re.sub(IMAGE_NAME, "", label, flags=re.I)
+        elif not heading_names and self_fields.get("file"):
+            name = self_fields["file"]
+            kind = label
         else:
-            entry["role"] = "gallery"
-            entry["placement"] = "gallery"
+            continue
+        kind = re.sub(r"[\s:\-–—`]+$", "", kind).strip()
+        fb_name = fb_fields.get("file", "")
+        if fb_name == name:
+            fb_name = ""
+        if not fb_name:
+            # 'Fallback caption' in a section about the fallback itself describes that asset.
+            for key in ("alt", "caption"):
+                if key in fb_fields:
+                    self_fields.setdefault(key, fb_fields[key])
+        order += 1
+        add(AssetDesc(name, kind, order, "section", self_fields.get("alt", ""), self_fields.get("caption", ""), fb_name))
+        if fb_name and (fb_fields.get("alt") or fb_fields.get("caption")):
+            order += 1
+            add(AssetDesc(fb_name, "fallback", order, "section", fb_fields.get("alt", ""), fb_fields.get("caption", "")))
+
+    # Overview table rows: a fallback source only.
+    for i, line in enumerate(lines):
+        s = line.strip()
+        if fenced[i] or not s.startswith("|"):
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        if not cells or all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
+            continue
+        names = all_names(s)
+        if len(names) != 1:
+            continue
+        order += 1
+        kind = re.sub(r"[*_`]", "", cells[0])
+        if names[0] in all_names(cells[0]):
+            kind = ""
+        add(AssetDesc(names[0], kind, order, "table"))
+
+    best: dict[str, AssetDesc] = {}
+    for name, ds in descs.items():
+        sections = [d for d in ds if d.source == "section"]
+        best[name] = max(sections or ds, key=lambda d: d.score())
+
+    def kinds(name: str) -> str:
+        return " ".join(d.kind for d in descs.get(name, []))
+
+    def is_animated(name: str) -> bool:
+        kind = best[name].kind
+        return name.lower().endswith(".gif") or (bool(ANIMATED_KIND_RE.search(kind)) and not FALLBACK_KIND_RE.search(kind))
+
+    def is_cover(name: str) -> bool:
+        kind = best[name].kind
+        if kind:
+            return bool(COVER_KIND_RE.search(kind)) and not FALLBACK_KIND_RE.search(kind)
+        return "cover" in name.lower()
+
+    def is_fallback(name: str) -> bool:
+        return bool(FALLBACK_KIND_RE.search(kinds(name))) or "trace" in name.lower()
+
+    def static_for(name: str) -> str:
+        explicit = best[name].static or next((d.static for d in descs[name] if d.static), "")
+        if explicit:
+            return explicit
+        candidates = [n for n in best if n != name and not is_animated(n) and not is_cover(n)]
+        for pred in (lambda n: is_fallback(n) and n not in referenced, is_fallback, lambda n: n not in referenced):
+            hit = [n for n in candidates if pred(n)]
+            if hit:
+                return hit[0]
+        return ""
+
+    out: dict[str, dict] = {}
+    for name in [n for n in assets if n in best] + [n for n in best if n not in assets]:
+        d = best[name]
+        entry: dict[str, str] = {}
+        if d.alt:
+            entry["alt"] = d.alt
+        if d.caption:
+            entry["caption"] = d.caption
+        if is_cover(name):
+            entry["role"], entry["placement"] = "cover", "top"
+        elif is_animated(name):
+            entry["role"], entry["placement"] = "inline", "after-walkthrough"
+            static = static_for(name)
+            if static:
+                entry["fallback"] = f"after-image:{static}"
+        elif name in referenced or is_fallback(name):
+            entry["role"], entry["placement"] = "inline", "inline"
+        elif INLINE_KIND_RE.search(d.kind):
+            entry["role"], entry["placement"] = "inline", "after-walkthrough"
+        else:
+            entry["role"], entry["placement"] = "gallery", "gallery"
         out[name] = {key: entry[key] for key in ("role", "placement", "fallback", "alt", "caption") if key in entry}
     return out
 
@@ -537,6 +750,8 @@ def main(argv: list[str] | None = None) -> int:
     skipped = [f for f in markdown_files(pkg) if f != md_path]
     for f in skipped:
         print(f"skipped:  {f.relative_to(pkg)} (companion file, not published)")
+    for f in license_files(pkg):
+        print(f"ignored:  {f.relative_to(pkg)} (license file)")
     for w in sorted(set(warnings)):
         print(f"warning:  {w}", file=sys.stderr)
 

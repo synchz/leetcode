@@ -1,0 +1,21 @@
+{
+  "lc55-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "Jump Game cover showing the array 2, 3, 1, 1, 4. Processing index 1 extends the reachable boundary through index 4.",
+    "caption": "After index 1, farthest equals 4, so the last index is already reachable."
+  },
+  "lc55-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static greedy flowchart and two reach tables. The reachable example has boundary updates 2, 4, 4, 4, 8. The blocked example stays at 3 and stops at index 4.",
+    "caption": "The farthest reachable index never decreases. The first example finishes the scan, while the second rejects index 4 before extending the boundary."
+  },
+  "lc55-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc55-flow-trace.png",
+    "alt": "Animated flowchart showing the greedy scan, the reachable prefix and the return values for both example arrays.",
+    "caption": "The active step changes as the scan checks each index before extending its reachable prefix. Both the successful and blocked cases use the same algorithm."
+  }
+}

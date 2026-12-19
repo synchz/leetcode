@@ -93,7 +93,7 @@
     "difficulty": "Medium",
     "date": "2026-12-03",
     "slug": "0045-jump-game-ii",
-    "article": false
+    "article": true
   },
   {
     "number": 48,
@@ -125,7 +125,7 @@
     "difficulty": "Medium",
     "date": "2026-12-03",
     "slug": "0055-jump-game",
-    "article": false
+    "article": true
   },
   {
     "number": 56,
@@ -389,7 +389,7 @@
     "difficulty": "Medium",
     "date": "2026-12-04",
     "slug": "0274-h-index",
-    "article": false
+    "article": true
   },
   {
     "number": 289,
