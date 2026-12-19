@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>15. 3Sum · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 15. 3Sum (Medium) solved in Kotlin and Python. Sort the array and fix the first number of the triplet. Use two pointers on the rest to find pairs that complete the sum to zero, moving them based on whether the total is below or above zero. Skip duplicate values for the fixed number and...">
+<meta name="description" content="By Prikshit Chaudhary · Medium · Top Interview 150 · Arrays, Sorting, Two Pointers">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="15. 3Sum · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 15. 3Sum (Medium) solved in Kotlin and Python. Sort the array and fix the first number of the triplet. Use two pointers on the rest to find pairs that complete the sum to zero, moving them based on whether the total is below or above zero. Skip duplicate values for the fixed number and...">
+<meta property="og:description" content="By Prikshit Chaudhary · Medium · Top Interview 150 · Arrays, Sorting, Two Pointers">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">15. 3Sum</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#15</p>
   <h1>3Sum</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-08">2026-12-08</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/3sum/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,374 @@
   <dl><div><dt>Runtime</dt><dd>488 ms</dd></div><div><dt>Memory</dt><dd>22.37 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Sort the array and fix the first number of the triplet. Use two pointers on the rest to find pairs that complete the sum to zero, moving them based on whether the total is below or above zero. Skip duplicate values for the fixed number and both pointers.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n^2)</code></li><li><span class="cx-label">Space</span><code class="cx">O(log n)</code><span class="cx-detail">for the sort</span></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><em>By Prikshit Chaudhary · Medium · Top Interview 150 · Arrays, Sorting, Two Pointers</em></p>
+<figure class="figure"><a href="assets/3sum-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/3sum-cover.png" alt="3Sum cover showing three selected values -1, -1 and 2 in a sorted array."></a></figure>
+<p>In 3Sum, sorting changes what a failed comparison tells us. If three selected numbers add up to less than zero, we can discard an entire group of candidate pairs rather than testing each one individually. The other challenge is that different index combinations can produce the same triplet of values.</p>
+<p>These two observations explain why a sorted array and two pointers are enough to solve the problem without a separate set of triplets.</p>
+<h2 id="1-understand-the-problem"><a class="anchor" href="#1-understand-the-problem" aria-label="Link to this section">#</a>1. Understand the problem</h2>
+<p>Given an integer array <code>nums</code>, find every distinct combination of three values that sums to zero. Each combination must use three different array positions. Repeated values are allowed within a triplet when the input contains enough occurrences, but repeated triplets are not allowed in the result.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  nums = [-1, 0, 1, 2, -1, -4]</span>
+<span class="ln">Output: [[-1, -1, 2], [-1, 0, 1]]</span></code></pre></div>
+<p>The two occurrences of <code>-1</code> can both participate in <code>[-1, -1, 2]</code>. Choosing either occurrence alongside <code>0</code> and <code>1</code>, however, produces the same value triplet. Return it only once. Neither the order of the triplets nor the order of their values is prescribed.</p>
+<p>The official constraints are:</p>
+<ul>
+<li><code>3 &lt;= nums.length &lt;= 3000</code></li>
+<li><code>-100000 &lt;= nums[i] &lt;= 100000</code></li>
+</ul>
+<p>The upper bound on length matters. With 3,000 elements, enumerating every combination of three distinct positions would require 4,495,501,000 candidate checks. That is before deduplication.</p>
+<h2 id="2-start-with-the-direct-solution"><a class="anchor" href="#2-start-with-the-direct-solution" aria-label="Link to this section">#</a>2. Start with the direct solution</h2>
+<p>A straightforward implementation uses three nested loops over indices <code>i &lt; j &lt; k</code>. Whenever the sum is zero, sort those three values and insert the resulting tuple into a set. Sorting a triplet costs constant time because it always contains exactly three elements. A set prevents different index combinations from producing duplicate output.</p>
+<p>This is a useful reference implementation for small test cases, but it checks Θ(n³) index combinations. Most of that work is repeated: for each fixed first element, it tests every pair of remaining elements without learning anything from a failed sum.</p>
+<p>A better intermediate approach fixes <code>i</code> and applies a hash-based Two Sum search to the suffix. For each candidate value, look for its complement <code>-nums[i] - value</code> among previously seen suffix values. This gives expected O(n²) time with O(n) temporary hash storage, plus a set or another mechanism for unique output. Hash lookups are not guaranteed constant time in the worst case.</p>
+<p>Can we retain the quadratic search while avoiding a hash table for the inner loop? Yes, if we arrange the input so comparisons tell us which candidates cannot work.</p>
+<h2 id="3-reduce-3sum-to-a-sorted-two-sum-problem"><a class="anchor" href="#3-reduce-3sum-to-a-sorted-two-sum-problem" aria-label="Link to this section">#</a>3. Reduce 3Sum to a sorted Two Sum problem</h2>
+<p>Sort <code>nums</code> in ascending order. Fix the first value at index <code>i</code>. We now need two later values satisfying:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">nums[left] + nums[right] = -nums[i]</span></code></pre></div>
+<p>Start with <code>left = i + 1</code> and <code>right = n - 1</code>. The pointers enclose the remaining search interval, and <code>i &lt; left &lt; right</code> guarantees three distinct positions whenever a sum is evaluated.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What it represents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nums</code></td>
+<td>The input, sorted in place</td>
+</tr>
+<tr>
+<td><code>i</code></td>
+<td>Fixed index of the smallest value in the current triplet</td>
+</tr>
+<tr>
+<td><code>left</code></td>
+<td>Smallest remaining candidate index for the second value</td>
+</tr>
+<tr>
+<td><code>right</code></td>
+<td>Largest remaining candidate index for the third value</td>
+</tr>
+<tr>
+<td><code>total</code></td>
+<td>Sum of the three currently selected values</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>Distinct triplets discovered so far</td>
+</tr>
+</tbody>
+</table></div>
+<p>The algorithm does not need the original indices because the output contains values, not positions. If a caller needs the original ordering afterward, sorting a copy would be necessary.</p>
+<h3 id="why-each-pointer-movement-is-safe"><a class="anchor" href="#why-each-pointer-movement-is-safe" aria-label="Link to this section">#</a>Why each pointer movement is safe</h3>
+<p>Suppose <code>total = nums[i] + nums[left] + nums[right]</code>.</p>
+<p><strong>When <code>total &lt; 0</code>:</strong> even the largest remaining right value is too small to complete the triplet with the current left value. Every smaller right value would make the sum no larger. Therefore, no pair using this left index can work inside the current interval. Increment <code>left</code>.</p>
+<p><strong>When <code>total &gt; 0</code>:</strong> even the smallest remaining left value makes the sum too large with the current right value. Every larger left value would make the sum no smaller. Decrement <code>right</code>.</p>
+<p><strong>When <code>total == 0</code>:</strong> record the triplet, then move both pointers inward. With the anchor fixed, the current left value determines exactly one complementary right value. Keeping either value and finding another matching occurrence would only reproduce the same triplet. Skip adjacent duplicates of the values just consumed.</p>
+<p>Notice that these are elimination rules, not guesses about which pointer is more promising. Sorting is what makes each elimination valid.</p>
+<h3 id="duplicate-handling-and-early-termination"><a class="anchor" href="#duplicate-handling-and-early-termination" aria-label="Link to this section">#</a>Duplicate handling and early termination</h3>
+<p>There are two separate duplicate checks:</p>
+<ol>
+<li>Skip an anchor if <code>i &gt; 0</code> and <code>nums[i] == nums[i - 1]</code>. The earlier anchor had access to every suffix value available to the later one, and already found all distinct triplets starting with that value.</li>
+<li>After recording a triplet, increment <code>left</code> and decrement <code>right</code>. Skip any repeated left value by comparing with <code>nums[left - 1]</code>, and any repeated right value by comparing with <code>nums[right + 1]</code>. Both checks must retain the <code>left &lt; right</code> guard.</li>
+</ol>
+<p>Do not skip repeated values indiscriminately before searching. A triplet such as <code>[-1, -1, 2]</code> requires two separate occurrences of the same number.</p>
+<p>Finally, stop the outer loop when <code>nums[i] &gt; 0</code>. Every later value is at least as large, so the sum of any three remaining values must be positive. The comparison is strictly greater than zero because <code>[0, 0, 0]</code> is valid.</p>
+<h2 id="4-walk-through-an-example-with-duplicates-on-both-sides"><a class="anchor" href="#4-walk-through-an-example-with-duplicates-on-both-sides" aria-label="Link to this section">#</a>4. Walk through an example with duplicates on both sides</h2>
+<p>Use an input that exercises more than the standard example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  [2, -1, 3, -4, 0, -1, 2, 1, -1]</span>
+<span class="ln">Sorted: [-4, -1, -1, -1, 0, 1, 2, 2, 3]</span>
+<span class="ln">Index:    0   1   2   3  4  5  6  7  8</span></code></pre></div>
+<figure class="figure"><a href="assets/3sum-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/3sum-flow.gif" alt="Animated 3Sum flowchart showing the active branch, current indices, sum and accumulated result as the pointers move through the sorted array."></a><figcaption>Figure 1. Each comparison either removes a candidate index or records a new triplet. The duplicate checks run only after a match, except for the outer anchor check.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/3sum-flow-static.png" class="zoom"><img src="assets/3sum-flow-static.png" alt="3Sum illustration" width="1000" height="1960" loading="lazy" decoding="async"></a></figure>
+
+<p>The following table shows every evaluated sum. The pointers shown are their positions <strong>before</strong> the indicated action. Duplicate-skipping operations are included separately below.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right"><code>i</code></th>
+<th style="text-align: right"><code>left</code></th>
+<th style="text-align: right"><code>right</code></th>
+<th>Values</th>
+<th style="text-align: right"><code>total</code></th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">8</td>
+<td>-4, -1, 3</td>
+<td style="text-align: right">-2</td>
+<td><code>left++</code></td>
+</tr>
+<tr>
+<td style="text-align: right">0</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">8</td>
+<td>-4, -1, 3</td>
+<td style="text-align: right">-2</td>
+<td><code>left++</code></td>
+</tr>
+<tr>
+<td style="text-align: right">0</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">8</td>
+<td>-4, -1, 3</td>
+<td style="text-align: right">-2</td>
+<td><code>left++</code></td>
+</tr>
+<tr>
+<td style="text-align: right">0</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">8</td>
+<td>-4, 0, 3</td>
+<td style="text-align: right">-1</td>
+<td><code>left++</code></td>
+</tr>
+<tr>
+<td style="text-align: right">0</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">8</td>
+<td>-4, 1, 3</td>
+<td style="text-align: right">0</td>
+<td>Record <code>[-4, 1, 3]</code>; move both</td>
+</tr>
+<tr>
+<td style="text-align: right">0</td>
+<td style="text-align: right">6</td>
+<td style="text-align: right">7</td>
+<td>-4, 2, 2</td>
+<td style="text-align: right">0</td>
+<td>Record <code>[-4, 2, 2]</code>; move both</td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">8</td>
+<td>-1, -1, 3</td>
+<td style="text-align: right">1</td>
+<td><code>right--</code></td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">7</td>
+<td>-1, -1, 2</td>
+<td style="text-align: right">0</td>
+<td>Record <code>[-1, -1, 2]</code>; move both and skip duplicates</td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">5</td>
+<td>-1, 0, 1</td>
+<td style="text-align: right">0</td>
+<td>Record <code>[-1, 0, 1]</code>; move both</td>
+</tr>
+<tr>
+<td style="text-align: right">4</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">8</td>
+<td>0, 1, 3</td>
+<td style="text-align: right">4</td>
+<td><code>right--</code></td>
+</tr>
+<tr>
+<td style="text-align: right">4</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">7</td>
+<td>0, 1, 2</td>
+<td style="text-align: right">3</td>
+<td><code>right--</code></td>
+</tr>
+<tr>
+<td style="text-align: right">4</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">6</td>
+<td>0, 1, 2</td>
+<td style="text-align: right">3</td>
+<td><code>right--</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>At <code>i = 1</code>, after finding <code>[-1, -1, 2]</code>, the initial inward movement gives <code>left = 3</code> and <code>right = 6</code>. What would happen if we evaluated that pair immediately? Its values are still <code>-1</code> and <code>2</code>, so we would record the same triplet again.</p>
+<p>The left duplicate check advances index 3 to 4 because <code>nums[3] == nums[2]</code>. The right duplicate check moves index 6 to 5 because <code>nums[6] == nums[7]</code>. The next evaluated pair is <code>0</code> and <code>1</code>, producing a different triplet.</p>
+<p>When <code>i</code> advances to 2 and 3, both anchors are skipped because they repeat <code>-1</code>. Anchor 4 is zero and is searched normally. At anchor 5, the value is positive, so the outer loop terminates.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">result = [[-4, 1, 3], [-4, 2, 2], [-1, -1, 2], [-1, 0, 1]]</span></code></pre></div>
+<h2 id="5-kotlin-implementation"><a class="anchor" href="#5-kotlin-implementation" aria-label="Link to this section">#</a>5. Kotlin implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">threeSum</span>(nums: <span class="tok-t">IntArray</span>): <span class="tok-t">List</span>&lt;<span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt;&gt; {</span>
+<span class="ln">        nums.<span class="tok-f">sort</span>()</span>
+<span class="ln">        <span class="tok-k">val</span> result = mutableListOf&lt;<span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt;&gt;()</span>
+<span class="ln">        <span class="tok-k">val</span> n = nums.size</span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> <span class="tok-n">0</span> until n - <span class="tok-n">2</span>) {</span>
+<span class="ln">            <span class="tok-k">if</span> (i &gt; <span class="tok-n">0</span> &amp;&amp; nums[i] == nums[i - <span class="tok-n">1</span>]) <span class="tok-k">continue</span></span>
+<span class="ln">            <span class="tok-k">if</span> (nums[i] &gt; <span class="tok-n">0</span>) <span class="tok-k">break</span></span>
+<span class="ln">            <span class="tok-k">var</span> left = i + <span class="tok-n">1</span></span>
+<span class="ln">            <span class="tok-k">var</span> right = n - <span class="tok-n">1</span></span>
+<span class="ln">            <span class="tok-k">while</span> (left &lt; right) {</span>
+<span class="ln">                <span class="tok-k">val</span> total = nums[i] + nums[left] + nums[right]</span>
+<span class="ln">                <span class="tok-k">if</span> (total &lt; <span class="tok-n">0</span>) {</span>
+<span class="ln">                    left++</span>
+<span class="ln">                } <span class="tok-k">else</span> <span class="tok-k">if</span> (total &gt; <span class="tok-n">0</span>) {</span>
+<span class="ln">                    right--</span>
+<span class="ln">                } <span class="tok-k">else</span> {</span>
+<span class="ln">                    result.<span class="tok-f">add</span>(<span class="tok-f">listOf</span>(nums[i], nums[left], nums[right]))</span>
+<span class="ln">                    left++</span>
+<span class="ln">                    right--</span>
+<span class="ln">                    <span class="tok-k">while</span> (left &lt; right &amp;&amp; nums[left] == nums[left - <span class="tok-n">1</span>]) left++</span>
+<span class="ln">                    <span class="tok-k">while</span> (left &lt; right &amp;&amp; nums[right] == nums[right + <span class="tok-n">1</span>]) right--</span>
+<span class="ln">                }</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> result</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>nums.sort()</code> mutates the <code>IntArray</code>. The expression <code>0 until n - 2</code> visits indices from zero through <code>n - 3</code>, leaving room for two later positions. <code>listOf(nums[i], nums[left], nums[right])</code> captures the three integer values before either pointer moves. Kotlin's <code>Int</code> is safe here: the largest possible magnitude of <code>total</code> is 300,000, far below the signed 32-bit limit. For a generalized version accepting arbitrary 32-bit values, convert to <code>Long</code> before adding.</p>
+<h2 id="6-python-implementation"><a class="anchor" href="#6-python-implementation" aria-label="Link to this section">#</a>6. Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">threeSum</span>(<span class="tok-l">self</span>, nums: list[int]) -&gt; list[list[int]]:</span>
+<span class="ln">        nums.<span class="tok-f">sort</span>()</span>
+<span class="ln">        result = []</span>
+<span class="ln">        n = <span class="tok-b">len</span>(nums)</span>
+<span class="ln">        <span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-b">range</span>(n - <span class="tok-n">2</span>):</span>
+<span class="ln">            <span class="tok-k">if</span> i &gt; <span class="tok-n">0</span> <span class="tok-k">and</span> nums[i] == nums[i - <span class="tok-n">1</span>]:</span>
+<span class="ln">                <span class="tok-k">continue</span></span>
+<span class="ln">            <span class="tok-k">if</span> nums[i] &gt; <span class="tok-n">0</span>:</span>
+<span class="ln">                <span class="tok-k">break</span></span>
+<span class="ln">            left, right = i + <span class="tok-n">1</span>, n - <span class="tok-n">1</span></span>
+<span class="ln">            <span class="tok-k">while</span> left &lt; right:</span>
+<span class="ln">                total = nums[i] + nums[left] + nums[right]</span>
+<span class="ln">                <span class="tok-k">if</span> total &lt; <span class="tok-n">0</span>:</span>
+<span class="ln">                    left += <span class="tok-n">1</span></span>
+<span class="ln">                <span class="tok-k">elif</span> total &gt; <span class="tok-n">0</span>:</span>
+<span class="ln">                    right -= <span class="tok-n">1</span></span>
+<span class="ln">                <span class="tok-k">else</span>:</span>
+<span class="ln">                    result.<span class="tok-f">append</span>([nums[i], nums[left], nums[right]])</span>
+<span class="ln">                    left += <span class="tok-n">1</span></span>
+<span class="ln">                    right -= <span class="tok-n">1</span></span>
+<span class="ln">                    <span class="tok-k">while</span> left &lt; right <span class="tok-k">and</span> nums[left] == nums[left - <span class="tok-n">1</span>]:</span>
+<span class="ln">                        left += <span class="tok-n">1</span></span>
+<span class="ln">                    <span class="tok-k">while</span> left &lt; right <span class="tok-k">and</span> nums[right] == nums[right + <span class="tok-n">1</span>]:</span>
+<span class="ln">                        right -= <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">return</span> result</span></code></pre></div>
+<p>Python's <code>list.sort()</code> also modifies the original list. It returns <code>None</code>, so assigning its return value to <code>nums</code> would break the implementation. The list literal in <code>result.append(...)</code> creates a new triplet for each match. Python integers do not overflow at the fixed-width limits of Kotlin's <code>Int</code>, although the problem bounds make that distinction irrelevant here.</p>
+<p>Both implementations intentionally use the same update order. First append the matching values, then move both pointers, then compare against the consumed neighbors. Changing that order can skip valid values or append duplicates.</p>
+<h2 id="7-prove-correctness"><a class="anchor" href="#7-prove-correctness" aria-label="Link to this section">#</a>7. Prove correctness</h2>
+<p>The proof has three parts: the inner search must find every valid value pair for an anchor, the outer loop must cover every possible smallest value, and neither loop may introduce duplicates.</p>
+<h3 id="inner-loop-invariant"><a class="anchor" href="#inner-loop-invariant" aria-label="Link to this section">#</a>Inner-loop invariant</h3>
+<p>For a fixed anchor <code>i</code>, at the start of each iteration, every distinct complementary value pair not already emitted has a representative with indices <code>left &lt;= j &lt; k &lt;= right</code>.</p>
+<p>Initially, <code>left = i + 1</code> and <code>right = n - 1</code>, so every possible suffix pair is inside the interval.</p>
+<p>If the current sum is negative, all pairs using the current <code>left</code> and any right candidate inside the interval have sums at most the current sum. None can be zero. Removing that left index preserves the invariant. The symmetric argument applies when the sum is positive: removing the current right index cannot eliminate an undiscovered solution.</p>
+<p>If the sum is zero, the algorithm emits the current triplet. For the fixed anchor, any zero-sum pair involving the current left value must use the current right value, and vice versa. Removing both endpoints and adjacent repetitions of their values therefore removes only impossible pairs or copies of the triplet just emitted. The invariant remains true.</p>
+<p>When <code>left &gt;= right</code>, no pair of distinct indices remains in the interval. The invariant then implies that no undiscovered complementary value pair remains for this anchor.</p>
+<h3 id="outer-loop-coverage"><a class="anchor" href="#outer-loop-coverage" aria-label="Link to this section">#</a>Outer-loop coverage</h3>
+<p>Consider any valid triplet in sorted value order <code>(a, b, c)</code>. Its smallest value <code>a</code> occurs at some index that has two later positions capable of representing <code>b</code> and <code>c</code>. The first occurrence of <code>a</code> also has access to those positions. The algorithm processes that first occurrence unless it is positive, which cannot happen in a zero-sum triplet whose smallest value is positive. The inner-loop invariant guarantees that <code>(b, c)</code> will be found for that anchor.</p>
+<p>Skipping later occurrences of <code>a</code> does not remove a distinct triplet. Stopping at a positive anchor cannot remove one either.</p>
+<h3 id="uniqueness-and-termination"><a class="anchor" href="#uniqueness-and-termination" aria-label="Link to this section">#</a>Uniqueness and termination</h3>
+<p>Each emitted triplet is sorted, uses three distinct positions, and has sum zero. For a fixed anchor, the duplicate skips ensure that a previously emitted pair of values cannot be emitted again. Across anchors, distinct anchor values give distinct smallest values, so no triplet can repeat across outer iterations.</p>
+<p>Every inner iteration advances <code>left</code>, retreats <code>right</code>, or does both. Duplicate-skipping loops also move monotonically inward. The interval strictly shrinks until the pointers meet or cross. The outer index increases until the loop finishes or breaks. The algorithm therefore terminates and returns exactly the distinct zero-sum triplets.</p>
+<h2 id="8-time-and-space-complexity"><a class="anchor" href="#8-time-and-space-complexity" aria-label="Link to this section">#</a>8. Time and space complexity</h2>
+<p>Let <code>n</code> be the number of input elements and <code>k</code> the number of distinct output triplets.</p>
+<p>Sorting costs O(n log n) time for the usual JVM primitive-array sorting and Python list-sorting implementations. For one anchor, the two pointers can move across the suffix at most O(n) times in total. The nested duplicate loops do not add another factor of <code>n</code>: they advance the same pointers, which never reverse direction within an anchor iteration.</p>
+<p>Summing the suffix lengths over all anchors gives O(n²) work. Appending <code>k</code> triplets adds O(k) amortized work because each triplet has exactly three elements. Since any two values determine the third, <code>k = O(n²)</code>. The overall worst-case time is Θ(n²) for this algorithm. Early termination and duplicate-heavy inputs can make the scan much shorter; for example, an already sorted all-zero Python input takes linear time overall.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Time</th>
+<th>Auxiliary space (excluding output)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three loops and deduplication set</td>
+<td>Θ(n³) expected with hashing</td>
+<td>O(k) for the set</td>
+</tr>
+<tr>
+<td>Fixed anchor and hash-based Two Sum</td>
+<td>O(n²) expected</td>
+<td>O(n + k) with a global deduplication set</td>
+</tr>
+<tr>
+<td>Sort and two pointers, Kotlin/JVM</td>
+<td>Θ(n²) worst case overall</td>
+<td>O(1) scan; sorting workspace depends on JVM implementation</td>
+</tr>
+<tr>
+<td>Sort and two pointers, CPython</td>
+<td>Θ(n²) worst case overall</td>
+<td>O(n) worst case for Timsort temporary storage</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pointer scan itself uses O(1) auxiliary space. Kotlin/JVM primitive-array sorting commonly uses a dual-pivot quicksort-based implementation; O(log n) stack space is a conventional estimate for the quicksort path, not a universal guarantee across JDK versions or adaptive sorting paths. CPython's Timsort may allocate linear temporary storage even though the list is sorted in place. An in-place API does not necessarily imply constant auxiliary memory.</p>
+<p>The result requires Θ(k) space in either language, including the outer list and three-value inner lists. In Kotlin, generic <code>List&lt;Int&gt;</code> also involves boxed integer representations; this affects constant factors, not the asymptotic bound. Copying the input to preserve its order would add O(n) auxiliary space.</p>
+<h2 id="9-edge-cases-and-common-mistakes"><a class="anchor" href="#9-edge-cases-and-common-mistakes" aria-label="Link to this section">#</a>9. Edge cases and common mistakes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected distinct triplets</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[0, 1, 1]</code></td>
+<td><code>[]</code></td>
+<td>No zero-sum combination</td>
+</tr>
+<tr>
+<td><code>[0, 0, 0]</code></td>
+<td><code>[[0, 0, 0]]</code></td>
+<td>Exactly three equal values</td>
+</tr>
+<tr>
+<td><code>[0, 0, 0, 0]</code></td>
+<td><code>[[0, 0, 0]]</code></td>
+<td>Duplicate output prevention</td>
+</tr>
+<tr>
+<td><code>[-2, 0, 0, 2, 2]</code></td>
+<td><code>[[-2, 0, 2]]</code></td>
+<td>Repeated complementary values</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3]</code></td>
+<td><code>[]</code></td>
+<td>Positive anchor termination</td>
+</tr>
+<tr>
+<td><code>[-3, -2, -1]</code></td>
+<td><code>[]</code></td>
+<td>All-negative input</td>
+</tr>
+<tr>
+<td><code>[-100000, 0, 100000]</code></td>
+<td><code>[[-100000, 0, 100000]]</code></td>
+<td>Constraint boundaries</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common mistake is to use <code>nums[i] &gt;= 0</code> for early termination. That loses the all-zero triplet. Another is to move <code>right</code> when the sum is negative. For a fixed left value, doing so only decreases or preserves an already insufficient sum, and can discard a valid solution involving a larger left value. The direction of movement must follow the sorted order.</p>
+<p>Also avoid replacing the array with a set of distinct values before searching. That destroys multiplicity and makes valid triplets such as <code>[-1, -1, 2]</code> and <code>[0, 0, 0]</code> impossible to represent.</p>
+<h2 id="10-when-to-reuse-this-pattern"><a class="anchor" href="#10-when-to-reuse-this-pattern" aria-label="Link to this section">#</a>10. When to reuse this pattern</h2>
+<p>The useful signal is not simply that a problem contains three numbers. Look for a fixed element that reduces the remaining search to a pair problem, an ordering that makes comparisons monotonic, and a result that does not require preserving original positions.</p>
+<p>For 3Sum Closest, the same sorted scan can update a best-distance candidate before moving a pointer, but the exact-zero deduplication and stopping logic must be reconsidered. For 4Sum, fixing two anchors reduces the remainder to a two-pointer search; the usual extension takes O(n³) time and needs careful duplicate handling and wider arithmetic where bounds require it.</p>
+<p>If an interviewer asks whether the array can remain unchanged, explain the trade-off: sorting a copy preserves the caller's data for O(n) extra space. A hash-based approach avoids sorting but needs additional bookkeeping for uniqueness. The appropriate choice depends on the output contract, not just the headline time complexity.</p>
+<h2 id="references-and-source-code"><a class="anchor" href="#references-and-source-code" aria-label="Link to this section">#</a>References and source code</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/3sum/" target="_blank" rel="noopener">LeetCode 15: 3Sum</a>, original problem and constraints.</li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0015-3sum.kt" target="_blank" rel="noopener">Kotlin implementation</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0015-3sum.py" target="_blank" rel="noopener">Python implementation</a></li>
+</ul>
+<p>The diagrams illustrate the supplied algorithm's execution; they are not performance benchmarks.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -155,7 +518,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0012-integer-to-roman/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">12. Integer to Roman</span></a><a class="pn-link pn-next" href="../../problems/0019-remove-nth-node-from-end-of-list/" rel="next"><span class="pn-label">Next</span><span class="pn-title">19. Remove Nth Node From End of List</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#1-understand-the-problem">1. Understand the problem</a></li><li class="toc-l2"><a href="#2-start-with-the-direct-solution">2. Start with the direct solution</a></li><li class="toc-l2"><a href="#3-reduce-3sum-to-a-sorted-two-sum-problem">3. Reduce 3Sum to a sorted Two Sum problem</a></li><li class="toc-l3"><a href="#why-each-pointer-movement-is-safe">Why each pointer movement is safe</a></li><li class="toc-l3"><a href="#duplicate-handling-and-early-termination">Duplicate handling and early termination</a></li><li class="toc-l2"><a href="#4-walk-through-an-example-with-duplicates-on-both-sides">4. Walk through an example with duplicates on both sides</a></li><li class="toc-l2"><a href="#5-kotlin-implementation">5. Kotlin implementation</a></li><li class="toc-l2"><a href="#6-python-implementation">6. Python implementation</a></li><li class="toc-l2"><a href="#7-prove-correctness">7. Prove correctness</a></li><li class="toc-l3"><a href="#inner-loop-invariant">Inner-loop invariant</a></li><li class="toc-l3"><a href="#outer-loop-coverage">Outer-loop coverage</a></li><li class="toc-l3"><a href="#uniqueness-and-termination">Uniqueness and termination</a></li><li class="toc-l2"><a href="#8-time-and-space-complexity">8. Time and space complexity</a></li><li class="toc-l2"><a href="#9-edge-cases-and-common-mistakes">9. Edge cases and common mistakes</a></li><li class="toc-l2"><a href="#10-when-to-reuse-this-pattern">10. When to reuse this pattern</a></li><li class="toc-l2"><a href="#references-and-source-code">References and source code</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>20. Valid Parentheses · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 20. Valid Parentheses (Easy) solved in Kotlin and Python. Push each opening bracket on a stack. On a closing bracket, the stack must be non-empty and its top must be the matching opener, otherwise the string is invalid. At the end the stack must be empty.">
+<meta name="description" content="By Prikshit Chaudhary | Easy | Top Interview 150 | Stack">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="20. Valid Parentheses · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 20. Valid Parentheses (Easy) solved in Kotlin and Python. Push each opening bracket on a stack. On a closing bracket, the stack must be non-empty and its top must be the matching opener, otherwise the string is invalid. At the end the stack must be empty.">
+<meta property="og:description" content="By Prikshit Chaudhary | Easy | Top Interview 150 | Stack">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">20. Valid Parentheses</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#20</p>
   <h1>Valid Parentheses</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-easy">Easy</span>
+    <span class="badge diff diff-easy">Easy</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-14">2026-12-14</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/valid-parentheses/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,248 @@
   <dl><div><dt>Runtime</dt><dd>1 ms</dd></div><div><dt>Memory</dt><dd>19.03 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Push each opening bracket on a stack. On a closing bracket, the stack must be non-empty and its top must be the matching opener, otherwise the string is invalid. At the end the stack must be empty.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(n)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p>By Prikshit Chaudhary | Easy | Top Interview 150 | Stack</p>
+<figure class="figure"><a href="assets/cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/cover.png" alt="Matching nested brackets using a last-in, first-out stack"></a></figure>
+<figure class="figure figure-wide"><a href="assets/flow-static.png" class="zoom"><img src="assets/flow-static.png" alt="Valid Parentheses illustration" width="1200" height="830" loading="lazy" decoding="async"></a></figure>
+
+<p><code>([)]</code> contains one opening and one closing bracket of each type. Yet it is invalid. Counting brackets tells us whether the totals match, but it cannot tell us whether they close in the correct order.</p>
+<h2 id="the-problem"><a class="anchor" href="#the-problem" aria-label="Link to this section">#</a>The problem</h2>
+<p>Given a string <code>s</code> containing only <code>(</code>, <code>)</code>, <code>[</code>, <code>]</code>, <code>{</code>, and <code>}</code>, determine whether every opening bracket has a closing bracket of the same type, in the correct nesting order. A closing bracket must never appear without a corresponding unmatched opening bracket.</p>
+<p>The input length is between 1 and 10,000 characters. Return a Boolean, not the corrected string or the number of matching pairs.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>()</code></td>
+<td><code>true</code></td>
+<td>One matching pair</td>
+</tr>
+<tr>
+<td><code>()[]{}</code></td>
+<td><code>true</code></td>
+<td>Independent pairs</td>
+</tr>
+<tr>
+<td><code>([{}])</code></td>
+<td><code>true</code></td>
+<td>Correct nesting</td>
+</tr>
+<tr>
+<td><code>([)]</code></td>
+<td><code>false</code></td>
+<td>Crossing pairs</td>
+</tr>
+<tr>
+<td><code>(]</code></td>
+<td><code>false</code></td>
+<td>Different types</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="deriving-the-solution"><a class="anchor" href="#deriving-the-solution" aria-label="Link to this section">#</a>Deriving the solution</h2>
+<p>One straightforward approach repeatedly removes adjacent matching pairs: <code>()</code>, <code>[]</code>, and <code>{}</code>. A valid nonempty string always contains an innermost pair with no brackets between its endpoints. Remove such pairs until the string is empty or no more removals are possible. Removing an adjacent matching pair preserves validity in both directions: it is a complete nested unit that can be inserted or removed without changing the matching of surrounding brackets.</p>
+<p>For <code>([{}])</code>, the intermediate strings are <code>([])</code>, <code>()</code>, and the empty string. For <code>([)]</code>, no adjacent matching pair exists.</p>
+<p>The problem is repeated scanning and copying. With deeply nested input, a pass may remove only one pair. Repeated immutable string replacement takes quadratic time in the worst case and linear peak auxiliary space if old strings are discarded.</p>
+<p>Instead of searching for innermost pairs repeatedly, process the input once. At any closing bracket, the only opening bracket that can legally match it is the most recent unmatched opening bracket. This is a last-in, first-out (LIFO) relationship, which is exactly what a stack provides.</p>
+<h2 id="the-stack-invariant"><a class="anchor" href="#the-stack-invariant" aria-label="Link to this section">#</a>The stack invariant</h2>
+<p>The stack stores unmatched opening brackets in their original encounter order. Its last element is the only candidate for the next closing bracket.</p>
+<p>For each character <code>c</code>:</p>
+<ol>
+<li>If it opens a pair, push it onto <code>stack</code>.</li>
+<li>Otherwise, reject immediately if the stack is empty.</li>
+<li>Pop the top opening bracket and compare its type with <code>c</code>. Reject a mismatch.</li>
+<li>After processing all characters, accept only if the stack is empty.</li>
+</ol>
+<p>A queue would match the oldest opening bracket first, which is incorrect for nested input such as <code>([])</code>.</p>
+<h2 id="walkthrough"><a class="anchor" href="#walkthrough" aria-label="Link to this section">#</a>Walkthrough: <code>([{}])</code></h2>
+<p>![Animated flowchart showing each character, branch decision, and stack update for ([{}])](assets/flow.gif)</p>
+<p>The stack is written from bottom to top, with the top at the right.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Index</th>
+<th>c</th>
+<th>Stack before</th>
+<th>Operation</th>
+<th>Stack after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">0</td>
+<td><code>(</code></td>
+<td>empty</td>
+<td>Push</td>
+<td><code>(</code></td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td><code>[</code></td>
+<td><code>(</code></td>
+<td>Push</td>
+<td><code>([</code></td>
+</tr>
+<tr>
+<td style="text-align: right">2</td>
+<td><code>{</code></td>
+<td><code>([</code></td>
+<td>Push</td>
+<td><code>([{</code></td>
+</tr>
+<tr>
+<td style="text-align: right">3</td>
+<td><code>}</code></td>
+<td><code>([{</code></td>
+<td>Pop <code>{</code>, match</td>
+<td><code>([</code></td>
+</tr>
+<tr>
+<td style="text-align: right">4</td>
+<td><code>]</code></td>
+<td><code>([</code></td>
+<td>Pop <code>[</code>, match</td>
+<td><code>(</code></td>
+</tr>
+<tr>
+<td style="text-align: right">5</td>
+<td><code>)</code></td>
+<td><code>(</code></td>
+<td>Pop <code>(</code>, match</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table></div>
+<p>After index 2, which closing bracket can appear next? Only <code>}</code>. A <code>]</code> would attempt to close the outer square bracket while the inner curly bracket is still open. Even if a later <code>}</code> appeared, the nesting would already be invalid.</p>
+<p>At the end, all six characters have been consumed and the stack is empty, so the result is <code>true</code>.</p>
+<figure class="figure figure-wide"><a href="assets/flow.gif" class="zoom"><img src="assets/flow.gif" alt="Valid Parentheses illustration" width="1200" height="830" loading="lazy" decoding="async"></a></figure>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">isValid</span>(s: <span class="tok-t">String</span>): <span class="tok-t">Boolean</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> stack = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">Char</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">for</span> (c <span class="tok-k">in</span> s) {</span>
+<span class="ln">            <span class="tok-k">when</span> (c) {</span>
+<span class="ln">                <span class="tok-s">&#x27;(&#x27;</span>, <span class="tok-s">&#x27;[&#x27;</span>, <span class="tok-s">&#x27;{&#x27;</span> -&gt; stack.<span class="tok-f">addLast</span>(c)</span>
+<span class="ln">                <span class="tok-k">else</span> -&gt; {</span>
+<span class="ln">                    <span class="tok-k">if</span> (stack.<span class="tok-f">isEmpty</span>()) <span class="tok-k">return</span> <span class="tok-l">false</span></span>
+<span class="ln">                    <span class="tok-k">val</span> top = stack.<span class="tok-f">removeLast</span>()</span>
+<span class="ln">                    <span class="tok-k">if</span> ((c == <span class="tok-s">&#x27;)&#x27;</span> &amp;&amp; top != <span class="tok-s">&#x27;(&#x27;</span>) || (c == <span class="tok-s">&#x27;]&#x27;</span> &amp;&amp; top != <span class="tok-s">&#x27;[&#x27;</span>) || (c == <span class="tok-s">&#x27;}&#x27;</span> &amp;&amp; top != <span class="tok-s">&#x27;{&#x27;</span>)) <span class="tok-k">return</span> <span class="tok-l">false</span></span>
+<span class="ln">                }</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> stack.<span class="tok-f">isEmpty</span>()</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>ArrayDeque</code> provides efficient operations at either end. Here, <code>addLast</code> and <code>removeLast</code> operate on the same end, making it a stack. The empty check must precede <code>removeLast</code>, which would otherwise throw. The <code>else</code> branch is safe because the problem guarantees that every non-opening character is a closing bracket. For arbitrary text, explicitly validate or define how to handle other characters.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">isValid</span>(<span class="tok-l">self</span>, s: str) -&gt; bool:</span>
+<span class="ln">        pairs = {<span class="tok-s">&quot;)&quot;</span>: <span class="tok-s">&quot;(&quot;</span>, <span class="tok-s">&quot;]&quot;</span>: <span class="tok-s">&quot;[&quot;</span>, <span class="tok-s">&quot;}&quot;</span>: <span class="tok-s">&quot;{&quot;</span>}</span>
+<span class="ln">        stack = []</span>
+<span class="ln">        <span class="tok-k">for</span> c <span class="tok-k">in</span> s:</span>
+<span class="ln">            <span class="tok-k">if</span> c <span class="tok-k">in</span> pairs:</span>
+<span class="ln">                <span class="tok-k">if</span> <span class="tok-k">not</span> stack <span class="tok-k">or</span> stack.<span class="tok-f">pop</span>() != pairs[c]:</span>
+<span class="ln">                    <span class="tok-k">return</span> <span class="tok-l">False</span></span>
+<span class="ln">            <span class="tok-k">else</span>:</span>
+<span class="ln">                stack.<span class="tok-f">append</span>(c)</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-k">not</span> stack</span></code></pre></div>
+<p>The dictionary maps each closing bracket to the opening bracket it requires. Python evaluates <code>or</code> from left to right and short-circuits: when <code>not stack</code> is true, <code>stack.pop()</code> is not evaluated. Otherwise, the last element is removed and compared. The final <code>not stack</code> converts emptiness to a Boolean. As in Kotlin, the restricted alphabet is essential to the classification of characters.</p>
+<h2 id="why-the-algorithm-is-correct"><a class="anchor" href="#why-the-algorithm-is-correct" aria-label="Link to this section">#</a>Why the algorithm is correct</h2>
+<p>Use induction on the number of processed characters. Before each iteration, provided the algorithm has not rejected, the stack contains exactly the unmatched opening brackets of the processed prefix in encounter order, and all completed pairs in that prefix are properly nested.</p>
+<p>Initially the prefix and stack are empty, so the invariant holds. An opening bracket adds a new unmatched bracket at the end, preserving the invariant. A closing bracket with an empty stack cannot be matched by any earlier opening bracket. If the stack is nonempty but its top has the wrong type, matching an older bracket would cross the still-open inner pair. Neither error can be repaired by a later character. If the top matches, popping it completes the innermost pair and preserves the invariant.</p>
+<p>The loop terminates because each iteration consumes one character or returns immediately. When the loop finishes, an empty stack means every opening bracket has been matched and all pairs are properly nested. A nonempty stack means some opening brackets remain unmatched. Therefore the algorithm returns true exactly for valid strings.</p>
+<h2 id="complexity"><a class="anchor" href="#complexity" aria-label="Link to this section">#</a>Complexity</h2>
+<p>Let <code>n</code> be the string length and <code>d</code> the maximum number of simultaneously unmatched opening brackets encountered before termination.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Worst-case time</th>
+<th>Peak auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repeated immutable string reduction</td>
+<td>O(n²)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Stack</td>
+<td>O(n)</td>
+<td>O(d), at most O(n)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each character is visited once. Each opening bracket is pushed at most once and popped at most once. Dynamic array growth can make an individual push linear in the current stack size, but pushes are amortized constant time. End pops are constant time amortized. The Python dictionary has exactly three entries, so lookup is bounded constant time here, even though general hash tables have different worst-case behavior. The Kotlin comparisons also take constant time.</p>
+<p>A mismatch at the first character can terminate in constant time. Deep nesting requires linear stack storage in the worst case. The Boolean output requires constant space, separately from the stack.</p>
+<h2 id="edge-cases-and-interview-follow-ups"><a class="anchor" href="#edge-cases-and-interview-follow-ups" aria-label="Link to this section">#</a>Edge cases and interview follow-ups</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected</th>
+<th>What it tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(</code></td>
+<td>false</td>
+<td>Unclosed opening bracket</td>
+</tr>
+<tr>
+<td><code>)</code></td>
+<td>false</td>
+<td>Empty stack on closing</td>
+</tr>
+<tr>
+<td><code>)(</code></td>
+<td>false</td>
+<td>Order, despite balanced totals</td>
+</tr>
+<tr>
+<td><code>([)]</code></td>
+<td>false</td>
+<td>Wrong top type</td>
+</tr>
+<tr>
+<td><code>(()</code></td>
+<td>false</td>
+<td>Leftover stack</td>
+</tr>
+<tr>
+<td><code>()[]{}</code></td>
+<td>true</td>
+<td>Repeated empty stack transitions</td>
+</tr>
+<tr>
+<td>5,000 opening <code>(</code> followed by 5,000 closing <code>)</code></td>
+<td>true</td>
+<td>Maximum valid depth under the length limit</td>
+</tr>
+<tr>
+<td>10,000 opening <code>(</code></td>
+<td>false</td>
+<td>Maximum stack growth</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common mistake is returning true as soon as the stack becomes empty. That only validates the prefix: <code>())</code> still fails on the final character.</p>
+<p>For a single bracket type, a counter is sufficient: increment for an opening bracket, decrement for a closing bracket, reject a negative count and require zero at the end. That reduces auxiliary space to O(1). With multiple types, the order of unmatched brackets matters, so a single count cannot replace the stack.</p>
+<p>The same pattern appears in delimiter validation and parsing nested structures. A real parser needs additional rules for tokens, strings, escapes, and comments; this solution deliberately handles only the six bracket characters.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/valid-parentheses/" target="_blank" rel="noopener">Original LeetCode problem</a></li>
+<li><a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">Solution repository</a> — Kotlin: <code>kotlin/0020-valid-parentheses.kt</code>; Python: <code>python/0020-valid-parentheses.py</code>.</li>
+</ul>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -127,7 +364,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0019-remove-nth-node-from-end-of-list/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">19. Remove Nth Node From End of List</span></a><a class="pn-link pn-next" href="../../problems/0030-substring-with-concatenation-of-all-words/" rel="next"><span class="pn-label">Next</span><span class="pn-title">30. Substring with Concatenation of All Words</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-problem">The problem</a></li><li class="toc-l2"><a href="#deriving-the-solution">Deriving the solution</a></li><li class="toc-l2"><a href="#the-stack-invariant">The stack invariant</a></li><li class="toc-l2"><a href="#walkthrough">Walkthrough: ([{}])</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-algorithm-is-correct">Why the algorithm is correct</a></li><li class="toc-l2"><a href="#complexity">Complexity</a></li><li class="toc-l2"><a href="#edge-cases-and-interview-follow-ups">Edge cases and interview follow-ups</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

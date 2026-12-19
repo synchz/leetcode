@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>12. Integer to Roman · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 12. Integer to Roman (Medium) solved in Kotlin and Python. Walk the values from largest to smallest, including the six subtractive pairs like 900 and 4. While the number is at least the current value, append its symbol and subtract it.">
+<meta name="description" content="The input is a decimal integer, but the output must follow a restricted set of Roman numeral forms. The useful decision is to treat subtractive pairs such as CM and IV as complete denominations. Once those pairs are in the same descending table as M, D, and X, the conversion is a straightforward...">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="12. Integer to Roman · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 12. Integer to Roman (Medium) solved in Kotlin and Python. Walk the values from largest to smallest, including the six subtractive pairs like 900 and 4. While the number is at least the current value, append its symbol and subtract it.">
+<meta property="og:description" content="The input is a decimal integer, but the output must follow a restricted set of Roman numeral forms. The useful decision is to treat subtractive pairs such as CM and IV as complete denominations. Once those pairs are in the same descending table as M, D, and X, the conversion is a straightforward...">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">12. Integer to Roman</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#12</p>
   <h1>Integer to Roman</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-06">2026-12-06</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/integer-to-roman/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -50,12 +50,451 @@
   <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
   <dl><div><dt>Runtime</dt><dd>8 ms</dd></div><div><dt>Memory</dt><dd>19.27 MB</dd></div></dl>
 </div></section>
-
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Walk the values from largest to smallest, including the six subtractive pairs like 900 and 4. While the number is at least the current value, append its symbol and subtract it.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(1)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code><span class="cx-detail">(at most 15 symbols)</span></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<figure class="cover"><a href="assets/lc12-cover.png" class="zoom"><img src="assets/lc12-cover.png" alt="LeetCode 12, Integer to Roman. A descending grid lists values 1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4 and 1 with their Roman symbols. The worked example converts 1994 into MCMXCIV by selecting 1000, 900, 90 and 4." width="1600" height="900" decoding="async" fetchpriority="high"></a><figcaption>The descending denomination table includes all six subtractive pairs, allowing one greedy loop to produce the canonical numeral.</figcaption></figure>
+<article class="prose article-body">
+<p>The input is a decimal integer, but the output must follow a restricted set of Roman numeral forms. The useful decision is to treat subtractive pairs such as <code>CM</code> and <code>IV</code> as complete denominations. Once those pairs are in the same descending table as <code>M</code>, <code>D</code>, and <code>X</code>, the conversion is a straightforward greedy scan.</p>
+<h2 id="problem-statement"><a class="anchor" href="#problem-statement" aria-label="Link to this section">#</a>Problem statement</h2>
+<p>Given an integer <code>num</code>, return its Roman numeral representation.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  num = 1994</span>
+<span class="ln">Output: &quot;MCMXCIV&quot;</span></code></pre></div>
+<p>The problem is LeetCode 12, <strong>Integer to Roman</strong>, rated Medium and included in Top Interview 150. The input constraint is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">1 &lt;= num &lt;= 3999</span></code></pre></div>
+<p>The output uses seven base symbols:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th style="text-align: right">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I</code></td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td><code>V</code></td>
+<td style="text-align: right">5</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td style="text-align: right">10</td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td style="text-align: right">50</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td style="text-align: right">100</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td style="text-align: right">500</td>
+</tr>
+<tr>
+<td><code>M</code></td>
+<td style="text-align: right">1000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Roman numerals are written from larger values to smaller values, with six allowed subtractive forms. <code>IV</code>, for example, represents 4 by placing <code>I</code> before <code>V</code>. The same rule gives <code>IX</code>, <code>XL</code>, <code>XC</code>, <code>CD</code>, and <code>CM</code>.</p>
+<p>The decimal-place rule matters. The number 49 is <code>XLIX</code>, not <code>IL</code>. Roman numerals do not permit arbitrary subtraction between any two symbols.</p>
+<h2 id="why-a-direct-digit-by-digit-solution-needs-special-cases"><a class="anchor" href="#why-a-direct-digit-by-digit-solution-needs-special-cases" aria-label="Link to this section">#</a>Why a direct digit-by-digit solution needs special cases</h2>
+<p>Because the input is bounded by 3999, one possible implementation is to split it into thousands, hundreds, tens, and ones. Each digit position can then select from a lookup table. That approach is valid, but it introduces four separate tables or branches and makes the subtractive forms part of each place-value lookup.</p>
+<p>There is a simpler representation. Instead of treating <code>CM</code> as a special case for the hundreds digit, store it as a denomination worth 900. Do the same for all six subtractive pairs. The conversion then uses one ordered list for every input.</p>
+<p>The implementation below uses this descending table:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Value</th>
+<th style="text-align: center">Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">1000</td>
+<td style="text-align: center"><code>M</code></td>
+<td>one thousand</td>
+</tr>
+<tr>
+<td style="text-align: right">900</td>
+<td style="text-align: center"><code>CM</code></td>
+<td>one hundred before one thousand</td>
+</tr>
+<tr>
+<td style="text-align: right">500</td>
+<td style="text-align: center"><code>D</code></td>
+<td>five hundred</td>
+</tr>
+<tr>
+<td style="text-align: right">400</td>
+<td style="text-align: center"><code>CD</code></td>
+<td>one hundred before five hundred</td>
+</tr>
+<tr>
+<td style="text-align: right">100</td>
+<td style="text-align: center"><code>C</code></td>
+<td>one hundred</td>
+</tr>
+<tr>
+<td style="text-align: right">90</td>
+<td style="text-align: center"><code>XC</code></td>
+<td>ten before one hundred</td>
+</tr>
+<tr>
+<td style="text-align: right">50</td>
+<td style="text-align: center"><code>L</code></td>
+<td>fifty</td>
+</tr>
+<tr>
+<td style="text-align: right">40</td>
+<td style="text-align: center"><code>XL</code></td>
+<td>ten before fifty</td>
+</tr>
+<tr>
+<td style="text-align: right">10</td>
+<td style="text-align: center"><code>X</code></td>
+<td>ten</td>
+</tr>
+<tr>
+<td style="text-align: right">9</td>
+<td style="text-align: center"><code>IX</code></td>
+<td>one before ten</td>
+</tr>
+<tr>
+<td style="text-align: right">5</td>
+<td style="text-align: center"><code>V</code></td>
+<td>five</td>
+</tr>
+<tr>
+<td style="text-align: right">4</td>
+<td style="text-align: center"><code>IV</code></td>
+<td>one before five</td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: center"><code>I</code></td>
+<td>one</td>
+</tr>
+</tbody>
+</table></div>
+<p>The order is part of the algorithm. Every denomination is considered only after all larger denominations have had a chance to consume the remainder.</p>
+<h2 id="greedy-decision"><a class="anchor" href="#greedy-decision" aria-label="Link to this section">#</a>Greedy decision</h2>
+<p>For each <code>(value, symbol)</code> pair:</p>
+<ol>
+<li>While the remaining number is at least <code>value</code>, append <code>symbol</code>.</li>
+<li>Subtract <code>value</code> from the remainder.</li>
+<li>Move to the next smaller denomination.</li>
+</ol>
+<p>The <code>while</code> is important. It allows <code>M</code> to be appended three times for 3000, or <code>C</code> to be appended three times for 300, without needing separate cases. The subtractive forms stop a base symbol from appearing four times in a row.</p>
+<p>A denomination is appended only when it fits completely. Since the table is descending, taking the largest available denomination cannot make the remaining amount negative.</p>
+<figure class="figure"><a href="assets/lc12-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc12-operation-flow.gif" alt="Animated greedy execution for num = 1994. The flow highlights each denomination check and shows the remainder and output changing until MCMXCIV is returned."></a><figcaption>The active denomination is tested against the current remainder. A successful check appends its complete Roman symbol and subtracts its value. Smaller denominations are skipped when they no longer fit.</figcaption></figure>
+<h2 id="walkthrough-1994-becomes-mcmxciv"><a class="anchor" href="#walkthrough-1994-becomes-mcmxciv" aria-label="Link to this section">#</a>Walkthrough: 1994 becomes MCMXCIV</h2>
+<p>Start with:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">remaining = 1994</span>
+<span class="ln">result = &quot;&quot;</span></code></pre></div>
+<p>The table is scanned from 1000 down to 1. The trace includes skipped entries because those comparisons are still part of the implementation.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Value</th>
+<th style="text-align: center">Symbol</th>
+<th style="text-align: right">Remainder before</th>
+<th>Decision</th>
+<th style="text-align: right">Remainder after</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">1000</td>
+<td style="text-align: center"><code>M</code></td>
+<td style="text-align: right">1994</td>
+<td>append <code>M</code></td>
+<td style="text-align: right">994</td>
+<td><code>M</code></td>
+</tr>
+<tr>
+<td style="text-align: right">900</td>
+<td style="text-align: center"><code>CM</code></td>
+<td style="text-align: right">994</td>
+<td>append <code>CM</code></td>
+<td style="text-align: right">94</td>
+<td><code>MCM</code></td>
+</tr>
+<tr>
+<td style="text-align: right">500</td>
+<td style="text-align: center"><code>D</code></td>
+<td style="text-align: right">94</td>
+<td>skip</td>
+<td style="text-align: right">94</td>
+<td><code>MCM</code></td>
+</tr>
+<tr>
+<td style="text-align: right">400</td>
+<td style="text-align: center"><code>CD</code></td>
+<td style="text-align: right">94</td>
+<td>skip</td>
+<td style="text-align: right">94</td>
+<td><code>MCM</code></td>
+</tr>
+<tr>
+<td style="text-align: right">100</td>
+<td style="text-align: center"><code>C</code></td>
+<td style="text-align: right">94</td>
+<td>skip</td>
+<td style="text-align: right">94</td>
+<td><code>MCM</code></td>
+</tr>
+<tr>
+<td style="text-align: right">90</td>
+<td style="text-align: center"><code>XC</code></td>
+<td style="text-align: right">94</td>
+<td>append <code>XC</code></td>
+<td style="text-align: right">4</td>
+<td><code>MCMXC</code></td>
+</tr>
+<tr>
+<td style="text-align: right">50</td>
+<td style="text-align: center"><code>L</code></td>
+<td style="text-align: right">4</td>
+<td>skip</td>
+<td style="text-align: right">4</td>
+<td><code>MCMXC</code></td>
+</tr>
+<tr>
+<td style="text-align: right">40</td>
+<td style="text-align: center"><code>XL</code></td>
+<td style="text-align: right">4</td>
+<td>skip</td>
+<td style="text-align: right">4</td>
+<td><code>MCMXC</code></td>
+</tr>
+<tr>
+<td style="text-align: right">10</td>
+<td style="text-align: center"><code>X</code></td>
+<td style="text-align: right">4</td>
+<td>skip</td>
+<td style="text-align: right">4</td>
+<td><code>MCMXC</code></td>
+</tr>
+<tr>
+<td style="text-align: right">9</td>
+<td style="text-align: center"><code>IX</code></td>
+<td style="text-align: right">4</td>
+<td>skip</td>
+<td style="text-align: right">4</td>
+<td><code>MCMXC</code></td>
+</tr>
+<tr>
+<td style="text-align: right">5</td>
+<td style="text-align: center"><code>V</code></td>
+<td style="text-align: right">4</td>
+<td>skip</td>
+<td style="text-align: right">4</td>
+<td><code>MCMXC</code></td>
+</tr>
+<tr>
+<td style="text-align: right">4</td>
+<td style="text-align: center"><code>IV</code></td>
+<td style="text-align: right">4</td>
+<td>append <code>IV</code></td>
+<td style="text-align: right">0</td>
+<td><code>MCMXCIV</code></td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: center"><code>I</code></td>
+<td style="text-align: right">0</td>
+<td>skip</td>
+<td style="text-align: right">0</td>
+<td><code>MCMXCIV</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The useful transitions are:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">1994 - 1000 = 994       append M</span>
+<span class="ln"> 994 -  900 =  94       append CM</span>
+<span class="ln">  94 -   90 =   4       append XC</span>
+<span class="ln">   4 -    4 =   0       append IV</span></code></pre></div>
+<p>At this point the remainder is zero. Every later denomination is smaller than or equal to zero only in the sense that the loop checks them; none is appended. The output is <code>MCMXCIV</code>.</p>
+<p>The static trace below preserves the complete decision sequence if an animated image cannot play.</p>
+<figure class="figure"><a href="assets/lc12-flow-trace.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lc12-flow-trace.png" alt="Static flowchart and denomination trace for 1994, including every skipped value and the final MCMXCIV output."></a><figcaption>Only four denominations contribute to 1994. The other nine checks leave the remainder and output unchanged.</figcaption></figure>
+<h2 id="kotlin-solution"><a class="anchor" href="#kotlin-solution" aria-label="Link to this section">#</a>Kotlin solution</h2>
+<p>The Kotlin implementation uses the supplied <code>IntArray</code>, symbol array, and <code>StringBuilder</code>:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">intToRoman</span>(num: <span class="tok-t">Int</span>): <span class="tok-t">String</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> values = <span class="tok-f">intArrayOf</span>(<span class="tok-n">1000</span>, <span class="tok-n">900</span>, <span class="tok-n">500</span>, <span class="tok-n">400</span>, <span class="tok-n">100</span>, <span class="tok-n">90</span>, <span class="tok-n">50</span>, <span class="tok-n">40</span>, <span class="tok-n">10</span>, <span class="tok-n">9</span>, <span class="tok-n">5</span>, <span class="tok-n">4</span>, <span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-k">val</span> symbols = <span class="tok-f">arrayOf</span>(<span class="tok-s">&quot;M&quot;</span>, <span class="tok-s">&quot;CM&quot;</span>, <span class="tok-s">&quot;D&quot;</span>, <span class="tok-s">&quot;CD&quot;</span>, <span class="tok-s">&quot;C&quot;</span>, <span class="tok-s">&quot;XC&quot;</span>, <span class="tok-s">&quot;L&quot;</span>, <span class="tok-s">&quot;XL&quot;</span>, <span class="tok-s">&quot;X&quot;</span>, <span class="tok-s">&quot;IX&quot;</span>, <span class="tok-s">&quot;V&quot;</span>, <span class="tok-s">&quot;IV&quot;</span>, <span class="tok-s">&quot;I&quot;</span>)</span>
+<span class="ln">        <span class="tok-k">var</span> n = num</span>
+<span class="ln">        <span class="tok-k">val</span> sb = <span class="tok-t">StringBuilder</span>()</span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> values.indices) {</span>
+<span class="ln">            <span class="tok-k">while</span> (n &gt;= values[i]) {</span>
+<span class="ln">                sb.<span class="tok-f">append</span>(symbols[i])</span>
+<span class="ln">                n -= values[i]</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> sb.<span class="tok-f">toString</span>()</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>n</code> is a working copy of the input. The method does not need to preserve the original value after conversion, so decrementing <code>n</code> keeps the state small and makes each greedy choice explicit.</p>
+<p><code>values</code> and <code>symbols</code> share the same index. <code>values[i]</code> determines whether a denomination fits, while <code>symbols[i]</code> supplies the exact one- or two-character representation. The arrays are ordered together, so a mismatch between their positions would produce an incorrect numeral.</p>
+<p><code>StringBuilder</code> is appropriate because the result is assembled incrementally. Each successful iteration appends one complete symbol, then subtracts the corresponding numeric value.</p>
+<h2 id="python-solution"><a class="anchor" href="#python-solution" aria-label="Link to this section">#</a>Python solution</h2>
+<p>The Python implementation follows the same decisions. It collects symbol fragments in a list and joins them once:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">intToRoman</span>(<span class="tok-l">self</span>, num: int) -&gt; str:</span>
+<span class="ln">        values = [<span class="tok-n">1000</span>, <span class="tok-n">900</span>, <span class="tok-n">500</span>, <span class="tok-n">400</span>, <span class="tok-n">100</span>, <span class="tok-n">90</span>, <span class="tok-n">50</span>, <span class="tok-n">40</span>, <span class="tok-n">10</span>, <span class="tok-n">9</span>, <span class="tok-n">5</span>, <span class="tok-n">4</span>, <span class="tok-n">1</span>]</span>
+<span class="ln">        symbols = [<span class="tok-s">&quot;M&quot;</span>, <span class="tok-s">&quot;CM&quot;</span>, <span class="tok-s">&quot;D&quot;</span>, <span class="tok-s">&quot;CD&quot;</span>, <span class="tok-s">&quot;C&quot;</span>, <span class="tok-s">&quot;XC&quot;</span>, <span class="tok-s">&quot;L&quot;</span>, <span class="tok-s">&quot;XL&quot;</span>, <span class="tok-s">&quot;X&quot;</span>, <span class="tok-s">&quot;IX&quot;</span>, <span class="tok-s">&quot;V&quot;</span>, <span class="tok-s">&quot;IV&quot;</span>, <span class="tok-s">&quot;I&quot;</span>]</span>
+<span class="ln">        result = []</span>
+<span class="ln">        <span class="tok-k">for</span> value, symbol <span class="tok-k">in</span> <span class="tok-b">zip</span>(values, symbols):</span>
+<span class="ln">            <span class="tok-k">while</span> num &gt;= value:</span>
+<span class="ln">                result.<span class="tok-f">append</span>(symbol)</span>
+<span class="ln">                num -= value</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-s">&quot;&quot;</span>.<span class="tok-f">join</span>(result)</span></code></pre></div>
+<p><code>zip(values, symbols)</code> pairs each denomination with its representation. The <code>while</code> loop is identical in meaning to the Kotlin loop. Appending fragments to a list avoids repeatedly creating a new immutable string during the conversion. <code>&quot;&quot;.join(result)</code> creates the final string after all decisions have been made.</p>
+<p>Both methods intentionally keep the same denomination order and update order. The symbol is appended before its value is subtracted, so the output and remainder always describe the same completed choice.</p>
+<h2 id="why-the-greedy-choice-is-correct"><a class="anchor" href="#why-the-greedy-choice-is-correct" aria-label="Link to this section">#</a>Why the greedy choice is correct</h2>
+<p>The Roman numeral rules define a canonical representation using the 13 denominations in the table. The table is not an arbitrary coin system. Its entries encode the permitted representation of each decimal digit.</p>
+<p>For any one place value, a digit from 0 through 3 uses that many copies of its base symbol. A digit of 4 uses the subtractive pair, 5 uses the five-symbol, 6 through 8 use the five-symbol followed by one to three base symbols, and 9 uses the next subtractive pair. The same pattern applies at the ones, tens, and hundreds places. The thousands place uses up to three <code>M</code> symbols because the input stops at 3999.</p>
+<p>Scanning the table in descending order emits exactly those place-value components. For example, after <code>CM</code> consumes 900 from 1994, the remainder is 94. The 500, 400, and 100 entries cannot contribute; <code>XC</code> then consumes 90, leaving 4 for <code>IV</code>. The greedy order therefore follows the canonical decimal-place rules rather than allowing arbitrary subtraction.</p>
+<p>More formally, maintain this numeric invariant before and after each successful append:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">original input = numeric value of result + remaining</span></code></pre></div>
+<p>Initially, the result is empty and the remainder equals the input, so the invariant holds. When a symbol worth <code>value</code> is appended, its numeric value increases by <code>value</code> and the remainder decreases by exactly <code>value</code>. The sum is unchanged.</p>
+<p>The table contains a denomination for every canonical Roman choice, including the six subtractive cases. Once the remainder reaches zero, the invariant says that the accumulated symbols represent the original input. Because the greedy choices follow the canonical largest-first rule, the resulting numeral is the required representation.</p>
+<h2 id="termination"><a class="anchor" href="#termination" aria-label="Link to this section">#</a>Termination</h2>
+<p>The outer <code>for</code> loop visits each of the 13 denominations once. Inside a denomination, every iteration of the <code>while</code> loop subtracts a positive value from <code>n</code>. Therefore, the remainder strictly decreases whenever the loop body runs.</p>
+<p>The input is positive and bounded. The denomination <code>I = 1</code> is last, so any remaining positive amount is consumed there. The algorithm terminates with <code>n = 0</code>.</p>
+<h2 id="complexity"><a class="anchor" href="#complexity" aria-label="Link to this section">#</a>Complexity</h2>
+<p>Let:</p>
+<ul>
+<li><code>m</code> be the number of denomination entries, which is 13 here.</li>
+<li><code>k</code> be the number of Roman symbols emitted.</li>
+</ul>
+<p>The outer loop performs <code>m</code> denomination checks. Across all inner loops, exactly <code>k</code> symbols are appended and <code>k</code> subtractions are performed.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Bound</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time</td>
+<td><code class="cx">O(m + k)</code></td>
+<td>Each denomination is visited once; each emitted symbol causes one append and subtraction.</td>
+</tr>
+<tr>
+<td>Output storage</td>
+<td><code class="cx">O(k)</code></td>
+<td>The Roman numeral contains <code>k</code> characters.</td>
+</tr>
+<tr>
+<td>Auxiliary storage</td>
+<td><code class="cx">O(1)</code> for fixed table</td>
+<td>The denomination and symbol tables have fixed size.</td>
+</tr>
+<tr>
+<td>Python fragment storage</td>
+<td><code class="cx">O(k)</code></td>
+<td>The list temporarily stores the emitted symbol fragments before joining.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For this problem, <code>m = 13</code> and <code>1 &lt;= num &lt;= 3999</code>. A valid numeral contains at most 15 symbols: three <code>M</code> characters, followed by at most four characters for each of the hundreds, tens, and ones places. Consequently, both the number of loop iterations and output length have fixed upper bounds. Under the official constraints, the implementation is <code class="cx">O(1)</code> time and <code class="cx">O(1)</code> total bounded storage. The <code class="cx">O(k)</code> description is more useful if the same pattern is generalized to a larger numeral system or a larger output range.</p>
+<p>The output buffer is not auxiliary working state. Kotlin's <code>StringBuilder</code> stores the output as it is built. Python's list stores fragments before the final joined string, so it is additional <code class="cx">O(k)</code> temporary storage even though the final output is also <code class="cx">O(k)</code>.</p>
+<h2 id="edge-cases"><a class="anchor" href="#edge-cases" aria-label="Link to this section">#</a>Edge cases</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Input</th>
+<th>Output</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right"><code>1</code></td>
+<td><code>I</code></td>
+<td>Smallest valid input</td>
+</tr>
+<tr>
+<td style="text-align: right"><code>3</code></td>
+<td><code>III</code></td>
+<td>Repeated additive symbol</td>
+</tr>
+<tr>
+<td style="text-align: right"><code>4</code></td>
+<td><code>IV</code></td>
+<td>Smallest subtractive pair</td>
+</tr>
+<tr>
+<td style="text-align: right"><code>9</code></td>
+<td><code>IX</code></td>
+<td>The second subtractive pair</td>
+</tr>
+<tr>
+<td style="text-align: right"><code>40</code></td>
+<td><code>XL</code></td>
+<td>Tens-place subtraction</td>
+</tr>
+<tr>
+<td style="text-align: right"><code>90</code></td>
+<td><code>XC</code></td>
+<td>Tens-place subtraction</td>
+</tr>
+<tr>
+<td style="text-align: right"><code>400</code></td>
+<td><code>CD</code></td>
+<td>Hundreds-place subtraction</td>
+</tr>
+<tr>
+<td style="text-align: right"><code>900</code></td>
+<td><code>CM</code></td>
+<td>Hundreds-place subtraction</td>
+</tr>
+<tr>
+<td style="text-align: right"><code>58</code></td>
+<td><code>LVIII</code></td>
+<td>Mixed additive symbols</td>
+</tr>
+<tr>
+<td style="text-align: right"><code>1994</code></td>
+<td><code>MCMXCIV</code></td>
+<td>Multiple subtractive forms</td>
+</tr>
+<tr>
+<td style="text-align: right"><code>3749</code></td>
+<td><code>MMMDCCXLIX</code></td>
+<td>Official example with repeated thousands</td>
+</tr>
+<tr>
+<td style="text-align: right"><code>3999</code></td>
+<td><code>MMMCMXCIX</code></td>
+<td>Maximum input</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common mistake is to use only the seven single-character symbols. That leads to invalid outputs such as <code>DCCCC</code> for 900 or <code>IIII</code> for 4. Including the subtractive pairs in the table prevents those forms from being emitted.</p>
+<p>Another mistake is to add a generic rule that subtracts any smaller symbol from a larger one. The Roman system used by this problem permits only the six listed pairs. In particular, 49 must be decomposed as 40 plus 9, producing <code>XLIX</code>, rather than using <code>IL</code>.</p>
+<p>The <code>while</code> condition must be <code>remaining &gt;= value</code>, not <code>remaining &gt; value</code>. Equality is exactly the case where the denomination should be emitted. If the input is 4, the <code>IV</code> entry must be selected.</p>
+<h2 id="a-useful-interview-follow-up"><a class="anchor" href="#a-useful-interview-follow-up" aria-label="Link to this section">#</a>A useful interview follow-up</h2>
+<p>Since the input is limited to 3999, a four-place lookup table is another reasonable implementation. It extracts the thousands, hundreds, tens, and ones digits and indexes a precomputed representation for each place. That approach has a fixed number of lookups and can be easy to inspect.</p>
+<p>I prefer the denomination table for this version because the six subtractive rules are represented as data rather than duplicated across place-specific branches. The trade-off is that the code relies on the values and symbols arrays remaining aligned. A small data class or list of pairs could make that relationship more explicit in a larger codebase, although it would not improve this fixed-size LeetCode solution.</p>
+<h2 id="problem-and-source-code"><a class="anchor" href="#problem-and-source-code" aria-label="Link to this section">#</a>Problem and source code</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/integer-to-roman/" target="_blank" rel="noopener">LeetCode 12. Integer to Roman</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0012-integer-to-roman.kt" target="_blank" rel="noopener">Kotlin implementation in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0012-integer-to-roman.py" target="_blank" rel="noopener">Python implementation in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/LICENSE" target="_blank" rel="noopener">Repository MIT license</a></li>
+</ul>
+<p>The problem statement is attributed to LeetCode. The explanation and worked trace are written independently. The supplied Kotlin and Python implementations are reproduced without functional changes. Their source files and the repository MIT license are included in the package.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -124,7 +563,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0011-container-with-most-water/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">11. Container With Most Water</span></a><a class="pn-link pn-next" href="../../problems/0015-3sum/" rel="next"><span class="pn-label">Next</span><span class="pn-title">15. 3Sum</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#problem-statement">Problem statement</a></li><li class="toc-l2"><a href="#why-a-direct-digit-by-digit-solution-needs-special-cases">Why a direct digit-by-digit solution needs special cases</a></li><li class="toc-l2"><a href="#greedy-decision">Greedy decision</a></li><li class="toc-l2"><a href="#walkthrough-1994-becomes-mcmxciv">Walkthrough: 1994 becomes MCMXCIV</a></li><li class="toc-l2"><a href="#kotlin-solution">Kotlin solution</a></li><li class="toc-l2"><a href="#python-solution">Python solution</a></li><li class="toc-l2"><a href="#why-the-greedy-choice-is-correct">Why the greedy choice is correct</a></li><li class="toc-l2"><a href="#termination">Termination</a></li><li class="toc-l2"><a href="#complexity">Complexity</a></li><li class="toc-l2"><a href="#edge-cases">Edge cases</a></li><li class="toc-l2"><a href="#a-useful-interview-follow-up">A useful interview follow-up</a></li><li class="toc-l2"><a href="#problem-and-source-code">Problem and source code</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

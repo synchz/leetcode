@@ -1,0 +1,15 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "flow-static.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:flow-static.png"
+  }
+}

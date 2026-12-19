@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>19. Remove Nth Node From End of List · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 19. Remove Nth Node From End of List (Medium) solved in Kotlin and Python. Put a dummy node before the head. Move a fast pointer n + 1 steps ahead, then move fast and slow together until fast runs off the end. Slow now sits just before the node to remove, so skip it in one pass.">
+<meta name="description" content="Prikshit Chaudhary | Medium | Top Interview 150 | Linked List, Two Pointers">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="19. Remove Nth Node From End of List · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 19. Remove Nth Node From End of List (Medium) solved in Kotlin and Python. Put a dummy node before the head. Move a fast pointer n + 1 steps ahead, then move fast and slow together until fast runs off the end. Slow now sits just before the node to remove, so skip it in one pass.">
+<meta property="og:description" content="Prikshit Chaudhary | Medium | Top Interview 150 | Linked List, Two Pointers">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">19. Remove Nth Node From End of List</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#19</p>
   <h1>Remove Nth Node From End of List</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-15">2026-12-15</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,164 @@
   <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>19.04 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Put a dummy node before the head. Move a fast pointer n + 1 steps ahead, then move fast and slow together until fast runs off the end. Slow now sits just before the node to remove, so skip it in one pass.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Prikshit Chaudhary | Medium | Top Interview 150 | Linked List, Two Pointers</strong></p>
+<figure class="figure"><a href="assets/cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/cover.png" alt="Two pointers locate the predecessor of the node to remove"></a></figure>
+<p>To delete a node from a singly linked list, finding the node itself is not enough. You need access to its predecessor so that you can redirect the incoming link. When the position is specified relative to the end, a fixed gap between two pointers lets you find that predecessor without first counting the list.</p>
+<h2 id="problem-and-constraints"><a class="anchor" href="#problem-and-constraints" aria-label="Link to this section">#</a>Problem and constraints</h2>
+<p>Given the head of a singly linked list and an integer <code>n</code>, remove the node at position <code>n</code> when counting backward from the tail, then return the updated head. For example, <code>head = [1,2,3,4,5]</code>, <code>n = 2</code> produces <code>[1,2,3,5]</code>. The second node from the end is 4, not 2.</p>
+<p>Let <code>L</code> be the number of nodes. The official constraints are <code>1 ≤ L ≤ 30</code>, <code>0 ≤ Node.val ≤ 100</code>, and <code>1 ≤ n ≤ L</code>. Values need not be unique. The follow-up asks for a one-pass solution. The input is a finite singly linked list; the valid range of <code>n</code> guarantees that the requested node exists.</p>
+<h2 id="start-with-the-two-pass-solution"><a class="anchor" href="#start-with-the-two-pass-solution" aria-label="Link to this section">#</a>Start with the two-pass solution</h2>
+<p>A direct solution counts the nodes, computes the target's one-based position from the front as <code>L - n + 1</code>, then traverses again to its predecessor. With a dummy node before the head, that predecessor is exactly <code>L - n</code> links from the dummy. Redirect its <code>next</code> to the target's successor.</p>
+<p>Counting takes <code>L</code> node visits and the second traversal takes <code>L - n</code> advances. This is O(L) time and O(1) auxiliary space. It is a perfectly reasonable solution when a second traversal is acceptable. The improvement is not a different asymptotic complexity; it removes the separate counting phase.</p>
+<h2 id="derive-the-fixed-gap-approach"><a class="anchor" href="#derive-the-fixed-gap-approach" aria-label="Link to this section">#</a>Derive the fixed-gap approach</h2>
+<p>Suppose we could arrange for one pointer to reach the end exactly when another reaches the predecessor. The distance between those positions is known even before we know the length: it is <code>n + 1</code> links if the end is represented by null.</p>
+<p>Introduce a dummy node before the head. Both <code>fast</code> and <code>slow</code> start there. Advance <code>fast</code> by <code>n + 1</code> links, then advance both pointers together until <code>fast</code> becomes null. At that moment, <code>slow.next</code> is the target. Assign <code>slow.next = slow.next.next</code> and return <code>dummy.next</code>.</p>
+<p>The dummy is not part of the result. It supplies a predecessor even when the target is the original head. No special deletion branch is necessary.</p>
+<h2 id="walk-through-the-pointers"><a class="anchor" href="#walk-through-the-pointers" aria-label="Link to this section">#</a>Walk through the pointers</h2>
+<p>Use <code>[1,2,3,4,5]</code> and <code>n = 2</code>. The initial gap is three links.</p>
+<figure class="figure"><a href="assets/flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/flow.gif" alt="Animated flowchart showing gap creation, paired movement, and bypass of node 4"></a></figure>
+<figure class="figure figure-wide"><a href="assets/flow-static.png" class="zoom"><img src="assets/flow-static.png" alt="Remove Nth Node From End of List illustration" width="1120" height="3200" loading="lazy" decoding="async"></a></figure>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>fast</th>
+<th>slow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initialize</td>
+<td>dummy</td>
+<td>dummy</td>
+</tr>
+<tr>
+<td>Advance fast once</td>
+<td>1</td>
+<td>dummy</td>
+</tr>
+<tr>
+<td>Advance fast twice</td>
+<td>2</td>
+<td>dummy</td>
+</tr>
+<tr>
+<td>Advance fast three times</td>
+<td>3</td>
+<td>dummy</td>
+</tr>
+<tr>
+<td>Move both</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Move both</td>
+<td>5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Move both</td>
+<td>null</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Before the final paired move, <code>fast</code> points to 5 and <code>slow</code> points to 2. Which node will <code>slow</code> point to when <code>fast</code> becomes null? It moves to 3, the predecessor of 4. The assignment changes the link from <code>3 → 4</code> to <code>3 → 5</code>. The remaining nodes retain their original order.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">removeNthFromEnd</span>(head: <span class="tok-t">ListNode</span>?, n: <span class="tok-t">Int</span>): <span class="tok-t">ListNode</span>? {</span>
+<span class="ln">        <span class="tok-k">val</span> dummy = <span class="tok-t">ListNode</span>(<span class="tok-n">0</span>)</span>
+<span class="ln">        dummy.next = head</span>
+<span class="ln">        <span class="tok-k">var</span> fast: <span class="tok-t">ListNode</span>? = dummy</span>
+<span class="ln">        <span class="tok-k">var</span> slow: <span class="tok-t">ListNode</span>? = dummy</span>
+<span class="ln">        <span class="tok-f">repeat</span>(n + <span class="tok-n">1</span>) { fast = fast?.next }</span>
+<span class="ln">        <span class="tok-k">while</span> (fast != <span class="tok-l">null</span>) {</span>
+<span class="ln">            fast = fast?.next</span>
+<span class="ln">            slow = slow?.next</span>
+<span class="ln">        }</span>
+<span class="ln">        slow?.next = slow?.next?.next</span>
+<span class="ln">        <span class="tok-k">return</span> dummy.next</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>ListNode</code> is supplied by the judge. Kotlin uses nullable references because <code>fast</code> must eventually become null and the returned list may be empty. The safe calls make the pointer assignments legal for nullable types. Under the stated constraints, <code>slow</code> and its target are guaranteed to exist at deletion time; the safe calls are not a substitute for validating arbitrary inputs in a production API.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">removeNthFromEnd</span>(<span class="tok-l">self</span>, head: <span class="tok-t">Optional</span>[<span class="tok-t">ListNode</span>], n: int) -&gt; <span class="tok-t">Optional</span>[<span class="tok-t">ListNode</span>]:</span>
+<span class="ln">        dummy = <span class="tok-t">ListNode</span>(<span class="tok-n">0</span>, head)</span>
+<span class="ln">        fast = slow = dummy</span>
+<span class="ln">        <span class="tok-k">for</span> _ <span class="tok-k">in</span> <span class="tok-b">range</span>(n + <span class="tok-n">1</span>):</span>
+<span class="ln">            fast = fast.next</span>
+<span class="ln">        <span class="tok-k">while</span> fast:</span>
+<span class="ln">            fast = fast.next</span>
+<span class="ln">            slow = slow.next</span>
+<span class="ln">        slow.next = slow.next.next</span>
+<span class="ln">        <span class="tok-k">return</span> dummy.next</span></code></pre></div>
+<p>The judge supplies <code>ListNode</code> and <code>Optional</code>; in a standalone module import <code>Optional</code> from <code>typing</code> and define the node class. The chained assignment initially points both names to the same dummy object, but reassigning <code>fast</code> does not change <code>slow</code>. The direct dereferences rely on valid <code>n</code> and the invariant below. If <code>n = L</code>, the final initial advance reaches <code>None</code>, not an invalid dereference.</p>
+<h2 id="why-the-algorithm-works"><a class="anchor" href="#why-the-algorithm-works" aria-label="Link to this section">#</a>Why the algorithm works</h2>
+<p>Number positions from 0 at the dummy to L at the last real node, and assign the null endpoint position L + 1. The target has position L - n + 1, so its predecessor has position L - n.</p>
+<p><strong>Initialization:</strong> After <code>n + 1</code> advances, <code>fast</code> has position n + 1 and <code>slow</code> has position 0. The gap is exactly n + 1. Since n ≤ L, all these advances start from existing nodes.</p>
+<p><strong>Maintenance:</strong> Each iteration advances both pointers by one link. Their position difference remains n + 1. No links change during the search.</p>
+<p><strong>Termination:</strong> Each iteration moves <code>fast</code> closer to null. When it reaches position L + 1, the invariant gives <code>slow = (L + 1) - (n + 1) = L - n</code>. Thus <code>slow.next</code> is exactly the target. Redirecting that single link bypasses the target and preserves every other node in order. Returning <code>dummy.next</code> returns the correct head even if the first node was removed.</p>
+<h2 id="complexity-and-trade-offs"><a class="anchor" href="#complexity-and-trade-offs" aria-label="Link to this section">#</a>Complexity and trade-offs</h2>
+<p>The initial loop performs n + 1 advances. The paired loop performs L - n iterations, each advancing two pointers. In total there are <code>2L - n + 1</code> pointer advances, plus constant-time initialization and rewiring. The running time is Θ(L), including when the target is the head. The fast pointer makes one forward traversal and the slow pointer follows behind; one pass does not mean that each node is accessed only once.</p>
+<p>Auxiliary space is Θ(1): one dummy node, two references and constant-size counters. The output reuses existing nodes and requires no new list storage. A stack-based alternative can also locate the predecessor in one forward traversal, but retains Θ(L) references. A recursive solution uses Θ(L) call-stack space. The two-pass counting solution remains useful when simplicity matters more than avoiding a separate scan.</p>
+<h2 id="edge-cases-and-common-mistakes"><a class="anchor" href="#edge-cases-and-common-mistakes" aria-label="Link to this section">#</a>Edge cases and common mistakes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align: right">n</th>
+<th>Expected output</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[1]</code></td>
+<td style="text-align: right">1</td>
+<td><code>[]</code></td>
+<td>Dummy becomes the only predecessor</td>
+</tr>
+<tr>
+<td><code>[1,2]</code></td>
+<td style="text-align: right">2</td>
+<td><code>[2]</code></td>
+<td>Remove the head</td>
+</tr>
+<tr>
+<td><code>[1,2]</code></td>
+<td style="text-align: right">1</td>
+<td><code>[1]</code></td>
+<td>Remove the tail</td>
+</tr>
+<tr>
+<td><code>[1,2,3,4,5]</code></td>
+<td style="text-align: right">2</td>
+<td><code>[1,2,3,5]</code></td>
+<td>Remove an interior node</td>
+</tr>
+<tr>
+<td><code>[7,7,7]</code></td>
+<td style="text-align: right">2</td>
+<td><code>[7,7]</code></td>
+<td>Position, not value, determines removal</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common off-by-one error is advancing <code>fast</code> only <code>n</code> times while keeping the same <code>while (fast != null)</code> condition. That places <code>slow</code> on the target rather than its predecessor. An alternative convention advances <code>fast</code> by <code>n</code> and stops when <code>fast.next</code> is null. Both conventions work, but their initialization and stopping conditions must agree.</p>
+<p>Another mistake is returning the original <code>head</code> after deleting its node. The dummy's next reference is the authoritative head after mutation.</p>
+<h2 id="when-to-recognize-this-pattern"><a class="anchor" href="#when-to-recognize-this-pattern" aria-label="Link to this section">#</a>When to recognize this pattern</h2>
+<p>Use a fixed-gap pair when a singly linked structure must be processed relative to its end and the offset is known. Finding the kth node from the end is a related problem, but it needs the target rather than the predecessor. Derive the gap from the desired stopping position instead of memorizing a loop boundary.</p>
+<p>In an interview, explain what changes if <code>n</code> may exceed the length. The current implementations assume valid input. A general-purpose API should detect exhaustion during gap creation and define whether to reject the request or leave the list unchanged before mutating any link.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/" target="_blank" rel="noopener">Official LeetCode problem</a></li>
+<li>Solution source: Kotlin <code>kotlin/0019-remove-nth-node-from-end-of-list.kt</code> and Python <code>python/0019-remove-nth-node-from-end-of-list.py</code> in the author's LeetCode repository.</li>
+</ul>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -126,7 +279,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0015-3sum/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">15. 3Sum</span></a><a class="pn-link pn-next" href="../../problems/0020-valid-parentheses/" rel="next"><span class="pn-label">Next</span><span class="pn-title">20. Valid Parentheses</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#problem-and-constraints">Problem and constraints</a></li><li class="toc-l2"><a href="#start-with-the-two-pass-solution">Start with the two-pass solution</a></li><li class="toc-l2"><a href="#derive-the-fixed-gap-approach">Derive the fixed-gap approach</a></li><li class="toc-l2"><a href="#walk-through-the-pointers">Walk through the pointers</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-algorithm-works">Why the algorithm works</a></li><li class="toc-l2"><a href="#complexity-and-trade-offs">Complexity and trade-offs</a></li><li class="toc-l2"><a href="#edge-cases-and-common-mistakes">Edge cases and common mistakes</a></li><li class="toc-l2"><a href="#when-to-recognize-this-pattern">When to recognize this pattern</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

@@ -1,0 +1,21 @@
+{
+  "lc12-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 12, Integer to Roman. A descending grid lists values 1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4 and 1 with their Roman symbols. The worked example converts 1994 into MCMXCIV by selecting 1000, 900, 90 and 4.",
+    "caption": "The descending denomination table includes all six subtractive pairs, allowing one greedy loop to produce the canonical numeral."
+  },
+  "lc12-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static flowchart and trace for converting 1994. The algorithm checks every denomination from 1000 M through 1 I. It appends M, CM, XC and IV, reducing the remainder to zero and producing MCMXCIV.",
+    "caption": "The full denomination trace shows four successful choices and nine skipped checks."
+  },
+  "lc12-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc12-flow-trace.png",
+    "alt": "Animated greedy execution for num = 1994. The flow visits the 13 denominations in descending order. It appends M at 1000, CM at 900, XC at 90 and IV at 4. The remainder changes from 1994 to 994, 94, 4 and 0. The final output is MCMXCIV.",
+    "caption": "The active denomination is tested against the current remainder. Successful checks append a complete symbol and subtract its value; smaller denominations are skipped when they no longer fit."
+  }
+}

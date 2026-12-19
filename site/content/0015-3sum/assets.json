@@ -1,0 +1,15 @@
+{
+  "3sum-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "3sum-flow-static.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "3sum-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:3sum-flow-static.png"
+  }
+}
