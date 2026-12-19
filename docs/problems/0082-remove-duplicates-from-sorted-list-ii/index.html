@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>82. Remove Duplicates from Sorted List II · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 82. Remove Duplicates from Sorted List II (Medium) solved in Kotlin and Python. Keep a dummy node before the head and a pointer to the last kept node. When the current node has the same value as the next one, skip the whole run of that value and link past it. Otherwise keep the node and...">
+<meta name="description" content="Medium · Top Interview 150 · Linked List · Two Pointers">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="82. Remove Duplicates from Sorted List II · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 82. Remove Duplicates from Sorted List II (Medium) solved in Kotlin and Python. Keep a dummy node before the head and a pointer to the last kept node. When the current node has the same value as the next one, skip the whole run of that value and link past it. Otherwise keep the node and...">
+<meta property="og:description" content="Medium · Top Interview 150 · Linked List · Two Pointers">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">82. Remove Duplicates from Sorted List II</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#82</p>
   <h1>Remove Duplicates from Sorted List II</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-16">2026-12-16</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,273 @@
   <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>19.3 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Keep a dummy node before the head and a pointer to the last kept node. When the current node has the same value as the next one, skip the whole run of that value and link past it. Otherwise keep the node and move on.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Medium · Top Interview 150 · Linked List · Two Pointers</strong></p>
+<p>The important distinction in this problem is what happens to a value that appears more than once. We remove every node in that run. Keeping one copy, as in the easier version of this problem, is incorrect.</p>
+<p>A dummy node handles the case where the first run is duplicated. A pointer named <code>prev</code> always stays on the last node that is known to be safe to keep. The scan pointer <code>curr</code> examines each run and either keeps one node or skips the entire run.</p>
+<figure class="figure"><a href="assets/lc082-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lc082-cover.png" alt="LeetCode 82 cover. Duplicate runs are removed from a sorted linked list, leaving only values that appear once."></a><figcaption>Every value that appears more than once is removed as a complete run.</figcaption></figure>
+<h2 id="problem-statement"><a class="anchor" href="#problem-statement" aria-label="Link to this section">#</a>Problem statement</h2>
+<p>Given the head of a sorted singly linked list, remove every value that occurs more than once. Return the remaining list, preserving its original order.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  1 → 2 → 3 → 3 → 4 → 4 → 5</span>
+<span class="ln">Output: 1 → 2 → 5</span></code></pre></div>
+<p>Both copies of <code>3</code> and both copies of <code>4</code> are removed. The output contains only values whose frequency in the original list was exactly one.</p>
+<p>The second official example is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  1 → 1 → 1 → 2 → 3</span>
+<span class="ln">Output: 2 → 3</span></code></pre></div>
+<p>The constraints are small, with at most 300 nodes and values between -100 and 100. The useful property is that the list is already sorted. Equal values are adjacent, so one traversal can inspect a complete group without a frequency map or a second pass. <a href="https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/" target="_blank" rel="noopener">Problem statement and constraints</a>.</p>
+<h2 id="what-makes-this-different-from-remove-duplicates-from-sorted-list"><a class="anchor" href="#what-makes-this-different-from-remove-duplicates-from-sorted-list" aria-label="Link to this section">#</a>What makes this different from Remove Duplicates from Sorted List</h2>
+<p>LeetCode 83 keeps one occurrence of each value. LeetCode 82 removes the whole group when its size is greater than one.</p>
+<p>For <code>[1, 1, 2, 3, 3]</code>, problem 83 returns <code>[1, 2, 3]</code>. This problem returns <code>[2]</code>.</p>
+<p>That changes the pointer update. When a duplicate group is found, <code>prev</code> must not move into the group. It remains attached to the last retained node until <code>curr</code> reaches the first node after the group.</p>
+<h2 id="the-pointer-model"><a class="anchor" href="#the-pointer-model" aria-label="Link to this section">#</a>The pointer model</h2>
+<p>The algorithm uses a dummy node and two pointers.</p>
+<ul>
+<li><code>dummy</code> sits before the original head. Its <code>next</code> points to the input list. It gives the algorithm a predecessor even when the original head must be removed.</li>
+<li><code>prev</code> points to the last node that is confirmed to belong in the result. Initially, that is <code>dummy</code>.</li>
+<li><code>curr</code> scans the input. It either identifies a singleton node or walks past an entire duplicate run.</li>
+</ul>
+<p>The key rule is that <code>prev</code> advances only when <code>curr</code> is a singleton. When a duplicate run is found, <code>curr</code> moves beyond the run and <code>prev.next</code> is changed to that new position.</p>
+<p>This separates two responsibilities. <code>curr</code> discovers which nodes can stay. <code>prev</code> maintains the output chain.</p>
+<h2 id="deriving-the-single-pass-algorithm"><a class="anchor" href="#deriving-the-single-pass-algorithm" aria-label="Link to this section">#</a>Deriving the single-pass algorithm</h2>
+<p>At each iteration, inspect <code>curr</code> and its next node.</p>
+<p><strong>Case 1: the next node has a different value, or does not exist.</strong></p>
+<p>The current value appears exactly once in the remaining scan. Keep this node by advancing <code>prev</code> to <code>curr</code>, then move <code>curr</code> to the next node.</p>
+<p><strong>Case 2: the next node has the same value.</strong></p>
+<p>The current value is duplicated. Save it as <code>v</code>, then advance <code>curr</code> while its value remains equal to <code>v</code>. When the loop ends, <code>curr</code> is either <code>null</code> or the first node with a different value.</p>
+<p>Now connect <code>prev.next</code> directly to <code>curr</code>. Do not advance <code>prev</code>. The removed nodes are no longer reachable from the result chain.</p>
+<p>The check for <code>curr.next</code> is important. A final node with no next node is a singleton and must be kept.</p>
+<h2 id="walk-through-the-example"><a class="anchor" href="#walk-through-the-example" aria-label="Link to this section">#</a>Walk through the example</h2>
+<p>Use the first official example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">dummy → 1 → 2 → 3 → 3 → 4 → 4 → 5</span>
+<span class="ln">         ↑</span>
+<span class="ln">        curr</span>
+<span class="ln">prev = dummy</span></code></pre></div>
+<p>The scan starts at <code>1</code>. Since the next value is <code>2</code>, the node is unique. Both pointers advance in the normal way.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th><code>prev</code> before</th>
+<th><code>curr</code></th>
+<th>Decision</th>
+<th><code>prev</code> after</th>
+<th>Result chain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>dummy</td>
+<td>1</td>
+<td>Keep 1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>Keep 2</td>
+<td>2</td>
+<td>1 → 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>Skip the full run of 3</td>
+<td>2</td>
+<td>1 → 2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>Skip the full run of 4</td>
+<td>2</td>
+<td>1 → 2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2</td>
+<td>5</td>
+<td>Keep 5</td>
+<td>5</td>
+<td>1 → 2 → 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>At step 3, <code>curr</code> advances over both <code>3</code> nodes. It stops at the first <code>4</code>. The assignment <code>prev.next = curr</code> changes the link from node <code>2</code> directly to node <code>4</code>. The <code>prev</code> pointer still references node <code>2</code>.</p>
+<p>The same operation removes both <code>4</code> nodes. <code>curr</code> then points to <code>5</code>, and <code>prev</code> is still <code>2</code>. Because <code>5</code> has no next node, it is unique. The algorithm advances <code>prev</code> to <code>5</code> and finishes.</p>
+<figure class="figure"><a href="assets/lc082-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc082-operation-flow.gif" alt="Animated pointer trace for LeetCode 82. The scan keeps singleton values, skips complete duplicate runs, and reconnects the last retained node to the next distinct value."></a><figcaption>The animation follows the exact sample input. Red nodes belong to duplicate runs. The <code>prev</code> pointer stays on the last retained node while <code>curr</code> moves beyond each run.</figcaption></figure>
+<p>The final return is <code>dummy.next</code>, which now points to <code>1 → 2 → 5</code>.</p>
+<h2 id="kotlin-solution"><a class="anchor" href="#kotlin-solution" aria-label="Link to this section">#</a>Kotlin solution</h2>
+<p>The Kotlin implementation uses the judge-provided <code>ListNode</code> type. The backtick escaped property name <code>`val`</code> is required because <code>val</code> is a Kotlin keyword.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">deleteDuplicates</span>(head: <span class="tok-t">ListNode</span>?): <span class="tok-t">ListNode</span>? {</span>
+<span class="ln">        <span class="tok-k">val</span> dummy = <span class="tok-t">ListNode</span>(<span class="tok-n">0</span>)</span>
+<span class="ln">        dummy.next = head</span>
+<span class="ln">        <span class="tok-k">var</span> prev: <span class="tok-t">ListNode</span> = dummy</span>
+<span class="ln">        <span class="tok-k">var</span> curr = head</span>
+<span class="ln">        <span class="tok-k">while</span> (curr != <span class="tok-l">null</span>) {</span>
+<span class="ln">            <span class="tok-k">if</span> (curr.next != <span class="tok-l">null</span> &amp;&amp; curr.next!!.<span class="tok-s">`val`</span> == curr.<span class="tok-s">`val`</span>) {</span>
+<span class="ln">                <span class="tok-k">val</span> v = curr.<span class="tok-s">`val`</span></span>
+<span class="ln">                <span class="tok-k">while</span> (curr != <span class="tok-l">null</span> &amp;&amp; curr.<span class="tok-s">`val`</span> == v) {</span>
+<span class="ln">                    curr = curr.next</span>
+<span class="ln">                }</span>
+<span class="ln">                prev.next = curr</span>
+<span class="ln">            } <span class="tok-k">else</span> {</span>
+<span class="ln">                prev = curr</span>
+<span class="ln">                curr = curr.next</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> dummy.next</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The first condition detects a duplicate run by comparing the current node with its successor. The inner loop consumes every node with that value. Once it stops, <code>curr</code> is already positioned at the next candidate, so the outer loop does not need another increment after the relink.</p>
+<p>The <code>curr.next!!</code> access is guarded by <code>curr.next != null</code>. The null assertion is therefore safe for this condition, although Kotlin smart-cast limitations around mutable properties are why the original code uses it.</p>
+<p>The assignment <code>prev.next = curr</code> is the actual removal operation. No node allocation or value copying is needed for the retained nodes.</p>
+<h2 id="python-solution"><a class="anchor" href="#python-solution" aria-label="Link to this section">#</a>Python solution</h2>
+<p>The Python version follows the same pointer transitions. <code>ListNode(0, head)</code> initializes the dummy node and its link in one call.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">deleteDuplicates</span>(<span class="tok-l">self</span>, head: <span class="tok-t">Optional</span>[<span class="tok-t">ListNode</span>]) -&gt; <span class="tok-t">Optional</span>[<span class="tok-t">ListNode</span>]:</span>
+<span class="ln">        dummy = <span class="tok-t">ListNode</span>(<span class="tok-n">0</span>, head)</span>
+<span class="ln">        prev = dummy</span>
+<span class="ln">        curr = head</span>
+<span class="ln">        <span class="tok-k">while</span> curr:</span>
+<span class="ln">            <span class="tok-k">if</span> curr.next <span class="tok-k">and</span> curr.next.val == curr.val:</span>
+<span class="ln">                v = curr.val</span>
+<span class="ln">                <span class="tok-k">while</span> curr <span class="tok-k">and</span> curr.val == v:</span>
+<span class="ln">                    curr = curr.next</span>
+<span class="ln">                prev.next = curr</span>
+<span class="ln">            <span class="tok-k">else</span>:</span>
+<span class="ln">                prev = curr</span>
+<span class="ln">                curr = curr.next</span>
+<span class="ln">        <span class="tok-k">return</span> dummy.next</span></code></pre></div>
+<p>LeetCode provides <code>ListNode</code> and the <code>Optional</code> type in its Python environment. For a standalone file, import <code>Optional</code> from <code>typing</code> and provide the usual <code>ListNode</code> definition.</p>
+<p>Python treats a non-null node as truthy, so <code>while curr</code> and <code>if curr.next</code> perform the null checks. The inner <code>while curr and ...</code> checks <code>curr</code> before reading its value, which is necessary because a duplicate run may extend to the end of the list.</p>
+<h2 id="correctness-argument"><a class="anchor" href="#correctness-argument" aria-label="Link to this section">#</a>Correctness argument</h2>
+<p>The invariant is:</p>
+<blockquote>
+<p><code>prev</code> always points to the final node in the retained prefix, and every node reachable from <code>dummy.next</code> before <code>curr</code> is either a confirmed singleton or is linked to the next unprocessed candidate without including a duplicate run.</p>
+</blockquote>
+<p>Initially, the retained prefix is empty. <code>prev</code> is <code>dummy</code>, and <code>dummy.next</code> points to the original head, so the invariant holds.</p>
+<p>Assume the invariant holds at the start of an iteration.</p>
+<p>If <code>curr.next</code> has a different value, sorted order tells us that the current value cannot appear later in the list. The current node is therefore a singleton. Advancing <code>prev</code> to <code>curr</code> extends the retained prefix by exactly that node, and advancing <code>curr</code> moves to the next unprocessed node.</p>
+<p>If <code>curr.next</code> has the same value, sorted order guarantees that every occurrence of this value forms one contiguous run. The inner loop advances <code>curr</code> past the entire run. Linking <code>prev.next</code> to <code>curr</code> excludes every node in that run while preserving the order of the retained prefix. <code>prev</code> remains unchanged, so it still points to the last retained node.</p>
+<p>Each iteration either advances <code>curr</code> by one node or advances it across an entire duplicate run. Since <code>curr</code> never moves backward, the scan terminates after reaching <code>null</code>. At termination, every input value has been classified. The chain starting at <code>dummy.next</code> contains exactly the values that occurred once, in sorted order.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>n</code> be the number of nodes in the input list.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create the dummy node</td>
+<td><code class="cx">O(1)</code></td>
+</tr>
+<tr>
+<td>Scan singleton nodes</td>
+<td>At most <code class="cx">O(n)</code> total</td>
+</tr>
+<tr>
+<td>Skip duplicate runs</td>
+<td>At most <code class="cx">O(n)</code> total across all runs</td>
+</tr>
+<tr>
+<td>Relink retained nodes</td>
+<td><code class="cx">O(1)</code> per duplicate run</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Time complexity: <code class="cx">O(n)</code>.</strong> The nested loop does not make the algorithm quadratic. Every node is visited by <code>curr</code> once. The outer loop resumes at the first node after a duplicate run, so skipped nodes are not scanned again.</p>
+<p><strong>Auxiliary space: <code class="cx">O(1)</code>.</strong> The algorithm allocates one dummy node and uses two pointers plus one saved value. It does not build a map, array, or replacement list. The result reuses the original nodes, so output storage is not counted as additional algorithm space.</p>
+<p>The input limit of 300 nodes is small, but the linear pointer solution is still preferable to counting frequencies and rebuilding the list. The sorted property already gives us the grouping needed to decide whether each value survives.</p>
+<h2 id="edge-cases"><a class="anchor" href="#edge-cases" aria-label="Link to this section">#</a>Edge cases</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected output</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+<td>The empty list returns through <code>dummy.next</code>.</td>
+</tr>
+<tr>
+<td><code>[1]</code></td>
+<td><code>[1]</code></td>
+<td>A single node is unique.</td>
+</tr>
+<tr>
+<td><code>[1,1]</code></td>
+<td><code>[]</code></td>
+<td>The only run is duplicated, including the head.</td>
+</tr>
+<tr>
+<td><code>[1,1,1]</code></td>
+<td><code>[]</code></td>
+<td>A run with three occurrences is removed in full.</td>
+</tr>
+<tr>
+<td><code>[1,2,2]</code></td>
+<td><code>[1]</code></td>
+<td>A duplicate run at the tail is skipped.</td>
+</tr>
+<tr>
+<td><code>[1,1,2]</code></td>
+<td><code>[2]</code></td>
+<td>A duplicate run at the head is skipped.</td>
+</tr>
+<tr>
+<td><code>[1,2,3]</code></td>
+<td><code>[1,2,3]</code></td>
+<td>Every value is unique.</td>
+</tr>
+<tr>
+<td><code>[-2,-2,-1,0,0,3]</code></td>
+<td><code>[-1,3]</code></td>
+<td>Negative values and zero follow the same comparison logic.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<p><strong>Keeping one node from a duplicate run.</strong> That solves LeetCode 83, not this problem. Once a duplicate is detected, the inner loop must skip every node with that value.</p>
+<p><strong>Moving <code>prev</code> while skipping.</strong> If <code>prev</code> advances into a duplicate run, the algorithm can no longer reconnect the retained prefix correctly. Keep it at the last confirmed singleton.</p>
+<p><strong>Forgetting the dummy node.</strong> Without a dummy predecessor, removing the original head needs a separate code path. The dummy makes head deletion the same pointer update as deletion in the middle.</p>
+<p><strong>Advancing <code>curr</code> twice after skipping.</strong> The inner loop already leaves <code>curr</code> at the next distinct value. An extra advance would silently skip a candidate that might be unique.</p>
+<p><strong>Treating the final node as a duplicate.</strong> A node with <code>next == null</code> has no equal successor. It is a singleton and must be kept.</p>
+<h2 id="trade-offs-and-interview-follow-ups"><a class="anchor" href="#trade-offs-and-interview-follow-ups" aria-label="Link to this section">#</a>Trade-offs and interview follow-ups</h2>
+<p>A frequency map followed by a reconstruction pass is easy to reason about, but it uses <code class="cx">O(n)</code> extra space and performs more work than necessary. The input is sorted, so duplicate groups are already adjacent. Scanning each group once and relinking the existing nodes is the more direct implementation.</p>
+<p>A useful follow-up is to adapt the same pattern to remove values that occur more than <code>k</code> times. The sorted order still groups equal values, but the run scan needs a count. Keep the group only when its size satisfies the new rule.</p>
+<p>Another follow-up is LeetCode 83. The pointer structure is similar, but its duplicate branch keeps one node from each run rather than skipping the entire run. That difference is the core requirement to clarify before coding.</p>
+<h2 id="related-problems"><a class="anchor" href="#related-problems" aria-label="Link to this section">#</a>Related problems</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/remove-duplicates-from-sorted-list/" target="_blank" rel="noopener">LeetCode 83: Remove Duplicates from Sorted List</a>, keep one occurrence of each value.</li>
+<li><a href="https://leetcode.com/problems/merge-two-sorted-lists/" target="_blank" rel="noopener">LeetCode 21: Merge Two Sorted Lists</a>, build a sorted chain by relinking nodes.</li>
+<li><a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/" target="_blank" rel="noopener">LeetCode 19: Remove Nth Node From End of List</a>, use a dummy predecessor to simplify head removal.</li>
+</ul>
+<h2 id="source-code"><a class="anchor" href="#source-code" aria-label="Link to this section">#</a>Source code</h2>
+<p>The article uses the verified implementations in the repository:</p>
+<ul>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0082-remove-duplicates-from-sorted-list-ii.kt" target="_blank" rel="noopener">Kotlin source</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0082-remove-duplicates-from-sorted-list-ii.py" target="_blank" rel="noopener">Python source</a></li>
+<li><a href="https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/" target="_blank" rel="noopener">LeetCode problem 82</a></li>
+</ul>
+<p>The two solution files were fetched from the public repository and their method bodies match the supplied code.</p>
+<h2 id="static-visual-fallback"><a class="anchor" href="#static-visual-fallback" aria-label="Link to this section">#</a>Static visual fallback</h2>
+<p>If the animated GIF does not play in the publishing surface, use the static trace below.</p>
+<figure class="figure"><a href="assets/lc082-flow-trace.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lc082-flow-trace.png" alt="Static fallback showing the final retained chain after both duplicate runs have been skipped."></a><figcaption>Static fallback showing the final retained chain after both duplicate runs have been skipped.</figcaption></figure>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -136,7 +398,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0080-remove-duplicates-from-sorted-array-ii/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">80. Remove Duplicates from Sorted Array II</span></a><a class="pn-link pn-next" href="../../problems/0086-partition-list/" rel="next"><span class="pn-label">Next</span><span class="pn-title">86. Partition List</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#problem-statement">Problem statement</a></li><li class="toc-l2"><a href="#what-makes-this-different-from-remove-duplicates-from-sorted-list">What makes this different from Remove Duplicates from Sorted List</a></li><li class="toc-l2"><a href="#the-pointer-model">The pointer model</a></li><li class="toc-l2"><a href="#deriving-the-single-pass-algorithm">Deriving the single-pass algorithm</a></li><li class="toc-l2"><a href="#walk-through-the-example">Walk through the example</a></li><li class="toc-l2"><a href="#kotlin-solution">Kotlin solution</a></li><li class="toc-l2"><a href="#python-solution">Python solution</a></li><li class="toc-l2"><a href="#correctness-argument">Correctness argument</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases">Edge cases</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#trade-offs-and-interview-follow-ups">Trade-offs and interview follow-ups</a></li><li class="toc-l2"><a href="#related-problems">Related problems</a></li><li class="toc-l2"><a href="#source-code">Source code</a></li><li class="toc-l2"><a href="#static-visual-fallback">Static visual fallback</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>92. Reverse Linked List II · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 92. Reverse Linked List II (Medium) solved in Kotlin and Python. Put a dummy node before the head and walk to the node just before position left. Then repeatedly take the node after the current one and move it to the front of the sublist, right - left times.">
+<meta name="description" content="Medium · Top Interview 150 · Linked List · Pointer Rewiring">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="92. Reverse Linked List II · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 92. Reverse Linked List II (Medium) solved in Kotlin and Python. Put a dummy node before the head and walk to the node just before position left. Then repeatedly take the node after the current one and move it to the front of the sublist, right - left times.">
+<meta property="og:description" content="Medium · Top Interview 150 · Linked List · Pointer Rewiring">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">92. Reverse Linked List II</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#92</p>
   <h1>Reverse Linked List II</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-16">2026-12-16</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/reverse-linked-list-ii/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,230 @@
   <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>19.4 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Put a dummy node before the head and walk to the node just before position left. Then repeatedly take the node after the current one and move it to the front of the sublist, right - left times.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Medium · Top Interview 150 · Linked List · Pointer Rewiring</strong></p>
+<p>Reverse a contiguous range of a singly linked list in place. The useful technique is head insertion: keep the first node of the range fixed, then repeatedly move its next node to the front of the range.</p>
+<ul>
+<li>Problem: <a href="https://leetcode.com/problems/reverse-linked-list-ii/" target="_blank" rel="noopener">LeetCode 92, Reverse Linked List II</a></li>
+<li>Kotlin: <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0092-reverse-linked-list-ii.kt" target="_blank" rel="noopener">0092-reverse-linked-list-ii.kt</a></li>
+<li>Python: <a href="https://github.com/synchz/leetcode/blob/main/python/0092-reverse-linked-list-ii.py" target="_blank" rel="noopener">0092-reverse-linked-list-ii.py</a></li>
+</ul>
+<figure class="figure"><a href="assets/cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/cover.png" alt="Cover: Reverse Linked List II, with the middle three nodes highlighted"></a></figure>
+<h2 id="the-task"><a class="anchor" href="#the-task" aria-label="Link to this section">#</a>The task</h2>
+<p>Given the head of a singly linked list and two 1-indexed positions, <code>left</code> and <code>right</code>, reverse the nodes between those positions, including both endpoints. The nodes before and after that range must retain their relative order.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  head = [1, 2, 3, 4, 5], left = 2, right = 4</span>
+<span class="ln">Output: [1, 4, 3, 2, 5]</span></code></pre></div>
+<p>The constraints are:</p>
+<ul>
+<li><code>1 &lt;= n &lt;= 500</code></li>
+<li><code>-500 &lt;= Node.val &lt;= 500</code></li>
+<li><code>1 &lt;= left &lt;= right &lt;= n</code></li>
+</ul>
+<p>The follow-up asks whether the operation can be done in one pass. The supplied implementation makes one traversal to reach the node before the range, then performs exactly <code>right - left</code> local rewiring iterations. It does not allocate replacement list nodes.</p>
+<h2 id="why-a-normal-full-list-reversal-is-the-wrong-operation"><a class="anchor" href="#why-a-normal-full-list-reversal-is-the-wrong-operation" aria-label="Link to this section">#</a>Why a normal full-list reversal is the wrong operation</h2>
+<p>The standard iterative reversal for an entire list walks every node and flips each <code>next</code> pointer. That is not enough here because only a subrange should change. The prefix must still point to the new first node of the reversed range, and the new tail of that range must still point to the untouched suffix.</p>
+<p>One option is to detach the range, reverse it, and reconnect both ends. That works, but it needs explicit bookkeeping for the segment head, segment tail, predecessor, and successor. It also makes the <code>left == 1</code> case a special head replacement unless a dummy node is added.</p>
+<p>The implementation below uses a smaller operation. It keeps the original first node of the range in place and moves each following node to the front. The segment is reversed as the loop progresses, and the prefix connection is updated in the same operation.</p>
+<h2 id="the-pointer-layout"><a class="anchor" href="#the-pointer-layout" aria-label="Link to this section">#</a>The pointer layout</h2>
+<p>The dummy node points to the original head. <code>prev</code> stops immediately before the range. <code>curr</code> points to the original first node in the range.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">dummy -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null</span>
+<span class="ln">          ^    ^</span>
+<span class="ln">         prev curr</span></code></pre></div>
+<p>The three pointers used inside the loop have distinct jobs:</p>
+<ul>
+<li><code>prev</code> is the node immediately before the changing range. It remains fixed throughout the loop.</li>
+<li><code>curr</code> is the original first node of the range. It becomes the range tail, so it remains fixed too.</li>
+<li><code>moved</code> is <code>curr.next</code>, the node that will be moved to the front on this iteration.</li>
+</ul>
+<p>The dummy node is not part of the input list. It gives the predecessor a stable location even when <code>left</code> is <code>1</code>. Returning <code>dummy.next</code> therefore works whether or not the original head changes.</p>
+<h2 id="the-head-insertion-operation"><a class="anchor" href="#the-head-insertion-operation" aria-label="Link to this section">#</a>The head-insertion operation</h2>
+<p>Each iteration changes three links, in this order:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">val</span> moved = curr.next!!</span>
+<span class="ln">curr.next = moved.next</span>
+<span class="ln">moved.next = prev.next</span>
+<span class="ln">prev.next = moved</span></code></pre></div>
+<p>The order matters. First save the node after <code>moved</code> by assigning it to <code>curr.next</code>. Then place <code>moved</code> before the current range head. Finally, connect <code>prev</code> to <code>moved</code>.</p>
+<p>After the first two assignments, the node has been removed from its old location. The last two assignments insert it at the front. <code>curr</code> does not advance because it is the tail of the partially reversed segment.</p>
+<p>The loop runs <code>right - left</code> times. A range containing one node needs zero iterations, which is why the early return for <code>left == right</code> is safe.</p>
+<h2 id="dry-run-1-2-3-4-5-left-2-right-4"><a class="anchor" href="#dry-run-1-2-3-4-5-left-2-right-4" aria-label="Link to this section">#</a>Dry run: <code>[1, 2, 3, 4, 5]</code>, <code>left = 2</code>, <code>right = 4</code></h2>
+<p>The predecessor is node <code>1</code>, and <code>curr</code> is node <code>2</code>. There are three nodes in the requested range, so two head-insertion operations are required.</p>
+<h3 id="initial-state"><a class="anchor" href="#initial-state" aria-label="Link to this section">#</a>Initial state</h3>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">dummy -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; null</span>
+<span class="ln">          prev  curr</span></code></pre></div>
+<h3 id="iteration-1-move-node-3"><a class="anchor" href="#iteration-1-move-node-3" aria-label="Link to this section">#</a>Iteration 1: move node 3</h3>
+<p><code>moved</code> is node <code>3</code>.</p>
+<ol>
+<li><code>curr.next = moved.next</code> changes <code>2.next</code> to node <code>4</code>.</li>
+<li><code>moved.next = prev.next</code> changes <code>3.next</code> to node <code>2</code>.</li>
+<li><code>prev.next = moved</code> changes <code>1.next</code> to node <code>3</code>.</li>
+</ol>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">dummy -&gt; 1 -&gt; 3 -&gt; 2 -&gt; 4 -&gt; 5 -&gt; null</span>
+<span class="ln">          prev      curr</span></code></pre></div>
+<p>The reversed portion is currently <code>3 -&gt; 2</code>. Node <code>2</code> remains the tail and still points to the unprocessed suffix beginning at node <code>4</code>.</p>
+<h3 id="iteration-2-move-node-4"><a class="anchor" href="#iteration-2-move-node-4" aria-label="Link to this section">#</a>Iteration 2: move node 4</h3>
+<p><code>moved</code> is now node <code>4</code>, because <code>curr</code> is still node <code>2</code>.</p>
+<ol>
+<li><code>curr.next = moved.next</code> changes <code>2.next</code> to node <code>5</code>.</li>
+<li><code>moved.next = prev.next</code> changes <code>4.next</code> to node <code>3</code>.</li>
+<li><code>prev.next = moved</code> changes <code>1.next</code> to node <code>4</code>.</li>
+</ol>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">dummy -&gt; 1 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; 5 -&gt; null</span>
+<span class="ln">          prev           curr</span></code></pre></div>
+<p>The range is now <code>4 -&gt; 3 -&gt; 2</code>. Its original first node, <code>2</code>, has become its tail. The suffix beginning at <code>5</code> remains connected.</p>
+<figure class="figure"><a href="assets/reverse-linked-list-ii-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/reverse-linked-list-ii-flow.gif" alt="Animated pointer trace: each iteration moves the next node to the front of the selected range"></a></figure>
+<details>
+<summary>Static fallback for the animation</summary>
+<figure class="figure"><a href="assets/reverse-linked-list-ii-flow.png" class="zoom"><img loading="lazy" decoding="async" src="assets/reverse-linked-list-ii-flow.png" alt="Final pointer state after reversing positions 2 through 4"></a></figure>
+</details>
+<h2 id="kotlin-solution"><a class="anchor" href="#kotlin-solution" aria-label="Link to this section">#</a>Kotlin solution</h2>
+<p>The following is the repository implementation.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">reverseBetween</span>(head: <span class="tok-t">ListNode</span>?, left: <span class="tok-t">Int</span>, right: <span class="tok-t">Int</span>): <span class="tok-t">ListNode</span>? {</span>
+<span class="ln">        <span class="tok-k">if</span> (head == <span class="tok-l">null</span> || left == right) <span class="tok-k">return</span> head</span>
+<span class="ln">        <span class="tok-k">val</span> dummy = <span class="tok-t">ListNode</span>(<span class="tok-n">0</span>)</span>
+<span class="ln">        dummy.next = head</span>
+<span class="ln">        <span class="tok-k">var</span> prev: <span class="tok-t">ListNode</span> = dummy</span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> <span class="tok-n">0</span> until left - <span class="tok-n">1</span>) {</span>
+<span class="ln">            prev = prev.next!!</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">val</span> curr = prev.next!!</span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> <span class="tok-n">0</span> until right - left) {</span>
+<span class="ln">            <span class="tok-k">val</span> moved = curr.next!!</span>
+<span class="ln">            curr.next = moved.next</span>
+<span class="ln">            moved.next = prev.next</span>
+<span class="ln">            prev.next = moved</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> dummy.next</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The Kotlin null assertions are safe under the problem constraints. The list contains at least <code>right</code> nodes, and <code>left &lt; right</code> is the only case that reaches the loop. Therefore <code>prev.next</code> exists, and each iteration has a <code>curr.next</code> node to move.</p>
+<p><code>curr</code> is declared as a <code>val</code> because its node identity never changes. The link fields on the node are mutable, but the local reference itself does not need reassignment.</p>
+<h2 id="python-solution"><a class="anchor" href="#python-solution" aria-label="Link to this section">#</a>Python solution</h2>
+<p>The Python implementation follows the same pointer order.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">reverseBetween</span>(<span class="tok-l">self</span>, head: <span class="tok-t">Optional</span>[<span class="tok-t">ListNode</span>], left: int, right: int) -&gt; <span class="tok-t">Optional</span>[<span class="tok-t">ListNode</span>]:</span>
+<span class="ln">        <span class="tok-k">if</span> <span class="tok-k">not</span> head <span class="tok-k">or</span> left == right:</span>
+<span class="ln">            <span class="tok-k">return</span> head</span>
+<span class="ln">        dummy = <span class="tok-t">ListNode</span>(<span class="tok-n">0</span>, head)</span>
+<span class="ln">        prev = dummy</span>
+<span class="ln">        <span class="tok-k">for</span> _ <span class="tok-k">in</span> <span class="tok-b">range</span>(left - <span class="tok-n">1</span>):</span>
+<span class="ln">            prev = prev.next</span>
+<span class="ln">        curr = prev.next</span>
+<span class="ln">        <span class="tok-k">for</span> _ <span class="tok-k">in</span> <span class="tok-b">range</span>(right - left):</span>
+<span class="ln">            moved = curr.next</span>
+<span class="ln">            curr.next = moved.next</span>
+<span class="ln">            moved.next = prev.next</span>
+<span class="ln">            prev.next = moved</span>
+<span class="ln">        <span class="tok-k">return</span> dummy.next</span></code></pre></div>
+<p><code>ListNode(0, head)</code> initializes the dummy node and its <code>next</code> link in one expression. Python does not require a separate non-null assertion because the input constraints guarantee the links used by the loop exist.</p>
+<p>Both versions preserve the supplied interface and use the same update order. The implementations are linked above so the article and repository code can be reviewed side by side.</p>
+<h2 id="correctness"><a class="anchor" href="#correctness" aria-label="Link to this section">#</a>Correctness</h2>
+<p>Consider the segment after <code>k</code> loop iterations, where <code>0 &lt;= k &lt;= right - left</code>.</p>
+<p>The following invariant holds:</p>
+<ol>
+<li><code>prev.next</code> points to the first node of the reversed portion.</li>
+<li>That reversed portion contains the original nodes at positions <code>left</code> through <code>left + k</code>, in reverse order.</li>
+<li><code>curr</code> is still the original node at position <code>left</code>, and it is the tail of the reversed portion.</li>
+<li><code>curr.next</code> points to the first node not yet moved.</li>
+<li>The prefix before <code>left</code> and the suffix after <code>right</code> remain connected to the list.</li>
+</ol>
+<p><strong>Initialization.</strong> Before the loop, <code>k = 0</code>. The reversed portion contains only the original first node of the range. <code>prev.next</code> points to it, <code>curr</code> is that same node, and <code>curr.next</code> is the next node to move. The invariant holds.</p>
+<p><strong>Maintenance.</strong> The next node is <code>moved = curr.next</code>. Setting <code>curr.next = moved.next</code> removes it from the unprocessed suffix. Setting <code>moved.next = prev.next</code> places it before the existing reversed portion. Setting <code>prev.next = moved</code> makes it the new first node. The reversed portion gains exactly one node in the correct order, while <code>curr</code> remains its tail. The invariant is preserved.</p>
+<p><strong>Termination.</strong> The loop executes <code>right - left</code> times, so the reversed portion contains <code>right - left + 1</code> nodes. Those are exactly the nodes from positions <code>left</code> through <code>right</code>, in reverse order. The suffix connection is preserved by <code>curr.next</code>, and the prefix connection is preserved by <code>prev.next</code>. Returning <code>dummy.next</code> returns the complete modified list.</p>
+<h2 id="complexity"><a class="anchor" href="#complexity" aria-label="Link to this section">#</a>Complexity</h2>
+<p>Let <code>n</code> be the number of nodes and <code>r = right - left + 1</code> be the length of the reversed range.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th style="text-align: right">Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Walk to the predecessor at position <code>left - 1</code></td>
+<td style="text-align: right"><code class="cx">O(left)</code></td>
+</tr>
+<tr>
+<td>Head-insert the remaining <code>r - 1</code> nodes</td>
+<td style="text-align: right"><code class="cx">O(r)</code></td>
+</tr>
+<tr>
+<td>Return the resulting head</td>
+<td style="text-align: right"><code class="cx">O(1)</code></td>
+</tr>
+<tr>
+<td>Total time</td>
+<td style="text-align: right"><code class="cx">O(left + r)</code>, bounded by <code class="cx">O(n)</code></td>
+</tr>
+<tr>
+<td>Auxiliary space</td>
+<td style="text-align: right"><code class="cx">O(1)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The loop performs exactly <code>r - 1</code> iterations. Each iteration uses a fixed number of pointer reads and writes. No recursion, stack, array, or replacement list nodes are used.</p>
+<p>The method is one traversal of the list in the sense required by the follow-up: it advances to the segment boundary once and then processes the segment with local pointer rewiring. It does not first measure the list length or make a second pass to reconnect the suffix.</p>
+<h2 id="edge-cases"><a class="anchor" href="#edge-cases" aria-label="Link to this section">#</a>Edge cases</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Input</th>
+<th>Expected output</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entire list</td>
+<td><code>[1, 2, 3]</code>, <code>left = 1</code>, <code>right = 3</code></td>
+<td><code>[3, 2, 1]</code></td>
+<td>The dummy node acts as the predecessor.</td>
+</tr>
+<tr>
+<td>Single node range</td>
+<td><code>[1, 2, 3]</code>, <code>left = 2</code>, <code>right = 2</code></td>
+<td><code>[1, 2, 3]</code></td>
+<td>The early return avoids unnecessary rewiring.</td>
+</tr>
+<tr>
+<td>Head range</td>
+<td><code>[1, 2, 3]</code>, <code>left = 1</code>, <code>right = 2</code></td>
+<td><code>[2, 1, 3]</code></td>
+<td>The returned head is read from <code>dummy.next</code>.</td>
+</tr>
+<tr>
+<td>Tail range</td>
+<td><code>[1, 2, 3, 4]</code>, <code>left = 3</code>, <code>right = 4</code></td>
+<td><code>[1, 2, 4, 3]</code></td>
+<td>The original segment head keeps the suffix connection.</td>
+</tr>
+<tr>
+<td>Two-node list</td>
+<td><code>[7, 9]</code>, <code>left = 1</code>, <code>right = 2</code></td>
+<td><code>[9, 7]</code></td>
+<td>One head insertion is sufficient.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<p><strong>Advancing <code>curr</code> after moving a node.</strong> <code>curr</code> is deliberately fixed. It is the tail of the growing reversed segment. Advancing it would skip the next node that must be moved.</p>
+<p><strong>Changing links before saving the successor.</strong> If the original <code>moved.next</code> is overwritten before <code>curr.next</code> is updated, the unprocessed suffix can become unreachable. The first assignment preserves that suffix.</p>
+<p><strong>Using <code>left</code> and <code>right</code> as zero-based indices.</strong> The problem positions are 1-indexed. The predecessor is reached with <code>left - 1</code> advances from the dummy node, and the number of moves is <code>right - left</code>.</p>
+<p><strong>Returning <code>head</code> instead of <code>dummy.next</code>.</strong> When <code>left == 1</code>, the original head becomes the tail of the reversed segment. The new head is stored in <code>dummy.next</code>.</p>
+<h2 id="trade-offs-and-interview-follow-ups"><a class="anchor" href="#trade-offs-and-interview-follow-ups" aria-label="Link to this section">#</a>Trade-offs and interview follow-ups</h2>
+<p>The head-insertion approach is a good fit when the list is singly linked and the required range is known. It performs the reversal in place with constant auxiliary space.</p>
+<p>A detach, reverse, and reconnect implementation can be easier to explain when the interviewer wants the standard whole-list reversal helper reused. Its bookkeeping is more explicit, and it still runs in <code class="cx">O(n)</code> time and <code class="cx">O(1)</code> auxiliary space if the reversal is iterative. A stack-based approach is simpler to reason about in some languages, but uses <code class="cx">O(r)</code> extra space and is unnecessary here.</p>
+<p>A useful follow-up is to ask what changes if the input is a doubly linked list. The range boundaries still matter, but each moved node has both <code>prev</code> and <code>next</code> links to maintain. Another follow-up is whether the same head-insertion pattern can solve range rotation or stable partitioning problems. The key skill is recognizing which node should remain fixed while the other nodes are moved around it.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/reverse-linked-list-ii/" target="_blank" rel="noopener">LeetCode 92, official statement and constraints</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0092-reverse-linked-list-ii.kt" target="_blank" rel="noopener">Kotlin implementation in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0092-reverse-linked-list-ii.py" target="_blank" rel="noopener">Python implementation in synchz/leetcode</a></li>
+</ul>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -134,7 +353,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0086-partition-list/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">86. Partition List</span></a><a class="pn-link pn-next" href="../../problems/0105-construct-binary-tree-from-preorder-and-inorder-traversal/" rel="next"><span class="pn-label">Next</span><span class="pn-title">105. Construct Binary Tree from Preorder and Inorder Traversal</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-task">The task</a></li><li class="toc-l2"><a href="#why-a-normal-full-list-reversal-is-the-wrong-operation">Why a normal full-list reversal is the wrong operation</a></li><li class="toc-l2"><a href="#the-pointer-layout">The pointer layout</a></li><li class="toc-l2"><a href="#the-head-insertion-operation">The head-insertion operation</a></li><li class="toc-l2"><a href="#dry-run-1-2-3-4-5-left-2-right-4">Dry run: [1, 2, 3, 4, 5], left = 2, right = 4</a></li><li class="toc-l3"><a href="#initial-state">Initial state</a></li><li class="toc-l3"><a href="#iteration-1-move-node-3">Iteration 1: move node 3</a></li><li class="toc-l3"><a href="#iteration-2-move-node-4">Iteration 2: move node 4</a></li><li class="toc-l2"><a href="#kotlin-solution">Kotlin solution</a></li><li class="toc-l2"><a href="#python-solution">Python solution</a></li><li class="toc-l2"><a href="#correctness">Correctness</a></li><li class="toc-l2"><a href="#complexity">Complexity</a></li><li class="toc-l2"><a href="#edge-cases">Edge cases</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#trade-offs-and-interview-follow-ups">Trade-offs and interview follow-ups</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

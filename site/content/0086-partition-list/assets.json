@@ -1,0 +1,14 @@
+{
+  "00-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "01-partition-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough"
+  },
+  "02-partition-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  }
+}

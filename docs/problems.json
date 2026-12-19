@@ -189,7 +189,7 @@
     "difficulty": "Medium",
     "date": "2026-12-16",
     "slug": "0082-remove-duplicates-from-sorted-list-ii",
-    "article": false
+    "article": true
   },
   {
     "number": 86,
@@ -197,7 +197,7 @@
     "difficulty": "Medium",
     "date": "2026-12-16",
     "slug": "0086-partition-list",
-    "article": false
+    "article": true
   },
   {
     "number": 92,
@@ -205,7 +205,7 @@
     "difficulty": "Medium",
     "date": "2026-12-16",
     "slug": "0092-reverse-linked-list-ii",
-    "article": false
+    "article": true
   },
   {
     "number": 105,
@@ -213,7 +213,7 @@
     "difficulty": "Medium",
     "date": "2026-12-17",
     "slug": "0105-construct-binary-tree-from-preorder-and-inorder-traversal",
-    "article": false
+    "article": true
   },
   {
     "number": 106,

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>86. Partition List · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 86. Partition List (Medium) solved in Kotlin and Python. Walk the list once, moving each node to the tail of one of two dummy-headed lists: one for values less than x, one for values greater than or equal to x. Cut off the end of the second list, then attach it after the first.">
+<meta name="description" content="Medium · Top Interview 150 · Linked list · Stable partitioning">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="86. Partition List · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 86. Partition List (Medium) solved in Kotlin and Python. Walk the list once, moving each node to the tail of one of two dummy-headed lists: one for values less than x, one for values greater than or equal to x. Cut off the end of the second list, then attach it after the first.">
+<meta property="og:description" content="Medium · Top Interview 150 · Linked list · Stable partitioning">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">86. Partition List</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#86</p>
   <h1>Partition List</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-16">2026-12-16</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/partition-list/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,284 @@
   <dl><div><dt>Runtime</dt><dd>1 ms</dd></div><div><dt>Memory</dt><dd>19.25 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Walk the list once, moving each node to the tail of one of two dummy-headed lists: one for values less than x, one for values greater than or equal to x. Cut off the end of the second list, then attach it after the first.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Medium · Top Interview 150 · Linked list · Stable partitioning</strong></p>
+<p>The important detail in this problem is that the two partitions must keep their original order. A node with value <code>x</code> belongs in the second partition, and nodes must be relinked without allocating a replacement list.</p>
+<p>The clean solution builds two chains in one traversal. One chain holds values strictly less than <code>x</code>; the other holds values greater than or equal to <code>x</code>. Once the traversal ends, connect the chains.</p>
+<figure class="figure"><a href="assets/00-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/00-cover.png" alt="Cover: Partition List using two stable linked-list chains"></a></figure>
+<h2 id="problem-statement"><a class="anchor" href="#problem-statement" aria-label="Link to this section">#</a>Problem statement</h2>
+<p>Given the head of a singly linked list and an integer <code>x</code>, rearrange the list so that every node with a value less than <code>x</code> appears before every node with a value greater than or equal to <code>x</code>.</p>
+<p>The relative order of nodes within each partition must remain the same as in the input. Return the head of the rearranged list.</p>
+<p>This is a node-relinking problem. The required output is not a sorted list. Values on either side of the boundary retain their encounter order.</p>
+<h3 id="example-1"><a class="anchor" href="#example-1" aria-label="Link to this section">#</a>Example 1</h3>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  head = [1,4,3,2,5,2], x = 3</span>
+<span class="ln">Output: [1,2,2,4,3,5]</span></code></pre></div>
+<p>The values below <code>3</code> are encountered as <code>1, 2, 2</code>. The remaining values are encountered as <code>4, 3, 5</code>. Both sequences keep their original order.</p>
+<h3 id="example-2"><a class="anchor" href="#example-2" aria-label="Link to this section">#</a>Example 2</h3>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  head = [2,1], x = 2</span>
+<span class="ln">Output: [1,2]</span></code></pre></div>
+<p>A value equal to <code>x</code> belongs to the second partition because the comparison is strictly <code>value &lt; x</code>.</p>
+<h3 id="constraints"><a class="anchor" href="#constraints" aria-label="Link to this section">#</a>Constraints</h3>
+<ul>
+<li>The number of nodes is between <code>0</code> and <code>200</code>.</li>
+<li><code>-100 &lt;= Node.val &lt;= 100</code>.</li>
+<li><code>-200 &lt;= x &lt;= 200</code>.</li>
+</ul>
+<p>The small input bound does not change the intended technique. A single pass with constant auxiliary space is sufficient.</p>
+<h2 id="why-a-direct-rearrangement-is-easy-to-get-wrong"><a class="anchor" href="#why-a-direct-rearrangement-is-easy-to-get-wrong" aria-label="Link to this section">#</a>Why a direct rearrangement is easy to get wrong</h2>
+<p>A tempting approach is to scan for a node below <code>x</code>, move it to the front, and continue. That can reverse the relative order of nodes or make pointer updates depend on whether the current node is the head, middle, or tail.</p>
+<p>For example, repeatedly inserting qualifying nodes at the front would transform the qualifying sequence <code>1, 2, 2</code> into <code>2, 2, 1</code>. The partition boundary would be correct, but the stability requirement would be broken.</p>
+<p>A second risk is losing the next node while rewiring the current node. Linked-list operations change links, not just positions in an array. The traversal pointer must advance using the current node's original <code>next</code> reference.</p>
+<p>Two independent tail pointers avoid both problems. Each encountered node is appended to the end of exactly one chain, so order is preserved naturally.</p>
+<h2 id="build-two-chains-with-dummy-heads"><a class="anchor" href="#build-two-chains-with-dummy-heads" aria-label="Link to this section">#</a>Build two chains with dummy heads</h2>
+<p>Create two dummy nodes:</p>
+<ul>
+<li><code>lessHead</code> anchors the chain containing values below <code>x</code>.</li>
+<li><code>moreHead</code> anchors the chain containing values greater than or equal to <code>x</code>.</li>
+</ul>
+<p>The corresponding tail pointers, <code>less</code> and <code>more</code>, always identify the last real node appended to each chain. Initially, each tail points to its dummy node.</p>
+<p>For every input node <code>cur</code>:</p>
+<ol>
+<li>Check <code>cur.val &lt; x</code>.</li>
+<li>Append <code>cur</code> after the matching tail.</li>
+<li>Move that tail to <code>cur</code>.</li>
+<li>Advance <code>cur</code> to the next input node.</li>
+</ol>
+<p>The dummy nodes remove special handling for the first node in either partition. The final head is always <code>lessHead.next</code>, even when the less-than partition is empty.</p>
+<h3 id="the-pointer-invariant"><a class="anchor" href="#the-pointer-invariant" aria-label="Link to this section">#</a>The pointer invariant</h3>
+<p>At the start of each loop iteration:</p>
+<ul>
+<li><code>lessHead.next</code> reaches exactly the nodes already visited whose values are below <code>x</code>, in their original relative order.</li>
+<li><code>moreHead.next</code> reaches exactly the visited nodes whose values are at least <code>x</code>, also in their original relative order.</li>
+<li><code>less</code> and <code>more</code> point to the final real node in their respective chains, or to the dummy when that chain is empty.</li>
+<li><code>cur</code> points to the first input node that has not yet been classified.</li>
+</ul>
+<p>Appending the current node extends one chain by exactly one node. Since the node is appended at the tail, the relative order is unchanged. Advancing <code>cur</code> then reduces the number of unprocessed nodes by one.</p>
+<h2 id="walk-through-the-example"><a class="anchor" href="#walk-through-the-example" aria-label="Link to this section">#</a>Walk through the example</h2>
+<p>Use <code>head = [1,4,3,2,5,2]</code> and <code>x = 3</code>.</p>
+<p>The animated trace shows the current node and both chains after each classification.</p>
+<figure class="figure"><a href="assets/01-partition-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/01-partition-flow.gif" alt="Animated flow showing stable partitioning"></a></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Current value</th>
+<th>Decision</th>
+<th>Less chain</th>
+<th>More chain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">Start</td>
+<td>Both chains are empty</td>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td><code>1 &lt; 3</code></td>
+<td><code>[1]</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td style="text-align: right">4</td>
+<td><code>4 &gt;= 3</code></td>
+<td><code>[1]</code></td>
+<td><code>[4]</code></td>
+</tr>
+<tr>
+<td style="text-align: right">3</td>
+<td><code>3 &gt;= 3</code></td>
+<td><code>[1]</code></td>
+<td><code>[4,3]</code></td>
+</tr>
+<tr>
+<td style="text-align: right">2</td>
+<td><code>2 &lt; 3</code></td>
+<td><code>[1,2]</code></td>
+<td><code>[4,3]</code></td>
+</tr>
+<tr>
+<td style="text-align: right">5</td>
+<td><code>5 &gt;= 3</code></td>
+<td><code>[1,2]</code></td>
+<td><code>[4,3,5]</code></td>
+</tr>
+<tr>
+<td style="text-align: right">2</td>
+<td><code>2 &lt; 3</code></td>
+<td><code>[1,2,2]</code></td>
+<td><code>[4,3,5]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The final order inside each chain matches the order in which those values appeared in the input. Notice that <code>3</code> stays in the second chain. The condition is <code>&lt; x</code>, not <code>&lt;= x</code>.</p>
+<p>At the end of the scan, the two chains are:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">less:  1 → 2 → 2</span>
+<span class="ln">more:  4 → 3 → 5</span></code></pre></div>
+<p>Two pointer operations finish the result:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">more.next = null</span>
+<span class="ln">less.next = moreHead.next</span></code></pre></div>
+<p>The first operation is important. The original nodes still carry their old <code>next</code> references until those links are overwritten. Explicitly terminating the second chain prevents a stale link from reconnecting nodes that have already been rearranged.</p>
+<p>The final list is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">1 → 2 → 2 → 4 → 3 → 5 → null</span></code></pre></div>
+<figure class="figure"><a href="assets/02-partition-flow-fallback.png" class="zoom"><img loading="lazy" decoding="async" src="assets/02-partition-flow-fallback.png" alt="Static fallback for the animated partition trace"></a></figure>
+<h2 id="kotlin-solution"><a class="anchor" href="#kotlin-solution" aria-label="Link to this section">#</a>Kotlin solution</h2>
+<p>File: <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0086-partition-list.kt" target="_blank" rel="noopener"><code>kotlin/0086-partition-list.kt</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">partition</span>(head: <span class="tok-t">ListNode</span>?, x: <span class="tok-t">Int</span>): <span class="tok-t">ListNode</span>? {</span>
+<span class="ln">        <span class="tok-k">val</span> lessHead = <span class="tok-t">ListNode</span>(<span class="tok-n">0</span>)</span>
+<span class="ln">        <span class="tok-k">val</span> moreHead = <span class="tok-t">ListNode</span>(<span class="tok-n">0</span>)</span>
+<span class="ln">        <span class="tok-k">var</span> less = lessHead</span>
+<span class="ln">        <span class="tok-k">var</span> more = moreHead</span>
+<span class="ln">        <span class="tok-k">var</span> cur = head</span>
+<span class="ln">        <span class="tok-k">while</span> (cur != <span class="tok-l">null</span>) {</span>
+<span class="ln">            <span class="tok-k">if</span> (cur.<span class="tok-s">`val`</span> &lt; x) {</span>
+<span class="ln">                less.next = cur</span>
+<span class="ln">                less = cur</span>
+<span class="ln">            } <span class="tok-k">else</span> {</span>
+<span class="ln">                more.next = cur</span>
+<span class="ln">                more = cur</span>
+<span class="ln">            }</span>
+<span class="ln">            cur = cur.next</span>
+<span class="ln">        }</span>
+<span class="ln">        more.next = <span class="tok-l">null</span></span>
+<span class="ln">        less.next = moreHead.next</span>
+<span class="ln">        <span class="tok-k">return</span> lessHead.next</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>lessHead</code> and <code>moreHead</code> are sentinels. They simplify the empty-partition case because the algorithm can always append through a tail pointer.</p>
+<p>The Kotlin property is named <code>`val`</code> because <code>val</code> is a Kotlin keyword. The backticks are part of the supplied <code>ListNode</code> interface convention on LeetCode.</p>
+<p>The loop reads <code>cur.next</code> only after appending <code>cur</code>. Appending changes the previous tail's link; it does not change the current node's own <code>next</code> reference. Therefore <code>cur = cur.next</code> advances to the next node from the original traversal.</p>
+<p>The final <code>more.next = null</code> is not optional. It cuts any old successor link still present on the last node of the second chain.</p>
+<h2 id="python-solution"><a class="anchor" href="#python-solution" aria-label="Link to this section">#</a>Python solution</h2>
+<p>File: <a href="https://github.com/synchz/leetcode/blob/main/python/0086-partition-list.py" target="_blank" rel="noopener"><code>python/0086-partition-list.py</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">partition</span>(<span class="tok-l">self</span>, head: <span class="tok-t">Optional</span>[<span class="tok-t">ListNode</span>], x: int) -&gt; <span class="tok-t">Optional</span>[<span class="tok-t">ListNode</span>]:</span>
+<span class="ln">        less_head = <span class="tok-t">ListNode</span>()</span>
+<span class="ln">        more_head = <span class="tok-t">ListNode</span>()</span>
+<span class="ln">        less, more = less_head, more_head</span>
+<span class="ln">        cur = head</span>
+<span class="ln">        <span class="tok-k">while</span> cur:</span>
+<span class="ln">            <span class="tok-k">if</span> cur.val &lt; x:</span>
+<span class="ln">                less.next = cur</span>
+<span class="ln">                less = cur</span>
+<span class="ln">            <span class="tok-k">else</span>:</span>
+<span class="ln">                more.next = cur</span>
+<span class="ln">                more = cur</span>
+<span class="ln">            cur = cur.next</span>
+<span class="ln">        more.next = <span class="tok-l">None</span></span>
+<span class="ln">        less.next = more_head.next</span>
+<span class="ln">        <span class="tok-k">return</span> less_head.next</span></code></pre></div>
+<p>The Python version follows the same pointer updates. <code>less, more = less_head, more_head</code> initializes both tails in one assignment. The judge provides <code>Optional</code> and <code>ListNode</code> in the submission environment; no additional imports are needed in the supplied method.</p>
+<p>Both implementations reuse the original nodes. They do not create a new data node for each value.</p>
+<h2 id="correctness-argument"><a class="anchor" href="#correctness-argument" aria-label="Link to this section">#</a>Correctness argument</h2>
+<p>The loop invariant describes the two partial chains and the unprocessed suffix.</p>
+<p><strong>Initialization:</strong> Before the first iteration, no input node has been visited. Both dummy-headed chains are empty, both tails point to their dummy nodes, and <code>cur</code> points to the original head. The invariant holds.</p>
+<p><strong>Maintenance:</strong> Assume the invariant holds before processing <code>cur</code>. If <code>cur.val &lt; x</code>, the algorithm links <code>cur</code> after <code>less</code> and advances <code>less</code>. Otherwise, it links <code>cur</code> after <code>more</code> and advances <code>more</code>. In either case, the node is appended after every previously visited node in that partition. This preserves relative order and classifies the current node exactly once. Advancing <code>cur</code> leaves the remaining suffix unprocessed. The invariant holds for the next iteration.</p>
+<p><strong>Termination:</strong> Each iteration advances <code>cur</code> by one node. The list is finite, so eventually <code>cur</code> becomes <code>null</code>. At that point every original node belongs to exactly one chain, and the invariant guarantees that both chains are stable and correctly classified. Setting <code>more.next = null</code> terminates the second chain. Connecting <code>less.next</code> to <code>moreHead.next</code> concatenates the two partitions. The returned head therefore contains all nodes below <code>x</code> first, followed by all nodes greater than or equal to <code>x</code>, with relative order preserved in each group.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>n</code> be the number of nodes in the input list.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th style="text-align: right">Complexity</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time</td>
+<td style="text-align: right"><code class="cx">O(n)</code></td>
+<td>Each node is visited and classified once. Each append and pointer update takes constant time.</td>
+</tr>
+<tr>
+<td>Auxiliary space</td>
+<td style="text-align: right"><code class="cx">O(1)</code></td>
+<td>The algorithm uses two dummy nodes and a fixed number of references.</td>
+</tr>
+<tr>
+<td>New data nodes</td>
+<td style="text-align: right"><code>0</code></td>
+<td>Existing nodes are relinked; their values are not copied into replacement nodes.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The final concatenation and tail termination are constant-time operations. There is no recursion, sorting, array conversion, or per-node allocation hidden in the implementation.</p>
+<p>The two dummy nodes are constant auxiliary storage. They do not make the algorithm <code class="cx">O(n)</code> space.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align: right"><code>x</code></th>
+<th>Expected output</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[]</code></td>
+<td style="text-align: right">5</td>
+<td><code>[]</code></td>
+<td>Both partitions are empty.</td>
+</tr>
+<tr>
+<td><code>[1,2,2]</code></td>
+<td style="text-align: right">5</td>
+<td><code>[1,2,2]</code></td>
+<td>The second partition is empty.</td>
+</tr>
+<tr>
+<td><code>[5,6,7]</code></td>
+<td style="text-align: right">5</td>
+<td><code>[5,6,7]</code></td>
+<td>The first partition is empty and equality goes to the second.</td>
+</tr>
+<tr>
+<td><code>[3,1,3,2]</code></td>
+<td style="text-align: right">3</td>
+<td><code>[1,2,3,3]</code></td>
+<td>Values equal to <code>x</code> remain in the second partition.</td>
+</tr>
+<tr>
+<td><code>[-2,4,-1,3]</code></td>
+<td style="text-align: right">0</td>
+<td><code>[-2,-1,4,3]</code></td>
+<td>Negative values and stable order.</td>
+</tr>
+<tr>
+<td><code>[2,1,2,1]</code></td>
+<td style="text-align: right">2</td>
+<td><code>[1,1,2,2]</code></td>
+<td>Repeated values on both sides of the boundary.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the empty list, both dummy nodes remain unlinked. The final connection assigns <code>lessHead.next</code> to <code>moreHead.next</code>, which is also <code>null</code>, so the method returns <code>null</code> safely.</p>
+<p>When every node belongs to the second partition, <code>less</code> remains at <code>lessHead</code>. Connecting it to <code>moreHead.next</code> returns the second chain. When every node belongs to the first partition, <code>moreHead.next</code> is <code>null</code>, and the explicit termination leaves the first chain intact.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<ul>
+<li><strong>Using <code>&lt;= x</code>:</strong> Nodes equal to <code>x</code> belong in the second partition. The condition must be strictly <code>&lt; x</code>.</li>
+<li><strong>Prepending instead of appending:</strong> Inserting each qualifying node at the front reverses its relative order.</li>
+<li><strong>Forgetting <code>more.next = null</code>:</strong> The tail can retain an old link into the original list, creating an incorrect chain or cycle.</li>
+<li><strong>Advancing through a link after overwriting it:</strong> Keep the traversal reference separate from the partition tails. The current node's successor is used to continue the scan.</li>
+<li><strong>Allocating replacement nodes:</strong> That is unnecessary. The task asks for a rearrangement, and the supplied solutions reuse the original nodes.</li>
+</ul>
+<h2 id="when-this-pattern-is-useful"><a class="anchor" href="#when-this-pattern-is-useful" aria-label="Link to this section">#</a>When this pattern is useful</h2>
+<p>The two-chain technique is useful when a linked list must be divided into stable groups based on a predicate. The predicate can be a threshold, a node category, or a property computed from each node.</p>
+<p>The same structure appears in stable filtering and list bucketing. The key conditions are that every input node belongs to one group, the group decision can be made during one traversal, and original order must be preserved within each group.</p>
+<p>If the requirement changes to sorting either partition, this algorithm is no longer enough. It only separates nodes around a boundary; it does not order values inside either side.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/partition-list/" target="_blank" rel="noopener">LeetCode 86: Partition List</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0086-partition-list.kt" target="_blank" rel="noopener">Kotlin implementation</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0086-partition-list.py" target="_blank" rel="noopener">Python implementation</a></li>
+</ul>
+<hr>
+<p><em>Article package for GitHub Pages: <code>synchz.github.io/leetcode</code>.</em></p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -152,7 +425,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0082-remove-duplicates-from-sorted-list-ii/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">82. Remove Duplicates from Sorted List II</span></a><a class="pn-link pn-next" href="../../problems/0092-reverse-linked-list-ii/" rel="next"><span class="pn-label">Next</span><span class="pn-title">92. Reverse Linked List II</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#problem-statement">Problem statement</a></li><li class="toc-l3"><a href="#example-1">Example 1</a></li><li class="toc-l3"><a href="#example-2">Example 2</a></li><li class="toc-l3"><a href="#constraints">Constraints</a></li><li class="toc-l2"><a href="#why-a-direct-rearrangement-is-easy-to-get-wrong">Why a direct rearrangement is easy to get wrong</a></li><li class="toc-l2"><a href="#build-two-chains-with-dummy-heads">Build two chains with dummy heads</a></li><li class="toc-l3"><a href="#the-pointer-invariant">The pointer invariant</a></li><li class="toc-l2"><a href="#walk-through-the-example">Walk through the example</a></li><li class="toc-l2"><a href="#kotlin-solution">Kotlin solution</a></li><li class="toc-l2"><a href="#python-solution">Python solution</a></li><li class="toc-l2"><a href="#correctness-argument">Correctness argument</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#when-this-pattern-is-useful">When this pattern is useful</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

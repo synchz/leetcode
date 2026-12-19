@@ -1,0 +1,21 @@
+{
+  "lc082-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 82 Remove Duplicates from Sorted List II. The sorted list 1, 2, 3, 3, 4, 4, 5 is shown with duplicate runs 3 and 4 marked for removal, leaving 1, 2, 5.",
+    "caption": "Every value that appears more than once is removed as a complete run."
+  },
+  "lc082-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static final state of LeetCode 82. The duplicate runs 3, 3 and 4, 4 are excluded, and dummy.next reaches the retained list 1, 2, 5.",
+    "caption": "Static fallback showing the final retained chain after both duplicate runs have been skipped."
+  },
+  "lc082-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc082-flow-trace.png",
+    "alt": "Animated pointer trace for input 1, 2, 3, 3, 4, 4, 5. The curr pointer scans singleton nodes and skips both complete duplicate runs while prev remains on node 2. The final chain is 1, 2, 5.",
+    "caption": "The scan pointer crosses each duplicate run while the predecessor stays on the last retained node."
+  }
+}

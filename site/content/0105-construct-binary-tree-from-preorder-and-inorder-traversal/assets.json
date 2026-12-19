@@ -1,0 +1,19 @@
+{
+  "lc105-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "lc105-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static recursion trace for LeetCode 105. Calls build(0,4), build(0,0), build(2,4), build(2,2), and build(4,4) create nodes 3, 9, 20, 15, and 7 at inorder indices 1, 0, 3, 2, and 4. The final tree is rooted at 3.",
+    "caption": "The five non-empty recursive intervals create the five nodes; every empty child interval returns null."
+  },
+  "lc105-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc105-flow-trace.png",
+    "alt": "Animated recursion trace for preorder 3, 9, 20, 15, 7 and inorder 9, 3, 15, 20, 7. The active call, inclusive inorder range, preorder cursor and partially constructed tree update as the helper creates nodes and returns from empty intervals.",
+    "caption": "Each recursive call consumes the next preorder value, uses its inorder position to split the active interval, then builds left before right."
+  }
+}

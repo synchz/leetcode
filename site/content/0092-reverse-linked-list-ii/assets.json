@@ -1,0 +1,14 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "reverse-linked-list-ii-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough"
+  },
+  "reverse-linked-list-ii-flow.png": {
+    "role": "inline",
+    "placement": "inline"
+  }
+}
