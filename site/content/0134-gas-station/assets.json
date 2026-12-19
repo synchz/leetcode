@@ -1,0 +1,15 @@
+{
+  "lc134-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "lc134-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "lc134-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc134-flow-trace.png"
+  }
+}

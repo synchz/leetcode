@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>238. Product of Array Except Self · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 238. Product of Array Except Self (Medium) solved in Kotlin and Python. First pass stores the prefix product of everything left of i in result. Second pass walks right to left with a running suffix product and multiplies it in, so no division is needed.">
+<meta name="description" content="The obvious shortcut for this problem is to multiply all the numbers and divide by the current element. That fails when the current element is zero, and LeetCode rules out division altogether. Instead, we can reuse the output array to store partial products and complete them in a second pass.">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="238. Product of Array Except Self · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 238. Product of Array Except Self (Medium) solved in Kotlin and Python. First pass stores the prefix product of everything left of i in result. Second pass walks right to left with a running suffix product and multiplies it in, so no division is needed.">
+<meta property="og:description" content="The obvious shortcut for this problem is to multiply all the numbers and divide by the current element. That fails when the current element is zero, and LeetCode rules out division altogether. Instead, we can reuse the output array to store partial products and complete them in a second pass.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">238. Product of Array Except Self</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#238</p>
   <h1>Product of Array Except Self</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-05">2026-12-05</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/product-of-array-except-self/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -50,12 +50,256 @@
   <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
   <dl><div><dt>Runtime</dt><dd>28 ms</dd></div><div><dt>Memory</dt><dd>25.27 MB</dd></div></dl>
 </div></section>
+<figure class="cover"><a href="assets/lc238-cover.png" class="zoom"><img src="assets/lc238-cover.png" alt="Product of Array Except Self cover image" width="1600" height="900" decoding="async" fetchpriority="high"></a></figure>
+<article class="prose article-body">
+<p>The obvious shortcut for this problem is to multiply all the numbers and divide by the current element. That fails when the current element is zero, and LeetCode rules out division altogether. Instead, we can reuse the output array to store partial products and complete them in a second pass.</p>
+<h2 id="what-the-problem-asks"><a class="anchor" href="#what-the-problem-asks" aria-label="Link to this section">#</a>What the problem asks</h2>
+<p>Given an integer array <code>nums</code>, produce an equally sized array <code>result</code>. At index <code>i</code>, multiply every input element whose index is different from <code>i</code>.</p>
+<p>Consider <code>nums = [2, 3, 0, 4]</code>. The expected result is <code>[0, 0, 24, 0]</code>. Only the position containing zero has a nonzero result, because it is the only position where zero is excluded.</p>
+<p><a href="https://leetcode.com/problems/product-of-array-except-self/" target="_blank" rel="noopener">LeetCode 238</a> is a Medium problem. The constraints are:</p>
+<ul>
+<li>The input has between 2 and 100,000 elements, inclusive.</li>
+<li>Each element is between -30 and 30, inclusive.</li>
+<li>Every prefix, suffix, and required output product fits in a signed 32-bit integer.</li>
+<li>The solution must run in linear time without division. The follow-up asks for constant extra space when the required output array is excluded.</li>
+</ul>
+<h2 id="why-calculating-every-product-separately-is-too-expensive"><a class="anchor" href="#why-calculating-every-product-separately-is-too-expensive" aria-label="Link to this section">#</a>Why calculating every product separately is too expensive</h2>
+<p>For each index, a direct solution could start with an accumulator of 1 and scan the entire array, skipping that index. For <code>n</code> elements, that repeats the scan <code>n</code> times and multiplies <code>n - 1</code> values per result. It takes O(n²) time and O(1) auxiliary space, assuming fixed-cost arithmetic, plus O(n) space for the output.</p>
+<p>Notice that the products for neighboring positions contain many of the same factors. In our example, the product to the left of index 2 is <code>2 * 3 = 6</code>. When we move to index 3, we already know that part of the product. We only need to multiply it by <code>nums[2]</code>.</p>
+<p>A division-based approach would also need special handling for zeros. Even with that handling, it would violate the problem's no-division requirement.</p>
+<h2 id="deriving-the-two-pass-solution"><a class="anchor" href="#deriving-the-two-pass-solution" aria-label="Link to this section">#</a>Deriving the two-pass solution</h2>
+<p>For any index <code>i</code>, split the required factors into two groups:</p>
+<ul>
+<li><code>prefix[i]</code>: product of elements strictly before index <code>i</code>.</li>
+<li><code>suffixProduct(i)</code>: product of elements strictly after index <code>i</code>.</li>
+</ul>
+<p>Then <code>result[i] = prefix[i] * suffixProduct(i)</code>. An empty group has product 1, the multiplicative identity. This is why the first prefix and the last suffix are both 1.</p>
+<p>We could precompute both groups in two separate arrays, then multiply corresponding entries. That would take O(n) time and O(n) auxiliary space. But once a left product has been stored in the output array, there is no need to retain a separate copy.</p>
+<p>First, build the exclusive prefix products directly in <code>result</code>:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">result[0] = 1</span>
+<span class="ln">result[i] = result[i - 1] * nums[i - 1]</span></code></pre></div>
+<p>Next, traverse the input from right to left with one scalar, <code>suffix</code>, initialized to 1. Multiply the current result by <code>suffix</code> before including <code>nums[i]</code> in that scalar.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">result[i] = result[i] * suffix</span>
+<span class="ln">suffix = suffix * nums[i]</span></code></pre></div>
+<p>The order is important. Updating <code>suffix</code> before writing the result would include the element we are supposed to exclude.</p>
+<h2 id="walking-through-an-input-containing-zero"><a class="anchor" href="#walking-through-an-input-containing-zero" aria-label="Link to this section">#</a>Walking through an input containing zero</h2>
+<p>Use the same example throughout: <code>nums = [2, 3, 0, 4]</code>.</p>
+<h3 id="pass-1-store-exclusive-prefix-products"><a class="anchor" href="#pass-1-store-exclusive-prefix-products" aria-label="Link to this section">#</a>Pass 1: store exclusive prefix products</h3>
+<p>The table uses a blank entry for a position whose prefix has not yet been computed. Kotlin initially allocates zero-filled storage, while Python initializes all entries to 1. These initial values do not matter until their positions are assigned.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Prefix calculation</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initialize</td>
+<td>result[0] = 1</td>
+<td>[1, _, _, _]</td>
+</tr>
+<tr>
+<td>i = 1</td>
+<td>1 * 2 = 2</td>
+<td>[1, 2, _, _]</td>
+</tr>
+<tr>
+<td>i = 2</td>
+<td>2 * 3 = 6</td>
+<td>[1, 2, 6, _]</td>
+</tr>
+<tr>
+<td>i = 3</td>
+<td>6 * 0 = 0</td>
+<td>[1, 2, 6, 0]</td>
+</tr>
+</tbody>
+</table></div>
+<p>Before the second pass, <code>result[2]</code> is 6 even though <code>nums[2]</code> is zero. That is exactly what we need: the prefix excludes the current index.</p>
+<h3 id="pass-2-multiply-by-the-exclusive-suffix"><a class="anchor" href="#pass-2-multiply-by-the-exclusive-suffix" aria-label="Link to this section">#</a>Pass 2: multiply by the exclusive suffix</h3>
+<p>Initialize <code>suffix = 1</code> and start at index 3. Each row shows the accumulator before and after the update.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>i</th>
+<th style="text-align: right">suffix before</th>
+<th>Write to result[i]</th>
+<th style="text-align: right">suffix after</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td style="text-align: right">1</td>
+<td>0 * 1 = 0</td>
+<td style="text-align: right">4</td>
+<td>[1, 2, 6, 0]</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right">4</td>
+<td>6 * 4 = 24</td>
+<td style="text-align: right">0</td>
+<td>[1, 2, 24, 0]</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right">0</td>
+<td>2 * 0 = 0</td>
+<td style="text-align: right">0</td>
+<td>[1, 0, 24, 0]</td>
+</tr>
+<tr>
+<td>0</td>
+<td style="text-align: right">0</td>
+<td>1 * 0 = 0</td>
+<td style="text-align: right">0</td>
+<td>[0, 0, 24, 0]</td>
+</tr>
+</tbody>
+</table></div>
+<p>At index 2, predict what happens if we multiply <code>suffix</code> by 0 before writing <code>result[2]</code>. We would get 0 instead of 24. The accumulator must represent only elements to the right until the answer for that index is complete.</p>
+<figure class="figure"><a href="assets/lc238-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc238-operation-flow.gif" alt="Animated flowchart of both passes over 2, 3, 0, 4. The prefix array becomes 1, 2, 6, 0, then the reverse pass produces 0, 0, 24, 0."></a><figcaption>The forward pass stores products to the left. The reverse pass uses the current suffix to complete each result before updating the accumulator.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc238-flow-trace.png" class="zoom"><img src="assets/lc238-flow-trace.png" alt="Product of Array Except Self illustration" width="1440" height="1150" loading="lazy" decoding="async"></a></figure>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>First pass stores the prefix product of everything left of i in result. Second pass walks right to left with a running suffix product and multiplies it in, so no division is needed.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code><span class="cx-detail">extra besides the output array</span></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">productExceptSelf</span>(nums: <span class="tok-t">IntArray</span>): <span class="tok-t">IntArray</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> n = nums.size</span>
+<span class="ln">        <span class="tok-k">val</span> result = <span class="tok-t">IntArray</span>(n)</span>
+<span class="ln">        result[<span class="tok-n">0</span>] = <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> <span class="tok-n">1</span> until n) {</span>
+<span class="ln">            result[i] = result[i - <span class="tok-n">1</span>] * nums[i - <span class="tok-n">1</span>]</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">var</span> suffix = <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> n - <span class="tok-n">1</span> downTo <span class="tok-n">0</span>) {</span>
+<span class="ln">            result[i] = result[i] * suffix</span>
+<span class="ln">            suffix *= nums[i]</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> result</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The first loop starts at 1 because <code>result[0]</code> already represents the empty prefix. <code>1 until n</code> excludes the upper bound, and <code>n - 1 downTo 0</code> includes index 0.</p>
+<p>Kotlin's <code>IntArray</code> stores primitive integers without requiring a boxed collection for the result. The problem's numeric guarantees keep all products in this implementation within the signed 32-bit range. If the same algorithm were reused with unconstrained inputs, overflow would need explicit handling.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">productExceptSelf</span>(<span class="tok-l">self</span>, nums: list[int]) -&gt; list[int]:</span>
+<span class="ln">        n = <span class="tok-b">len</span>(nums)</span>
+<span class="ln">        result = [<span class="tok-n">1</span>] * n</span>
+<span class="ln">        <span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-b">range</span>(<span class="tok-n">1</span>, n):</span>
+<span class="ln">            result[i] = result[i - <span class="tok-n">1</span>] * nums[i - <span class="tok-n">1</span>]</span>
+<span class="ln">        suffix = <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-b">range</span>(n - <span class="tok-n">1</span>, -<span class="tok-n">1</span>, -<span class="tok-n">1</span>):</span>
+<span class="ln">            result[i] *= suffix</span>
+<span class="ln">            suffix *= nums[i]</span>
+<span class="ln">        <span class="tok-k">return</span> result</span></code></pre></div>
+<p>Python's <code>range(n - 1, -1, -1)</code> stops before -1, so index 0 is processed. The output allocation uses O(n) space, and Python integers can grow beyond 32 bits if the problem constraints are removed. Under the stated bounds, the values remain small enough for the same linear-time analysis.</p>
+<p>Neither implementation changes <code>nums</code>.</p>
+<h2 id="why-the-algorithm-is-correct"><a class="anchor" href="#why-the-algorithm-is-correct" aria-label="Link to this section">#</a>Why the algorithm is correct</h2>
+<p>The first pass maintains this invariant: after writing <code>result[i]</code>, it equals the product of <code>nums[0]</code> through <code>nums[i - 1]</code>.</p>
+<p>The base case is <code>i = 0</code>, where the product of no elements is 1. If the invariant holds at index <code>i - 1</code>, multiplying that stored product by <code>nums[i - 1]</code> extends it by exactly one element. Therefore, it also holds at index <code>i</code>.</p>
+<p>At the start of each reverse-pass iteration, two conditions hold:</p>
+<ul>
+<li><code>suffix</code> is the product of all elements strictly to the right of <code>i</code>.</li>
+<li><code>result[i]</code> still contains the product of all elements strictly to the left of <code>i</code>; positions to its right already contain their final answers.</li>
+</ul>
+<p>Initially, <code>i = n - 1</code> and <code>suffix = 1</code>, so the first condition holds. The second follows from the completed prefix pass.</p>
+<p>Multiplying <code>result[i]</code> by <code>suffix</code> combines the two disjoint sets of factors and excludes only <code>nums[i]</code>. Multiplying <code>suffix</code> by <code>nums[i]</code> then prepares it for the next index, <code>i - 1</code>. The invariant is preserved.</p>
+<p>The loops advance toward fixed bounds and terminate after processing every index. Consequently, every entry is the required product, including those affected by zero or negative values.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let <code>n</code> be the length of <code>nums</code>. Under the problem's bounded-integer assumptions:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Time</th>
+<th>Auxiliary space</th>
+<th>Required output space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recompute product at each index</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Separate prefix and suffix arrays</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Output array plus running suffix</td>
+<td>O(n)</td>
+<td>O(1)</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The optimized implementation allocates <code>n</code> output entries, performs <code>n - 1</code> prefix iterations and <code>n</code> suffix iterations. Each iteration uses a constant number of arithmetic operations and array accesses. There is no sorting, copying of the input or nested traversal.</p>
+<p>The time bound is deterministic, including the worst case. The total additional storage, including the returned array, is O(n). Only the loop indices, <code>n</code> and the running suffix are stored separately, which is why the auxiliary-space bound is O(1).</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected output</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[1, 2, 3, 4]</td>
+<td>[24, 12, 8, 6]</td>
+<td>Ordinary positive factors</td>
+</tr>
+<tr>
+<td>[-1, 1, 0, -3, 3]</td>
+<td>[0, 0, 9, 0, 0]</td>
+<td>A single zero with negative factors</td>
+</tr>
+<tr>
+<td>[0, 2, 0, 4]</td>
+<td>[0, 0, 0, 0]</td>
+<td>Multiple zeros</td>
+</tr>
+<tr>
+<td>[-2, 3]</td>
+<td>[3, -2]</td>
+<td>Smallest valid input</td>
+</tr>
+<tr>
+<td>[-2, -3, -4]</td>
+<td>[12, 8, 6]</td>
+<td>Negative signs</td>
+</tr>
+<tr>
+<td>[1, 1, 1]</td>
+<td>[1, 1, 1]</td>
+<td>Identity values</td>
+</tr>
+<tr>
+<td>[0, 0]</td>
+<td>[0, 0]</td>
+<td>Only zeros</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common mistake is using an inclusive prefix or including the current value in the running suffix too early. Both violate the exclusion rule. A separate zero-counting branch is unnecessary because multiplication already gives the correct behavior for zero.</p>
+<p>For an interview follow-up, I would keep the two-array version as a stepping stone to explain the idea, then reuse the output once the invariants are clear. If the input is read-only but may be scanned more than once, this solution still works. If only a single forward traversal is allowed, the right-hand factors are not yet available; the same two-pass implementation cannot be used unchanged.</p>
+<h2 id="problem-and-source-code"><a class="anchor" href="#problem-and-source-code" aria-label="Link to this section">#</a>Problem and source code</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/product-of-array-except-self/" target="_blank" rel="noopener">Official problem: LeetCode 238</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0238-product-of-array-except-self.kt" target="_blank" rel="noopener">Kotlin solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0238-product-of-array-except-self.py" target="_blank" rel="noopener">Python solution</a></li>
+</ul>
+<p>The implementations are from the <a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">synchz/leetcode repository</a>, copyright 2026 synchz, under the <a href="https://github.com/synchz/leetcode/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>. The accompanying diagrams are explanatory traces of the algorithm.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -126,7 +370,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0219-contains-duplicate-ii/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">219. Contains Duplicate II</span></a><a class="pn-link pn-next" href="../../problems/0274-h-index/" rel="next"><span class="pn-label">Next</span><span class="pn-title">274. H-Index</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#what-the-problem-asks">What the problem asks</a></li><li class="toc-l2"><a href="#why-calculating-every-product-separately-is-too-expensive">Why calculating every product separately is too expensive</a></li><li class="toc-l2"><a href="#deriving-the-two-pass-solution">Deriving the two-pass solution</a></li><li class="toc-l2"><a href="#walking-through-an-input-containing-zero">Walking through an input containing zero</a></li><li class="toc-l3"><a href="#pass-1-store-exclusive-prefix-products">Pass 1: store exclusive prefix products</a></li><li class="toc-l3"><a href="#pass-2-multiply-by-the-exclusive-suffix">Pass 2: multiply by the exclusive suffix</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-algorithm-is-correct">Why the algorithm is correct</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#problem-and-source-code">Problem and source code</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

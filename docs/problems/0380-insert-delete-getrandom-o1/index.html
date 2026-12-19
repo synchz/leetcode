@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>380. Insert Delete GetRandom O(1) · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 380. Insert Delete GetRandom O(1) (Medium) solved in Kotlin and Python. Keep values in a list for O(1) random choice and a dict from value to its index. To remove, move the last value into the removed slot, update its index, then pop the end of the list.">
+<meta name="description" content="Removing 20 from the middle of [10, 20, 30, 40] normally means shifting 30 and 40 to the left. But what if the order of the remaining values does not matter?">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="380. Insert Delete GetRandom O(1) · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 380. Insert Delete GetRandom O(1) (Medium) solved in Kotlin and Python. Keep values in a list for O(1) random choice and a dict from value to its index. To remove, move the last value into the removed slot, update its index, then pop the end of the list.">
+<meta property="og:description" content="Removing 20 from the middle of [10, 20, 30, 40] normally means shifting 30 and 40 to the left. But what if the order of the remaining values does not matter?">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">380. Insert Delete GetRandom O(1)</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#380</p>
   <h1>Insert Delete GetRandom O(1)</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-05">2026-12-05</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/insert-delete-getrandom-o1/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -50,12 +50,263 @@
   <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
   <dl><div><dt>Runtime</dt><dd>292 ms</dd></div><div><dt>Memory</dt><dd>56.78 MB</dd></div></dl>
 </div></section>
+<figure class="cover"><a href="assets/lc380-cover.png" class="zoom"><img src="assets/lc380-cover.png" alt="LeetCode 380 randomized set. An array with 10, 20, 30 and 40 becomes 10, 40 and 30 after removing 20. The map updates pos[40] to 1. Average time per operation is O(1)." width="1600" height="900" decoding="async" fetchpriority="high"></a><figcaption>Moving the final value into the deleted slot avoids shifting elements and changes only one surviving index.</figcaption></figure>
+<article class="prose article-body">
+<p>Removing 20 from the middle of <code>[10, 20, 30, 40]</code> normally means shifting 30 and 40 to the left. But what if the order of the remaining values does not matter?</p>
+<p>We can move 40 into the slot occupied by 20, remove the last slot, and end up with <code>[10, 40, 30]</code>. Only one remaining value changes its index. That is the observation behind LeetCode 380, <strong>Insert Delete GetRandom O(1)</strong> (Medium).</p>
+<h2 id="the-problem"><a class="anchor" href="#the-problem" aria-label="Link to this section">#</a>The problem</h2>
+<p>Design a <code>RandomizedSet</code> that stores unique integers and supports these operations:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Expected behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>insert(val)</code></td>
+<td>Add a new value and return true. If it already exists, return false.</td>
+</tr>
+<tr>
+<td><code>remove(val)</code></td>
+<td>Delete an existing value and return true. Return false if it is missing.</td>
+</tr>
+<tr>
+<td><code>getRandom()</code></td>
+<td>Pick one currently stored value, giving every value the same chance of selection.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The interesting constraint is that every operation must take O(1) average time. Values are signed 32-bit integers, there can be up to 200,000 operation calls, and a random lookup is requested only when the set is nonempty.</p>
+<p>For example, insert 10, 20, 30 and 40, then remove 20. The removal returns true. The remaining values are 10, 30 and 40, and the next random lookup must return each with probability 1/3.</p>
+<p><a href="https://leetcode.com/problems/insert-delete-getrandom-o1/" target="_blank" rel="noopener">Original problem and constraints on LeetCode</a></p>
+<h2 id="why-a-set-or-a-list-alone-falls-short"><a class="anchor" href="#why-a-set-or-a-list-alone-falls-short" aria-label="Link to this section">#</a>Why a set or a list alone falls short</h2>
+<p>A hash set is the natural starting point. Membership, insertion and deletion are O(1) on average. However, a typical hash set does not provide indexed access. Converting it into a list for every random lookup copies all n elements and uses O(n) time and additional space.</p>
+<p>A dynamic array gives us constant-time access to an element at any valid index. That makes uniform random selection straightforward. A list alone still has to search for an existing value before insertion or removal. Removing from the middle in the usual way also shifts the elements that follow it. Both can take O(n) time.</p>
+<p>A hash map can solve the search problem by recording the index of each value. The remaining problem is the cost of shifting. We can avoid it because <code>RandomizedSet</code> has no requirement to preserve insertion order.</p>
+<h2 id="how-the-two-data-structures-work-together"><a class="anchor" href="#how-the-two-data-structures-work-together" aria-label="Link to this section">#</a>How the two data structures work together</h2>
+<p>Use the following representation:</p>
+<ul>
+<li><code>vals</code>: a dense dynamic array containing every live value exactly once. Its valid indices are 0 through <code>vals.size - 1</code> in Kotlin, or 0 through <code>len(vals) - 1</code> in Python.</li>
+<li><code>pos</code>: a hash map from each value to its current index in <code>vals</code>.</li>
+</ul>
+<p>After inserting 10, 20, 30 and 40, the representation is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">index  0   1   2   3</span>
+<span class="ln">vals  10  20  30  40</span>
+<span class="ln"></span>
+<span class="ln">pos = {10: 0, 20: 1, 30: 2, 40: 3}</span></code></pre></div>
+<p>For insertion, check membership in <code>pos</code>. If the value is absent, its new index is the current length of <code>vals</code>. Record that index and append the value.</p>
+<p>For random lookup, choose a uniform random index from the current array bounds and return the value at that index. No hashing or copying is needed for that operation.</p>
+<p>Deletion needs a little more care because moving an element changes its recorded index.</p>
+<h2 id="walk-through-a-removal"><a class="anchor" href="#walk-through-a-removal" aria-label="Link to this section">#</a>Walk through a removal</h2>
+<p>Consider <code>remove(20)</code> on the state above. The map tells us that <code>idx = 1</code>. The last value in the array is 40, so <code>last = 40</code>.</p>
+<p>What should <code>pos[40]</code> contain once 40 moves into index 1? It must contain 1. Leaving it at 3 would make a later removal of 40 use an index that no longer exists.</p>
+<p>Here is the exact update order used by both implementations. The intermediate states are internal to a single removal call.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th><code>vals</code></th>
+<th><code>pos</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before removal</td>
+<td>[10, 20, 30, 40]</td>
+<td>{10:0, 20:1, 30:2, 40:3}</td>
+</tr>
+<tr>
+<td>Assign <code>vals[idx] = last</code></td>
+<td>[10, 40, 30, 40]</td>
+<td>{10:0, 20:1, 30:2, 40:3}</td>
+</tr>
+<tr>
+<td>Assign <code>pos[last] = idx</code></td>
+<td>[10, 40, 30, 40]</td>
+<td>{10:0, 20:1, 30:2, 40:1}</td>
+</tr>
+<tr>
+<td>Pop the last slot</td>
+<td>[10, 40, 30]</td>
+<td>{10:0, 20:1, 30:2, 40:1}</td>
+</tr>
+<tr>
+<td>Delete <code>pos[20]</code></td>
+<td>[10, 40, 30]</td>
+<td>{10:0, 30:2, 40:1}</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure"><a href="assets/lc380-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc380-operation-flow.gif" alt="Animated remove flowchart tracing removal of 20, moving 40 into index 1, updating its map entry, popping the tail, deleting 20 from the map, then rejecting removal of missing value 99."></a><figcaption>The removal updates one index and removes one tail slot; a missing value exits without changing either structure.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc380-flow-trace.png" class="zoom"><img src="assets/lc380-flow-trace.png" alt="Six panels show the initial array, overwriting index 1 with 40, updating pos[40], popping the last slot, deleting pos[20], and returning false for missing value 99. The final array is [10, 40, 30], and the next random draw picks each remaining index with probability 1/3." width="1280" height="1450" loading="lazy" decoding="async"></a><figcaption>The static walkthrough preserves the same array and map updates as the animation, including the missing-value branch.</figcaption></figure>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Keep values in a list for O(1) random choice and a dict from value to its index. To remove, move the last value into the removed slot, update its index, then pop the end of the list.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(1)</code><span class="cx-detail">average per operation</span></li><li><span class="cx-label">Space</span><code class="cx">O(n)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<p>Now <code>remove(99)</code> returns false without changing either structure. A subsequent <code>getRandom()</code> can select index 0, 1 or 2. If it selects index 1, it returns 40. Each index corresponds to exactly one stored value, so each of the three values has probability 1/3.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">RandomizedSet</span>() {</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">val</span> vals = <span class="tok-t">ArrayList</span>&lt;<span class="tok-t">Int</span>&gt;()</span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">val</span> pos = <span class="tok-t">HashMap</span>&lt;<span class="tok-t">Int</span>, <span class="tok-t">Int</span>&gt;()</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">insert</span>(<span class="tok-s">`val`</span>: <span class="tok-t">Int</span>): <span class="tok-t">Boolean</span> {</span>
+<span class="ln">        <span class="tok-k">if</span> (pos.<span class="tok-f">containsKey</span>(<span class="tok-s">`val`</span>)) <span class="tok-k">return</span> <span class="tok-l">false</span></span>
+<span class="ln">        pos[<span class="tok-s">`val`</span>] = vals.size</span>
+<span class="ln">        vals.<span class="tok-f">add</span>(<span class="tok-s">`val`</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-l">true</span></span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">remove</span>(<span class="tok-s">`val`</span>: <span class="tok-t">Int</span>): <span class="tok-t">Boolean</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> idx = pos[<span class="tok-s">`val`</span>] ?: <span class="tok-k">return</span> <span class="tok-l">false</span></span>
+<span class="ln">        <span class="tok-k">val</span> last = vals[vals.size - <span class="tok-n">1</span>]</span>
+<span class="ln">        vals[idx] = last</span>
+<span class="ln">        pos[last] = idx</span>
+<span class="ln">        vals.<span class="tok-f">removeAt</span>(vals.size - <span class="tok-n">1</span>)</span>
+<span class="ln">        pos.<span class="tok-f">remove</span>(<span class="tok-s">`val`</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-l">true</span></span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">getRandom</span>(): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">return</span> vals[kotlin.random.<span class="tok-t">Random</span>.<span class="tok-f">nextInt</span>(vals.size)]</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The <code>ArrayList&lt;Int&gt;</code> is important. It provides constant-time indexing and amortized constant-time appends. A linked list would not give us constant-time indexed selection.</p>
+<p>The backticks around <code>val</code> are necessary because <code>val</code> is a Kotlin keyword. The expression <code>pos[`val`] ?: return false</code> exits on a missing key, while a valid index of zero is handled normally. The call to <code>removeAt(vals.size - 1)</code> removes the final slot without shifting subsequent elements. <code>Random.nextInt(vals.size)</code> chooses an index from zero (inclusive) to the current size (exclusive).</p>
+<p><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0380-insert-delete-getrandom-o1.kt" target="_blank" rel="noopener">View the Kotlin solution on GitHub</a></p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">import</span> random</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">RandomizedSet</span>:</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">__init__</span>(<span class="tok-l">self</span>):</span>
+<span class="ln">        <span class="tok-l">self</span>.vals = []</span>
+<span class="ln">        <span class="tok-l">self</span>.pos = {}</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">insert</span>(<span class="tok-l">self</span>, val: int) -&gt; bool:</span>
+<span class="ln">        <span class="tok-k">if</span> val <span class="tok-k">in</span> <span class="tok-l">self</span>.pos:</span>
+<span class="ln">            <span class="tok-k">return</span> <span class="tok-l">False</span></span>
+<span class="ln">        <span class="tok-l">self</span>.pos[val] = <span class="tok-b">len</span>(<span class="tok-l">self</span>.vals)</span>
+<span class="ln">        <span class="tok-l">self</span>.vals.<span class="tok-f">append</span>(val)</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-l">True</span></span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">remove</span>(<span class="tok-l">self</span>, val: int) -&gt; bool:</span>
+<span class="ln">        <span class="tok-k">if</span> val <span class="tok-k">not</span> <span class="tok-k">in</span> <span class="tok-l">self</span>.pos:</span>
+<span class="ln">            <span class="tok-k">return</span> <span class="tok-l">False</span></span>
+<span class="ln">        idx = <span class="tok-l">self</span>.pos[val]</span>
+<span class="ln">        last = <span class="tok-l">self</span>.vals[-<span class="tok-n">1</span>]</span>
+<span class="ln">        <span class="tok-l">self</span>.vals[idx] = last</span>
+<span class="ln">        <span class="tok-l">self</span>.pos[last] = idx</span>
+<span class="ln">        <span class="tok-l">self</span>.vals.<span class="tok-f">pop</span>()</span>
+<span class="ln">        <span class="tok-k">del</span> <span class="tok-l">self</span>.pos[val]</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-l">True</span></span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">getRandom</span>(<span class="tok-l">self</span>) -&gt; int:</span>
+<span class="ln">        <span class="tok-k">return</span> random.<span class="tok-f">choice</span>(<span class="tok-l">self</span>.vals)</span></code></pre></div>
+<p>Python's list and dictionary serve the same purposes as Kotlin's <code>ArrayList</code> and <code>HashMap</code>. The call to <code>self.vals.pop()</code> removes the tail; using <code>pop(idx)</code> for an interior position would shift elements.</p>
+<p>The code deliberately tests <code>val not in self.pos</code> rather than testing whether the index is truthy. Index 0 is a valid position. <code>random.choice(self.vals)</code> samples directly from the nonempty list without copying it.</p>
+<p><a href="https://github.com/synchz/leetcode/blob/main/python/0380-insert-delete-getrandom-o1.py" target="_blank" rel="noopener">View the Python solution on GitHub</a></p>
+<h2 id="why-this-works"><a class="anchor" href="#why-this-works" aria-label="Link to this section">#</a>Why this works</h2>
+<p>At the boundary of every completed operation, these invariants must hold:</p>
+<ul>
+<li>Each live value appears exactly once in <code>vals</code>, and the keys of <code>pos</code> are precisely those live values.</li>
+<li>For every valid index <code>i</code>, <code>pos[vals[i]] == i</code>.</li>
+</ul>
+<p>Both hold initially because the structures are empty. A rejected insertion or removal changes nothing, so it preserves both.</p>
+<p>When insertion succeeds, the value was absent. Appending it creates exactly one new live slot, and recording the previous length gives it the correct index. Existing indices are unaffected.</p>
+<p>During removal, let <code>idx</code> be the target index. If the target is not the last value, copying the last value into <code>idx</code> and assigning <code>pos[last] = idx</code> gives that surviving value its new location. Popping the tail removes the temporary duplicate. Deleting the target's map entry leaves exactly the surviving values in both structures, with all other indices unchanged.</p>
+<p>If the target is already last, the assignment simply copies a value onto itself. The map entry is temporarily rewritten to the same index, then the tail and its key are removed. This is why the same update sequence also works when the set contains just one value. It is important that the target's map entry is deleted after the assignment to <code>pos[last]</code>; otherwise removing the tail could recreate its map entry.</p>
+<p>Finally, random lookup does not change the representation. With n live values in n consecutive slots and a uniform draw among those slots, the probability of returning any particular value is 1/n. The selection is uniform regardless of the array's current order. Every public call performs a finite sequence of collection operations; there is no explicit algorithmic loop over the live values.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let n be the current number of stored values. For array growth, let m be the number of operations in a sequence.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Hash set with list conversion for random selection</th>
+<th>List alone</th>
+<th>List and hash map</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insert</td>
+<td>O(1) average</td>
+<td>O(n) search</td>
+<td>O(1) average, amortized</td>
+</tr>
+<tr>
+<td>Remove</td>
+<td>O(1) average</td>
+<td>O(n) search and possible shifts</td>
+<td>O(1) average, amortized</td>
+</tr>
+<tr>
+<td>Get random</td>
+<td>O(n) copy</td>
+<td>O(1) expected</td>
+<td>O(1) expected</td>
+</tr>
+<tr>
+<td>Stored data</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(n) logical entries</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why does removal stay fast? Finding <code>idx</code> uses a hash lookup, followed by a constant number of array and map operations. There is no scan or shift. Random lookup uses an indexed read and a bounded uniform integer draw, which is expected O(1) under the standard random-number model.</p>
+<p>Hash operations are O(1) on average, not a universal worst-case guarantee. Pathological collisions can make a hash operation as expensive as O(n) in a general hash table, although the exact bound depends on the implementation, and an individual append, deletion or map update can trigger a resize or rehash. Such a resize can cost O(n) when n entries must be moved. Over m operations, geometric resizing contributes O(m) amortized work; with expected constant-time hashing and sampling, the total expected amortized time is O(m).</p>
+<p>The representation stores n array values and n map entries, using O(n) logical storage. Dynamic arrays and hash tables may retain capacity after removals, so actual allocated memory can depend on the peak population. Each operation needs O(1) extra working space apart from any temporary allocation by the backing collections during resizing. The returned Boolean or integer uses O(1) output space.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insert 10 twice</td>
+<td>true, then false; only one 10 remains</td>
+</tr>
+<tr>
+<td>Remove missing value 99</td>
+<td>false; state is unchanged</td>
+</tr>
+<tr>
+<td>Remove the element at index 0</td>
+<td>true; the former last element receives index 0</td>
+</tr>
+<tr>
+<td>Remove the last element</td>
+<td>true; no stale map entry remains</td>
+</tr>
+<tr>
+<td>Remove the sole element</td>
+<td>true; both structures become empty</td>
+</tr>
+<tr>
+<td>Insert a removed value again</td>
+<td>true; it receives its new index</td>
+</tr>
+<tr>
+<td>Store -2,147,483,648 and 2,147,483,647</td>
+<td>Both are valid; each can be inserted, selected and removed</td>
+</tr>
+<tr>
+<td>Call getRandom with one value</td>
+<td>Always returns that value</td>
+</tr>
+</tbody>
+</table></div>
+<p>Calling <code>getRandom()</code> on an empty set is outside the problem contract. A general-purpose API would need to define what happens in that case.</p>
+<h2 id="when-the-same-design-would-no-longer-fit"><a class="anchor" href="#when-the-same-design-would-no-longer-fit" aria-label="Link to this section">#</a>When the same design would no longer fit</h2>
+<p>The common mistake is treating the list and the map as independent structures. After an interior deletion, failing to update <code>pos[last]</code> might not break the immediate return value. It breaks a later operation that trusts the stored index.</p>
+<p>For this particular interface, the extra map is worth the space because it removes the scan without forcing us to sacrifice uniform random selection. If iteration order becomes part of the contract, though, the swap-with-last technique is no longer valid. If duplicates are allowed, one value can correspond to several positions, which requires a different map representation.</p>
+<p>There is also no synchronization in either implementation. A production version exposed to concurrent calls would need to protect the list and map together, including during the temporary inconsistent states inside removal.</p>
+<p>Code source: <a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">synchz/leetcode</a>, copyright (c) 2026 synchz, <a href="https://github.com/synchz/leetcode/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>. The full notice accompanies the downloadable source package.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -154,7 +405,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0289-game-of-life/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">289. Game of Life</span></a><a class="pn-link pn-next" href="../../problems/0452-minimum-number-of-arrows-to-burst-balloons/" rel="next"><span class="pn-label">Next</span><span class="pn-title">452. Minimum Number of Arrows to Burst Balloons</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-problem">The problem</a></li><li class="toc-l2"><a href="#why-a-set-or-a-list-alone-falls-short">Why a set or a list alone falls short</a></li><li class="toc-l2"><a href="#how-the-two-data-structures-work-together">How the two data structures work together</a></li><li class="toc-l2"><a href="#walk-through-a-removal">Walk through a removal</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-this-works">Why this works</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#when-the-same-design-would-no-longer-fit">When the same design would no longer fit</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

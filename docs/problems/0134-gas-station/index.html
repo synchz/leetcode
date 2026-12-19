@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>134. Gas Station · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 134. Gas Station (Medium) solved in Kotlin and Python. If total gas is less than total cost there is no answer. Otherwise scan once with a running tank; whenever it goes negative, no station up to i can be the start, so restart from i + 1 with an empty tank.">
+<meta name="description" content="Greedy algorithms | Medium | Kotlin and Python">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="134. Gas Station · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 134. Gas Station (Medium) solved in Kotlin and Python. If total gas is less than total cost there is no answer. Otherwise scan once with a running tank; whenever it goes negative, no station up to i can be the start, so restart from i + 1 with an empty tank.">
+<meta property="og:description" content="Greedy algorithms | Medium | Kotlin and Python">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">134. Gas Station</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#134</p>
   <h1>Gas Station</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-05">2026-12-05</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/gas-station/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -50,12 +50,267 @@
   <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
   <dl><div><dt>Runtime</dt><dd>17 ms</dd></div><div><dt>Memory</dt><dd>25.85 MB</dd></div></dl>
 </div></section>
+<figure class="cover"><a href="assets/lc134-cover.png" class="zoom"><img src="assets/lc134-cover.png" alt="Gas Station cover image" width="1600" height="900" decoding="async" fetchpriority="high"></a></figure>
+<article class="prose article-body">
+<p><em>Greedy algorithms | Medium | Kotlin and Python</em></p>
+<p>A car runs out of fuel before reaching the next station. If the car started at index 0 and failed at index 1, should we try index 1 next?</p>
+<p>That is the decision that makes Gas Station a linear-time problem. Once a candidate fails, the fuel balance tells us which other candidates can be eliminated without simulating another trip.</p>
+<h2 id="what-a-valid-trip-looks-like"><a class="anchor" href="#what-a-valid-trip-looks-like" aria-label="Link to this section">#</a>What a valid trip looks like</h2>
+<p>LeetCode 134 gives us two arrays describing a circular route. At station <code>i</code>, the car can collect <code>gas[i]</code> units of fuel and must spend <code>cost[i]</code> units to reach the next station. The tank starts empty, has no capacity limit, and the car always travels clockwise.</p>
+<p>Return the zero-based index from which the car can visit every station and return to its starting point without running out of fuel. Return <code>-1</code> if no such index exists. The problem guarantees uniqueness when a valid start exists.</p>
+<p>The arrays have equal length <code>n</code>, with <code>1 ≤ n ≤ 100,000</code> and each gas or cost value between 0 and 10,000.</p>
+<p>Consider this worked example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">gas  = [3, 1, 4, 2]</span>
+<span class="ln">cost = [1, 5, 1, 3]</span>
+<span class="ln">answer = 2</span></code></pre></div>
+<p>Station 0 has more fuel than its outgoing leg requires, but starting there still fails at station 1. Station 2 is the only starting point that completes the entire circuit. A surplus at a single station is therefore insufficient to make it a valid start.</p>
+<h2 id="from-repeated-simulation-to-a-greedy-scan"><a class="anchor" href="#from-repeated-simulation-to-a-greedy-scan" aria-label="Link to this section">#</a>From repeated simulation to a greedy scan</h2>
+<p>A straightforward algorithm tries every index as a potential start. For each candidate, begin with an empty tank and examine at most <code>n</code> stations in circular order, using <code>(start + step) % n</code> to wrap around. At every station add its gas, subtract the outgoing cost, and abandon the candidate if the resulting tank is negative.</p>
+<p>The same stretch may be examined from many different starting points. An array with a long run of zero balances followed by a deficit forces repeated traversal of that run. This gives O(n²) worst-case time with O(1) extra space.</p>
+<p>Instead of running another simulation after each failure, consider what a failed segment already tells us.</p>
+<p>Define the net fuel at station <code>i</code> as:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">delta = gas[i] - cost[i]</span></code></pre></div>
+<p>The net balance for the entire circuit is independent of the starting station. If the sum of all gas values is smaller than the sum of all cost values, no starting point can work. This is a useful preliminary check, but a nonnegative total does not make every station feasible.</p>
+<p>Now scan the stations in index order. Keep two variables after the total-fuel check:</p>
+<ul>
+<li><code>start</code> is the candidate that has not yet been ruled out.</li>
+<li><code>tank</code> is the accumulated net fuel since that candidate.</li>
+</ul>
+<p>For every station, add its net fuel to <code>tank</code>. If <code>tank &lt; 0</code>, the current candidate cannot reach the next station. Set <code>start = i + 1</code> and reset <code>tank</code> to zero. Retain the previous candidate when the balance is exactly zero: the car can still reach the next station.</p>
+<p>We never need to allocate an array of net fuel values; each value is calculated as needed.</p>
+<h2 id="dry-run-one-failure-eliminates-two-stations"><a class="anchor" href="#dry-run-one-failure-eliminates-two-stations" aria-label="Link to this section">#</a>Dry run: one failure eliminates two stations</h2>
+<p>For the example above, both total gas and total cost equal 10. There is enough fuel overall. Begin with <code>start = 0</code> and <code>tank = 0</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Station i</th>
+<th style="text-align: right">gas[i]</th>
+<th style="text-align: right">cost[i]</th>
+<th style="text-align: right">Net fuel</th>
+<th style="text-align: right">tank before reset</th>
+<th style="text-align: right">start after step</th>
+<th style="text-align: right">tank after step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">0</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">+2</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">2</td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">-4</td>
+<td style="text-align: right">-2</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: right">2</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">+3</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td style="text-align: right">3</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">-1</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>At station 1, the car starting at station 0 had two units of fuel in reserve and still could not pay for the next leg. Before advancing, consider whether station 1 could be a better starting point. It would start with an empty tank instead of those two units, so it would fail as well.</p>
+<p>That lets us skip both stations and continue directly from index 2.</p>
+<figure class="figure"><a href="assets/lc134-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc134-operation-flow.gif" alt="Animated greedy flowchart. Total gas and cost are both 10. At station 1, tank becomes -2 and start changes from 0 to 2. The remaining scan ends with start 2 and tank 2."></a><figcaption>The negative balance eliminates the current candidate and every station examined since it. The total-fuel check remains valid across resets.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc134-flow-trace.png" class="zoom"><img src="assets/lc134-flow-trace.png" alt="Gas Station illustration" width="1440" height="1250" loading="lazy" decoding="async"></a></figure>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>If total gas is less than total cost there is no answer. Otherwise scan once with a running tank; whenever it goes negative, no station up to i can be the start, so restart from i + 1 with an empty tank.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<p>The scan reaches the end of the arrays and returns 2. It does not need a second loop to simulate the wraparound. For clarity, here is what the actual circular trip from station 2 looks like. The tank values are measured after taking the gas at the current station and paying for the outgoing leg.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Departing station</th>
+<th style="text-align: right">Next station</th>
+<th style="text-align: right">Tank after paying</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">2</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td style="text-align: right">3</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">2</td>
+</tr>
+<tr>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The final tank is zero and the car is back at station 2. Notice that the greedy scan ended with <code>tank = 2</code>, because it only measured the suffix from station 2 to station 3. The actual circuit ends with zero after the wraparound.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>The implementation in the solution repository first checks the two array sums and exits immediately if the circuit is impossible. Only then does it scan for the candidate.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">canCompleteCircuit</span>(gas: <span class="tok-t">IntArray</span>, cost: <span class="tok-t">IntArray</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">if</span> (gas.<span class="tok-f">sum</span>() &lt; cost.<span class="tok-f">sum</span>()) <span class="tok-k">return</span> -<span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">var</span> start = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> tank = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> gas.indices) {</span>
+<span class="ln">            tank += gas[i] - cost[i]</span>
+<span class="ln">            <span class="tok-k">if</span> (tank &lt; <span class="tok-n">0</span>) {</span>
+<span class="ln">                start = i + <span class="tok-n">1</span></span>
+<span class="ln">                tank = <span class="tok-n">0</span></span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> start</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>gas.indices</code> iterates over the valid indices without having to construct a separate array. Kotlin uses <code>IntArray</code> to avoid boxed integers. The maximum sum for either input is 100,000 × 10,000 = 1,000,000,000, so the sums and running net balances fit in a signed 32-bit <code>Int</code> under the stated constraints.</p>
+<p>The negative check must be made after adding the station's net fuel and before advancing the index. Reset the candidate and tank together.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">canCompleteCircuit</span>(<span class="tok-l">self</span>, gas: list[int], cost: list[int]) -&gt; int:</span>
+<span class="ln">        <span class="tok-k">if</span> <span class="tok-b">sum</span>(gas) &lt; <span class="tok-b">sum</span>(cost):</span>
+<span class="ln">            <span class="tok-k">return</span> -<span class="tok-n">1</span></span>
+<span class="ln">        start = <span class="tok-n">0</span></span>
+<span class="ln">        tank = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-b">range</span>(<span class="tok-b">len</span>(gas)):</span>
+<span class="ln">            tank += gas[i] - cost[i]</span>
+<span class="ln">            <span class="tok-k">if</span> tank &lt; <span class="tok-n">0</span>:</span>
+<span class="ln">                start = i + <span class="tok-n">1</span></span>
+<span class="ln">                tank = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">return</span> start</span></code></pre></div>
+<p>The Python version performs the same checks in the same order. Built-in <code>sum</code> traverses each list; it does not build another list. Python integers also avoid fixed-width overflow. The <code>list[int]</code> type annotations require Python 3.9 or later as written.</p>
+<p>Neither implementation modifies the input arrays.</p>
+<h2 id="why-resetting-the-candidate-is-safe"><a class="anchor" href="#why-resetting-the-candidate-is-safe" aria-label="Link to this section">#</a>Why resetting the candidate is safe</h2>
+<p>Suppose we have reached station <code>i</code> from candidate <code>s</code> and the accumulated net fuel becomes negative for the first time.</p>
+<p>Before that failure, every partial balance from <code>s</code> was nonnegative. For any station <code>k</code> in the segment <code>s..i</code>, the balance accumulated before reaching <code>k</code> from <code>s</code> was therefore at least zero.</p>
+<p>If the car instead started at <code>k</code> with no fuel, its balance after attempting to leave station <code>i</code> would be:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">balance(k to i) = balance(s to i) - balance(s to k-1)</span></code></pre></div>
+<p>The first term is negative; the second is nonnegative (zero when <code>k = s</code>). The difference is negative. Either that car has already run out of fuel or it will fail at station <code>i</code>. Thus every candidate from <code>s</code> through <code>i</code> can be eliminated. Moving to <code>i + 1</code> cannot skip a valid start.</p>
+<p>There is also a way to prove that the final candidate handles the wraparound. Define the conceptual prefix sum <code>P[j]</code> as the total net fuel from stations 0 through <code>j - 1</code>, with <code>P[0] = 0</code>.</p>
+<p>During the scan, the running balance is <code>P[i + 1] - P[start]</code>. A reset occurs exactly when <code>P[i + 1] &lt; P[start]</code>. In other words, <code>start</code> tracks an index where the smallest prefix sum seen so far occurs. The code maintains this relation using two integers rather than storing all prefix sums.</p>
+<p>At the end, <code>P[start]</code> is a global minimum. Every suffix balance from <code>start</code> is nonnegative. After crossing from station <code>n - 1</code> back to station 0, the balance upon reaching any prefix position <code>j</code> is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">P[n] - P[start] + P[j]</span>
+<span class="ln">= P[n] + (P[j] - P[start])</span></code></pre></div>
+<p>Both terms on the second line are nonnegative: <code>P[n] ≥ 0</code> by the feasibility check, and <code>P[j] ≥ P[start]</code> by the minimum-prefix property. Consequently the wraparound cannot create a deficit.</p>
+<p>The loop terminates after examining each station once. When the preliminary check passes, the final candidate is also a valid array index: since <code>P[n] ≥ P[0] = 0</code>, the final iteration cannot introduce a strictly smaller prefix minimum at position <code>n</code>.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let <code>n</code> be the number of stations.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Worst-case time</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simulate from each candidate</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Total check and greedy scan</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The greedy implementation performs two linear summation passes, followed by at most one linear scan. If the preliminary check fails, the last scan is skipped. Even though there are up to three passes, their combined work is still O(n).</p>
+<p>The loop holds the candidate, running balance and index, with no additional storage proportional to the input. The output is a single integer, so output storage is O(1) too. These are worst-case bounds under the given integer constraints, not average or amortized claims.</p>
+<h2 id="edge-cases-that-matter"><a class="anchor" href="#edge-cases-that-matter" aria-label="Link to this section">#</a>Edge cases that matter</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>gas</th>
+<th>cost</th>
+<th style="text-align: right">Expected</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[1, 2, 3, 4, 5]</td>
+<td>[3, 4, 5, 1, 2]</td>
+<td style="text-align: right">3</td>
+<td>Official example; a valid route wraps around</td>
+</tr>
+<tr>
+<td>[2, 3, 4]</td>
+<td>[3, 4, 3]</td>
+<td style="text-align: right">-1</td>
+<td>Official example; total fuel is insufficient</td>
+</tr>
+<tr>
+<td>[0]</td>
+<td>[0]</td>
+<td style="text-align: right">0</td>
+<td>A zero balance is sufficient</td>
+</tr>
+<tr>
+<td>[4]</td>
+<td>[5]</td>
+<td style="text-align: right">-1</td>
+<td>Even a single leg is impossible</td>
+</tr>
+<tr>
+<td>[1, 0, 2]</td>
+<td>[1, 1, 1]</td>
+<td style="text-align: right">2</td>
+<td>The first zero balance survives until the later deficit</td>
+</tr>
+<tr>
+<td>[0, 3]</td>
+<td>[1, 1]</td>
+<td style="text-align: right">1</td>
+<td>Starting at the final station is valid</td>
+</tr>
+<tr>
+<td>[3, 0]</td>
+<td>[1, 2]</td>
+<td style="text-align: right">0</td>
+<td>Starting at index 0 works even with a later deficit</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common mistake is resetting on <code>tank &lt;= 0</code>. An empty tank after paying for a leg is allowed. On <code>gas = [0]</code>, <code>cost = [0]</code>, such a reset would move the candidate to index 1, which does not exist.</p>
+<p>Another mistake is skipping the total-fuel check without maintaining a global total. A locally promising suffix cannot compensate for insufficient fuel across the full circuit.</p>
+<h2 id="an-interview-follow-up"><a class="anchor" href="#an-interview-follow-up" aria-label="Link to this section">#</a>An interview follow-up</h2>
+<p>The initial sums and candidate scan could be combined into one loop by tracking a separate <code>total</code> alongside <code>tank</code>. This removes the extra input traversals but requires remembering that only the local tank is reset. Both versions have O(n) time and O(1) extra space.</p>
+<p>I would keep the separate feasibility check for the first explanation because its purpose is explicit. When the interviewer asks for one physical pass over the arrays, the combined form is a small and useful refinement.</p>
+<p>The reasoning depends on an unlimited tank and additive net balances. If the tank has a maximum capacity, reaching a station with more fuel may cause some of the next refill to be discarded. The same additive-balance proof would no longer apply unchanged.</p>
+<h2 id="problem-and-source-code"><a class="anchor" href="#problem-and-source-code" aria-label="Link to this section">#</a>Problem and source code</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/gas-station/" target="_blank" rel="noopener">LeetCode 134. Gas Station</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0134-gas-station.kt" target="_blank" rel="noopener">Kotlin solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0134-gas-station.py" target="_blank" rel="noopener">Python solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/LICENSE" target="_blank" rel="noopener">Repository license</a></li>
+</ul>
+<p>The problem is attributed to LeetCode; the explanation and worked example are written independently. The solution code is from the synchz/leetcode repository, Copyright (c) 2026 synchz, under the MIT License. The complete license accompanies the source files in the downloadable bundle.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -126,7 +381,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0129-sum-root-to-leaf-numbers/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">129. Sum Root to Leaf Numbers</span></a><a class="pn-link pn-next" href="../../problems/0135-candy/" rel="next"><span class="pn-label">Next</span><span class="pn-title">135. Candy</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#what-a-valid-trip-looks-like">What a valid trip looks like</a></li><li class="toc-l2"><a href="#from-repeated-simulation-to-a-greedy-scan">From repeated simulation to a greedy scan</a></li><li class="toc-l2"><a href="#dry-run-one-failure-eliminates-two-stations">Dry run: one failure eliminates two stations</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-resetting-the-candidate-is-safe">Why resetting the candidate is safe</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-that-matter">Edge cases that matter</a></li><li class="toc-l2"><a href="#an-interview-follow-up">An interview follow-up</a></li><li class="toc-l2"><a href="#problem-and-source-code">Problem and source code</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>
