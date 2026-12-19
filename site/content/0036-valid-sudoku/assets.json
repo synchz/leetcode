@@ -1,0 +1,17 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "valid-sudoku-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:valid-sudoku-flow.png",
+    "alt": "A sequence showing a filled cell being checked against its row, column, and 3×3 box sets, then a duplicate in the box causing an immediate invalid result.",
+    "caption": "The scan records each filled digit in three independent sets and rejects the first repeated value."
+  },
+  "valid-sudoku-flow.png": {
+    "role": "gallery",
+    "placement": "gallery"
+  }
+}

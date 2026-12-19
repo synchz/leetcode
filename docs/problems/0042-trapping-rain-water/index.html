@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>42. Trapping Rain Water · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 42. Trapping Rain Water (Hard) solved in Kotlin and Python. Two pointers from both ends, tracking the tallest wall seen on each side. Move the pointer at the shorter wall: if it is below that side&#x27;s max, the difference is trapped water, otherwise update the max.">
+<meta name="description" content="Hard · Top Interview 150 · Two Pointers">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="42. Trapping Rain Water · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 42. Trapping Rain Water (Hard) solved in Kotlin and Python. Two pointers from both ends, tracking the tallest wall seen on each side. Move the pointer at the shorter wall: if it is below that side&#x27;s max, the difference is trapped water, otherwise update the max.">
+<meta property="og:description" content="Hard · Top Interview 150 · Two Pointers">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">42. Trapping Rain Water</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#42</p>
   <h1>Trapping Rain Water</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-hard">Hard</span>
+    <span class="badge diff diff-hard">Hard</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-06">2026-12-06</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/trapping-rain-water/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,178 @@
   <dl><div><dt>Runtime</dt><dd>5 ms</dd></div><div><dt>Memory</dt><dd>21.3 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Two pointers from both ends, tracking the tallest wall seen on each side. Move the pointer at the shorter wall: if it is below that side&#x27;s max, the difference is trapped water, otherwise update the max.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Hard · Top Interview 150 · Two Pointers</strong></p>
+<figure class="figure"><a href="assets/lc42-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lc42-cover.png" alt="LeetCode 42 cover: two pointers track the boundaries of an elevation map while blue regions represent trapped water."></a><figcaption>The two-pointer scan resolves each side using its running maximum and the opposite endpoint as proof that the boundary is sufficient.</figcaption></figure>
+<p>The key decision in this problem is which side can be processed without knowing the exact water level on the other side. Once that is clear, the solution needs one scan and a constant amount of extra state.</p>
+<p>Given an array of non-negative bar heights, with every bar having width <code>1</code>, return the total amount of water that remains between the bars after rain. For example, <code>[0,1,0,2,1,0,1,3,2,1,2,1]</code> traps <code>6</code> units.</p>
+<p>The supplied Kotlin and Python implementations use two pointers, one running maximum for each side, and a running water total. Both run in <strong>O(n) time and O(1) auxiliary space</strong>.</p>
+<h2 id="the-quantity-we-need-at-each-index"><a class="anchor" href="#the-quantity-we-need-at-each-index" aria-label="Link to this section">#</a>The quantity we need at each index</h2>
+<p>For an index <code>i</code>, water cannot rise above the shorter of the tallest bars on its two sides. Define:</p>
+<ul>
+<li><code>leftMax[i]</code> as the maximum height from index <code>0</code> through <code>i</code>.</li>
+<li><code>rightMax[i]</code> as the maximum height from index <code>i</code> through <code>n - 1</code>.</li>
+</ul>
+<p>The water above the bar is therefore:</p>
+<p>[
+waterAt(i)=\max(0,\min(leftMax[i],rightMax[i])-height[i])
+]</p>
+<p>The <code>max(0, ...)</code> makes the non-negative result explicit. Because each maximum includes the current bar, the expression cannot be negative for a valid elevation map, so the implementations do not need that extra operation.</p>
+<p>The total is the sum over all indices. The two arrays are one way to obtain the required maxima, but they are not the only way.</p>
+<h2 id="start-with-the-direct-approach"><a class="anchor" href="#start-with-the-direct-approach" aria-label="Link to this section">#</a>Start with the direct approach</h2>
+<p>A direct solution examines every position. For each index, scan left to find its tallest wall, scan right to find the other tallest wall, then add the difference between the shorter wall and the current height.</p>
+<p>The formula is simple, but the same bars are scanned repeatedly. With <code>n</code> positions, the work can grow to O(n²). The constraint allows up to <code>2 * 10^4</code> bars, so repeating two scans for every position is unnecessary work.</p>
+<p>A prefix/suffix solution removes that repetition. Build <code>leftMax[]</code> from left to right, build <code>rightMax[]</code> from right to left, then sum the water at each position. That takes O(n) time, but stores two additional arrays of length <code>n</code>, so auxiliary space is O(n).</p>
+<p>The remaining question is whether we can make the same decision while scanning from both ends and avoid storing those arrays.</p>
+<h2 id="the-two-pointer-observation"><a class="anchor" href="#the-two-pointer-observation" aria-label="Link to this section">#</a>The two-pointer observation</h2>
+<p>Keep <code>left</code> and <code>right</code> at the unprocessed ends of the array. Also keep:</p>
+<ul>
+<li><code>leftMax</code>: the tallest bar already encountered from the left.</li>
+<li><code>rightMax</code>: the tallest bar already encountered from the right.</li>
+<li><code>water</code>: the total amount accumulated so far.</li>
+</ul>
+<p>At each iteration, compare the current endpoint heights, <code>height[left]</code> and <code>height[right]</code>.</p>
+<p>If the left endpoint is shorter, the right endpoint itself is already at least as tall as the left endpoint. The right-side maximum is therefore high enough to support the current left position. Its exact final water level is determined by <code>leftMax</code>, so this position can be resolved now:</p>
+<ul>
+<li>If <code>height[left] &gt;= leftMax</code>, update <code>leftMax</code>.</li>
+<li>Otherwise, add <code>leftMax - height[left]</code> to <code>water</code>.</li>
+<li>Move <code>left</code> one position inward.</li>
+</ul>
+<p>When the right endpoint is shorter or equal, apply the symmetric operation on the right. The code uses the <code>else</code> branch for equality, so ties move the right pointer.</p>
+<p>The comparison is between the current endpoint heights, not between <code>leftMax</code> and <code>rightMax</code>. The pointer history guarantees that the selected side is safe to finalize. When the left endpoint is selected, the right endpoint is taller than it, and the right-side maximum is at least that endpoint. The symmetric argument applies when the right endpoint is selected.</p>
+<h2 id="walk-through-the-example"><a class="anchor" href="#walk-through-the-example" aria-label="Link to this section">#</a>Walk through the example</h2>
+<p>Use the first official example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">height = [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]</span>
+<span class="ln">answer = 6</span></code></pre></div>
+<p>Initially, <code>left = 0</code>, <code>right = 11</code>, and both maxima and the total are zero. The first comparison sees heights <code>0</code> and <code>1</code>, so the left side is processed. Its height equals <code>leftMax</code>, which stays zero, and the pointer advances.</p>
+<p>The next left positions contribute as the scan continues. At index <code>2</code>, the running left maximum is <code>1</code>, so the bar of height <code>0</code> contributes one unit. At index <code>4</code>, the left maximum is <code>2</code>, and the bar of height <code>1</code> contributes one more. Later, the right pointer moves inward when its endpoint is no taller than the left endpoint. The right-side maximum then accounts for the water resolved from that end.</p>
+<p>The animation below follows every iteration of the supplied implementation. The pointer labels, running maxima and total are updated in the same order as the code.</p>
+<figure class="figure"><a href="assets/lc42-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc42-operation-flow.gif" alt="Animated two-pointer flowchart for LeetCode 42. The active endpoint, leftMax, rightMax, and running water total change as the scan processes the example array."></a><figcaption>The blue regions show water in the completed elevation map. The state panel shows the algorithm's running total, which increases only when a processed bar is below its side's maximum.</figcaption></figure>
+<p>A compact state trace is also available in <a href="assets/lc42-flow-trace.png"><code>lc42-flow-trace.png</code></a> if the destination cannot play animated GIFs. The fallback is a replacement for the animation, not an additional figure to display beside it.</p>
+<h2 id="implementation"><a class="anchor" href="#implementation" aria-label="Link to this section">#</a>Implementation</h2>
+<h3 id="kotlin"><a class="anchor" href="#kotlin" aria-label="Link to this section">#</a>Kotlin</h3>
+<p>Source: <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0042-trapping-rain-water.kt" target="_blank" rel="noopener"><code>kotlin/0042-trapping-rain-water.kt</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">trap</span>(height: <span class="tok-t">IntArray</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">var</span> left = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> right = height.size - <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">var</span> leftMax = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> rightMax = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> water = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">while</span> (left &lt; right) {</span>
+<span class="ln">            <span class="tok-k">if</span> (height[left] &lt; height[right]) {</span>
+<span class="ln">                <span class="tok-k">if</span> (height[left] &gt;= leftMax) {</span>
+<span class="ln">                    leftMax = height[left]</span>
+<span class="ln">                } <span class="tok-k">else</span> {</span>
+<span class="ln">                    water += leftMax - height[left]</span>
+<span class="ln">                }</span>
+<span class="ln">                left++</span>
+<span class="ln">            } <span class="tok-k">else</span> {</span>
+<span class="ln">                <span class="tok-k">if</span> (height[right] &gt;= rightMax) {</span>
+<span class="ln">                    rightMax = height[right]</span>
+<span class="ln">                } <span class="tok-k">else</span> {</span>
+<span class="ln">                    water += rightMax - height[right]</span>
+<span class="ln">                }</span>
+<span class="ln">                right--</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> water</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<h3 id="python"><a class="anchor" href="#python" aria-label="Link to this section">#</a>Python</h3>
+<p>Source: <a href="https://github.com/synchz/leetcode/blob/main/python/0042-trapping-rain-water.py" target="_blank" rel="noopener"><code>python/0042-trapping-rain-water.py</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">trap</span>(<span class="tok-l">self</span>, height: <span class="tok-t">List</span>[int]) -&gt; int:</span>
+<span class="ln">        left = <span class="tok-n">0</span></span>
+<span class="ln">        right = <span class="tok-b">len</span>(height) - <span class="tok-n">1</span></span>
+<span class="ln">        left_max = <span class="tok-n">0</span></span>
+<span class="ln">        right_max = <span class="tok-n">0</span></span>
+<span class="ln">        water = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">while</span> left &lt; right:</span>
+<span class="ln">            <span class="tok-k">if</span> height[left] &lt; height[right]:</span>
+<span class="ln">                <span class="tok-k">if</span> height[left] &gt;= left_max:</span>
+<span class="ln">                    left_max = height[left]</span>
+<span class="ln">                <span class="tok-k">else</span>:</span>
+<span class="ln">                    water += left_max - height[left]</span>
+<span class="ln">                left += <span class="tok-n">1</span></span>
+<span class="ln">            <span class="tok-k">else</span>:</span>
+<span class="ln">                <span class="tok-k">if</span> height[right] &gt;= right_max:</span>
+<span class="ln">                    right_max = height[right]</span>
+<span class="ln">                <span class="tok-k">else</span>:</span>
+<span class="ln">                    water += right_max - height[right]</span>
+<span class="ln">                right -= <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">return</span> water</span></code></pre></div>
+<p>LeetCode provides the <code>List</code> type in its Python environment. The repository file includes <code>from typing import List</code> for a standalone module. The Kotlin code uses <code>IntArray</code>, which matches the platform method signature.</p>
+<h3 id="what-each-update-does"><a class="anchor" href="#what-each-update-does" aria-label="Link to this section">#</a>What each update does</h3>
+<p>The branch first decides which endpoint is safe to resolve. The inner condition then compares that bar with the maximum already seen on its side.</p>
+<p>When the bar is at least as tall as the recorded maximum, it becomes the new maximum and contributes no water. Otherwise, the difference between the maximum and the bar is trapped water. The pointer moves only after that contribution has been recorded.</p>
+<p>The order matters. Updating the maximum before calculating the gap would erase the previous boundary and incorrectly add zero. Moving the pointer before reading the current height would process the next position instead of the one selected by the comparison.</p>
+<h2 id="why-the-greedy-pointer-move-is-correct"><a class="anchor" href="#why-the-greedy-pointer-move-is-correct" aria-label="Link to this section">#</a>Why the greedy pointer move is correct</h2>
+<p>Consider an iteration where <code>height[left] &lt; height[right]</code>. The current right endpoint is a wall taller than the current left bar. It is part of the right side of the left position, so the maximum wall to the right is at least <code>height[right]</code>, and therefore strictly greater than <code>height[left]</code>.</p>
+<p>The water level at <code>left</code> is:</p>
+<p>[
+\min(leftMax, rightMaxForLeft)-height[left]
+]</p>
+<p>Since the right-side maximum is already greater than the current left height, the limiting side is the left maximum. The amount is exactly <code>leftMax - height[left]</code> when the current bar is below that maximum, and zero when it establishes a new maximum. No future bar can change that result because the current right endpoint already supplies a sufficient wall on the opposite side.</p>
+<p>The right branch is symmetric. If <code>height[right] &lt;= height[left]</code>, the current left endpoint supplies a sufficient wall for the right position. The code resolves the right position using <code>rightMax</code> and moves <code>right</code> inward.</p>
+<p>This gives the loop invariant: <strong>every index outside the inclusive interval <code>[left, right]</code> has been processed exactly once, and its trapped water has been added to <code>water</code> using the correct limiting boundary.</strong> The two running maxima summarize the processed boundaries needed to resolve the next position.</p>
+<p>Each iteration moves exactly one pointer inward. The interval shrinks, so the loop terminates when <code>left == right</code>. The remaining position cannot add water after convergence. The pointer-selection invariant guarantees that if this position were below both limiting maxima, the algorithm would have selected and processed it before the other pointer reached it. Every other index has already been resolved, so <code>water</code> is the total answer.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>n</code> be the number of bars.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th style="text-align: right">Time</th>
+<th style="text-align: right">Auxiliary space</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scan both sides for every index</td>
+<td style="text-align: right">O(n²)</td>
+<td style="text-align: right">O(1)</td>
+<td>Each position can trigger two linear scans.</td>
+</tr>
+<tr>
+<td>Prefix and suffix maxima</td>
+<td style="text-align: right">O(n)</td>
+<td style="text-align: right">O(n)</td>
+<td>Two passes build maxima arrays, then one pass sums water.</td>
+</tr>
+<tr>
+<td>Two pointers</td>
+<td style="text-align: right">O(n)</td>
+<td style="text-align: right">O(1)</td>
+<td>Each iteration moves one pointer inward; only scalar state is stored.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the two-pointer solution, <code>left</code> starts at <code>0</code> and only increases. <code>right</code> starts at <code>n - 1</code> and only decreases. Across the complete loop, there are at most <code>n - 1</code> iterations, and each iteration performs a constant number of comparisons and arithmetic operations. The total time is O(n).</p>
+<p>The algorithm stores five integer variables: two pointers, two maxima and the accumulated water. It does not allocate a second array, stack or recursion frame. Auxiliary space is O(1), excluding the input array.</p>
+<p>The maximum possible answer is bounded by the total volume under the maximum height across at most <code>n</code> positions. With <code>n &lt;= 2 * 10^4</code> and <code>height[i] &lt;= 10^5</code>, the result is at most <code>2 * 10^9</code>, which fits a signed 32-bit integer. The provided Kotlin and Python implementations therefore use the expected platform types without a wider accumulator.</p>
+<h2 id="edge-cases-and-mistakes-to-watch-for"><a class="anchor" href="#edge-cases-and-mistakes-to-watch-for" aria-label="Link to this section">#</a>Edge cases and mistakes to watch for</h2>
+<ul>
+<li><strong>One bar:</strong> <code>[5]</code> returns <code>0</code>. The loop does not run because both pointers start at the same index.</li>
+<li><strong>No basin:</strong> <code>[1, 2, 3, 4]</code> returns <code>0</code>. Every processed bar either updates a maximum or contributes a zero gap.</li>
+<li><strong>Descending terrain:</strong> <code>[4, 3, 2, 1]</code> returns <code>0</code>. The right side is repeatedly processed and no lower bar is enclosed by a taller right boundary.</li>
+<li><strong>Equal endpoints:</strong> <code>[3, 0, 3]</code> returns <code>3</code>. The <code>else</code> branch processes the right side on a tie. Processing either side is safe because both endpoints provide the same height.</li>
+<li><strong>Multiple basins:</strong> <code>[4, 2, 0, 3, 2, 5]</code> returns <code>9</code>. The algorithm does not need to identify basins explicitly; each index contributes its own water amount.</li>
+<li><strong>Zero-height bars:</strong> <code>[0, 0, 0]</code> returns <code>0</code>. A zero is a valid elevation, not a special sentinel.</li>
+</ul>
+<p>A common mistake is to add <code>leftMax - height[left]</code> and <code>rightMax - height[right]</code> for every position without first proving that the opposite side is high enough. The pointer comparison is the proof that makes the local calculation valid. Another mistake is comparing only the running maxima and then changing the branch without keeping the pointer invariant aligned with the implementation. Keep the comparison and update order together.</p>
+<h2 id="alternative-monotonic-stack"><a class="anchor" href="#alternative-monotonic-stack" aria-label="Link to this section">#</a>Alternative: monotonic stack</h2>
+<p>A monotonic decreasing stack can also solve the problem in O(n) time and O(n) auxiliary space. It stores indices of bars whose right boundary has not yet been found. When a taller bar arrives, pop a basin bottom and calculate the bounded height using the new right wall and the stack's new top as the left wall.</p>
+<p>That approach is useful when the interview focuses on identifying basin boundaries or when the stack pattern is the learning objective. For this implementation, I prefer the two-pointer version because it has less state and no auxiliary collection. The trade-off is that its correctness depends on understanding why the shorter current endpoint can be finalized.</p>
+<h2 id="references-and-source-code"><a class="anchor" href="#references-and-source-code" aria-label="Link to this section">#</a>References and source code</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/trapping-rain-water/" target="_blank" rel="noopener">LeetCode 42: Trapping Rain Water</a>, official statement, examples and constraints.</li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0042-trapping-rain-water.kt" target="_blank" rel="noopener">Kotlin implementation in synchz/leetcode</a>.</li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0042-trapping-rain-water.py" target="_blank" rel="noopener">Python implementation in synchz/leetcode</a>.</li>
+</ul>
+<p>The code links point to the repository implementations reviewed for this article. The article explains the same branch conditions and update order. Source code is distributed under the repository's MIT License.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -147,7 +314,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0036-valid-sudoku/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">36. Valid Sudoku</span></a><a class="pn-link pn-next" href="../../problems/0045-jump-game-ii/" rel="next"><span class="pn-label">Next</span><span class="pn-title">45. Jump Game II</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-quantity-we-need-at-each-index">The quantity we need at each index</a></li><li class="toc-l2"><a href="#start-with-the-direct-approach">Start with the direct approach</a></li><li class="toc-l2"><a href="#the-two-pointer-observation">The two-pointer observation</a></li><li class="toc-l2"><a href="#walk-through-the-example">Walk through the example</a></li><li class="toc-l2"><a href="#implementation">Implementation</a></li><li class="toc-l3"><a href="#kotlin">Kotlin</a></li><li class="toc-l3"><a href="#python">Python</a></li><li class="toc-l3"><a href="#what-each-update-does">What each update does</a></li><li class="toc-l2"><a href="#why-the-greedy-pointer-move-is-correct">Why the greedy pointer move is correct</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-and-mistakes-to-watch-for">Edge cases and mistakes to watch for</a></li><li class="toc-l2"><a href="#alternative-monotonic-stack">Alternative: monotonic stack</a></li><li class="toc-l2"><a href="#references-and-source-code">References and source code</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

@@ -1,0 +1,21 @@
+{
+  "lc48-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 48, Rotate Image. The 3 by 3 input matrix 1 2",
+    "caption": "Transposing the matrix and reversing each row turns the"
+  },
+  "lc48-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static state trace for Rotate Image. Starting with 1 2",
+    "caption": "The trace shows the matrix after each transpose swap"
+  },
+  "lc48-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc48-flow-trace.png",
+    "alt": "Animated flowchart of LeetCode 48 using the matrix 1 2",
+    "caption": "Each off-diagonal pair is swapped once during"
+  }
+}

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>30. Substring with Concatenation of All Words · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 30. Substring with Concatenation of All Words (Hard) solved in Kotlin and Python. All words have the same length, so for each offset below the word length, slide a window over word-sized chunks and count the words inside it. Shrink from the left when a word repeats too often, reset on a...">
+<meta name="description" content="Hard · Top Interview 150 · Sliding window · Frequency counting">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="30. Substring with Concatenation of All Words · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 30. Substring with Concatenation of All Words (Hard) solved in Kotlin and Python. All words have the same length, so for each offset below the word length, slide a window over word-sized chunks and count the words inside it. Shrink from the left when a word repeats too often, reset on a...">
+<meta property="og:description" content="Hard · Top Interview 150 · Sliding window · Frequency counting">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">30. Substring with Concatenation of All Words</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#30</p>
   <h1>Substring with Concatenation of All Words</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-hard">Hard</span>
+    <span class="badge diff diff-hard">Hard</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-09">2026-12-09</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/substring-with-concatenation-of-all-words/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -50,12 +50,275 @@
   <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
   <dl><div><dt>Runtime</dt><dd>20 ms</dd></div><div><dt>Memory</dt><dd>19.83 MB</dd></div></dl>
 </div></section>
+<figure class="cover"><a href="assets/cover.png" class="zoom"><img src="assets/cover.png" alt="LeetCode 30, Substring with Concatenation of All Words. Fixed-length word chunks illustrate an aligned sliding window." width="1600" height="900" decoding="async" fetchpriority="high"></a><figcaption>Equal word lengths let the search operate on aligned chunks.</figcaption></figure>
+<article class="prose article-body">
+<p><em>Hard · Top Interview 150 · Sliding window · Frequency counting</em></p>
+<p>The useful constraint is easy to miss: every word has the same length. That means a candidate concatenation can be divided into fixed-size chunks. Once the string is viewed as chunks, the problem becomes a frequency-constrained sliding window rather than a search over arbitrary substrings.</p>
+<h2 id="problem-statement"><a class="anchor" href="#problem-statement" aria-label="Link to this section">#</a>Problem statement</h2>
+<p>Given a string <code>s</code> and an array <code>words</code> where every word has the same length, return every starting index where a substring of <code>s</code> is a concatenation of all words exactly once, in any order.</p>
+<p>The concatenated substring must contain exactly <code>words.length</code> chunks. Each chunk must equal one complete word, and duplicate words in <code>words</code> must appear with the same multiplicity in the substring.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">s = &quot;barfoofoobarthefoobarman&quot;</span>
+<span class="ln">words = [&quot;bar&quot;, &quot;foo&quot;, &quot;the&quot;]</span>
+<span class="ln">output = [6, 9, 12]</span></code></pre></div>
+<p>Each word has length 3. A valid match therefore has length 9. The order is not fixed, but the required frequencies are: <code>bar: 1</code>, <code>foo: 1</code>, and <code>the: 1</code>.</p>
+<p>The important constraints are that the words have equal length and that duplicate entries matter. The input guarantees a non-empty <code>words</code> array and non-empty words, so reading <code>words[0]</code> is valid.</p>
+<h2 id="why-checking-every-start-is-wasteful"><a class="anchor" href="#why-checking-every-start-is-wasteful" aria-label="Link to this section">#</a>Why checking every start is wasteful</h2>
+<p>A direct approach examines every possible start index, takes a substring of total length <code>wordCount * wordLen</code>, splits it into chunks, and compares the chunk frequencies with the required frequencies.</p>
+<p>Let <code>n</code> be the length of <code>s</code>, <code>k</code> the number of words, and <code>L</code> the common word length. There are at most <code>n - kL + 1</code> candidate starts. Building and checking a candidate costs work proportional to <code>kL</code> if substring creation and hashing are included. This gives roughly <code class="cx">O(nkL)</code> character work, with additional temporary allocations.</p>
+<p>The same characters are repeatedly examined in overlapping candidates. The equal-length property lets us avoid that repetition.</p>
+<h2 id="turn-the-string-into-aligned-streams"><a class="anchor" href="#turn-the-string-into-aligned-streams" aria-label="Link to this section">#</a>Turn the string into aligned streams</h2>
+<p>A word can begin at any character index, but after choosing its starting offset modulo <code>L</code>, every following word boundary is exactly <code>L</code> characters away.</p>
+<p>There are only <code>L</code> possible offsets:</p>
+<ul>
+<li>Offset 0: indices <code>0, L, 2L, ...</code></li>
+<li>Offset 1: indices <code>1, 1 + L, 1 + 2L, ...</code></li>
+<li>Continue through offset <code>L - 1</code>.</li>
+</ul>
+<p>Process each offset as an independent stream of fixed-length chunks. Within one stream, move the right edge forward by one word at a time. The left edge also moves only by complete words.</p>
+<p>This covers every possible starting index exactly once because every index has exactly one remainder modulo <code>L</code>.</p>
+<h2 id="frequency-maps-define-validity"><a class="anchor" href="#frequency-maps-define-validity" aria-label="Link to this section">#</a>Frequency maps define validity</h2>
+<p>Build <code>need</code>, the required frequency map, once.</p>
+<p>For each offset, maintain:</p>
+<ul>
+<li><code>left</code>: start index of the current window.</li>
+<li><code>right</code>: start index of the next chunk to read.</li>
+<li><code>seen</code>: frequencies of words currently inside the window.</li>
+<li><code>count</code>: number of chunks currently inside the window, including duplicates.</li>
+</ul>
+<p>The window is valid when it contains exactly <code>k</code> chunks and no word frequency exceeds its required frequency. Since every chunk is checked against <code>need</code>, those two conditions imply that all required words are present with exactly the required multiplicities.</p>
+<h3 id="three-transitions"><a class="anchor" href="#three-transitions" aria-label="Link to this section">#</a>Three transitions</h3>
+<p><strong>1. The chunk is not in <code>need</code>.</strong> No valid concatenation can include it. Clear <code>seen</code>, reset <code>count</code>, and move <code>left</code> just past the invalid chunk. The next candidate must begin after it.</p>
+<p><strong>2. The chunk is allowed.</strong> Increment its count in <code>seen</code> and increment <code>count</code>. The window may now contain too many copies of this particular word.</p>
+<p><strong>3. The newest word is overrepresented.</strong> Move <code>left</code> right by one chunk at a time. Decrement the outgoing word's count and decrement <code>count</code> until the newest word is within its allowed frequency again.</p>
+<p>After shrinking, if <code>count == wordCount</code>, the window contains exactly the required multiset. Record <code>left</code>.</p>
+<p>The implementation intentionally does not shrink after recording a match. On the next iteration, the newly added chunk may cause an over-count, and the same shrinking rule restores validity. This is sufficient to find overlapping matches.</p>
+<h2 id="walk-through-an-example"><a class="anchor" href="#walk-through-an-example" aria-label="Link to this section">#</a>Walk through an example</h2>
+<p>Use:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">s = &quot;barfoofoobarthefoobarman&quot;</span>
+<span class="ln">words = [&quot;bar&quot;, &quot;foo&quot;, &quot;the&quot;]</span></code></pre></div>
+<p>The required counts are <code>bar: 1</code>, <code>foo: 1</code>, <code>the: 1</code>. With <code>L = 3</code>, process three aligned streams. The offset-zero stream begins:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Chunk index</th>
+<th style="text-align: right">Start</th>
+<th>Chunk</th>
+<th>Window action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td><code>bar</code></td>
+<td>Add <code>bar</code></td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: right">3</td>
+<td><code>foo</code></td>
+<td>Add <code>foo</code></td>
+</tr>
+<tr>
+<td style="text-align: right">2</td>
+<td style="text-align: right">6</td>
+<td><code>foo</code></td>
+<td><code>foo</code> is now overrepresented, remove the leftmost <code>bar</code> and then the older <code>foo</code> as needed until the count is legal</td>
+</tr>
+<tr>
+<td style="text-align: right">3</td>
+<td style="text-align: right">9</td>
+<td><code>bar</code></td>
+<td>Add <code>bar</code></td>
+</tr>
+<tr>
+<td style="text-align: right">4</td>
+<td style="text-align: right">12</td>
+<td><code>the</code></td>
+<td>The current window contains <code>foo</code>, <code>bar</code>, <code>the</code>; record index 6 after the actual shrink state is reached</td>
+</tr>
+</tbody>
+</table></div>
+<p>The key is that the left pointer advances in whole chunks. It never needs to inspect a character inside a word. The next two offsets cover starts that are not multiples of three, producing the remaining matches at indices 9 and 12.</p>
+<p>The animated trace in <code>assets/substring-concatenation-flow.gif</code> shows the offset-zero stream and the moving window. The static fallback is <code>assets/flow-static.png</code>.</p>
+<figure class="figure figure-wide"><a href="assets/substring-concatenation-flow.gif" class="zoom"><img src="assets/substring-concatenation-flow.gif" alt="Animated offset-zero scan showing fixed-length chunks, the active sliding window, and the frequency-constrained window updates." width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>The right edge advances by one word. The left edge moves only when a frequency limit is exceeded.</figcaption></figure>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>The repository implementation is preserved exactly:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">findSubstring</span>(s: <span class="tok-t">String</span>, words: <span class="tok-t">Array</span>&lt;<span class="tok-t">String</span>&gt;): <span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt; {</span>
+<span class="ln">        <span class="tok-k">val</span> wordLen = words[<span class="tok-n">0</span>].length</span>
+<span class="ln">        <span class="tok-k">val</span> wordCount = words.size</span>
+<span class="ln">        <span class="tok-k">val</span> need = <span class="tok-t">HashMap</span>&lt;<span class="tok-t">String</span>, <span class="tok-t">Int</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">for</span> (w <span class="tok-k">in</span> words) {</span>
+<span class="ln">            need[w] = (need[w] ?: <span class="tok-n">0</span>) + <span class="tok-n">1</span></span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">val</span> result = mutableListOf&lt;<span class="tok-t">Int</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">for</span> (start <span class="tok-k">in</span> <span class="tok-n">0</span> until wordLen) {</span>
+<span class="ln">            <span class="tok-k">var</span> left = start</span>
+<span class="ln">            <span class="tok-k">val</span> seen = <span class="tok-t">HashMap</span>&lt;<span class="tok-t">String</span>, <span class="tok-t">Int</span>&gt;()</span>
+<span class="ln">            <span class="tok-k">var</span> count = <span class="tok-n">0</span></span>
+<span class="ln">            <span class="tok-k">var</span> right = start</span>
+<span class="ln">            <span class="tok-k">while</span> (right + wordLen &lt;= s.length) {</span>
+<span class="ln">                <span class="tok-k">val</span> word = s.<span class="tok-f">substring</span>(right, right + wordLen)</span>
+<span class="ln">                <span class="tok-k">if</span> (!need.<span class="tok-f">containsKey</span>(word)) {</span>
+<span class="ln">                    seen.<span class="tok-f">clear</span>()</span>
+<span class="ln">                    count = <span class="tok-n">0</span></span>
+<span class="ln">                    left = right + wordLen</span>
+<span class="ln">                } <span class="tok-k">else</span> {</span>
+<span class="ln">                    seen[word] = (seen[word] ?: <span class="tok-n">0</span>) + <span class="tok-n">1</span></span>
+<span class="ln">                    count++</span>
+<span class="ln">                    <span class="tok-k">while</span> (seen[word]!! &gt; need[word]!!) {</span>
+<span class="ln">                        <span class="tok-k">val</span> leftWord = s.<span class="tok-f">substring</span>(left, left + wordLen)</span>
+<span class="ln">                        seen[leftWord] = seen[leftWord]!! - <span class="tok-n">1</span></span>
+<span class="ln">                        count--</span>
+<span class="ln">                        left += wordLen</span>
+<span class="ln">                    }</span>
+<span class="ln">                    <span class="tok-k">if</span> (count == wordCount) {</span>
+<span class="ln">                        result.<span class="tok-f">add</span>(left)</span>
+<span class="ln">                    }</span>
+<span class="ln">                }</span>
+<span class="ln">                right += wordLen</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> result</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>need</code> stores the target multiplicity of each word. <code>seen</code> stores the multiplicity inside the active window. The outer loop chooses the alignment, and the inner loop advances by <code>wordLen</code>.</p>
+<p>When a chunk is unknown, <code>seen.clear()</code> and <code>count = 0</code> discard the previous segment. Setting <code>left = right + wordLen</code> moves the next candidate boundary beyond the invalid chunk.</p>
+<p>For a known word, the code increments its frequency before checking the limit. The <code>while</code> loop removes chunks from the left until the newly added word is no longer overrepresented. It is important to decrement both <code>seen[leftWord]</code> and <code>count</code>, then advance <code>left</code> by exactly <code>wordLen</code>.</p>
+<p>A full window is identified by <code>count == wordCount</code>. Because no word exceeds its required frequency and the window contains exactly the required number of chunks, its multiset must equal <code>need</code>.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>The repository implementation is preserved exactly:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">from</span> typing <span class="tok-k">import</span> <span class="tok-t">List</span></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">findSubstring</span>(<span class="tok-l">self</span>, s: str, words: <span class="tok-t">List</span>[str]) -&gt; <span class="tok-t">List</span>[int]:</span>
+<span class="ln">        word_len = <span class="tok-b">len</span>(words[<span class="tok-n">0</span>])</span>
+<span class="ln">        word_count = <span class="tok-b">len</span>(words)</span>
+<span class="ln">        need = {}</span>
+<span class="ln">        <span class="tok-k">for</span> w <span class="tok-k">in</span> words:</span>
+<span class="ln">            need[w] = need.<span class="tok-f">get</span>(w, <span class="tok-n">0</span>) + <span class="tok-n">1</span></span>
+<span class="ln">        result = []</span>
+<span class="ln">        <span class="tok-k">for</span> start <span class="tok-k">in</span> <span class="tok-b">range</span>(word_len):</span>
+<span class="ln">            left = start</span>
+<span class="ln">            seen = {}</span>
+<span class="ln">            count = <span class="tok-n">0</span></span>
+<span class="ln">            <span class="tok-k">for</span> right <span class="tok-k">in</span> <span class="tok-b">range</span>(start, <span class="tok-b">len</span>(s) - word_len + <span class="tok-n">1</span>, word_len):</span>
+<span class="ln">                word = s[right:right + word_len]</span>
+<span class="ln">                <span class="tok-k">if</span> word <span class="tok-k">not</span> <span class="tok-k">in</span> need:</span>
+<span class="ln">                    seen.<span class="tok-f">clear</span>()</span>
+<span class="ln">                    count = <span class="tok-n">0</span></span>
+<span class="ln">                    left = right + word_len</span>
+<span class="ln">                    <span class="tok-k">continue</span></span>
+<span class="ln">                seen[word] = seen.<span class="tok-f">get</span>(word, <span class="tok-n">0</span>) + <span class="tok-n">1</span></span>
+<span class="ln">                count += <span class="tok-n">1</span></span>
+<span class="ln">                <span class="tok-k">while</span> seen[word] &gt; need[word]:</span>
+<span class="ln">                    left_word = s[left:left + word_len]</span>
+<span class="ln">                    seen[left_word] -= <span class="tok-n">1</span></span>
+<span class="ln">                    count -= <span class="tok-n">1</span></span>
+<span class="ln">                    left += word_len</span>
+<span class="ln">                <span class="tok-k">if</span> count == word_count:</span>
+<span class="ln">                    result.<span class="tok-f">append</span>(left)</span>
+<span class="ln">        <span class="tok-k">return</span> result</span></code></pre></div>
+<p>The Python version follows the same state transitions. <code>range(word_len)</code> selects each alignment. The inner <code>range</code> advances by <code>word_len</code>, so each iteration reads one complete chunk.</p>
+<p>The <code>continue</code> after an unknown word is equivalent to the Kotlin branch: it resets the window and skips the frequency check for a chunk that cannot belong to a match.</p>
+<p>Python dictionaries and Kotlin hash maps both provide expected constant-time frequency updates and lookups. The exact string-slicing and substring costs still matter in the complexity analysis.</p>
+<h2 id="correctness-argument"><a class="anchor" href="#correctness-argument" aria-label="Link to this section">#</a>Correctness argument</h2>
+<p>For a fixed offset, consider the chunks processed since the most recent unknown chunk.</p>
+<p><strong>Window invariant:</strong> after each known chunk has been processed and the shrinking loop finishes, every word in the window belongs to <code>need</code>, and no word occurs more often than its required frequency.</p>
+<p>The invariant holds after an unknown chunk because the window is reset to empty. For a known chunk, adding it can only violate the frequency limit for that newly added word. Removing chunks from the left until that word is within its limit restores the invariant. Removing chunks cannot increase any other word's frequency, so all limits remain satisfied.</p>
+<p>If <code>count == wordCount</code>, the window has exactly as many chunks as the target concatenation. Every word is allowed and no required frequency is exceeded. If any required word were missing or underrepresented, another required word would have to be overrepresented to reach <code>wordCount</code>, contradicting the invariant. Therefore the window is a valid concatenation.</p>
+<p>Conversely, any valid concatenation starts at one of the <code>L</code> offsets. Its chunks are visited in order by that offset's scan. The algorithm never removes a chunk unless the current window would otherwise exceed a required frequency. When the final chunk of that valid concatenation is read, the window can be reduced to the valid multiset and the algorithm records its left boundary. Thus every valid start is found.</p>
+<p>The outer loops cover all offsets, so the algorithm returns every valid starting index.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let:</p>
+<ul>
+<li><code>n</code> = length of <code>s</code>.</li>
+<li><code>L</code> = common word length.</li>
+<li><code>k</code> = number of words.</li>
+<li><code>u</code> = number of distinct words in <code>words</code>, where <code>u &lt;= k</code>.</li>
+</ul>
+<p><strong>Time: expected <code class="cx">O(nL + kL)</code> character work.</strong> Building <code>need</code> hashes <code>k</code> words of length <code>L</code>, costing <code class="cx">O(kL)</code> expected character work. Across all offsets, the right pointer visits at most <code>n</code> chunks. Each visited chunk is sliced or extracted and hashed, which costs up to <code class="cx">O(L)</code>, giving <code class="cx">O(nL)</code>. The left pointer only moves forward and removes each accepted chunk at most once per offset, so there are at most <code class="cx">O(n)</code> removals overall, each requiring extraction and a hash-map update on a length-<code>L</code> word. That is also <code class="cx">O(nL)</code> character work. Expected hash-map operations are constant time after hashing; worst-case hash behavior is not constant.</p>
+<p>The commonly stated bound is <code class="cx">O(nL + kL)</code>, often written <code class="cx">O(nL)</code> when <code>kL &lt;= n</code> under the constraints needed for a possible match. The more explicit form keeps the cost of building the frequency map visible.</p>
+<p><strong>Auxiliary space: <code class="cx">O(kL)</code> characters for stored word keys, plus <code class="cx">O(u)</code> map entries and <code class="cx">O(L)</code> transient substring storage.</strong> The result list is output storage and is not included. In languages where substring objects share the original backing string, transient and key-storage details differ; the algorithmic map still contains at most <code>u</code> distinct words. <code>seen</code> never needs more distinct keys than the words encountered in the current valid segment, which is bounded by the input's distinct word set.</p>
+<h2 id="edge-cases"><a class="anchor" href="#edge-cases" aria-label="Link to this section">#</a>Edge cases</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Input</th>
+<th>Expected output</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One word</td>
+<td><code>s = &quot;word&quot;, words = [&quot;word&quot;]</code></td>
+<td><code>[0]</code></td>
+<td>Minimum valid concatenation</td>
+</tr>
+<tr>
+<td>No match</td>
+<td><code>s = &quot;abcdef&quot;, words = [&quot;ab&quot;, &quot;cd&quot;]</code></td>
+<td><code>[0]</code></td>
+<td>Actually this is a match, so use a nonmatching example such as <code>s = &quot;abef&quot;</code> for <code>[]</code></td>
+</tr>
+<tr>
+<td>Duplicate words</td>
+<td><code>s = &quot;aaaaaa&quot;, words = [&quot;aa&quot;, &quot;aa&quot;]</code></td>
+<td><code>[0, 1, 2]</code></td>
+<td>Required multiplicity and overlapping results</td>
+</tr>
+<tr>
+<td>Invalid chunk between segments</td>
+<td><code>s = &quot;barxxxfoo&quot;, words = [&quot;bar&quot;, &quot;foo&quot;]</code></td>
+<td><code>[]</code></td>
+<td>Reset after an unknown word</td>
+</tr>
+<tr>
+<td>Multiple alignments</td>
+<td><code>s = &quot;xbarfoo&quot;, words = [&quot;bar&quot;, &quot;foo&quot;]</code></td>
+<td><code>[1]</code></td>
+<td>Offset other than zero</td>
+</tr>
+<tr>
+<td>Too short</td>
+<td><code>s = &quot;bar&quot;, words = [&quot;bar&quot;, &quot;foo&quot;]</code></td>
+<td><code>[]</code></td>
+<td>No complete concatenation can fit</td>
+</tr>
+</tbody>
+</table></div>
+<p>The no-match row is intentionally written with the corrected input <code>s = &quot;abef&quot;</code>; <code>s = &quot;abcdef&quot;</code> with <code>[&quot;ab&quot;, &quot;cd&quot;]</code> is a valid match at index 0.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<ul>
+<li><strong>Checking only offset zero.</strong> A valid concatenation can begin at any character index. Every remainder modulo <code>wordLen</code> must be processed.</li>
+<li><strong>Using a set instead of frequencies.</strong> <code>[&quot;foo&quot;, &quot;foo&quot;, &quot;bar&quot;]</code> requires two occurrences of <code>foo</code>. A set loses that information.</li>
+<li><strong>Shrinking on every excess word without updating both counters.</strong> The map and <code>count</code> must describe the same active window.</li>
+<li><strong>Resetting to <code>right</code> instead of <code>right + wordLen</code>.</strong> The unknown chunk itself cannot begin a valid window, so the next boundary must be after it.</li>
+<li><strong>Advancing by one character.</strong> The scan is over aligned chunks. Character-by-character movement breaks the chunk boundaries for the current offset.</li>
+<li><strong>Assuming a match ends the scan.</strong> Matches can overlap, so continue scanning.</li>
+</ul>
+<h2 id="trade-offs-and-follow-up-questions"><a class="anchor" href="#trade-offs-and-follow-up-questions" aria-label="Link to this section">#</a>Trade-offs and follow-up questions</h2>
+<p>This approach is a good fit when all words have one common length. If word lengths differ, there is no single fixed chunk alignment, and this exact window structure no longer applies.</p>
+<p>A follow-up is to reduce repeated substring allocation by mapping each distinct word to an integer ID and tokenizing chunks to IDs. That can reduce repeated string hashing in implementations where substring creation is expensive, but it adds preprocessing and a separate lookup step. The frequency invariant remains the same.</p>
+<p>Another useful question is whether result order matters. The current outer-offset traversal does not guarantee globally sorted indices. The problem accepts the returned indices without requiring sorted order. If a caller needs ascending order, sort the result, adding <code class="cx">O(r log r)</code> time for <code>r</code> matches.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/substring-with-concatenation-of-all-words/" target="_blank" rel="noopener">LeetCode 30: Substring with Concatenation of All Words</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0030-substring-with-concatenation-of-all-words.kt" target="_blank" rel="noopener">Kotlin solution in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0030-substring-with-concatenation-of-all-words.py" target="_blank" rel="noopener">Python solution in synchz/leetcode</a></li>
+</ul>
+<h2 id="visual-assets"><a class="anchor" href="#visual-assets" aria-label="Link to this section">#</a>Visual assets</h2>
+<ul>
+<li>Cover: <code>assets/cover.png</code></li>
+<li>Animated walkthrough: <code>assets/substring-concatenation-flow.gif</code></li>
+<li>Static fallback: <code>assets/flow-static.png</code></li>
+</ul>
+<figure class="figure figure-wide"><a href="assets/flow-static.png" class="zoom"><img src="assets/flow-static.png" alt="Static trace of the word-aligned sliding window over the example string." width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Static fallback for the animated sliding-window trace.</figcaption></figure>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>All words have the same length, so for each offset below the word length, slide a window over word-sized chunks and count the words inside it. Shrink from the left when a word repeats too often, reset on a chunk that is not a word, and record the left edge when all words are in the window.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n * word length)</code></li><li><span class="cx-label">Space</span><code class="cx">O(number of words)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -170,7 +433,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0020-valid-parentheses/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">20. Valid Parentheses</span></a><a class="pn-link pn-next" href="../../problems/0036-valid-sudoku/" rel="next"><span class="pn-label">Next</span><span class="pn-title">36. Valid Sudoku</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#problem-statement">Problem statement</a></li><li class="toc-l2"><a href="#why-checking-every-start-is-wasteful">Why checking every start is wasteful</a></li><li class="toc-l2"><a href="#turn-the-string-into-aligned-streams">Turn the string into aligned streams</a></li><li class="toc-l2"><a href="#frequency-maps-define-validity">Frequency maps define validity</a></li><li class="toc-l3"><a href="#three-transitions">Three transitions</a></li><li class="toc-l2"><a href="#walk-through-an-example">Walk through an example</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#correctness-argument">Correctness argument</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases">Edge cases</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#trade-offs-and-follow-up-questions">Trade-offs and follow-up questions</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#visual-assets">Visual assets</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

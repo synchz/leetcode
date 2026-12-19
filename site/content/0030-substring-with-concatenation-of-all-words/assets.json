@@ -1,0 +1,21 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 30, Substring with Concatenation of All Words. Fixed-length word chunks illustrate an aligned sliding window.",
+    "caption": "Equal word lengths let the search operate on aligned chunks."
+  },
+  "flow-static.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static trace of the word-aligned sliding window over the example string.",
+    "caption": "Static fallback for the animated sliding-window trace."
+  },
+  "substring-concatenation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:flow-static.png",
+    "alt": "Animated offset-zero scan showing fixed-length chunks, the active sliding window, and the frequency-constrained window updates.",
+    "caption": "The right edge advances by one word. The left edge moves only when a frequency limit is exceeded."
+  }
+}
