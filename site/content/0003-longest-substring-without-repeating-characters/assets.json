@@ -1,0 +1,15 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "sliding-window-trace-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "sliding-window-trace.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:sliding-window-trace-fallback.png"
+  }
+}

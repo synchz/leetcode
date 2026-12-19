@@ -1,0 +1,20 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "Zigzag Conversion. A descending and ascending path across three rows, with PAYPALISHIRING converted to PAHNAPLSIIGYIR."
+  },
+  "zigzag-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:zigzag-flow.png",
+    "alt": "Animated trace of PAYPALISHIRING across three row buffers. Characters are assigned in order, direction changes at the top and bottom, and the buffers are joined as PAHNAPLSIIGYIR.",
+    "caption": "The row pointer moves down to the last row, reverses, and moves back up. Each character is appended before the next row is selected."
+  },
+  "zigzag-flow.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static trace of the three-row zigzag layout and the final row buffers PAHN, APLSIIG, and YIR.",
+    "caption": "The final row buffers are PAHN, APLSIIG, and YIR. Reading them in row order produces PAHNAPLSIIGYIR."
+  }
+}

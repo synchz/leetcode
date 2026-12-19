@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3. Longest Substring Without Repeating Characters · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 3. Longest Substring Without Repeating Characters (Medium) solved in Kotlin and Python. Slide a window over the string and remember the last index of each character. When the current character was seen inside the window, move the left edge to just after that earlier occurrence. Track...">
+<meta name="description" content="Medium · Top Interview 150 · Sliding Window · Hash Table">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="3. Longest Substring Without Repeating Characters · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 3. Longest Substring Without Repeating Characters (Medium) solved in Kotlin and Python. Slide a window over the string and remember the last index of each character. When the current character was seen inside the window, move the left edge to just after that earlier occurrence. Track...">
+<meta property="og:description" content="Medium · Top Interview 150 · Sliding Window · Hash Table">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">3. Longest Substring Without Repeating Characters</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#3</p>
   <h1>Longest Substring Without Repeating Characters</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-09">2026-12-09</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,304 @@
   <dl><div><dt>Runtime</dt><dd>182 ms</dd></div><div><dt>Memory</dt><dd>19.93 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Slide a window over the string and remember the last index of each character. When the current character was seen inside the window, move the left edge to just after that earlier occurrence. Track the longest window seen.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(min(n, alphabet))</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Medium · Top Interview 150 · Sliding Window · Hash Table</strong></p>
+<p><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" target="_blank" rel="noopener">Problem statement</a></p>
+<p>The useful observation in this problem is that a repeated character does not require us to rebuild the current substring. We already know where that character last appeared. If that occurrence is still inside the current window, the left boundary can jump directly past it.</p>
+<p>That single index update turns a quadratic scan into a linear pass.</p>
+<figure class="figure"><a href="assets/cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/cover.png" alt="Cover: Longest Substring Without Repeating Characters"></a></figure>
+<h2 id="the-problem"><a class="anchor" href="#the-problem" aria-label="Link to this section">#</a>The problem</h2>
+<p>Given a string <code>s</code>, return the length of its longest contiguous substring that contains no repeated characters.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  s = &quot;abcabcbb&quot;</span>
+<span class="ln">Output: 3</span></code></pre></div>
+<p><code>abc</code>, <code>bca</code>, and <code>cab</code> are all valid longest substrings. The answer is a length, not the substring itself.</p>
+<p>The distinction between a substring and a subsequence matters. In <code>pwwkew</code>, <code>wke</code> is a valid substring of length 3. <code>pwke</code> is not contiguous, so it is not a valid answer.</p>
+<p>The official constraints allow an empty string and strings up to 100,000 characters. The input can contain English letters, digits, symbols, and spaces. That upper bound makes repeatedly rescanning candidate substrings an expensive strategy.</p>
+<h2 id="start-with-the-repeated-work"><a class="anchor" href="#start-with-the-repeated-work" aria-label="Link to this section">#</a>Start with the repeated work</h2>
+<p>A direct approach starts at every index and extends the candidate substring until a duplicate appears. A set can detect duplicates while extending:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln">best = <span class="tok-n">0</span></span>
+<span class="ln"><span class="tok-k">for</span> start <span class="tok-k">in</span> <span class="tok-b">range</span>(<span class="tok-b">len</span>(s)):</span>
+<span class="ln">    seen = <span class="tok-b">set</span>()</span>
+<span class="ln">    <span class="tok-k">for</span> end <span class="tok-k">in</span> <span class="tok-b">range</span>(start, <span class="tok-b">len</span>(s)):</span>
+<span class="ln">        <span class="tok-k">if</span> s[end] <span class="tok-k">in</span> seen:</span>
+<span class="ln">            <span class="tok-k">break</span></span>
+<span class="ln">        seen.<span class="tok-f">add</span>(s[end])</span>
+<span class="ln">        best = <span class="tok-b">max</span>(best, end - start + <span class="tok-n">1</span>)</span></code></pre></div>
+<p>In the worst case, such as a string with no repeated characters, the inner loop visits nearly every remaining character for every starting index. The total work is:</p>
+<p>[
+(n) + (n-1) + \cdots + 1 = \frac{n(n+1)}{2} = O(n^2)
+]</p>
+<p>The set keeps each individual membership check efficient, but it does not remove the repeated traversal across starting positions.</p>
+<p>The repeated work is easy to see in <code>abcde</code>. Starting at index 0 discovers <code>abcde</code>. Starting at index 1 then scans <code>bcde</code> again, and the next start scans <code>cde</code>. Those suffixes overlap heavily.</p>
+<p>We can keep one window and reuse what the earlier iterations learned.</p>
+<h2 id="the-sliding-window-model"><a class="anchor" href="#the-sliding-window-model" aria-label="Link to this section">#</a>The sliding-window model</h2>
+<p>Maintain a window <code>[left, right]</code> whose characters are all unique. <code>right</code> advances one position per iteration. A hash map named <code>last</code> stores the most recent index at which each character appeared.</p>
+<p>For the current character <code>c = s[right]</code>, there are two cases:</p>
+<ol>
+<li><code>c</code> has never appeared, or its last occurrence is before <code>left</code>. The current window does not contain <code>c</code>, so the window can expand normally.</li>
+<li><code>c</code> was last seen at an index <code>prev</code> where <code>prev &gt;= left</code>. That occurrence is inside the current window. Move <code>left</code> to <code>prev + 1</code>, excluding the old copy.</li>
+</ol>
+<p>Then record <code>last[c] = right</code> and update the best length with <code>right - left + 1</code>.</p>
+<p>The condition <code>prev &gt;= left</code> is essential. The map remembers the last occurrence in the entire prefix, not only the current window. A character can have a recorded position that the window has already passed. That old occurrence must not move <code>left</code> backwards.</p>
+<h3 id="why-jump-instead-of-shrink-one-position-at-a-time"><a class="anchor" href="#why-jump-instead-of-shrink-one-position-at-a-time" aria-label="Link to this section">#</a>Why jump instead of shrink one position at a time?</h3>
+<p>Suppose the current window is <code>abca</code>, with indices 0 through 3. The new <code>a</code> at index 3 repeats the <code>a</code> at index 0. To make the window valid, every start at or before index 0 is impossible. The earliest valid new start is index 1.</p>
+<p>So <code>left</code> becomes <code>0 + 1</code>, which is 1. We do not need to inspect or remove <code>a</code>, <code>b</code>, and <code>c</code> one by one. The last-seen map already tells us exactly how far the boundary must move.</p>
+<h2 id="walk-through-abcabcbb"><a class="anchor" href="#walk-through-abcabcbb" aria-label="Link to this section">#</a>Walk through <code>abcabcbb</code></h2>
+<p>The window is shown as the inclusive range <code>[left, right]</code>. <code>last</code> is updated after handling the duplicate.</p>
+<figure class="figure"><a href="assets/sliding-window-trace.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/sliding-window-trace.gif" alt="Animated sliding-window trace for abcabcbb"></a></figure>
+<p>If animation is unavailable, use the static trace below.</p>
+<figure class="figure"><a href="assets/sliding-window-trace-fallback.png" class="zoom"><img loading="lazy" decoding="async" src="assets/sliding-window-trace-fallback.png" alt="Static sliding-window trace fallback"></a></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">right</th>
+<th style="text-align: center">char</th>
+<th style="text-align: right">previous index</th>
+<th style="text-align: right">left after check</th>
+<th style="text-align: center">current window</th>
+<th style="text-align: right">best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">0</td>
+<td style="text-align: center">a</td>
+<td style="text-align: right">none</td>
+<td style="text-align: right">0</td>
+<td style="text-align: center">a</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: center">b</td>
+<td style="text-align: right">none</td>
+<td style="text-align: right">0</td>
+<td style="text-align: center">ab</td>
+<td style="text-align: right">2</td>
+</tr>
+<tr>
+<td style="text-align: right">2</td>
+<td style="text-align: center">c</td>
+<td style="text-align: right">none</td>
+<td style="text-align: right">0</td>
+<td style="text-align: center">abc</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td style="text-align: right">3</td>
+<td style="text-align: center">a</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+<td style="text-align: center">bca</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td style="text-align: right">4</td>
+<td style="text-align: center">b</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">2</td>
+<td style="text-align: center">cab</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td style="text-align: right">5</td>
+<td style="text-align: center">c</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">3</td>
+<td style="text-align: center">abc</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td style="text-align: right">6</td>
+<td style="text-align: center">b</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">5</td>
+<td style="text-align: center">cb</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td style="text-align: right">7</td>
+<td style="text-align: center">b</td>
+<td style="text-align: right">6</td>
+<td style="text-align: right">7</td>
+<td style="text-align: center">b</td>
+<td style="text-align: right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The interesting step is index 6. The previous <code>b</code> is at index 4, and the current window begins at index 3. Since <code>4 &gt;= 3</code>, the duplicate is inside the window and <code>left</code> jumps to 5.</p>
+<p>At index 7, the previous <code>b</code> is at index 6, also inside the current window. The boundary moves to 7. The final window has length 1, so the answer remains 3.</p>
+<p>Notice that <code>left</code> never decreases. Once a prefix is known to contain a duplicate relative to the current right boundary, no later window can validly start inside that discarded prefix.</p>
+<h2 id="the-invariant"><a class="anchor" href="#the-invariant" aria-label="Link to this section">#</a>The invariant</h2>
+<p>At the beginning of each iteration, before adding <code>s[right]</code>, the window <code>[left, right - 1]</code> contains no repeated characters.</p>
+<p>After checking the last-seen index and moving <code>left</code> when necessary, the new window <code>[left, right]</code> also contains no repeated characters:</p>
+<ul>
+<li>If the previous occurrence is outside the old window, adding <code>c</code> introduces no duplicate.</li>
+<li>If the previous occurrence is inside the old window, moving <code>left</code> to one past it removes that occurrence. Because the old window was unique, there is no other copy of <code>c</code> between the new <code>left</code> and <code>right</code>.</li>
+</ul>
+<p>The map is then updated to the current index. The measured length <code>right - left + 1</code> is therefore always the length of a valid substring.</p>
+<p>For any optimal substring ending at <code>right</code>, its left boundary cannot be earlier than the boundary maintained by the algorithm: if it were earlier, it would include a duplicate that the algorithm has already excluded. Therefore, the algorithm measures the longest valid substring ending at each <code>right</code>. Taking the maximum over all right boundaries gives the global optimum.</p>
+<p>The loop terminates after <code>right</code> has visited every index. For an empty input, the loop executes zero times and <code>best</code> remains 0.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>The following is the repository implementation, kept unchanged.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">lengthOfLongestSubstring</span>(s: <span class="tok-t">String</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> last = <span class="tok-t">HashMap</span>&lt;<span class="tok-t">Char</span>, <span class="tok-t">Int</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">var</span> left = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> best = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> (right <span class="tok-k">in</span> s.indices) {</span>
+<span class="ln">            <span class="tok-k">val</span> c = s[right]</span>
+<span class="ln">            <span class="tok-k">val</span> prev = last[c]</span>
+<span class="ln">            <span class="tok-k">if</span> (prev != <span class="tok-l">null</span> &amp;&amp; prev &gt;= left) {</span>
+<span class="ln">                left = prev + <span class="tok-n">1</span></span>
+<span class="ln">            }</span>
+<span class="ln">            last[c] = right</span>
+<span class="ln">            best = <span class="tok-f">maxOf</span>(best, right - left + <span class="tok-n">1</span>)</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> best</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>HashMap&lt;Char, Int&gt;</code> maps each character to its latest index. A missing key returns <code>null</code>, so there is no sentinel index to maintain.</p>
+<p>The order of the last three operations matters:</p>
+<ul>
+<li>Move <code>left</code> if the previous occurrence is still in the window.</li>
+<li>Store the current index for <code>c</code>.</li>
+<li>Measure the new window.</li>
+</ul>
+<p>If the map were updated before reading <code>prev</code>, the lookup would find the current index and every character would appear to repeat at its own position.</p>
+<p><code>best</code> is updated after repairing the window. Measuring before the boundary moves would count an invalid substring.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>The Python implementation follows the same state transitions.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">lengthOfLongestSubstring</span>(<span class="tok-l">self</span>, s: str) -&gt; int:</span>
+<span class="ln">        last = {}</span>
+<span class="ln">        left = <span class="tok-n">0</span></span>
+<span class="ln">        best = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> right, c <span class="tok-k">in</span> <span class="tok-b">enumerate</span>(s):</span>
+<span class="ln">            <span class="tok-k">if</span> c <span class="tok-k">in</span> last <span class="tok-k">and</span> last[c] &gt;= left:</span>
+<span class="ln">                left = last[c] + <span class="tok-n">1</span></span>
+<span class="ln">            last[c] = right</span>
+<span class="ln">            best = <span class="tok-b">max</span>(best, right - left + <span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> best</span></code></pre></div>
+<p>Python dictionary membership distinguishes an absent key from a stored index of zero. That is why <code>c in last</code> is used instead of relying on a truthiness check such as <code>if last.get(c)</code>.</p>
+<p><code>enumerate</code> supplies the current index and character together. The rest of the logic is equivalent to the Kotlin version.</p>
+<h3 id="character-indexing-note"><a class="anchor" href="#character-indexing-note" aria-label="Link to this section">#</a>Character indexing note</h3>
+<p>For the LeetCode input domain, both implementations use the same character-by-character window model. There is one language detail worth knowing outside this problem: Kotlin <code>Char</code> represents a UTF-16 code unit, while Python string iteration yields Unicode code points. If a general-purpose API must treat supplementary Unicode characters (for example, some emoji) as single user-perceived characters, normalize or iterate by Unicode code point or grapheme cluster consistently in both languages. That broader text-segmentation requirement is separate from the stated LeetCode task.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let:</p>
+<ul>
+<li>(n) be the number of characters in <code>s</code>.</li>
+<li>(k) be the number of distinct characters encountered.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation or resource</th>
+<th style="text-align: right">Cost</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Advance <code>right</code></td>
+<td style="text-align: right">(O(n)) total</td>
+<td>Each input position is processed once.</td>
+</tr>
+<tr>
+<td>Look up <code>last[c]</code></td>
+<td style="text-align: right">(O(1)) average per character</td>
+<td>Expected hash-map lookup.</td>
+</tr>
+<tr>
+<td>Update <code>last[c]</code></td>
+<td style="text-align: right">(O(1)) average per character</td>
+<td>Expected hash-map insertion or replacement.</td>
+</tr>
+<tr>
+<td>Advance <code>left</code></td>
+<td style="text-align: right">(O(n)) total</td>
+<td>It only moves forward and never exceeds <code>n</code>.</td>
+</tr>
+<tr>
+<td>Update <code>best</code></td>
+<td style="text-align: right">(O(1)) per character</td>
+<td>One integer comparison.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Time: (O(n)) average.</strong> There is one iteration per character. Hash-map operations are expected constant time, so the total expected time is linear. This is not a strict worst-case guarantee for adversarial hash collisions.</p>
+<p><strong>Auxiliary space: (O(k)), at most (O(n)).</strong> The map retains one latest index per distinct character encountered. It does not store every substring or a copy of the current window. Since the input allows many possible symbols, it is safer to express the bound as (O(k)) rather than assume a tiny fixed alphabet.</p>
+<p>The algorithm does not allocate a substring at each step. It stores indices and computes lengths, so substring-copying costs do not appear in the complexity.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align: right">Expected output</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td style="text-align: right">0</td>
+<td>Empty input leaves <code>best</code> unchanged.</td>
+</tr>
+<tr>
+<td><code>&quot;a&quot;</code></td>
+<td style="text-align: right">1</td>
+<td>A one-character window.</td>
+</tr>
+<tr>
+<td><code>&quot;aaaaa&quot;</code></td>
+<td style="text-align: right">1</td>
+<td>Every new character forces a boundary jump.</td>
+</tr>
+<tr>
+<td><code>&quot;abcdef&quot;</code></td>
+<td style="text-align: right">6</td>
+<td>No duplicate occurs, so the window grows to the end.</td>
+</tr>
+<tr>
+<td><code>&quot;abba&quot;</code></td>
+<td style="text-align: right">2</td>
+<td>A stale occurrence must not move <code>left</code> backwards.</td>
+</tr>
+<tr>
+<td><code>&quot;tmmzuxt&quot;</code></td>
+<td style="text-align: right">5</td>
+<td>The repeated <code>t</code> at the end is outside the active window.</td>
+</tr>
+<tr>
+<td><code>&quot;abcabcbb&quot;</code></td>
+<td style="text-align: right">3</td>
+<td>Repeated jumps preserve the maximum.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>&quot;abba&quot;</code> case is particularly useful. After processing the second <code>b</code>, the window starts at index 2. When the final <code>a</code> arrives, its previous index is 0. The condition <code>0 &gt;= 2</code> is false, so the algorithm keeps <code>left</code> at 2. Without this guard, the boundary would incorrectly jump backwards and include a repeated <code>b</code>.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<p><strong>Moving <code>left</code> to <code>prev + 1</code> without checking <code>prev &gt;= left</code>.</strong> The map stores history for the whole processed prefix. An old occurrence outside the active window is irrelevant.</p>
+<p><strong>Updating the answer before repairing the window.</strong> The temporary range may contain a duplicate. Only measure after the boundary has been corrected.</p>
+<p><strong>Updating the map before reading the previous index.</strong> This replaces the useful historical index with <code>right</code>.</p>
+<p><strong>Treating a subsequence as a substring.</strong> Characters must remain contiguous. For <code>pwwkew</code>, <code>pwke</code> is not a candidate even though its characters appear in order.</p>
+<p><strong>Using a truthiness check for the Python index.</strong> Index 0 is valid. Use membership or an explicit <code>None</code> check.</p>
+<h2 id="when-this-pattern-applies"><a class="anchor" href="#when-this-pattern-applies" aria-label="Link to this section">#</a>When this pattern applies</h2>
+<p>The same approach is useful when a contiguous range must satisfy a condition and the right boundary advances in one direction. A last-seen map is especially useful when a newly added item can be tied to a previous position and the left boundary can jump directly past that position.</p>
+<p>It is not a universal replacement for every sliding window. If validity depends on counts, sums, or several interacting conditions, a frequency map or a different window-maintenance rule may be needed. The key question is whether the state can be repaired incrementally when the right boundary advances.</p>
+<p>A useful interview follow-up is to return the actual longest substring rather than its length. Keep the start index whenever <code>best</code> increases, then take the final range once the scan finishes. Avoid creating a substring on every iteration.</p>
+<h2 id="repository-solutions"><a class="anchor" href="#repository-solutions" aria-label="Link to this section">#</a>Repository solutions</h2>
+<ul>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0003-longest-substring-without-repeating-characters.kt" target="_blank" rel="noopener">Kotlin solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0003-longest-substring-without-repeating-characters.py" target="_blank" rel="noopener">Python solution</a></li>
+<li><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" target="_blank" rel="noopener">LeetCode problem</a></li>
+</ul>
+<p>The repository files were read and match the implementations shown above.</p>
+<h2 id="takeaway"><a class="anchor" href="#takeaway" aria-label="Link to this section">#</a>Takeaway</h2>
+<p>The map remembers where each character last appeared. The window boundary uses that information to skip every start position that would still contain a duplicate. Because both pointers move only forward, the scan stays linear on average.</p>
+<p>The detail worth remembering is the guard <code>prev &gt;= left</code>. It separates a duplicate inside the active window from a historical occurrence that no longer matters.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -129,7 +422,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0002-add-two-numbers/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">2. Add Two Numbers</span></a><a class="pn-link pn-next" href="../../problems/0006-zigzag-conversion/" rel="next"><span class="pn-label">Next</span><span class="pn-title">6. Zigzag Conversion</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-problem">The problem</a></li><li class="toc-l2"><a href="#start-with-the-repeated-work">Start with the repeated work</a></li><li class="toc-l2"><a href="#the-sliding-window-model">The sliding-window model</a></li><li class="toc-l3"><a href="#why-jump-instead-of-shrink-one-position-at-a-time">Why jump instead of shrink one position at a time?</a></li><li class="toc-l2"><a href="#walk-through-abcabcbb">Walk through abcabcbb</a></li><li class="toc-l2"><a href="#the-invariant">The invariant</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l3"><a href="#character-indexing-note">Character indexing note</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#when-this-pattern-applies">When this pattern applies</a></li><li class="toc-l2"><a href="#repository-solutions">Repository solutions</a></li><li class="toc-l2"><a href="#takeaway">Takeaway</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

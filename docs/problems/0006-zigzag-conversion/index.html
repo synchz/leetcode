@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6. Zigzag Conversion · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 6. Zigzag Conversion (Medium) solved in Kotlin and Python. Keep one string per row and walk down and up the rows, bouncing at the first and last row. Append each character to its current row, then join the rows.">
+<meta name="description" content="Medium · Top Interview 150 · String simulation">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="6. Zigzag Conversion · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 6. Zigzag Conversion (Medium) solved in Kotlin and Python. Keep one string per row and walk down and up the rows, bouncing at the first and last row. Append each character to its current row, then join the rows.">
+<meta property="og:description" content="Medium · Top Interview 150 · String simulation">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">6. Zigzag Conversion</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#6</p>
   <h1>Zigzag Conversion</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-07">2026-12-07</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/zigzag-conversion/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -50,12 +50,357 @@
   <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
   <dl><div><dt>Runtime</dt><dd>8 ms</dd></div><div><dt>Memory</dt><dd>19.39 MB</dd></div></dl>
 </div></section>
+<figure class="cover"><a href="assets/cover.png" class="zoom"><img src="assets/cover.png" alt="Zigzag Conversion. A descending and ascending path across three rows, with PAYPALISHIRING converted to PAHNAPLSIIGYIR." width="1600" height="900" decoding="async" fetchpriority="high"></a></figure>
+<article class="prose article-body">
+<p><em>Medium · Top Interview 150 · String simulation</em></p>
+<p>The easiest way to get this problem wrong is to spend time building a rectangular matrix. The output does not need the empty cells in that matrix. It only needs the characters grouped by the row in which they appear.</p>
+<p>That changes the implementation. Keep one buffer per row, walk down and then up through the row indexes, and concatenate the buffers when the input has been consumed.</p>
+<ul>
+<li><strong>Problem:</strong> <a href="https://leetcode.com/problems/zigzag-conversion/" target="_blank" rel="noopener">LeetCode 6, Zigzag Conversion</a></li>
+<li><strong>Kotlin:</strong> <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0006-zigzag-conversion.kt" target="_blank" rel="noopener">0006-zigzag-conversion.kt</a></li>
+<li><strong>Python:</strong> <a href="https://github.com/synchz/leetcode/blob/main/python/0006-zigzag-conversion.py" target="_blank" rel="noopener">0006-zigzag-conversion.py</a></li>
+<li><strong>Repository:</strong> <a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">synchz/leetcode</a></li>
+</ul>
+<h2 id="1-understand-the-transformation"><a class="anchor" href="#1-understand-the-transformation" aria-label="Link to this section">#</a>1. Understand the transformation</h2>
+<p>Given a string <code>s</code> and a row count <code>numRows</code>, write the characters in a zigzag pattern. Start at the top row, move down one row for each character, and reverse direction after reaching the bottom. Continue moving upward until the top row is reached, then repeat.</p>
+<p>The required output is the contents of each row concatenated from the first row to the last.</p>
+<p>For the first example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  s = &quot;PAYPALISHIRING&quot;, numRows = 3</span>
+<span class="ln">Output: &quot;PAHNAPLSIIGYIR&quot;</span></code></pre></div>
+<p>The conceptual arrangement is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">P   A   H   N</span>
+<span class="ln">A P L S I I G</span>
+<span class="ln">Y   I   R</span></code></pre></div>
+<p>The important constraints are <code>1 &lt;= s.length &lt;= 1000</code> and <code>1 &lt;= numRows &lt;= 1000</code>. The input contains English letters, commas, and periods. The number of rows can be greater than or equal to the number of characters, so the implementation needs a direct return for that case. <a href="https://leetcode.com/problems/zigzag-conversion/" target="_blank" rel="noopener">Official problem statement</a>.</p>
+<h2 id="2-start-with-the-representation"><a class="anchor" href="#2-start-with-the-representation" aria-label="Link to this section">#</a>2. Start with the representation</h2>
+<p>A literal simulation could allocate a two-dimensional grid, place each character at a row and column, then scan the grid row by row.</p>
+<p>That representation stores information the answer never uses. Empty cells do not affect the order of the characters. The column coordinate is also unnecessary because characters are appended in their original input order within each row.</p>
+<p>The only state that matters is:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rows[r]</code></td>
+<td>Characters assigned to row <code>r</code>, in input order</td>
+</tr>
+<tr>
+<td><code>row</code></td>
+<td>Row that receives the next character</td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td>Direction of the next row movement: <code>1</code> downward or <code>-1</code> upward</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a streaming simulation. Each input character is assigned once, and the buffers preserve the order needed for the final concatenation.</p>
+<h2 id="3-derive-the-boundary-transition"><a class="anchor" href="#3-derive-the-boundary-transition" aria-label="Link to this section">#</a>3. Derive the boundary transition</h2>
+<p>The row index follows a repeating sequence. With three rows, it is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">0, 1, 2, 1, 0, 1, 2, 1, ...</span></code></pre></div>
+<p>With four rows, it is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">0, 1, 2, 3, 2, 1, 0, 1, ...</span></code></pre></div>
+<p>The transition has two rules:</p>
+<ol>
+<li>At row <code>0</code>, the next movement must be downward, so set <code>step = 1</code>.</li>
+<li>At row <code>numRows - 1</code>, the next movement must be upward, so set <code>step = -1</code>.</li>
+</ol>
+<p>After correcting the direction at the current boundary, update the row with <code>row += step</code>.</p>
+<p>The order matters. Append the current character first, inspect the boundary of the row that received it, update the direction, and only then move to the next row. This makes both endpoints part of the output exactly once.</p>
+<p>The starting state is <code>row = 0</code> and <code>step = 1</code>. The first character goes into row zero. The boundary check keeps the movement downward, so the next character goes into row one.</p>
+<h2 id="4-walk-through-the-example"><a class="anchor" href="#4-walk-through-the-example" aria-label="Link to this section">#</a>4. Walk through the example</h2>
+<p>Use <code>s = &quot;PAYPALISHIRING&quot;</code> and <code>numRows = 3</code>.</p>
+<p>The row sequence is <code>0, 1, 2, 1</code>, repeated. The table below records the row receiving each character. The direction shown is the direction after the boundary check for that character.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Input index</th>
+<th style="text-align: center">Character</th>
+<th style="text-align: right">Row used</th>
+<th style="text-align: center">Direction after placement</th>
+<th>Row buffers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">0</td>
+<td style="text-align: center">P</td>
+<td style="text-align: right">0</td>
+<td style="text-align: center">down</td>
+<td><code>P / &quot;&quot; / &quot;&quot;</code></td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: center">A</td>
+<td style="text-align: right">1</td>
+<td style="text-align: center">down</td>
+<td><code>P / A / &quot;&quot;</code></td>
+</tr>
+<tr>
+<td style="text-align: right">2</td>
+<td style="text-align: center">Y</td>
+<td style="text-align: right">2</td>
+<td style="text-align: center">up</td>
+<td><code>P / A / Y</code></td>
+</tr>
+<tr>
+<td style="text-align: right">3</td>
+<td style="text-align: center">P</td>
+<td style="text-align: right">1</td>
+<td style="text-align: center">up</td>
+<td><code>P / AP / Y</code></td>
+</tr>
+<tr>
+<td style="text-align: right">4</td>
+<td style="text-align: center">A</td>
+<td style="text-align: right">0</td>
+<td style="text-align: center">down</td>
+<td><code>PA / AP / Y</code></td>
+</tr>
+<tr>
+<td style="text-align: right">5</td>
+<td style="text-align: center">L</td>
+<td style="text-align: right">1</td>
+<td style="text-align: center">down</td>
+<td><code>PA / APL / Y</code></td>
+</tr>
+<tr>
+<td style="text-align: right">6</td>
+<td style="text-align: center">I</td>
+<td style="text-align: right">2</td>
+<td style="text-align: center">up</td>
+<td><code>PA / APL / YI</code></td>
+</tr>
+<tr>
+<td style="text-align: right">7</td>
+<td style="text-align: center">S</td>
+<td style="text-align: right">1</td>
+<td style="text-align: center">up</td>
+<td><code>PA / APLS / YI</code></td>
+</tr>
+<tr>
+<td style="text-align: right">8</td>
+<td style="text-align: center">H</td>
+<td style="text-align: right">0</td>
+<td style="text-align: center">down</td>
+<td><code>PAH / APLS / YI</code></td>
+</tr>
+<tr>
+<td style="text-align: right">9</td>
+<td style="text-align: center">I</td>
+<td style="text-align: right">1</td>
+<td style="text-align: center">down</td>
+<td><code>PAH / APLSI / YI</code></td>
+</tr>
+<tr>
+<td style="text-align: right">10</td>
+<td style="text-align: center">R</td>
+<td style="text-align: right">2</td>
+<td style="text-align: center">up</td>
+<td><code>PAH / APLSI / YIR</code></td>
+</tr>
+<tr>
+<td style="text-align: right">11</td>
+<td style="text-align: center">I</td>
+<td style="text-align: right">1</td>
+<td style="text-align: center">up</td>
+<td><code>PAH / APLSII / YIR</code></td>
+</tr>
+<tr>
+<td style="text-align: right">12</td>
+<td style="text-align: center">N</td>
+<td style="text-align: right">0</td>
+<td style="text-align: center">down</td>
+<td><code>PAHN / APLSII / YIR</code></td>
+</tr>
+<tr>
+<td style="text-align: right">13</td>
+<td style="text-align: center">G</td>
+<td style="text-align: right">1</td>
+<td style="text-align: center">down</td>
+<td><code>PAHN / APLSIIG / YIR</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>At the end of the scan, the buffers are:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">row 0: PAHN</span>
+<span class="ln">row 1: APLSIIG</span>
+<span class="ln">row 2: YIR</span></code></pre></div>
+<p>Joining them in row order gives:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">PAHN + APLSIIG + YIR = PAHNAPLSIIGYIR</span></code></pre></div>
+<p>The animated flow diagram in <code>assets/zigzag-flow.gif</code> shows the same input as the characters are assigned. <code>assets/zigzag-flow.png</code> is the static fallback with the conceptual layout, final buffers, and output.</p>
+<figure class="figure figure-wide"><a href="assets/zigzag-flow.gif" class="zoom"><img src="assets/zigzag-flow.gif" alt="Animated trace of PAYPALISHIRING across three row buffers. Characters are assigned in order, direction changes at the top and bottom, and the buffers are joined as PAHNAPLSIIGYIR." width="1400" height="850" loading="lazy" decoding="async"></a><figcaption>The row pointer moves down to the last row, reverses, and moves back up. Each character is appended before the next row is selected.</figcaption></figure>
+<h2 id="5-kotlin-implementation"><a class="anchor" href="#5-kotlin-implementation" aria-label="Link to this section">#</a>5. Kotlin implementation</h2>
+<p>The following is the repository implementation.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">convert</span>(s: <span class="tok-t">String</span>, numRows: <span class="tok-t">Int</span>): <span class="tok-t">String</span> {</span>
+<span class="ln">        <span class="tok-k">if</span> (numRows == <span class="tok-n">1</span> || numRows &gt;= s.length) <span class="tok-k">return</span> s</span>
+<span class="ln">        <span class="tok-k">val</span> rows = <span class="tok-t">Array</span>(numRows) { <span class="tok-t">StringBuilder</span>() }</span>
+<span class="ln">        <span class="tok-k">var</span> row = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> step = <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">for</span> (ch <span class="tok-k">in</span> s) {</span>
+<span class="ln">            rows[row].<span class="tok-f">append</span>(ch)</span>
+<span class="ln">            <span class="tok-k">if</span> (row == <span class="tok-n">0</span>) step = <span class="tok-n">1</span></span>
+<span class="ln">            <span class="tok-k">else</span> <span class="tok-k">if</span> (row == numRows - <span class="tok-n">1</span>) step = -<span class="tok-n">1</span></span>
+<span class="ln">            row += step</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> rows.<span class="tok-f">joinToString</span>(<span class="tok-s">&quot;&quot;</span>) { <span class="tok-l">it</span>.<span class="tok-f">toString</span>() }</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>Array(numRows) { StringBuilder() }</code> creates a distinct mutable buffer for every row. This is important: each row must retain its own sequence, and appending to one row must not affect another.</p>
+<p><code>StringBuilder.append</code> adds a character without creating a new immutable string for every append. The loop then changes only the row and direction state. Finally, <code>joinToString</code> visits the row buffers in array order and creates the returned string.</p>
+<p>The early return handles both cases in which the zigzag cannot change the input:</p>
+<ul>
+<li>With one row, every character belongs to row zero.</li>
+<li>When <code>numRows &gt;= s.length</code>, the input cannot reach a second row, so the original order is already the answer.</li>
+</ul>
+<h2 id="6-python-implementation"><a class="anchor" href="#6-python-implementation" aria-label="Link to this section">#</a>6. Python implementation</h2>
+<p>The following is the repository implementation.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">convert</span>(<span class="tok-l">self</span>, s: str, numRows: int) -&gt; str:</span>
+<span class="ln">        <span class="tok-k">if</span> numRows == <span class="tok-n">1</span> <span class="tok-k">or</span> numRows &gt;= <span class="tok-b">len</span>(s):</span>
+<span class="ln">            <span class="tok-k">return</span> s</span>
+<span class="ln">        rows = [<span class="tok-s">&quot;&quot;</span>] * numRows</span>
+<span class="ln">        row = <span class="tok-n">0</span></span>
+<span class="ln">        step = <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">for</span> ch <span class="tok-k">in</span> s:</span>
+<span class="ln">            rows[row] += ch</span>
+<span class="ln">            <span class="tok-k">if</span> row == <span class="tok-n">0</span>:</span>
+<span class="ln">                step = <span class="tok-n">1</span></span>
+<span class="ln">            <span class="tok-k">elif</span> row == numRows - <span class="tok-n">1</span>:</span>
+<span class="ln">                step = -<span class="tok-n">1</span></span>
+<span class="ln">            row += step</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-s">&quot;&quot;</span>.<span class="tok-f">join</span>(rows)</span></code></pre></div>
+<p>The control flow is the same as Kotlin. Python's <code>rows = [&quot;&quot;] * numRows</code> is safe here because strings are immutable. Each <code>rows[row] += ch</code> assigns a new string back to one list slot; it does not mutate a shared string object.</p>
+<p>There is one language-specific complexity detail worth keeping visible. Python strings are immutable, so concatenating a character to an existing row string may copy the existing row contents. The language does not promise constant-time <code>+=</code> for strings. In a strict worst-case analysis, repeated row-string concatenation can therefore take <strong>O(n²)</strong> time, even though the row assignment logic itself performs one iteration per input character. The final <code>join</code> is linear.</p>
+<p>If a guaranteed linear-time Python implementation is required, store characters in per-row lists and join each list once. That changes the supplied implementation, so the code above remains unchanged here to match the repository.</p>
+<h2 id="7-correctness-argument"><a class="anchor" href="#7-correctness-argument" aria-label="Link to this section">#</a>7. Correctness argument</h2>
+<p>Consider the invariant immediately before each loop iteration:</p>
+<ul>
+<li><code>row</code> is the row where the next input character belongs in the zigzag traversal.</li>
+<li>Each row buffer contains exactly the characters already processed that belong to that row, in their original input order.</li>
+<li><code>step</code> points toward the next row after the current position, except that a boundary check is applied after appending the current character.</li>
+</ul>
+<p>Initially, no characters have been processed. The next character belongs in row zero, <code>row</code> is zero, and the initial direction is downward. The invariant holds.</p>
+<p>For the next character, the algorithm appends it to <code>rows[row]</code>. This places it in the row selected by the traversal and preserves input order because characters are processed from left to right.</p>
+<p>If the current row is the first row, the next move must be downward. If it is the last row, the next move must be upward. Otherwise, the direction remains unchanged. Updating <code>row</code> by <code>step</code> therefore selects the correct row for the next character. The invariant is preserved.</p>
+<p>When the loop ends, every input character has been assigned to exactly one row, and every row buffer preserves the order of its assigned characters. Reading the conceptual zigzag line by line is exactly the same as concatenating those buffers in row order. The returned string is therefore the required conversion.</p>
+<p>The loop terminates because each iteration consumes exactly one character and the input is finite.</p>
+<h2 id="8-complexity-analysis"><a class="anchor" href="#8-complexity-analysis" aria-label="Link to this section">#</a>8. Complexity analysis</h2>
+<p>Let <code>n</code> be the length of <code>s</code> and <code>r</code> be <code>numRows</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation or resource</th>
+<th style="text-align: right">Kotlin</th>
+<th style="text-align: right">Supplied Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early-return check</td>
+<td style="text-align: right">O(1)</td>
+<td style="text-align: right">O(1)</td>
+</tr>
+<tr>
+<td>Character traversal</td>
+<td style="text-align: right">O(n)</td>
+<td style="text-align: right">O(n) loop iterations</td>
+</tr>
+<tr>
+<td>Appending to row buffers</td>
+<td style="text-align: right">O(n) total amortized with <code>StringBuilder</code></td>
+<td style="text-align: right">Up to O(n²) total worst case due to immutable string concatenation</td>
+</tr>
+<tr>
+<td>Final row concatenation</td>
+<td style="text-align: right">O(n)</td>
+<td style="text-align: right">O(n)</td>
+</tr>
+<tr>
+<td>Auxiliary row storage</td>
+<td style="text-align: right">O(n + r)</td>
+<td style="text-align: right">O(n + r)</td>
+</tr>
+<tr>
+<td>Returned output</td>
+<td style="text-align: right">O(n)</td>
+<td style="text-align: right">O(n)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For Kotlin, the total time is <strong>O(n)</strong> and auxiliary space is <strong>O(n + r)</strong>. Since the constraints allow <code>r</code> to be as large as <code>n</code>, this is O(n). The row array itself uses O(r) references, while the buffers collectively hold at most n characters.</p>
+<p>For the exact Python code shown, the strict worst-case time bound is <strong>O(n²)</strong> because <code>rows[row] += ch</code> can repeatedly copy an increasingly long immutable string. Its auxiliary storage remains O(n + r), excluding the returned output. If per-row character lists are used instead, appending is amortized O(1), and the complete algorithm becomes O(n) time with O(n + r) auxiliary space.</p>
+<p>This distinction is useful in interviews. The row traversal is linear in both languages, but the cost of the chosen buffer operation depends on the language and data structure.</p>
+<h2 id="9-edge-cases"><a class="anchor" href="#9-edge-cases" aria-label="Link to this section">#</a>9. Edge cases</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected output</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>s = &quot;A&quot;, numRows = 1</code></td>
+<td><code>&quot;A&quot;</code></td>
+<td>One row needs no movement</td>
+</tr>
+<tr>
+<td><code>s = &quot;AB&quot;, numRows = 3</code></td>
+<td><code>&quot;AB&quot;</code></td>
+<td>There are fewer characters than rows</td>
+</tr>
+<tr>
+<td><code>s = &quot;ABC&quot;, numRows = 2</code></td>
+<td><code>&quot;ACB&quot;</code></td>
+<td>Direction reverses at each endpoint</td>
+</tr>
+<tr>
+<td><code>s = &quot;PAYPALISHIRING&quot;, numRows = 4</code></td>
+<td><code>&quot;PINALSIGYAHRPI&quot;</code></td>
+<td>The traversal includes diagonal upward steps</td>
+</tr>
+<tr>
+<td><code>s = &quot;AB&quot;, numRows = 1</code></td>
+<td><code>&quot;AB&quot;</code></td>
+<td>All characters remain in row zero</td>
+</tr>
+</tbody>
+</table></div>
+<p>The official constraints exclude an empty string and a zero row count. The early-return condition is still safe for an empty string in these implementations, but callers must not pass <code>numRows = 0</code> with a nonempty string.</p>
+<h2 id="10-common-mistakes"><a class="anchor" href="#10-common-mistakes" aria-label="Link to this section">#</a>10. Common mistakes</h2>
+<p><strong>Building a full matrix.</strong> A matrix makes the drawing look familiar, but most cells are empty. Per-row buffers keep only the data needed for the answer.</p>
+<p><strong>Changing direction before appending.</strong> The current character belongs to the current row. Reverse direction after placing it at a boundary, then calculate the next row.</p>
+<p><strong>Reversing at the wrong index.</strong> The bottom row is <code>numRows - 1</code>, not <code>numRows</code>. Array indexes are zero-based.</p>
+<p><strong>Forgetting the one-row case.</strong> With one row, the top and bottom boundaries are the same. A normal direction update would not represent a meaningful traversal. Return the input directly.</p>
+<p><strong>Assuming every append has the same cost in every language.</strong> Kotlin's <code>StringBuilder</code> is designed for mutable accumulation. Python strings are immutable, so repeated <code>+=</code> has a different worst-case cost.</p>
+<h2 id="11-a-useful-follow-up-derive-the-cycle-length"><a class="anchor" href="#11-a-useful-follow-up-derive-the-cycle-length" aria-label="Link to this section">#</a>11. A useful follow-up: derive the cycle length</h2>
+<p>The row traversal has a period of:</p>
+<p>[
+cycle = 2 \times (numRows - 1)
+]</p>
+<p>For three rows, the cycle length is four: <code>0, 1, 2, 1</code>. For four rows, it is six: <code>0, 1, 2, 3, 2, 1</code>.</p>
+<p>This gives another solution: visit each row and calculate which input indexes belong to it. The first and last rows receive one character per cycle. Middle rows receive two characters per cycle, one on the downward segment and one on the upward diagonal.</p>
+<p>That approach can also run in O(n) time, but it requires index arithmetic and careful handling of the diagonal position. The simulation used here is easier to inspect because its state directly mirrors the movement described in the problem.</p>
+<p>I prefer the row simulation when the goal is a clear implementation. The cycle-based version is useful when an interviewer asks for a formula-driven traversal or when the row-to-index relationship itself is the focus.</p>
+<h2 id="12-interview-takeaway"><a class="anchor" href="#12-interview-takeaway" aria-label="Link to this section">#</a>12. Interview takeaway</h2>
+<p>The main decision is the representation. A drawn zigzag suggests a two-dimensional grid, but the output only needs characters grouped by row. Once that is clear, the traversal needs only a row index and a direction flag.</p>
+<p>When solving a simulation problem, ask which parts of the visual model affect the final output. Removing coordinates or empty cells that do not contribute to the answer often produces a smaller and easier-to-reason-about implementation.</p>
+<h2 id="sources"><a class="anchor" href="#sources" aria-label="Link to this section">#</a>Sources</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/zigzag-conversion/" target="_blank" rel="noopener">LeetCode 6, Zigzag Conversion</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0006-zigzag-conversion.kt" target="_blank" rel="noopener">Kotlin solution in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0006-zigzag-conversion.py" target="_blank" rel="noopener">Python solution in synchz/leetcode</a></li>
+</ul>
+<figure class="figure figure-wide"><a href="assets/zigzag-flow.png" class="zoom"><img src="assets/zigzag-flow.png" alt="Static trace of the three-row zigzag layout and the final row buffers PAHN, APLSIIG, and YIR." width="1600" height="1100" loading="lazy" decoding="async"></a><figcaption>The final row buffers are PAHN, APLSIIG, and YIR. Reading them in row order produces PAHNAPLSIIGYIR.</figcaption></figure>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Keep one string per row and walk down and up the rows, bouncing at the first and last row. Append each character to its current row, then join the rows.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(n)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -129,7 +474,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0003-longest-substring-without-repeating-characters/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">3. Longest Substring Without Repeating Characters</span></a><a class="pn-link pn-next" href="../../problems/0011-container-with-most-water/" rel="next"><span class="pn-label">Next</span><span class="pn-title">11. Container With Most Water</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#1-understand-the-transformation">1. Understand the transformation</a></li><li class="toc-l2"><a href="#2-start-with-the-representation">2. Start with the representation</a></li><li class="toc-l2"><a href="#3-derive-the-boundary-transition">3. Derive the boundary transition</a></li><li class="toc-l2"><a href="#4-walk-through-the-example">4. Walk through the example</a></li><li class="toc-l2"><a href="#5-kotlin-implementation">5. Kotlin implementation</a></li><li class="toc-l2"><a href="#6-python-implementation">6. Python implementation</a></li><li class="toc-l2"><a href="#7-correctness-argument">7. Correctness argument</a></li><li class="toc-l2"><a href="#8-complexity-analysis">8. Complexity analysis</a></li><li class="toc-l2"><a href="#9-edge-cases">9. Edge cases</a></li><li class="toc-l2"><a href="#10-common-mistakes">10. Common mistakes</a></li><li class="toc-l2"><a href="#11-a-useful-follow-up-derive-the-cycle-length">11. A useful follow-up: derive the cycle length</a></li><li class="toc-l2"><a href="#12-interview-takeaway">12. Interview takeaway</a></li><li class="toc-l2"><a href="#sources">Sources</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

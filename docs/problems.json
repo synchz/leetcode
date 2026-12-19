@@ -13,7 +13,7 @@
     "difficulty": "Medium",
     "date": "2026-12-09",
     "slug": "0003-longest-substring-without-repeating-characters",
-    "article": false
+    "article": true
   },
   {
     "number": 6,
@@ -21,7 +21,7 @@
     "difficulty": "Medium",
     "date": "2026-12-07",
     "slug": "0006-zigzag-conversion",
-    "article": false
+    "article": true
   },
   {
     "number": 11,
@@ -29,7 +29,7 @@
     "difficulty": "Medium",
     "date": "2026-12-08",
     "slug": "0011-container-with-most-water",
-    "article": false
+    "article": true
   },
   {
     "number": 12,
