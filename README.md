@@ -57,6 +57,7 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-18 | 117 | [Populating Next Right Pointers in Each Node II](https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/) | Medium | 2 | [Kotlin](kotlin/0117-populating-next-right-pointers-in-each-node-ii.kt), [Python](python/0117-populating-next-right-pointers-in-each-node-ii.py) |
 | 2026-12-18 | 114 | [Flatten Binary Tree to Linked List](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) | Medium | 2 | [Kotlin](kotlin/0114-flatten-binary-tree-to-linked-list.kt), [Python](python/0114-flatten-binary-tree-to-linked-list.py) |
 | 2026-12-18 | 129 | [Sum Root to Leaf Numbers](https://leetcode.com/problems/sum-root-to-leaf-numbers/) | Medium | 2 | [Kotlin](kotlin/0129-sum-root-to-leaf-numbers.kt), [Python](python/0129-sum-root-to-leaf-numbers.py) |
+| 2026-12-19 | 124 | [Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/) | Hard | 4 | [Kotlin](kotlin/0124-binary-tree-maximum-path-sum.kt), [Python](python/0124-binary-tree-maximum-path-sum.py) |
 
 ## License
 
