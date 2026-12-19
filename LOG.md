@@ -102,6 +102,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-18 | 129. Sum Root to Leaf Numbers | Kotlin | Accepted | 10 ms | 47.33 MB | 0 |
 | 2026-12-19 | 124. Binary Tree Maximum Path Sum | Python | Accepted | 12 ms | 25.55 MB | 4 |
 | 2026-12-19 | 124. Binary Tree Maximum Path Sum | Kotlin | Accepted | 38 ms | 59.91 MB | 0 |
+| 2026-12-19 | 173. Binary Search Tree Iterator | Python | Accepted | 23 ms | 25.34 MB | 2 |
+| 2026-12-19 | 173. Binary Search Tree Iterator | Kotlin | Accepted | 56 ms | 62.92 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -124,4 +126,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-16 | 6 | 6 |
 | 2026-12-17 | 6 | 6 |
 | 2026-12-18 | 6 | 6 |
-| 2026-12-19 | 4 | 6 |
+| 2026-12-19 | 6 | 6 |
