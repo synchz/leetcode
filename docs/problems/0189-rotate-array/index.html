@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>189. Rotate Array · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 189. Rotate Array (Medium) solved in Kotlin and Python. Reduce k modulo n, reverse the whole array, then reverse the first k items and the remaining n - k items separately.">
+<meta name="description" content="How do you move every element of an array three positions to the right without allocating another array? Repeated shifts solve the problem, but the work becomes expensive as the rotation count grows.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="189. Rotate Array · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 189. Rotate Array (Medium) solved in Kotlin and Python. Reduce k modulo n, reverse the whole array, then reverse the first k items and the remaining n - k items separately.">
+<meta property="og:description" content="How do you move every element of an array three positions to the right without allocating another array? Repeated shifts solve the problem, but the work becomes expensive as the rotation count grows.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">189. Rotate Array</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#189</p>
   <h1>Rotate Array</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-02">2026-12-02</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/rotate-array/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -50,12 +50,223 @@
   <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
   <dl><div><dt>Runtime</dt><dd>29 ms</dd></div><div><dt>Memory</dt><dd>35.2 MB</dd></div></dl>
 </div></section>
+<figure class="cover"><a href="assets/lc189-cover.png" class="zoom"><img src="assets/lc189-cover.png" alt="LeetCode 189, Rotate Array. Input 1, 2, 3, 4, 5, 6, 7 becomes 5, 6, 7, 1, 2, 3, 4 for k = 3. Three reversals using pointer swaps take O(n) time and O(1) auxiliary space." width="1600" height="900" decoding="async" fetchpriority="high"></a><figcaption>A right rotation by three moves the final three elements to the front while preserving their order.</figcaption></figure>
+<article class="prose article-body">
+<p>How do you move every element of an array three positions to the right without allocating another array? Repeated shifts solve the problem, but the work becomes expensive as the rotation count grows.</p>
+<p>The useful observation in Rotate Array, a Medium problem, is that the rotation only needs to exchange the positions of two contiguous groups while preserving the order inside each group. Three reversals accomplish exactly that.</p>
+<h2 id="what-the-problem-asks"><a class="anchor" href="#what-the-problem-asks" aria-label="Link to this section">#</a>What the problem asks</h2>
+<p>Modify the supplied array <code>nums</code> in place so that every element moves <code>k</code> positions to the right. Elements that pass the last index wrap around to the start.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">nums = [1, 2, 3, 4, 5, 6, 7]</span>
+<span class="ln">k = 3</span>
+<span class="ln"></span>
+<span class="ln">Expected: [5, 6, 7, 1, 2, 3, 4]</span></code></pre></div>
+<p>The <a href="https://leetcode.com/problems/rotate-array/" target="_blank" rel="noopener">official problem</a> allows arrays of 1 to 100,000 elements, a rotation count from 0 to 100,000, and signed 32-bit integer values. The follow-up asks whether the rotation can use constant extra space.</p>
+<p>Let <code>n = nums.length</code> (or <code>len(nums)</code> in Python) and <code>shift = k % n</code>. A rotation by <code>n</code> returns every element to its original index, so only the remainder matters. For example, rotating seven elements by ten positions has the same effect as rotating them by three.</p>
+<h2 id="from-shifting-to-exchanging-blocks"><a class="anchor" href="#from-shifting-to-exchanging-blocks" aria-label="Link to this section">#</a>From shifting to exchanging blocks</h2>
+<p>One approach is to save the last element, move the other <code>n - 1</code> elements right by one index, and put the saved element at index 0. Repeating that operation <code>shift</code> times requires O(n × shift) time and O(1) auxiliary space. Every rotation moves elements that were already moved during the previous rotation.</p>
+<p>A faster approach allocates a second array of size <code>n</code>. For each original index <code>i</code>, place its element at <code>(i + shift) % n</code>, then copy the resulting array back into <code>nums</code>. This takes O(n) time and O(n) auxiliary space. It avoids repeated shifts, but does not satisfy the constant space follow-up.</p>
+<p>To remove the second array, look at the original array as two blocks:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">A = [1, 2, 3, 4]</span>
+<span class="ln">B = [5, 6, 7]</span>
+<span class="ln"></span>
+<span class="ln">Original order: A B</span>
+<span class="ln">Required order: B A</span></code></pre></div>
+<p>Block B contains the last <code>shift</code> elements. The problem is to bring B before A without reversing the internal order of either block.</p>
+<p>Reverse the entire array first. This moves B to the front and A to the back, but reverses the elements inside both groups. Now reverse each group separately to restore its internal order. All of this can be done with two pointers and one temporary value.</p>
+<h2 id="walk-through-the-three-reversals"><a class="anchor" href="#walk-through-the-three-reversals" aria-label="Link to this section">#</a>Walk through the three reversals</h2>
+<p>For the example, <code>n = 7</code> and <code>shift = 3</code>. Both ends of each range are inclusive.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Array after operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial array</td>
+<td><code>[1, 2, 3, 4, 5, 6, 7]</code></td>
+</tr>
+<tr>
+<td>Reverse indices 0 through 6</td>
+<td><code>[7, 6, 5, 4, 3, 2, 1]</code></td>
+</tr>
+<tr>
+<td>Reverse indices 0 through 2</td>
+<td><code>[5, 6, 7, 4, 3, 2, 1]</code></td>
+</tr>
+<tr>
+<td>Reverse indices 3 through 6</td>
+<td><code>[5, 6, 7, 1, 2, 3, 4]</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure"><a href="assets/lc189-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc189-operation-flow.gif" alt="Animated flowchart of three reversals, with the array values, inclusive ranges, pointer checks and swaps changing at every step."></a><figcaption>The highlighted range indicates which reversal is running. Each pair of pointer positions is checked before a swap.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc189-flow-trace.png" class="zoom"><img src="assets/lc189-flow-trace.png" alt="Initial array 1, 2, 3, 4, 5, 6, 7; reverse indices 0 through 6 to get 7, 6, 5, 4, 3, 2, 1; reverse indices 0 through 2 to get 5, 6, 7, 4, 3, 2, 1; reverse indices 3 through 6 to get 5, 6, 7, 1, 2, 3, 4." width="1400" height="900" loading="lazy" decoding="async"></a><figcaption>The four rows show the starting array and the result after each inclusive reversal range.</figcaption></figure>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<h3 id="notes-kotlin">Kotlin</h3><p>Reduce k modulo n, reverse the whole array, then reverse the first k items and the remaining n - k items separately.</p><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code><span class="cx-detail">for the in-place Kotlin version</span></li></ul><h3 id="notes-python">Python</h3><p>Reduce k modulo n, reverse the whole list, then reverse the first k items and the remaining n - k items separately.</p><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(n)</code><span class="cx-detail">for the slice copies</span></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<p>During the first reversal, <code>i = 0</code> and <code>j = 6</code>. Swap 1 and 7, then advance both pointers inward. The next swap exchanges 2 and 6; the third exchanges 3 and 5. When both pointers reach index 3, <code>i &lt; j</code> is false, so the value 4 stays where it is.</p>
+<p>After the whole array is reversed, the first three values are <code>[7, 6, 5]</code>. Which range must be reversed next to put 5 at the first index without disturbing the remaining four values? Reverse indices 0 through <code>shift - 1</code>, which is 2. The last reversal starts at index 3 and restores the order of A.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>This is the two-pointer implementation from the <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0189-rotate-array.kt" target="_blank" rel="noopener">Kotlin solution</a>. It modifies the original <code>IntArray</code> and returns <code>Unit</code>.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">rotate</span>(nums: <span class="tok-t">IntArray</span>, k: <span class="tok-t">Int</span>): <span class="tok-t">Unit</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> n = nums.size</span>
+<span class="ln">        <span class="tok-k">val</span> shift = k % n</span>
+<span class="ln">        <span class="tok-f">reverse</span>(nums, <span class="tok-n">0</span>, n - <span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-f">reverse</span>(nums, <span class="tok-n">0</span>, shift - <span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-f">reverse</span>(nums, shift, n - <span class="tok-n">1</span>)</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">fun</span> <span class="tok-f">reverse</span>(nums: <span class="tok-t">IntArray</span>, from: <span class="tok-t">Int</span>, to: <span class="tok-t">Int</span>) {</span>
+<span class="ln">        <span class="tok-k">var</span> i = from</span>
+<span class="ln">        <span class="tok-k">var</span> j = to</span>
+<span class="ln">        <span class="tok-k">while</span> (i &lt; j) {</span>
+<span class="ln">            <span class="tok-k">val</span> temp = nums[i]</span>
+<span class="ln">            nums[i] = nums[j]</span>
+<span class="ln">            nums[j] = temp</span>
+<span class="ln">            i++</span>
+<span class="ln">            j--</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The helper uses inclusive bounds. When <code>shift = 0</code>, the second call receives <code>from = 0</code> and <code>to = -1</code>. Since <code>i &lt; j</code> is false, it never reads an invalid index. The first and third reversals cancel each other. An early return would save this unnecessary work, but is not needed for correctness.</p>
+<p>The temporary value is important. Assigning <code>nums[i] = nums[j]</code> without preserving the old value of <code>nums[i]</code> would overwrite an element that still needs to move to index <code>j</code>.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>The <a href="https://github.com/synchz/leetcode/blob/main/python/0189-rotate-array.py" target="_blank" rel="noopener">Python solution</a> follows the same reversal order using Python's list operations. The import makes its type annotation usable outside LeetCode.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">from</span> typing <span class="tok-k">import</span> <span class="tok-t">List</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">rotate</span>(<span class="tok-l">self</span>, nums: <span class="tok-t">List</span>[int], k: int) -&gt; <span class="tok-l">None</span>:</span>
+<span class="ln">        n = <span class="tok-b">len</span>(nums)</span>
+<span class="ln">        k %= n</span>
+<span class="ln">        <span class="tok-c"># reverse all, then each part</span></span>
+<span class="ln">        nums.<span class="tok-f">reverse</span>()</span>
+<span class="ln">        nums[:k] = nums[:k][::-<span class="tok-n">1</span>]</span>
+<span class="ln">        nums[k:] = nums[k:][::-<span class="tok-n">1</span>]</span></code></pre></div>
+<p><code>nums.reverse()</code> reverses the original list without making a new list. In contrast, <code>nums[:k][::-1]</code> creates temporary slices, and slice assignment copies their elements into the original list. The suffix behaves similarly. This still modifies the caller's list, but requires O(n) auxiliary space.</p>
+<p>If the constant space follow-up applies to Python as well, use explicit pointer swaps instead. Here is an alternative implementation, separate from the repository version:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">from</span> typing <span class="tok-k">import</span> <span class="tok-t">List</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">rotate</span>(<span class="tok-l">self</span>, nums: <span class="tok-t">List</span>[int], k: int) -&gt; <span class="tok-l">None</span>:</span>
+<span class="ln">        n = <span class="tok-b">len</span>(nums)</span>
+<span class="ln">        shift = k % n</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">def</span> <span class="tok-f">reverse</span>(i: int, j: int) -&gt; <span class="tok-l">None</span>:</span>
+<span class="ln">            <span class="tok-k">while</span> i &lt; j:</span>
+<span class="ln">                nums[i], nums[j] = nums[j], nums[i]</span>
+<span class="ln">                i += <span class="tok-n">1</span></span>
+<span class="ln">                j -= <span class="tok-n">1</span></span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">reverse</span>(<span class="tok-n">0</span>, n - <span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-f">reverse</span>(<span class="tok-n">0</span>, shift - <span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-f">reverse</span>(shift, n - <span class="tok-n">1</span>)</span></code></pre></div>
+<p>This version follows the same pointer movement shown in the animation. For the constant space requirement, I prefer the explicit helper: its allocations and index boundaries are easy to reason about in either language.</p>
+<h2 id="why-it-works"><a class="anchor" href="#why-it-works" aria-label="Link to this section">#</a>Why it works</h2>
+<p>Write the original array as AB, where A contains the first <code>n - shift</code> elements and B contains the last <code>shift</code> elements. Denote the reversal of a block X by <code>rev(X)</code>.</p>
+<p>The three operations produce these states:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">AB</span>
+<span class="ln">rev(B) rev(A)</span>
+<span class="ln">B rev(A)</span>
+<span class="ln">BA</span></code></pre></div>
+<p>Reversing a sequence twice restores its original order. After the first reversal, the first <code>shift</code> positions contain <code>rev(B)</code>; the rest contain <code>rev(A)</code>. Reversing those exact ranges produces B and A in their original internal order, so BA is precisely the right rotation.</p>
+<p>Inside each two-pointer reversal, the invariant is that all positions outside the current pointer interval, within the selected range, already hold their final reversed values. A swap puts both endpoints in their final positions. Advancing <code>i</code> and decrementing <code>j</code> preserves the invariant and decreases the remaining interval until the pointers meet or cross. At that point every position in the range is correct, including any middle element, so the helper terminates.</p>
+<p>This proof does not depend on elements being distinct or positive.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>The number of swaps in the Kotlin helper for a range of length <code>m</code> is <code>floor(m / 2)</code>. Across the three reversals, the total is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">floor(n / 2) + floor(shift / 2) + floor((n - shift) / 2)</span></code></pre></div>
+<p>Each swap costs constant time, and the total is bounded by <code>n</code>. Even when <code>shift = 0</code>, the repository implementations still reverse the full array twice. The reversal method therefore takes O(n) time in the worst case; it is linear for the supplied implementations, independent of the original size of <code>k</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Time</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repeated single shifts (after modulo)</td>
+<td>O(1 + n × shift)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Temporary array and copy back</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Kotlin three reversals</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Python slice based three reversals</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Python pointer based alternative</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Python slice based version processes a prefix of length <code>shift</code> and a suffix of length <code>n - shift</code>. Their lengths sum to <code>n</code>. Creating the slices, reversing them and copying them back all contribute linear time; the temporary lists can have length proportional to <code>n</code>. The pointer based implementations store only a fixed number of indices and values, and use no recursion. None of these approaches needs a separate returned result array.</p>
+<h2 id="boundary-cases-worth-checking"><a class="anchor" href="#boundary-cases-worth-checking" aria-label="Link to this section">#</a>Boundary cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align: right">k</th>
+<th>Expected mutated array</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[-1, -100, 3, 99]</code></td>
+<td style="text-align: right">2</td>
+<td><code>[3, 99, -1, -100]</code></td>
+</tr>
+<tr>
+<td><code>[1, 2, 3, 4]</code></td>
+<td style="text-align: right">0</td>
+<td><code>[1, 2, 3, 4]</code></td>
+</tr>
+<tr>
+<td><code>[1, 2, 3, 4]</code></td>
+<td style="text-align: right">4</td>
+<td><code>[1, 2, 3, 4]</code></td>
+</tr>
+<tr>
+<td><code>[1, 2, 3, 4]</code></td>
+<td style="text-align: right">6</td>
+<td><code>[3, 4, 1, 2]</code></td>
+</tr>
+<tr>
+<td><code>[42]</code></td>
+<td style="text-align: right">100000</td>
+<td><code>[42]</code></td>
+</tr>
+<tr>
+<td><code>[2, -1, 2, -1]</code></td>
+<td style="text-align: right">1</td>
+<td><code>[-1, 2, -1, 2]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>One common mistake is reversing the prefix through index <code>shift</code> instead of <code>shift - 1</code>. The range then contains one element too many. Another is treating <code>k</code> as the prefix length before reducing it modulo <code>n</code>.</p>
+<p>The official input guarantees a nonempty array. For a reusable rotation utility that accepts empty arrays, return before computing <code>k % n</code>; the problem's implementation does not need that guard.</p>
+<h2 id="an-interview-follow-up"><a class="anchor" href="#an-interview-follow-up" aria-label="Link to this section">#</a>An interview follow-up</h2>
+<p>A different constant space method follows the index permutation <code>(i + shift) % n</code>, carrying one displaced value at a time around each cycle. If <code>n</code> and <code>shift</code> have a common divisor, that permutation contains multiple disjoint cycles, so traversing only one leaves some indices unchanged. It can also achieve O(n) time and O(1) auxiliary space when implemented with a moved-element count.</p>
+<p>Three reversals are often easier to explain and review because each operation has an explicit range. Cycle replacement is worth considering if the number of writes matters: it can move each element to its destination once, while reversals may move the same element twice.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/rotate-array/" target="_blank" rel="noopener">LeetCode 189. Rotate Array</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0189-rotate-array.kt" target="_blank" rel="noopener">Kotlin repository solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0189-rotate-array.py" target="_blank" rel="noopener">Python repository solution</a></li>
+</ul>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -121,7 +332,7 @@
 </section>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0173-binary-search-tree-iterator/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">173. Binary Search Tree Iterator</span></a><a class="pn-link pn-next" href="../../problems/0202-happy-number/" rel="next"><span class="pn-label">Next</span><span class="pn-title">202. Happy Number</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#what-the-problem-asks">What the problem asks</a></li><li class="toc-l2"><a href="#from-shifting-to-exchanging-blocks">From shifting to exchanging blocks</a></li><li class="toc-l2"><a href="#walk-through-the-three-reversals">Walk through the three reversals</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-it-works">Why it works</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#boundary-cases-worth-checking">Boundary cases worth checking</a></li><li class="toc-l2"><a href="#an-interview-follow-up">An interview follow-up</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

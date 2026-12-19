@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>122. Best Time to Buy and Sell Stock II · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 122. Best Time to Buy and Sell Stock II (Medium) solved in Kotlin and Python. Unlimited transactions are allowed, so every upward step between consecutive days can be taken as profit. Sum all positive differences.">
+<meta name="description" content="For a single stock transaction, finding the lowest price before a higher selling price makes sense. LeetCode 122 changes one rule: you can complete as many transactions as you need.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="122. Best Time to Buy and Sell Stock II · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 122. Best Time to Buy and Sell Stock II (Medium) solved in Kotlin and Python. Unlimited transactions are allowed, so every upward step between consecutive days can be taken as profit. Sum all positive differences.">
+<meta property="og:description" content="For a single stock transaction, finding the lowest price before a higher selling price makes sense. LeetCode 122 changes one rule: you can complete as many transactions as you need.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">122. Best Time to Buy and Sell Stock II</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#122</p>
   <h1>Best Time to Buy and Sell Stock II</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-03">2026-12-03</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -50,12 +50,223 @@
   <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
   <dl><div><dt>Runtime</dt><dd>1 ms</dd></div><div><dt>Memory</dt><dd>20.18 MB</dd></div></dl>
 </div></section>
+<figure class="cover"><a href="assets/lc122-cover.png" class="zoom"><img src="assets/lc122-cover.png" alt="LeetCode 122, Best Time to Buy and Sell Stock II. A graph of prices 7, 1, 5, 3, 6 and 4 highlights the increases from 1 to 5 and 3 to 6. The maximum profit is 7." width="1600" height="900" decoding="async" fetchpriority="high"></a><figcaption>The two rising intervals produce gains of 4 and 3; price drops contribute nothing.</figcaption></figure>
+<article class="prose article-body">
+<p>For a single stock transaction, finding the lowest price before a higher selling price makes sense. LeetCode 122 changes one rule: you can complete as many transactions as you need.</p>
+<p>That changes the algorithm. Instead of looking for the best buy and sell pair across the whole array, we can collect profit from every increase between consecutive days. The interesting part is why those local decisions give us the maximum possible profit.</p>
+<h2 id="understanding-the-problem"><a class="anchor" href="#understanding-the-problem" aria-label="Link to this section">#</a>Understanding the problem</h2>
+<p><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/" target="_blank" rel="noopener">LeetCode 122</a> is a Medium array and greedy problem. Given <code>prices</code>, where each entry represents the price on one day, return the largest total profit possible from buying and selling. You may make unlimited transactions, but you cannot hold more than one share at a time. You may sell and buy again on the same day. There are no transaction fees or cooldown periods.</p>
+<p>Use the official example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  prices = [7, 1, 5, 3, 6, 4]</span>
+<span class="ln">Output: 7</span></code></pre></div>
+<p>Buy at 1 and sell at 5 for a profit of 4. Later, buy at 3 and sell at 6 for another 3. The total is 7.</p>
+<p>The input contains between 1 and 30,000 prices, each between 0 and 10,000. With that many days, repeatedly searching for possible transactions is unnecessary.</p>
+<h2 id="start-with-the-transaction-decisions"><a class="anchor" href="#start-with-the-transaction-decisions" aria-label="Link to this section">#</a>Start with the transaction decisions</h2>
+<p>On each day, there are two states: holding a share or not holding one. From either state, you can wait or make the corresponding trade.</p>
+<p>A straightforward recursive solution explores both choices at each day, carrying the holding state and the current position. It returns the best profit among valid sequences that finish without an unsold share. Without memoization, a binary decision tree has exponential time in the worst case, O(2^n), and O(n) recursion stack space.</p>
+<p>A better general approach is dynamic programming. The maximum future profit depends only on the current day and whether a share is held. Memoizing the two states for each of the n days reduces the time to O(n), with O(n) table and stack space. An iterative version can store just two states and reduce auxiliary space to O(1).</p>
+<p>That is a useful baseline, especially for stock problems with extra restrictions. For this version, though, the transaction rules let us simplify further.</p>
+<h2 id="why-adjacent-price-differences-are-enough"><a class="anchor" href="#why-adjacent-price-differences-are-enough" aria-label="Link to this section">#</a>Why adjacent price differences are enough</h2>
+<p>Consider three prices in an increasing run: <code>[1, 3, 5]</code>.</p>
+<p>Holding from 1 until 5 earns <code>5 - 1 = 4</code>. Selling at 3 and immediately buying again at 3 earns the same total:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">(3 - 1) + (5 - 3) = 2 + 2 = 4</span></code></pre></div>
+<p>The intermediate price cancels out. Splitting one profitable transaction into adjacent profitable intervals does not change its profit.</p>
+<p>If the next price falls, holding the share through that drop reduces profit. Since we can sell before the drop and buy again afterward without fees, there is no benefit to including a negative difference.</p>
+<p>So for every index <code>i</code> starting at 1:</p>
+<ul>
+<li>If <code>prices[i] &gt; prices[i - 1]</code>, add their difference to <code>profit</code>.</li>
+<li>Otherwise, leave <code>profit</code> unchanged.</li>
+</ul>
+<p>The only state we need to maintain is the running <code>profit</code>. The input array already contains the two prices we need for each comparison. No stack, auxiliary array, sorting or stored transaction list is necessary.</p>
+<h2 id="walkthrough-7-1-5-3-6-4"><a class="anchor" href="#walkthrough-7-1-5-3-6-4" aria-label="Link to this section">#</a>Walkthrough: [7, 1, 5, 3, 6, 4]</h2>
+<p>Start with <code>profit = 0</code> and compare the second price with the first.</p>
+<figure class="figure"><a href="assets/lc122-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc122-operation-flow.gif" alt="Animated flowchart comparing adjacent prices, adding positive differences, and returning profit 7."></a><figcaption>The loop compares each adjacent pair, adds only positive differences, and stops after the fifth comparison.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc122-flow-trace.png" class="zoom"><img src="assets/lc122-flow-trace.png" alt="Static chart and table for prices 7, 1, 5, 3, 6 and 4. Differences are -6, +4, -2, +3 and -2; running profits are 0, 4, 4, 7 and 7." width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The complete iteration trace shows why only the increases at indices 2 and 4 contribute to the result.</figcaption></figure>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Unlimited transactions are allowed, so every upward step between consecutive days can be taken as profit. Sum all positive differences.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<p>Each iteration compares an adjacent pair in the original array:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>i (index)</th>
+<th style="text-align: right">Previous</th>
+<th style="text-align: right">Current</th>
+<th style="text-align: right">Difference</th>
+<th>Decision</th>
+<th style="text-align: right">profit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right">7</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">-6</td>
+<td>Skip</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">+4</td>
+<td>Add 4</td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">-2</td>
+<td>Skip</td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">6</td>
+<td style="text-align: right">+3</td>
+<td>Add 3</td>
+<td style="text-align: right">7</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right">6</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">-2</td>
+<td>Skip</td>
+<td style="text-align: right">7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pause at index 3. The running profit is already 4, and the price falls from 5 to 3. What should happen to <code>profit</code> before we examine the next pair?</p>
+<p>It stays at 4. We can close the first transaction at 5, avoid the loss, and then begin the next profitable interval at 3.</p>
+<p>The loop finishes after index 5 and returns 7. It never needs to know in advance where the next peak will be.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">maxProfit</span>(prices: <span class="tok-t">IntArray</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">var</span> profit = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> <span class="tok-n">1</span> until prices.size) {</span>
+<span class="ln">            <span class="tok-k">if</span> (prices[i] &gt; prices[i - <span class="tok-n">1</span>]) {</span>
+<span class="ln">                profit += prices[i] - prices[i - <span class="tok-n">1</span>]</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> profit</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0122-best-time-to-buy-and-sell-stock-ii.kt" target="_blank" rel="noopener">Kotlin solution on GitHub</a></p>
+<p>The loop begins at 1 because index 0 has no previous day. Kotlin's <code>until</code> excludes the upper endpoint, so <code>prices.size</code> is never accessed. If the array has only one entry, the loop does not execute.</p>
+<p>An <code>Int</code> is sufficient: even the loose bound of 29,999 increments of at most 10,000 gives 299,990,000, below the maximum signed 32-bit integer.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">from</span> typing <span class="tok-k">import</span> <span class="tok-t">List</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">maxProfit</span>(<span class="tok-l">self</span>, prices: <span class="tok-t">List</span>[int]) -&gt; int:</span>
+<span class="ln">        profit = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-b">range</span>(<span class="tok-n">1</span>, <span class="tok-b">len</span>(prices)):</span>
+<span class="ln">            <span class="tok-k">if</span> prices[i] &gt; prices[i - <span class="tok-n">1</span>]:</span>
+<span class="ln">                profit += prices[i] - prices[i - <span class="tok-n">1</span>]</span>
+<span class="ln">        <span class="tok-k">return</span> profit</span></code></pre></div>
+<p><a href="https://github.com/synchz/leetcode/blob/main/python/0122-best-time-to-buy-and-sell-stock-ii.py" target="_blank" rel="noopener">Python solution on GitHub</a></p>
+<p>Python's <code>range(1, len(prices))</code> also excludes the upper endpoint. The explicit <code>List</code> import makes the snippet runnable outside the judge. Both implementations use direct indexing rather than copying or slicing the prices.</p>
+<p>The update order matters: check the current price against the previous price before adding their difference. A decreasing or equal pair contributes nothing.</p>
+<h2 id="proof-of-correctness"><a class="anchor" href="#proof-of-correctness" aria-label="Link to this section">#</a>Proof of correctness</h2>
+<p>Let <code>d[i] = prices[i] - prices[i - 1]</code> for every index <code>i</code> from 1 to <code>n - 1</code>.</p>
+<p>For any valid transaction that buys at index <code>a</code> and sells at index <code>b</code>, its profit is the sum of adjacent price differences from <code>a + 1</code> through <code>b</code>. This is a telescoping sum:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">prices[b] - prices[a] = d[a + 1] + ... + d[b]</span></code></pre></div>
+<p>Because we can hold at most one share, valid transactions cannot earn the same adjacent interval twice. Each interval can contribute its difference at most once. Including a negative difference can only reduce the sum. Therefore, no trading sequence can exceed the sum of all positive differences.</p>
+<p>That upper bound is attainable. For every strictly positive difference, buy at the previous day's price and sell at the current day's price. Adjacent profitable intervals can be combined into one holding period or separated by a sale and repurchase on the same day. Both are allowed and produce the same profit.</p>
+<p>The algorithm collects exactly these positive differences, so it reaches the upper bound and is optimal.</p>
+<p>We can also verify the loop invariant: after processing index <code>i</code>, <code>profit</code> equals the sum of positive differences across the first <code>i</code> adjacent intervals. It starts at zero, preserves the invariant whether a difference is added or skipped, and terminates after all <code>n - 1</code> intervals have been examined.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let <code>n = prices.size</code> in Kotlin or <code>len(prices)</code> in Python.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Worst-case time</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recursive decision search</td>
+<td>O(2^n)</td>
+<td>O(n) stack</td>
+</tr>
+<tr>
+<td>Memoized dynamic programming</td>
+<td>O(n)</td>
+<td>O(n) table and stack</td>
+</tr>
+<tr>
+<td>Iterative two-state dynamic programming</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Greedy adjacent differences</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The greedy solution makes exactly <code>n - 1</code> adjacent comparisons and at most <code>n - 1</code> additions. Each operation is constant time under the stated bounds. There are no hash operations, allocations proportional to n, recursive calls or input copies.</p>
+<p>It returns one integer, so output storage is also O(1). The input itself occupies O(n) space and is not counted as auxiliary storage.</p>
+<h2 id="edge-cases-and-common-mistakes"><a class="anchor" href="#edge-cases-and-common-mistakes" aria-label="Link to this section">#</a>Edge cases and common mistakes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align: right">Expected profit</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[5]</code></td>
+<td style="text-align: right">0</td>
+<td>No adjacent pair exists</td>
+</tr>
+<tr>
+<td><code>[7, 6, 4, 3, 1]</code></td>
+<td style="text-align: right">0</td>
+<td>Every difference is negative</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3, 4, 5]</code></td>
+<td style="text-align: right">4</td>
+<td>All four increases contribute</td>
+</tr>
+<tr>
+<td><code>[3, 3, 3]</code></td>
+<td style="text-align: right">0</td>
+<td>Equal prices produce no profit</td>
+</tr>
+<tr>
+<td><code>[1, 4, 1, 4]</code></td>
+<td style="text-align: right">6</td>
+<td>Two profitable intervals</td>
+</tr>
+<tr>
+<td><code>[0, 10000, 0, 10000]</code></td>
+<td style="text-align: right">20000</td>
+<td>Both maximum-price increases count</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common mistake is tracking only the lowest price and the largest possible single-transaction profit. On <code>[7, 1, 5, 3, 6, 4]</code>, that would return 5 from buying at 1 and selling at 6. It misses the better result of 7.</p>
+<p>Another mistake is summing every difference, including negative ones. That collapses to the last price minus the first and ignores the option to stay out while prices fall.</p>
+<h2 id="when-this-greedy-rule-stops-working"><a class="anchor" href="#when-this-greedy-rule-stops-working" aria-label="Link to this section">#</a>When this greedy rule stops working</h2>
+<p>Deriving the positive-difference rule before writing the code is useful because it makes the restriction behind the optimization explicit.</p>
+<p>If there is a transaction fee, buying and selling on every increase could cost more than holding across several days. A cooldown or a maximum number of transactions also prevents us from independently collecting every profitable interval. In those versions, keep the appropriate dynamic programming states instead.</p>
+<p>For LeetCode 122, the unrestricted transaction model is what makes a one-pass greedy solution sufficient.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/" target="_blank" rel="noopener">Official LeetCode problem and examples</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0122-best-time-to-buy-and-sell-stock-ii.kt" target="_blank" rel="noopener">Original Kotlin implementation</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0122-best-time-to-buy-and-sell-stock-ii.py" target="_blank" rel="noopener">Original Python implementation</a></li>
+</ul>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -110,7 +321,7 @@
 </section>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0117-populating-next-right-pointers-in-each-node-ii/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">117. Populating Next Right Pointers in Each Node II</span></a><a class="pn-link pn-next" href="../../problems/0124-binary-tree-maximum-path-sum/" rel="next"><span class="pn-label">Next</span><span class="pn-title">124. Binary Tree Maximum Path Sum</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#understanding-the-problem">Understanding the problem</a></li><li class="toc-l2"><a href="#start-with-the-transaction-decisions">Start with the transaction decisions</a></li><li class="toc-l2"><a href="#why-adjacent-price-differences-are-enough">Why adjacent price differences are enough</a></li><li class="toc-l2"><a href="#walkthrough-7-1-5-3-6-4">Walkthrough: [7, 1, 5, 3, 6, 4]</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#proof-of-correctness">Proof of correctness</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-and-common-mistakes">Edge cases and common mistakes</a></li><li class="toc-l2"><a href="#when-this-greedy-rule-stops-working">When this greedy rule stops working</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

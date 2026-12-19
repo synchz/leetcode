@@ -1,0 +1,21 @@
+{
+  "lc189-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 189, Rotate Array. Input 1, 2, 3, 4, 5, 6, 7 becomes 5, 6, 7, 1, 2, 3, 4 for k = 3. Three reversals using pointer swaps take O(n) time and O(1) auxiliary space.",
+    "caption": "A right rotation by three moves the final three elements to the front while preserving their order."
+  },
+  "lc189-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Initial array 1, 2, 3, 4, 5, 6, 7; reverse indices 0 through 6 to get 7, 6, 5, 4, 3, 2, 1; reverse indices 0 through 2 to get 5, 6, 7, 4, 3, 2, 1; reverse indices 3 through 6 to get 5, 6, 7, 1, 2, 3, 4.",
+    "caption": "The four rows show the starting array and the result after each inclusive reversal range."
+  },
+  "lc189-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc189-flow-trace.png",
+    "alt": "Animated flowchart of three reversals, with the array values, inclusive ranges, pointer checks and swaps changing at every step.",
+    "caption": "The highlighted range indicates which reversal is running. Each pair of pointer positions is checked before a swap."
+  }
+}

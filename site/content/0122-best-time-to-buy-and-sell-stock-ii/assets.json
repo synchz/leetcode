@@ -1,0 +1,21 @@
+{
+  "lc122-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 122, Best Time to Buy and Sell Stock II. A graph of prices 7, 1, 5, 3, 6 and 4 highlights the increases from 1 to 5 and 3 to 6. The maximum profit is 7.",
+    "caption": "The two rising intervals produce gains of 4 and 3; price drops contribute nothing."
+  },
+  "lc122-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static chart and table for prices 7, 1, 5, 3, 6 and 4. Differences are -6, +4, -2, +3 and -2; running profits are 0, 4, 4, 7 and 7.",
+    "caption": "The complete iteration trace shows why only the increases at indices 2 and 4 contribute to the result."
+  },
+  "lc122-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc122-flow-trace.png",
+    "alt": "Animated greedy flowchart for prices 7, 1, 5, 3, 6, 4. The decision checks whether the current price exceeds the previous price. The running profit changes from 0 to 4 to 7 while decreases are skipped.",
+    "caption": "The loop compares each adjacent pair, adds only positive differences, and stops after the fifth comparison."
+  }
+}
