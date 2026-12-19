@@ -150,6 +150,10 @@ code, kbd, pre { font-family: var(--font-mono); font-variant-ligatures: none; fo
   padding-inline: 24px;
 }
 
+/* Keep the hidden attribute authoritative over author display rules
+   (e.g. the mobile grid-card layout for .ptable rows). */
+[hidden] { display: none !important; }
+
 .visually-hidden {
   position: absolute !important;
   width: 1px; height: 1px;
