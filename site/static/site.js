@@ -24,16 +24,7 @@
       setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
     });
   }
-  if (window.matchMedia) {
-    var mq = window.matchMedia("(prefers-color-scheme: dark)");
-    var onChange = function (e) {
-      var stored = null;
-      try { stored = localStorage.getItem("theme"); } catch (err) { /* ignore */ }
-      if (stored !== "light" && stored !== "dark") setTheme(e.matches ? "dark" : "light", false);
-    };
-    if (mq.addEventListener) mq.addEventListener("change", onChange);
-    else if (mq.addListener) mq.addListener(onChange);
-  }
+  /* No prefers-color-scheme listener: dark is the default unless the visitor chose light. */
 
   /* ---------------------------------------------------------------- copy */
   function copyText(text) {

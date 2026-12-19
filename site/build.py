@@ -1107,21 +1107,20 @@ ICON_ARTICLE = (
 )
 
 THEME_INIT = (
-    "(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&"
-    "matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;"
-    "}catch(e){}document.documentElement.classList.add('js');})();"
+    "(function(){var t='dark';try{if(localStorage.getItem('theme')==='light')t='light';}catch(e){}"
+    "document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');})();"
 )
 
 
 def page(*, title: str, description: str, root: str, body: str, body_class: str = "") -> str:
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
@@ -1141,7 +1140,7 @@ def page(*, title: str, description: str, root: str, body: str, body_class: str 
       <a class="icon-btn" href="{GITHUB_URL}" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub">{ICON_GITHUB}<span class="icon-btn-label">GitHub</span></a>
       <a class="icon-btn" href="{MEDIUM_URL}" target="_blank" rel="noopener" aria-label="Articles on Medium" title="Articles on Medium">{ICON_MEDIUM}<span class="icon-btn-label">Medium</span></a>
       <a class="icon-btn" href="{LINKEDIN_URL}" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile">{ICON_LINKEDIN}<span class="icon-btn-label">LinkedIn</span></a>
-      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark theme" title="Toggle theme">{ICON_SUN}{ICON_MOON}</button>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme" title="Toggle theme">{ICON_SUN}{ICON_MOON}</button>
     </nav>
   </div>
 </header>
