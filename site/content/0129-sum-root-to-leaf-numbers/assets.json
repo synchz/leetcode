@@ -1,0 +1,21 @@
+{
+  "lc129-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 129, Sum Root to Leaf Numbers. A digit tree rooted at 4 branches to 9 and 0, with leaves 5 and 1 under 9. The completed path numbers are 495, 491, and 40, which sum to 1026. The algorithm carries a decimal prefix during iterative DFS.",
+    "caption": "Three root-to-leaf paths produce 495, 491, and 40, for a total of 1026."
+  },
+  "lc129-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static trace for LeetCode 129 using tree [4,9,0,5,1]. The path numbers are 495, 491, and 40. The stack visits the left subtree before the right subtree and the running total progresses to 1026.",
+    "caption": "The trace lists every pop, decimal update, pending stack, and leaf contribution for the official second example."
+  },
+  "lc129-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc129-flow-trace.png",
+    "alt": "Animated iterative DFS trace for the tree [4,9,0,5,1]. The prefix changes from 4 to 49, then the left leaves produce 495 and 491. The right leaf produces 40. The running total finishes at 1026.",
+    "caption": "Each stack entry carries the number formed before its node is visited. A leaf adds the completed number to the running total."
+  }
+}

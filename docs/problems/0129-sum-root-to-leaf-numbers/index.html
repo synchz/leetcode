@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>129. Sum Root to Leaf Numbers · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 129. Sum Root to Leaf Numbers (Medium) solved in Kotlin and Python. Do a preorder walk with an explicit stack of (node, number so far). Each step appends the node&#x27;s digit with num * 10 + val. When a node has no children, its number is complete and gets added to the total.">
+<meta name="description" content="Medium · Top Interview 150 · Binary Tree · Depth-First Search">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="129. Sum Root to Leaf Numbers · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 129. Sum Root to Leaf Numbers (Medium) solved in Kotlin and Python. Do a preorder walk with an explicit stack of (node, number so far). Each step appends the node&#x27;s digit with num * 10 + val. When a node has no children, its number is complete and gets added to the total.">
+<meta property="og:description" content="Medium · Top Interview 150 · Binary Tree · Depth-First Search">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">129. Sum Root to Leaf Numbers</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#129</p>
   <h1>Sum Root to Leaf Numbers</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-18">2026-12-18</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/sum-root-to-leaf-numbers/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,230 @@
   <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>19.30 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Do a preorder walk with an explicit stack of (node, number so far). Each step appends the node&#x27;s digit with num * 10 + val. When a node has no children, its number is complete and gets added to the total.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(h)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Medium · Top Interview 150 · Binary Tree · Depth-First Search</strong></p>
+<figure class="figure"><a href="assets/lc129-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lc129-cover.png" alt="LeetCode 129 cover: a digit tree whose root-to-leaf paths form 495, 491, and 40, summing to 1026."></a><figcaption>Three root-to-leaf paths produce 495, 491, and 40, for a total of 1026.</figcaption></figure>
+<p>A root-to-leaf path is a decimal number assembled one digit at a time. The implementation does not need to store the path as a string or revisit it after reaching a leaf. Carry the numeric prefix while traversing, then add it to the answer when the current node has no children.</p>
+<p>This solution uses iterative preorder DFS. Every stack entry contains a node and the number formed before visiting that node.</p>
+<h2 id="problem-statement"><a class="anchor" href="#problem-statement" aria-label="Link to this section">#</a>Problem statement</h2>
+<p>Given the root of a binary tree whose nodes contain digits from <code>0</code> through <code>9</code>, interpret every root-to-leaf path as a decimal number and return the sum of those numbers.</p>
+<p>For example, the path <code>1 -&gt; 2 -&gt; 3</code> represents <code>123</code>. A leaf is a node with neither a left nor a right child.</p>
+<p><strong>Example 1</strong></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  root = [1,2,3]</span>
+<span class="ln">Output: 25</span>
+<span class="ln"></span>
+<span class="ln">Paths:</span>
+<span class="ln">1 -&gt; 2 = 12</span>
+<span class="ln">1 -&gt; 3 = 13</span>
+<span class="ln"></span>
+<span class="ln">12 + 13 = 25</span></code></pre></div>
+<p><strong>Example 2</strong></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  root = [4,9,0,5,1]</span>
+<span class="ln">Output: 1026</span>
+<span class="ln"></span>
+<span class="ln">Paths:</span>
+<span class="ln">4 -&gt; 9 -&gt; 5 = 495</span>
+<span class="ln">4 -&gt; 9 -&gt; 1 = 491</span>
+<span class="ln">4 -&gt; 0     = 40</span>
+<span class="ln"></span>
+<span class="ln">495 + 491 + 40 = 1026</span></code></pre></div>
+<p>The constraints are small but important:</p>
+<ul>
+<li>The tree contains between <code>1</code> and <code>1000</code> nodes.</li>
+<li>Each node value is a digit from <code>0</code> to <code>9</code>.</li>
+<li>The tree depth is at most <code>10</code>.</li>
+<li>The final sum fits in a signed 32-bit integer.</li>
+</ul>
+<p>The node count tells us that visiting every node is inexpensive. The depth bound also keeps each path number small. The right approach should process each node once and avoid building temporary strings for every path.</p>
+<h2 id="build-the-number-as-the-traversal-moves"><a class="anchor" href="#build-the-number-as-the-traversal-moves" aria-label="Link to this section">#</a>Build the number as the traversal moves</h2>
+<p>Suppose the current path has already produced <code>49</code>, and the next node contains digit <code>5</code>. Appending a decimal digit means shifting the existing number one place to the left and inserting the new digit:</p>
+<p>[
+\text{next} = \text{previous} \times 10 + \text{digit}
+]</p>
+<p>So:</p>
+<p>[
+49 \times 10 + 5 = 495
+]</p>
+<p>The same operation works at every depth. The root starts with a prefix of <code>0</code>, so visiting a root with value <code>4</code> produces <code>0 * 10 + 4 = 4</code>.</p>
+<p>There is no need to keep a mutable path shared between branches. Each child receives the numeric prefix computed at its parent. The left and right branches therefore carry independent values, even though they share the same ancestor.</p>
+<h3 id="why-the-leaf-check-matters"><a class="anchor" href="#why-the-leaf-check-matters" aria-label="Link to this section">#</a>Why the leaf check matters</h3>
+<p>A node contributes to the answer only after its complete root-to-leaf path has been formed. An internal node is only a prefix. Adding its value early would count numbers that are not complete paths.</p>
+<p>A leaf is identified by both child references being absent:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">if</span> (left == <span class="tok-l">null</span> &amp;&amp; right == <span class="tok-l">null</span>) total += num</span></code></pre></div>
+<p>A node with only one child is not a leaf. Its path must continue through that child.</p>
+<h2 id="why-use-an-explicit-stack"><a class="anchor" href="#why-use-an-explicit-stack" aria-label="Link to this section">#</a>Why use an explicit stack?</h2>
+<p>A recursive DFS is a natural solution: pass the current prefix into each recursive call and return the sum from the children. That is concise, but it uses the language call stack to retain traversal state.</p>
+<p>The supplied implementations use an explicit stack instead. Each entry is a pair:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">(node, previousNumber)</span></code></pre></div>
+<p>This makes the state visible. When a node is popped, its digit is appended, the leaf condition is checked, and its children are pushed with the updated prefix.</p>
+<p>The implementations push the right child before the left child. Since the stack is last-in, first-out, the left child is processed first. That preserves the usual left-to-right preorder traversal. The final sum would be the same if the order were reversed, but matching the traversal order makes the dry run easier to compare with the code.</p>
+<h2 id="walk-through-the-example"><a class="anchor" href="#walk-through-the-example" aria-label="Link to this section">#</a>Walk through the example</h2>
+<p>Use the second official example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">        4</span>
+<span class="ln">       / \</span>
+<span class="ln">      9   0</span>
+<span class="ln">     / \</span>
+<span class="ln">    5   1</span></code></pre></div>
+<p>The stack is written from bottom to top. The rightmost entry is the next one removed.</p>
+<figure class="figure"><a href="assets/lc129-flow-trace.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lc129-flow-trace.png" alt="Static trace of LeetCode 129 showing the tree, three completed path numbers, stack states, and running total."></a><figcaption>The trace lists every pop, decimal update, pending stack, and leaf contribution for the official second example.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Calculation</th>
+<th>Stack after pushing children</th>
+<th style="text-align: right">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initialize</td>
+<td>Push <code>(4, 0)</code></td>
+<td><code>[(4, 0)]</code></td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>Visit <code>4</code></td>
+<td><code>0 * 10 + 4 = 4</code></td>
+<td><code>[(0, 4), (9, 4)]</code></td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>Visit <code>9</code></td>
+<td><code>4 * 10 + 9 = 49</code></td>
+<td><code>[(0, 4), (1, 49), (5, 49)]</code></td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>Visit <code>5</code></td>
+<td><code>49 * 10 + 5 = 495</code></td>
+<td><code>[(0, 4), (1, 49)]</code></td>
+<td style="text-align: right">495</td>
+</tr>
+<tr>
+<td>Visit <code>1</code></td>
+<td><code>49 * 10 + 1 = 491</code></td>
+<td><code>[(0, 4)]</code></td>
+<td style="text-align: right">986</td>
+</tr>
+<tr>
+<td>Visit <code>0</code></td>
+<td><code>4 * 10 + 0 = 40</code></td>
+<td><code>[]</code></td>
+<td style="text-align: right">1026</td>
+</tr>
+</tbody>
+</table></div>
+<p>At node <code>4</code>, the prefix becomes <code>4</code>. The implementation pushes its right child <code>(0, 4)</code> and then its left child <code>(9, 4)</code>. The left child is therefore popped first.</p>
+<p>At node <code>9</code>, the prefix becomes <code>49</code>. Its children are both leaves, so the stack receives <code>(1, 49)</code> and then <code>(5, 49)</code>. Node <code>5</code> is visited first and contributes <code>495</code>. Node <code>1</code> contributes <code>491</code>.</p>
+<p>After that left subtree is complete, the pending entry <code>(0, 4)</code> is popped. The digit <code>0</code> is still a real digit in the path, so the arithmetic is <code>4 * 10 + 0 = 40</code>. That leaf contributes the final amount.</p>
+<p>The stack is empty, and the accumulated sum is <code>1026</code>.</p>
+<figure class="figure"><a href="assets/lc129-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc129-operation-flow.gif" alt="Animated DFS flow for LeetCode 129. The active traversal step, decimal prefix, pending stack, and running total change across the worked example."></a><figcaption>The animation follows the same push and pop order as the Kotlin and Python implementations. Each leaf updates the running total once.</figcaption></figure>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>File: <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0129-sum-root-to-leaf-numbers.kt" target="_blank" rel="noopener"><code>kotlin/0129-sum-root-to-leaf-numbers.kt</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">sumNumbers</span>(root: <span class="tok-t">TreeNode</span>?): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">if</span> (root == <span class="tok-l">null</span>) <span class="tok-k">return</span> <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> total = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">val</span> stack = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">Pair</span>&lt;<span class="tok-t">TreeNode</span>, <span class="tok-t">Int</span>&gt;&gt;()</span>
+<span class="ln">        stack.<span class="tok-f">add</span>(<span class="tok-t">Pair</span>(root, <span class="tok-n">0</span>))</span>
+<span class="ln">        <span class="tok-k">while</span> (stack.<span class="tok-f">isNotEmpty</span>()) {</span>
+<span class="ln">            <span class="tok-k">val</span> (node, prev) = stack.<span class="tok-f">removeLast</span>()</span>
+<span class="ln">            <span class="tok-k">val</span> num = prev * <span class="tok-n">10</span> + node.<span class="tok-s">`val`</span></span>
+<span class="ln">            <span class="tok-k">val</span> left = node.left</span>
+<span class="ln">            <span class="tok-k">val</span> right = node.right</span>
+<span class="ln">            <span class="tok-k">if</span> (left == <span class="tok-l">null</span> &amp;&amp; right == <span class="tok-l">null</span>) total += num</span>
+<span class="ln">            <span class="tok-k">if</span> (right != <span class="tok-l">null</span>) stack.<span class="tok-f">add</span>(<span class="tok-t">Pair</span>(right, num))</span>
+<span class="ln">            <span class="tok-k">if</span> (left != <span class="tok-l">null</span>) stack.<span class="tok-f">add</span>(<span class="tok-t">Pair</span>(left, num))</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> total</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>ArrayDeque</code> is used as a stack. <code>add</code> pushes an entry, and <code>removeLast</code> pops the most recently added entry. The pair keeps the path prefix beside the node, so no global accumulator needs to be restored when traversal moves between branches.</p>
+<p>The local <code>left</code> and <code>right</code> references make the leaf test and child pushes explicit. Pushing right before left is intentional: left is then removed first.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>File: <a href="https://github.com/synchz/leetcode/blob/main/python/0129-sum-root-to-leaf-numbers.py" target="_blank" rel="noopener"><code>python/0129-sum-root-to-leaf-numbers.py</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">sumNumbers</span>(<span class="tok-l">self</span>, root: <span class="tok-t">Optional</span>[<span class="tok-t">TreeNode</span>]) -&gt; int:</span>
+<span class="ln">        <span class="tok-k">if</span> <span class="tok-k">not</span> root:</span>
+<span class="ln">            <span class="tok-k">return</span> <span class="tok-n">0</span></span>
+<span class="ln">        total = <span class="tok-n">0</span></span>
+<span class="ln">        stack = [(root, <span class="tok-n">0</span>)]</span>
+<span class="ln">        <span class="tok-k">while</span> stack:</span>
+<span class="ln">            node, prev = stack.<span class="tok-f">pop</span>()</span>
+<span class="ln">            num = prev * <span class="tok-n">10</span> + node.val</span>
+<span class="ln">            <span class="tok-k">if</span> <span class="tok-k">not</span> node.left <span class="tok-k">and</span> <span class="tok-k">not</span> node.right:</span>
+<span class="ln">                total += num</span>
+<span class="ln">            <span class="tok-k">if</span> node.right:</span>
+<span class="ln">                stack.<span class="tok-f">append</span>((node.right, num))</span>
+<span class="ln">            <span class="tok-k">if</span> node.left:</span>
+<span class="ln">                stack.<span class="tok-f">append</span>((node.left, num))</span>
+<span class="ln">        <span class="tok-k">return</span> total</span></code></pre></div>
+<p>Python lists provide the stack operations here. <code>append</code> pushes and <code>pop</code> removes the last entry. Tuple unpacking reads the node and its previous prefix together.</p>
+<p>The Kotlin and Python versions follow the same operation order. Their differences are language-level syntax: Kotlin uses <code>ArrayDeque</code> and nullable child checks, while Python uses a list and truth-value checks for <code>None</code>.</p>
+<h2 id="correctness"><a class="anchor" href="#correctness" aria-label="Link to this section">#</a>Correctness</h2>
+<p>The key invariant is:</p>
+<p><strong>Whenever an entry <code>(node, prev)</code> is popped, <code>prev</code> is exactly the decimal number represented by the path from the root to the parent of <code>node</code>.</strong></p>
+<p>For the root, the path before the root is empty, represented by <code>0</code>. Therefore the initial entry <code>(root, 0)</code> satisfies the invariant.</p>
+<p>When the entry is popped, the algorithm computes:</p>
+<p>[
+\text{num} = \text{prev} \times 10 + \text{node.val}
+]</p>
+<p>Appending the current node's digit to the parent's prefix produces exactly the number represented by the path from the root through the current node.</p>
+<p>If the node is a leaf, that path is complete and the algorithm adds <code>num</code> to <code>total</code>. If it is not a leaf, the algorithm pushes each existing child with <code>num</code> as its prefix. The invariant therefore holds for both child entries.</p>
+<p>Every non-null node is pushed once by its parent (the root is pushed once during initialization) and popped once. A leaf is recognized exactly when both child references are null, so every root-to-leaf number is added once. No internal prefix is added. Once the stack is empty, every root-to-leaf path has been processed, and <code>total</code> is the required sum.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let:</p>
+<ul>
+<li>(n) be the number of nodes.</li>
+<li>(h) be the maximum number of nodes on a root-to-leaf path.</li>
+</ul>
+<p><strong>Time: (O(n)).</strong> Every node is pushed once and popped once. Each pop performs constant work: one multiplication and addition, a leaf check, and at most two child pushes. The total work is linear in the number of nodes.</p>
+<p><strong>Auxiliary space: (O(h)).</strong> The stack stores pending nodes along the active DFS frontier. In a binary tree, this is bounded by the tree height. Each entry also carries one integer prefix. The algorithm does not allocate a separate path list or a collection of all completed numbers.</p>
+<p>For a balanced tree, the stack is proportional to its height, (O(\log n)). For a skewed tree, the height can be (O(n)). The official constraint limits the depth to <code>10</code>, but the general complexity remains (O(h)).</p>
+<p>The returned integer is output storage and is not counted as auxiliary space.</p>
+<h2 id="edge-cases-and-implementation-details"><a class="anchor" href="#edge-cases-and-implementation-details" aria-label="Link to this section">#</a>Edge cases and implementation details</h2>
+<p><strong>A single node</strong></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">root = [7]</span></code></pre></div>
+<p>The root is also a leaf. The prefix becomes <code>7</code>, and the answer is <code>7</code>.</p>
+<p><strong>A zero digit inside a path</strong></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">    4</span>
+<span class="ln">     \</span>
+<span class="ln">      0</span></code></pre></div>
+<p>The path represents <code>40</code>, not <code>4</code>. Multiplying by ten before adding the digit preserves the zero.</p>
+<p><strong>A root whose value is zero</strong></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">    0</span>
+<span class="ln">     \</span>
+<span class="ln">      5</span></code></pre></div>
+<p>The resulting path number is <code>5</code>. Leading zeroes do not change the numeric value, and the arithmetic handles them without special logic.</p>
+<p><strong>A node with only one child</strong></p>
+<p>That node is not a leaf. Continue through the existing child and add the number only when the path reaches a node with no children.</p>
+<p><strong>An empty root</strong></p>
+<p>The implementations return <code>0</code> before initializing the stack. The published constraints specify at least one node, but the guard makes the method safe for a nullable root.</p>
+<p><strong>Integer range</strong></p>
+<p>The problem guarantees that the final sum fits in a 32-bit integer. With a maximum depth of ten and digits from zero through nine, an individual path number also fits in a signed 32-bit integer. The implementation can therefore use <code>Int</code> in Kotlin and the normal integer type in Python without additional numeric handling for the stated constraints.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<ul>
+<li><strong>Adding every visited prefix.</strong> Internal nodes do not represent complete root-to-leaf paths. Add only at leaves.</li>
+<li><strong>Checking only one child.</strong> A node with a missing left child may still have a right child, and vice versa. A leaf has neither.</li>
+<li><strong>Appending a digit with addition alone.</strong> <code>prev + digit</code> does not shift the existing digits. Use <code>prev * 10 + digit</code>.</li>
+<li><strong>Sharing a mutable path number across branches.</strong> A prefix belongs to one traversal state. Store it with each stack entry so sibling paths cannot overwrite each other.</li>
+<li><strong>Pushing left before right while expecting left-first traversal.</strong> A LIFO stack would process the right child first. The result remains correct, but the observed traversal order changes.</li>
+</ul>
+<h2 id="when-this-pattern-is-useful"><a class="anchor" href="#when-this-pattern-is-useful" aria-label="Link to this section">#</a>When this pattern is useful</h2>
+<p>The same state-carrying DFS works whenever a node's answer depends on the state accumulated along the path from the root. Examples include path sums, tracking minimum or maximum values along a path, carrying bit masks, and building encoded identifiers from parent to child.</p>
+<p>The important design decision is where the state belongs. If each branch needs its own copy, put that state in the stack entry (or recursive call arguments). This avoids backtracking bugs caused by shared mutable state.</p>
+<p>For this problem, the state is only one integer. The update is constant time, and a leaf is the single point where a path becomes a complete contribution to the answer.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/sum-root-to-leaf-numbers/" target="_blank" rel="noopener">LeetCode 129: Sum Root to Leaf Numbers</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0129-sum-root-to-leaf-numbers.kt" target="_blank" rel="noopener">Kotlin solution in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0129-sum-root-to-leaf-numbers.py" target="_blank" rel="noopener">Python solution in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">Repository README</a></li>
+</ul>
+<hr>
+<p><em>The diagrams are original programmatic teaching visuals generated from the same example and traversal order used in the code. They are not screenshots or recordings of a LeetCode execution.</em></p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -149,7 +368,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0128-longest-consecutive-sequence/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">128. Longest Consecutive Sequence</span></a><a class="pn-link pn-next" href="../../problems/0134-gas-station/" rel="next"><span class="pn-label">Next</span><span class="pn-title">134. Gas Station</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#problem-statement">Problem statement</a></li><li class="toc-l2"><a href="#build-the-number-as-the-traversal-moves">Build the number as the traversal moves</a></li><li class="toc-l3"><a href="#why-the-leaf-check-matters">Why the leaf check matters</a></li><li class="toc-l2"><a href="#why-use-an-explicit-stack">Why use an explicit stack?</a></li><li class="toc-l2"><a href="#walk-through-the-example">Walk through the example</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#correctness">Correctness</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-and-implementation-details">Edge cases and implementation details</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#when-this-pattern-is-useful">When this pattern is useful</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>135. Candy · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 135. Candy (Hard) solved in Kotlin and Python. Two passes. Give everyone one candy, then sweep left to right so a higher rating than the left neighbor gets one more candy than it. Sweep right to left and do the same against the right neighbor, keeping the larger value.">
+<meta name="description" content="Hard · Top Interview 150 · Greedy · Arrays">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="135. Candy · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 135. Candy (Hard) solved in Kotlin and Python. Two passes. Give everyone one candy, then sweep left to right so a higher rating than the left neighbor gets one more candy than it. Sweep right to left and do the same against the right neighbor, keeping the larger value.">
+<meta property="og:description" content="Hard · Top Interview 150 · Greedy · Arrays">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">135. Candy</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#135</p>
   <h1>Candy</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-hard">Hard</span>
+    <span class="badge diff diff-hard">Hard</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-05">2026-12-05</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/candy/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,292 @@
   <dl><div><dt>Runtime</dt><dd>47 ms</dd></div><div><dt>Memory</dt><dd>25.79 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Two passes. Give everyone one candy, then sweep left to right so a higher rating than the left neighbor gets one more candy than it. Sweep right to left and do the same against the right neighbor, keeping the larger value.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(n)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Hard · Top Interview 150 · Greedy · Arrays</strong></p>
+<p>A child with a higher rating must receive more candy than each lower-rated neighbor. The difficulty is that a child can have a constraint on both sides, and a decision made while scanning one direction cannot see the full requirement from the other direction.</p>
+<p>The clean solution is to separate those constraints into two passes, then keep the stronger requirement at each position.</p>
+<figure class="figure"><a href="assets/cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/cover.png" alt="Cover: LeetCode 135 Candy, two directional passes and the minimum allocation"></a></figure>
+<h2 id="problem-statement"><a class="anchor" href="#problem-statement" aria-label="Link to this section">#</a>Problem statement</h2>
+<p>There are <code>n</code> children standing in a line. The integer array <code>ratings</code> gives each child's rating. Assign candies under two rules:</p>
+<ol>
+<li>Every child receives at least one candy.</li>
+<li>If a child has a higher rating than an adjacent child, the higher-rated child must receive more candies.</li>
+</ol>
+<p>Return the minimum total number of candies.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  ratings = [1, 0, 2]</span>
+<span class="ln">Output: 5</span>
+<span class="ln">Allocation: [2, 1, 2]</span></code></pre></div>
+<p>The important constraint is that the line can contain up to (5 \times 10^4) children. Repeatedly repairing earlier allocations can become quadratic. We need a linear-time method. The official statement also permits equal ratings, which do not impose a strict candy ordering. <a href="https://leetcode.com/problems/candy/description/" target="_blank" rel="noopener">LeetCode 135</a></p>
+<h2 id="the-constraint-is-local-but-the-decision-is-two-sided"><a class="anchor" href="#the-constraint-is-local-but-the-decision-is-two-sided" aria-label="Link to this section">#</a>The constraint is local, but the decision is two-sided</h2>
+<p>For each adjacent pair (i-1) and (i), only one of three relationships is possible:</p>
+<ul>
+<li>If <code>ratings[i] &gt; ratings[i - 1]</code>, child <code>i</code> needs more candy than the child on the left.</li>
+<li>If <code>ratings[i] &lt; ratings[i - 1]</code>, child <code>i - 1</code> needs more candy than child <code>i</code>.</li>
+<li>If the ratings are equal, this pair creates no candy ordering requirement.</li>
+</ul>
+<p>The first two cases point in opposite directions. A left-to-right traversal can enforce every constraint against the left neighbor, but it cannot yet know whether a child must receive more candy than a higher-rated neighbor to its right.</p>
+<p>That observation gives us the algorithm: enforce the left-side constraints first, then repair only the constraints that point right-to-left.</p>
+<h2 id="why-a-single-left-to-right-pass-is-not-enough"><a class="anchor" href="#why-a-single-left-to-right-pass-is-not-enough" aria-label="Link to this section">#</a>Why a single left-to-right pass is not enough</h2>
+<p>Start every child with one candy. Then scan from left to right. Whenever the current rating is greater than the previous rating, assign one more candy than the previous child.</p>
+<p>For <code>[1, 0, 2]</code>, the first pass produces:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Child</th>
+<th style="text-align: right">0</th>
+<th style="text-align: right">1</th>
+<th style="text-align: right">2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rating</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">2</td>
+</tr>
+<tr>
+<td>Candies after left pass</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>The increasing pair <code>0 -&gt; 2</code> is handled. But the first child has rating <code>1</code>, which is greater than the second child's rating <code>0</code>. It still has only one candy, so the left-to-right result violates that pair.</p>
+<p>A second pass must move from right to left. When a child has a higher rating than the child to its right, it needs at least one more candy than that right neighbor.</p>
+<p>The second pass turns <code>[1, 1, 2]</code> into <code>[2, 1, 2]</code>.</p>
+<h2 id="the-two-pass-greedy-algorithm"><a class="anchor" href="#the-two-pass-greedy-algorithm" aria-label="Link to this section">#</a>The two-pass greedy algorithm</h2>
+<p>The <code>candies</code> array stores the current minimum allocation known for each child.</p>
+<h3 id="pass-1-enforce-the-left-neighbor"><a class="anchor" href="#pass-1-enforce-the-left-neighbor" aria-label="Link to this section">#</a>Pass 1: enforce the left neighbor</h3>
+<p>Initialize every entry to <code>1</code>.</p>
+<p>For each index <code>i</code> from <code>1</code> to <code>n - 1</code>:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">if ratings[i] &gt; ratings[i - 1]:</span>
+<span class="ln">    candies[i] = candies[i - 1] + 1</span></code></pre></div>
+<p>This pass handles every increasing run. A run such as ratings <code>[2, 3, 4, 5]</code> needs at least <code>[1, 2, 3, 4]</code> candies. Each child in the run is assigned exactly one more candy than the previous child.</p>
+<p>A rating that is equal to or lower than the previous rating does not need an increase from this pass. The initial value of one remains valid with respect to the left neighbor.</p>
+<h3 id="pass-2-enforce-the-right-neighbor"><a class="anchor" href="#pass-2-enforce-the-right-neighbor" aria-label="Link to this section">#</a>Pass 2: enforce the right neighbor</h3>
+<p>Now scan from <code>n - 2</code> down to <code>0</code>:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">if ratings[i] &gt; ratings[i + 1]:</span>
+<span class="ln">    candies[i] = max(candies[i], candies[i + 1] + 1)</span></code></pre></div>
+<p>The right-to-left direction matters. When processing <code>i</code>, the allocation for <code>i + 1</code> has already been finalized with respect to the suffix to its right.</p>
+<p>The <code>max</code> is equally important. The first pass may already have assigned more candy because of an increasing run to the left. The second pass must raise the allocation only when the right-neighbor constraint requires it. It must never lower a valid requirement established by the first pass.</p>
+<h3 id="sum-the-final-allocation"><a class="anchor" href="#sum-the-final-allocation" aria-label="Link to this section">#</a>Sum the final allocation</h3>
+<p>After both passes, every adjacent pair satisfies its required ordering. The sum of <code>candies</code> is the minimum total.</p>
+<h2 id="dry-run-ratings-1-0-2"><a class="anchor" href="#dry-run-ratings-1-0-2" aria-label="Link to this section">#</a>Dry run: ratings <code>[1, 0, 2]</code></h2>
+<p>The example is small enough to inspect every update, but it contains both directions of constraint.</p>
+<h3 id="initial-state"><a class="anchor" href="#initial-state" aria-label="Link to this section">#</a>Initial state</h3>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">ratings = [1, 0, 2]</span>
+<span class="ln">candies = [1, 1, 1]</span></code></pre></div>
+<p>One candy is the lower bound for every child.</p>
+<h3 id="left-to-right-pass"><a class="anchor" href="#left-to-right-pass" aria-label="Link to this section">#</a>Left-to-right pass</h3>
+<p>At index <code>1</code>, compare rating <code>0</code> with rating <code>1</code>.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">0 &gt; 1 ? no</span>
+<span class="ln">candies = [1, 1, 1]</span></code></pre></div>
+<p>At index <code>2</code>, compare rating <code>2</code> with rating <code>0</code>.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">2 &gt; 0 ? yes</span>
+<span class="ln">candies[2] = candies[1] + 1 = 2</span>
+<span class="ln">candies = [1, 1, 2]</span></code></pre></div>
+<p>The first pass has enforced every constraint against the left neighbor. The first child still needs to be checked against the child on its right.</p>
+<h3 id="right-to-left-pass"><a class="anchor" href="#right-to-left-pass" aria-label="Link to this section">#</a>Right-to-left pass</h3>
+<p>At index <code>1</code>, compare rating <code>0</code> with rating <code>2</code>.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">0 &gt; 2 ? no</span>
+<span class="ln">candies = [1, 1, 2]</span></code></pre></div>
+<p>At index <code>0</code>, compare rating <code>1</code> with rating <code>0</code>.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">1 &gt; 0 ? yes</span>
+<span class="ln">candies[0] = max(1, candies[1] + 1)</span>
+<span class="ln">            = max(1, 2)</span>
+<span class="ln">            = 2</span>
+<span class="ln"></span>
+<span class="ln">candies = [2, 1, 2]</span></code></pre></div>
+<p>The final allocation satisfies both neighbor constraints:</p>
+<ul>
+<li>Child 0 has a higher rating than child 1 and receives <code>2 &gt; 1</code>.</li>
+<li>Child 2 has a higher rating than child 1 and receives <code>2 &gt; 1</code>.</li>
+</ul>
+<p>The total is (2 + 1 + 2 = 5).</p>
+<figure class="figure"><a href="assets/candy-two-pass-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/candy-two-pass-flow.gif" alt="Animated two-pass flow for ratings 1, 0, 2. The animation shows initialization, each directional pass, the update at index zero, and the final allocation of 2, 1, 2."></a></figure>
+<details>
+<summary>Static fallback for the animation</summary>
+<figure class="figure"><a href="assets/candy-two-pass-flow-static.png" class="zoom"><img loading="lazy" decoding="async" src="assets/candy-two-pass-flow-static.png" alt="Static final state: ratings 1, 0, 2 and candies 2, 1, 2, total 5"></a></figure>
+</details>
+<h2 id="kotlin-solution"><a class="anchor" href="#kotlin-solution" aria-label="Link to this section">#</a>Kotlin solution</h2>
+<p>The implementation below is the verified repository version.</p>
+<p><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0135-candy.kt" target="_blank" rel="noopener">View Kotlin solution</a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">candy</span>(ratings: <span class="tok-t">IntArray</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> n = ratings.size</span>
+<span class="ln">        <span class="tok-k">val</span> candies = <span class="tok-t">IntArray</span>(n) { <span class="tok-n">1</span> }</span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> <span class="tok-n">1</span> until n) {</span>
+<span class="ln">            <span class="tok-k">if</span> (ratings[i] &gt; ratings[i - <span class="tok-n">1</span>]) {</span>
+<span class="ln">                candies[i] = candies[i - <span class="tok-n">1</span>] + <span class="tok-n">1</span></span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> n - <span class="tok-n">2</span> downTo <span class="tok-n">0</span>) {</span>
+<span class="ln">            <span class="tok-k">if</span> (ratings[i] &gt; ratings[i + <span class="tok-n">1</span>]) {</span>
+<span class="ln">                candies[i] = <span class="tok-f">maxOf</span>(candies[i], candies[i + <span class="tok-n">1</span>] + <span class="tok-n">1</span>)</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> candies.<span class="tok-f">sum</span>()</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>IntArray(n) { 1 }</code> establishes the one-candy lower bound. The first loop uses the already-computed value at <code>i - 1</code>, so it can extend an increasing run without revisiting earlier positions.</p>
+<p>The second loop uses <code>downTo</code> to process the suffix before its predecessor. <code>maxOf</code> preserves the allocation from the first pass whenever it is already large enough.</p>
+<p>The function returns <code>candies.sum()</code>. Under the stated constraints, the maximum required sum is well within the Kotlin <code>Int</code> range. A strictly increasing or decreasing sequence of length (50{,}000) needs (n(n+1)/2 = 1{,}250{,}025{,}000) candies, below (2^{31}-1).</p>
+<h2 id="python-solution"><a class="anchor" href="#python-solution" aria-label="Link to this section">#</a>Python solution</h2>
+<p>The Python implementation follows the same update order and conditions.</p>
+<p><a href="https://github.com/synchz/leetcode/blob/main/python/0135-candy.py" target="_blank" rel="noopener">View Python solution</a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">candy</span>(<span class="tok-l">self</span>, ratings: <span class="tok-t">List</span>[int]) -&gt; int:</span>
+<span class="ln">        n = <span class="tok-b">len</span>(ratings)</span>
+<span class="ln">        candies = [<span class="tok-n">1</span>] * n</span>
+<span class="ln">        <span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-b">range</span>(<span class="tok-n">1</span>, n):</span>
+<span class="ln">            <span class="tok-k">if</span> ratings[i] &gt; ratings[i - <span class="tok-n">1</span>]:</span>
+<span class="ln">                candies[i] = candies[i - <span class="tok-n">1</span>] + <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-b">range</span>(n - <span class="tok-n">2</span>, -<span class="tok-n">1</span>, -<span class="tok-n">1</span>):</span>
+<span class="ln">            <span class="tok-k">if</span> ratings[i] &gt; ratings[i + <span class="tok-n">1</span>]:</span>
+<span class="ln">                candies[i] = <span class="tok-b">max</span>(candies[i], candies[i + <span class="tok-n">1</span>] + <span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-b">sum</span>(candies)</span></code></pre></div>
+<p><code>[1] * n</code> creates the initial allocation. The reverse range <code>range(n - 2, -1, -1)</code> includes index zero, so the leftmost child is not skipped.</p>
+<p>Python integers grow as needed, so the sum does not have the fixed-width overflow concern of a 32-bit signed integer. The algorithmic complexity remains the same.</p>
+<h2 id="why-the-algorithm-is-correct"><a class="anchor" href="#why-the-algorithm-is-correct" aria-label="Link to this section">#</a>Why the algorithm is correct</h2>
+<p>We can prove correctness by showing that the final allocation satisfies every constraint and that no valid allocation can use fewer candies at any position.</p>
+<h3 id="1-the-lower-bound-is-respected"><a class="anchor" href="#1-the-lower-bound-is-respected" aria-label="Link to this section">#</a>1. The lower bound is respected</h3>
+<p>Every entry starts at one. Neither pass decreases an entry. Therefore every child receives at least one candy.</p>
+<h3 id="2-every-left-neighbor-constraint-is-satisfied"><a class="anchor" href="#2-every-left-neighbor-constraint-is-satisfied" aria-label="Link to this section">#</a>2. Every left-neighbor constraint is satisfied</h3>
+<p>After the first pass, consider any adjacent pair <code>(i - 1, i)</code> where <code>ratings[i] &gt; ratings[i - 1]</code>.</p>
+<p>The first pass assigns:</p>
+<p>[
+candies[i] = candies[i-1] + 1
+]</p>
+<p>The second pass can only increase <code>candies[i]</code> or <code>candies[i - 1]</code>. More specifically, when it processes <code>i - 1</code>, it may raise the left child to satisfy a constraint against <code>i</code>, but it does not reduce <code>candies[i]</code>. Thus the strict inequality remains satisfied. For a pair where the left rating is higher, the second pass directly enforces that direction.</p>
+<h3 id="3-every-right-neighbor-constraint-is-satisfied"><a class="anchor" href="#3-every-right-neighbor-constraint-is-satisfied" aria-label="Link to this section">#</a>3. Every right-neighbor constraint is satisfied</h3>
+<p>During the reverse pass, when <code>ratings[i] &gt; ratings[i + 1]</code>, the algorithm ensures:</p>
+<p>[
+candies[i] \ge candies[i+1] + 1
+]</p>
+<p>The reverse traversal has already processed <code>i + 1</code>, and later iterations do not decrease its candy count. The required inequality therefore holds in the final array.</p>
+<p>Together, these arguments cover both possible strict rating relationships for every adjacent pair. Equal ratings require no ordering constraint.</p>
+<h3 id="4-no-valid-allocation-can-use-fewer-candies"><a class="anchor" href="#4-no-valid-allocation-can-use-fewer-candies" aria-label="Link to this section">#</a>4. No valid allocation can use fewer candies</h3>
+<p>Take any valid distribution <code>valid</code>.</p>
+<p>For each child <code>i</code>, the left-to-right pass computes the minimum amount forced by the chain of strictly increasing ratings ending at <code>i</code>. Any valid distribution must give child <code>i</code> at least that many candies.</p>
+<p>The right-to-left pass adds the minimum amount forced by a strictly decreasing chain extending from <code>i</code> toward the right. Any valid distribution must also satisfy that requirement.</p>
+<p>Therefore every valid distribution must assign at least the maximum of those two directional lower bounds at each index. The algorithm assigns exactly that maximum: it starts with the left-side requirement and raises it only when the right-side requirement is larger.</p>
+<p>So no valid distribution can have a smaller value at any position than the algorithm's final allocation. Since the algorithm's allocation is itself valid, its sum is minimal.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let (n) be the number of children.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right">Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initialize <code>candies</code></td>
+<td style="text-align: right">(O(n))</td>
+</tr>
+<tr>
+<td>Left-to-right pass</td>
+<td style="text-align: right">(O(n))</td>
+</tr>
+<tr>
+<td>Right-to-left pass</td>
+<td style="text-align: right">(O(n))</td>
+</tr>
+<tr>
+<td>Sum the array</td>
+<td style="text-align: right">(O(n))</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right"><strong>(O(n))</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The two loops each visit at most (n-1) positions. The final sum visits all (n) entries. There is no nested traversal, sorting, recursion, or repeated backward repair.</p>
+<p><strong>Auxiliary space: (O(n)).</strong> The <code>candies</code> array stores one allocation per child. The loop variables and running values use (O(1)) additional space. The output is a scalar, so there is no separate output collection to count.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ratings</th>
+<th>Candies</th>
+<th style="text-align: right">Total</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[5]</code></td>
+<td><code>[1]</code></td>
+<td style="text-align: right">1</td>
+<td>A single child only needs the baseline.</td>
+</tr>
+<tr>
+<td><code>[1, 1, 1]</code></td>
+<td><code>[1, 1, 1]</code></td>
+<td style="text-align: right">3</td>
+<td>Equal neighbors impose no strict ordering.</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3]</code></td>
+<td><code>[1, 2, 3]</code></td>
+<td style="text-align: right">6</td>
+<td>The left pass handles the increasing run.</td>
+</tr>
+<tr>
+<td><code>[3, 2, 1]</code></td>
+<td><code>[3, 2, 1]</code></td>
+<td style="text-align: right">6</td>
+<td>The right pass handles the decreasing run.</td>
+</tr>
+<tr>
+<td><code>[1, 2, 2]</code></td>
+<td><code>[1, 2, 1]</code></td>
+<td style="text-align: right">4</td>
+<td>The equal pair does not force the last child above the middle child.</td>
+</tr>
+<tr>
+<td><code>[1, 3, 2, 2]</code></td>
+<td><code>[1, 2, 1, 1]</code></td>
+<td style="text-align: right">5</td>
+<td>A local peak needs more than both lower neighbors.</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3, 2, 1]</code></td>
+<td><code>[1, 2, 3, 2, 1]</code></td>
+<td style="text-align: right">9</td>
+<td>Both passes meet at the peak.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The second official example is <code>[1, 2, 2]</code>. It is useful because it catches an incorrect interpretation of the rule: equal ratings do not require different candy counts.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<p><strong>Mistake 1: Only scanning left to right.</strong>
+This misses descending relationships when the higher-rated child is on the left. The second pass exists to enforce those constraints.</p>
+<p><strong>Mistake 2: Replacing the value instead of taking the maximum.</strong>
+The reverse pass must preserve a larger value established by the forward pass. Assigning <code>candies[i] = candies[i + 1] + 1</code> unconditionally can lower an allocation that is already required by an increasing sequence on the left.</p>
+<p><strong>Mistake 3: Treating equal ratings as an ordering constraint.</strong>
+The condition is strictly higher rating, not higher-or-equal rating. An equality must not trigger an increment.</p>
+<p><strong>Mistake 4: Starting the reverse loop at the last index and reading <code>i + 1</code>.</strong>
+The comparison needs a valid right neighbor. Starting at <code>n - 2</code> is deliberate.</p>
+<p><strong>Mistake 5: Using a repeated repair loop without bounding its work.</strong>
+A local correction can propagate across a long decreasing prefix. Repeating such repairs may revisit many positions and become (O(n^2)). The two-pass method gives each direction one bounded traversal.</p>
+<h2 id="when-this-pattern-is-useful"><a class="anchor" href="#when-this-pattern-is-useful" aria-label="Link to this section">#</a>When this pattern is useful</h2>
+<p>The broader pattern is useful when an element must satisfy independent constraints from both sides of a linear sequence.</p>
+<p>Instead of trying to make one traversal anticipate future information, compute one directional requirement, then compute the other and combine them. The combination operation depends on the problem. Here it is <code>max</code> because both passes establish lower bounds on the same allocation.</p>
+<p>A useful interview follow-up is to ask whether the candy array can be removed. There are slope-based solutions that count increasing and decreasing runs with constant auxiliary space. They require more careful peak and plateau accounting. The two-pass array solution is easier to reason about, and its (O(n)) space is comfortably within the given limit.</p>
+<h2 id="references-and-implementations"><a class="anchor" href="#references-and-implementations" aria-label="Link to this section">#</a>References and implementations</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/candy/description/" target="_blank" rel="noopener">LeetCode 135: Candy</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0135-candy.kt" target="_blank" rel="noopener">Kotlin implementation in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0135-candy.py" target="_blank" rel="noopener">Python implementation in synchz/leetcode</a></li>
+</ul>
+<p>The key interview habit is to separate constraints by direction. Once each pass has a precise responsibility, the update order and the use of <code>max</code> follow directly from the minimum-allocation requirement.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -127,7 +408,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0134-gas-station/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">134. Gas Station</span></a><a class="pn-link pn-next" href="../../problems/0138-copy-list-with-random-pointer/" rel="next"><span class="pn-label">Next</span><span class="pn-title">138. Copy List with Random Pointer</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#problem-statement">Problem statement</a></li><li class="toc-l2"><a href="#the-constraint-is-local-but-the-decision-is-two-sided">The constraint is local, but the decision is two-sided</a></li><li class="toc-l2"><a href="#why-a-single-left-to-right-pass-is-not-enough">Why a single left-to-right pass is not enough</a></li><li class="toc-l2"><a href="#the-two-pass-greedy-algorithm">The two-pass greedy algorithm</a></li><li class="toc-l3"><a href="#pass-1-enforce-the-left-neighbor">Pass 1: enforce the left neighbor</a></li><li class="toc-l3"><a href="#pass-2-enforce-the-right-neighbor">Pass 2: enforce the right neighbor</a></li><li class="toc-l3"><a href="#sum-the-final-allocation">Sum the final allocation</a></li><li class="toc-l2"><a href="#dry-run-ratings-1-0-2">Dry run: ratings [1, 0, 2]</a></li><li class="toc-l3"><a href="#initial-state">Initial state</a></li><li class="toc-l3"><a href="#left-to-right-pass">Left-to-right pass</a></li><li class="toc-l3"><a href="#right-to-left-pass">Right-to-left pass</a></li><li class="toc-l2"><a href="#kotlin-solution">Kotlin solution</a></li><li class="toc-l2"><a href="#python-solution">Python solution</a></li><li class="toc-l2"><a href="#why-the-algorithm-is-correct">Why the algorithm is correct</a></li><li class="toc-l3"><a href="#1-the-lower-bound-is-respected">1. The lower bound is respected</a></li><li class="toc-l3"><a href="#2-every-left-neighbor-constraint-is-satisfied">2. Every left-neighbor constraint is satisfied</a></li><li class="toc-l3"><a href="#3-every-right-neighbor-constraint-is-satisfied">3. Every right-neighbor constraint is satisfied</a></li><li class="toc-l3"><a href="#4-no-valid-allocation-can-use-fewer-candies">4. No valid allocation can use fewer candies</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#when-this-pattern-is-useful">When this pattern is useful</a></li><li class="toc-l2"><a href="#references-and-implementations">References and implementations</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

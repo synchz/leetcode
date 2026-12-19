@@ -1,0 +1,14 @@
+{
+  "candy-two-pass-flow-static.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "candy-two-pass-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough"
+  },
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  }
+}

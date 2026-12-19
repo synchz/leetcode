@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>138. Copy List with Random Pointer · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 138. Copy List with Random Pointer (Medium) solved in Kotlin and Python. Make one pass to create a copy of every node in a hash map keyed by the original node. Make a second pass to wire next and random on each copy by looking up the mapped nodes.">
+<meta name="description" content="Medium · Top Interview 150">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="138. Copy List with Random Pointer · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 138. Copy List with Random Pointer (Medium) solved in Kotlin and Python. Make one pass to create a copy of every node in a hash map keyed by the original node. Make a second pass to wire next and random on each copy by looking up the mapped nodes.">
+<meta property="og:description" content="Medium · Top Interview 150">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">138. Copy List with Random Pointer</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#138</p>
   <h1>Copy List with Random Pointer</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-15">2026-12-15</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/copy-list-with-random-pointer/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,199 @@
   <dl><div><dt>Runtime</dt><dd>39 ms</dd></div><div><dt>Memory</dt><dd>19.78 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Make one pass to create a copy of every node in a hash map keyed by the original node. Make a second pass to wire next and random on each copy by looking up the mapped nodes.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(n)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Medium · Top Interview 150</strong></p>
+<figure class="figure"><a href="assets/00-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/00-cover.png" alt="Cover: Copy List with Random Pointer"></a></figure>
+<p>A linked list with a <code>random</code> pointer is no longer just a chain. Each node has an ordinary <code>next</code> reference and an additional reference that can point to any node in the list or to <code>null</code>. A correct deep copy must create new nodes and preserve both relationships without allowing any copied pointer to reach back into the original list.</p>
+<p>The supplied Kotlin and Python implementations solve this with a hash map and two passes. The first pass creates all copied nodes. The second pass connects their references. The separation is what makes arbitrary forward, backward, self, and null random pointers straightforward.</p>
+<h2 id="problem-statement-and-constraints"><a class="anchor" href="#problem-statement-and-constraints" aria-label="Link to this section">#</a>Problem statement and constraints</h2>
+<p>Given the head of a singly linked list, return a deep copy. Each node contains an integer value, a <code>next</code> pointer, and a <code>random</code> pointer. <code>random</code> may point to any node in the list or be <code>null</code>.</p>
+<p>The copied list must have the same values and pointer relationships, but every copied node must be a distinct object. The original list must remain unchanged.</p>
+<p>A representative input can be described by the node values and random-pointer indices:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">values:  [7, 13, 11, 10, 1]</span>
+<span class="ln">random:  [null, 0, 4, 2, 0]</span>
+<span class="ln">output:  a separate five-node list with the same next and random relationships</span></code></pre></div>
+<p>The important constraint is that a random pointer can target a node that has not yet been visited by the <code>next</code> traversal. It can also point backward or to the same node. The official constraints allow up to 1,000 nodes, values from -10,000 through 10,000, and random references only to nodes in the list or <code>null</code>.</p>
+<p>Problem: <a href="https://leetcode.com/problems/copy-list-with-random-pointer/" target="_blank" rel="noopener">LeetCode 138, Copy List with Random Pointer</a></p>
+<h2 id="why-a-value-by-value-copy-is-insufficient"><a class="anchor" href="#why-a-value-by-value-copy-is-insufficient" aria-label="Link to this section">#</a>Why a value-by-value copy is insufficient</h2>
+<p>A basic linked-list copy can walk from <code>head</code> to <code>null</code>, allocate a new node for each value, and append it to a new chain. That preserves <code>next</code>, but it does not preserve <code>random</code>.</p>
+<p>Trying to assign <code>random</code> immediately during that same pass creates a dependency problem. Suppose node A points randomly to node C, but the traversal has only allocated A and B. The copied version of C does not exist yet, so there is no valid object to assign to <code>A&#x27;</code>. Copying the integer value is not a substitute: two different nodes can have the same value, and pointer relationships refer to node identity.</p>
+<p>The map removes this ordering dependency. It records the correspondence between each original node and its clone, keyed by the original node object itself.</p>
+<h2 id="the-two-pass-hash-map-approach"><a class="anchor" href="#the-two-pass-hash-map-approach" aria-label="Link to this section">#</a>The two-pass hash map approach</h2>
+<p>Use a map with this meaning:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">original node reference  -&gt;  copied node reference</span>
+<span class="ln">A                        -&gt;  A&#x27;</span>
+<span class="ln">B                        -&gt;  B&#x27;</span>
+<span class="ln">C                        -&gt;  C&#x27;</span></code></pre></div>
+<p><strong>Pass 1: allocate every copy.</strong> Walk the original <code>next</code> chain. For each original node, create a new node with the same value and store it in the map. Do not connect pointers yet. When this pass ends, every node that a <code>random</code> pointer can reference already has a clone.</p>
+<p><strong>Pass 2: connect references.</strong> Walk the original chain again. For each original node, find its copy. Set the copy's <code>next</code> to the map entry for the original <code>next</code>, and set the copy's <code>random</code> to the map entry for the original <code>random</code>. A null source reference maps to null.</p>
+<figure class="figure"><a href="assets/02-two-pass-walkthrough.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/02-two-pass-walkthrough.gif" alt="Two-pass execution flow"></a></figure>
+<figure class="figure figure-wide"><a href="assets/03-two-pass-walkthrough-fallback.png" class="zoom"><img src="assets/03-two-pass-walkthrough-fallback.png" alt="Copy List with Random Pointer illustration" width="1600" height="900" loading="lazy" decoding="async"></a></figure>
+
+<p>The map is keyed by node identity, not by <code>val</code>. This distinction is essential. Consider two different nodes that both contain <code>5</code>. They still need two different copies, and a value-keyed map would collapse them into one entry.</p>
+<h2 id="walkthrough-resolving-forward-and-backward-references"><a class="anchor" href="#walkthrough-resolving-forward-and-backward-references" aria-label="Link to this section">#</a>Walkthrough: resolving forward and backward references</h2>
+<p>Consider three original nodes in <code>next</code> order: A, B, C.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">A.next = B       A.random = C</span>
+<span class="ln">B.next = C       B.random = A</span>
+<span class="ln">C.next = null    C.random = B</span></code></pre></div>
+<p>After pass 1, the map contains all three pairs:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Original</th>
+<th>Copy</th>
+<th>Copy references after pass 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>A'</td>
+<td><code>next = null</code>, <code>random = null</code></td>
+</tr>
+<tr>
+<td>B</td>
+<td>B'</td>
+<td><code>next = null</code>, <code>random = null</code></td>
+</tr>
+<tr>
+<td>C</td>
+<td>C'</td>
+<td><code>next = null</code>, <code>random = null</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>At this point, assigning <code>A&#x27;.random = C&#x27;</code> is safe because C' already exists, even though the traversal has not reached C in pass 2. The second pass then fills every copied edge:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Copy node</th>
+<th><code>next</code> becomes</th>
+<th><code>random</code> becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A'</td>
+<td>B'</td>
+<td>C'</td>
+</tr>
+<tr>
+<td>B'</td>
+<td>C'</td>
+<td>A'</td>
+</tr>
+<tr>
+<td>C'</td>
+<td>null</td>
+<td>B'</td>
+</tr>
+</tbody>
+</table></div>
+<p>The copied graph now has the same structure as the original. Every edge from the copy points to another copied node or to null. No copied edge points to A, B, or C.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>File: <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0138-copy-list-with-random-pointer.kt" target="_blank" rel="noopener"><code>kotlin/0138-copy-list-with-random-pointer.kt</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">copyRandomList</span>(node: <span class="tok-t">Node</span>?): <span class="tok-t">Node</span>? {</span>
+<span class="ln">        <span class="tok-k">if</span> (node == <span class="tok-l">null</span>) <span class="tok-k">return</span> <span class="tok-l">null</span></span>
+<span class="ln">        <span class="tok-k">val</span> map = <span class="tok-t">HashMap</span>&lt;<span class="tok-t">Node</span>, <span class="tok-t">Node</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">var</span> cur = node</span>
+<span class="ln">        <span class="tok-k">while</span> (cur != <span class="tok-l">null</span>) {</span>
+<span class="ln">            map[cur] = <span class="tok-t">Node</span>(cur.<span class="tok-s">`val`</span>)</span>
+<span class="ln">            cur = cur.next</span>
+<span class="ln">        }</span>
+<span class="ln">        cur = node</span>
+<span class="ln">        <span class="tok-k">while</span> (cur != <span class="tok-l">null</span>) {</span>
+<span class="ln">            <span class="tok-k">val</span> copy = map[cur]!!</span>
+<span class="ln">            copy.next = cur.next?.let { map[<span class="tok-l">it</span>] }</span>
+<span class="ln">            copy.random = cur.random?.let { map[<span class="tok-l">it</span>] }</span>
+<span class="ln">            cur = cur.next</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> map[node]</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The null check handles an empty list before allocating the map. <code>HashMap&lt;Node, Node&gt;</code> stores object-to-object correspondence. In the first loop, <code>Node(cur.</code>val<code>)</code> creates a distinct node for each original node. The second loop uses safe calls and <code>let</code> to look up a mapped target only when the original pointer is non-null.</p>
+<p><code>map[cur]!!</code> is safe under the algorithm's invariant: the first pass has already inserted every node reachable through the original <code>next</code> chain. The same reasoning applies to <code>cur.next</code> and <code>cur.random</code>, because the problem guarantees that a non-null random pointer targets a node in this list.</p>
+<p>Kotlin's <code>HashMap</code> uses <code>equals</code> and <code>hashCode</code> for key behavior. LeetCode's <code>Node</code> objects use reference identity for this purpose. If this algorithm is moved to a custom node type that overrides equality by value, use identity-based keys or ensure equality remains identity-based. Otherwise distinct nodes with equal values could collide logically.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>File: <a href="https://github.com/synchz/leetcode/blob/main/python/0138-copy-list-with-random-pointer.py" target="_blank" rel="noopener"><code>python/0138-copy-list-with-random-pointer.py</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">copyRandomList</span>(<span class="tok-l">self</span>, head: <span class="tok-s">&#x27;Optional[Node]&#x27;</span>) -&gt; <span class="tok-s">&#x27;Optional[Node]&#x27;</span>:</span>
+<span class="ln">        <span class="tok-k">if</span> <span class="tok-k">not</span> head:</span>
+<span class="ln">            <span class="tok-k">return</span> <span class="tok-l">None</span></span>
+<span class="ln">        copies = {}</span>
+<span class="ln">        cur = head</span>
+<span class="ln">        <span class="tok-k">while</span> cur:</span>
+<span class="ln">            copies[cur] = <span class="tok-t">Node</span>(cur.val)</span>
+<span class="ln">            cur = cur.next</span>
+<span class="ln">        cur = head</span>
+<span class="ln">        <span class="tok-k">while</span> cur:</span>
+<span class="ln">            copy = copies[cur]</span>
+<span class="ln">            copy.next = copies.<span class="tok-f">get</span>(cur.next)</span>
+<span class="ln">            copy.random = copies.<span class="tok-f">get</span>(cur.random)</span>
+<span class="ln">            cur = cur.next</span>
+<span class="ln">        <span class="tok-k">return</span> copies[head]</span></code></pre></div>
+<p>Python dictionaries use hashable objects as keys. The provided LeetCode <code>Node</code> class is hashable by object identity, so two nodes with equal values remain separate keys. The first pass stores <code>Node(cur.val)</code> for every original object. In the second pass, <code>dict.get</code> naturally returns <code>None</code> when the key is <code>None</code>, so both null references are handled without a separate conditional.</p>
+<p>The Kotlin and Python versions follow the same update order. They create all copies before assigning any copied pointer. This order is the reason the map lookup for a forward random reference is always available.</p>
+<h2 id="correctness-argument"><a class="anchor" href="#correctness-argument" aria-label="Link to this section">#</a>Correctness argument</h2>
+<p>Let <code>M</code> be the map from original nodes to their copies.</p>
+<p>After the first pass, the following invariant holds: for every node reachable from the input head by following <code>next</code>, <code>M</code> contains exactly one newly allocated node with the same value, and that mapped node is distinct from the original. The loop visits each original node once, so the invariant holds when the pass finishes.</p>
+<p>During the second pass, assume the invariant holds for the complete map. For the current original node <code>u</code>, the algorithm assigns:</p>
+<ul>
+<li><code>M[u].next = M[u.next]</code> when <code>u.next</code> is non-null, otherwise null.</li>
+<li><code>M[u].random = M[u.random]</code> when <code>u.random</code> is non-null, otherwise null.</li>
+</ul>
+<p>Both targets have map entries by the first-pass invariant and the problem's pointer constraints. Therefore each copied edge has the same target relationship as its original edge, but the target is the copied node. The second pass visits every original node, so every copied node receives both references. The returned node <code>M[head]</code> is therefore the head of a structurally equivalent list made entirely of new nodes. The original list is never modified.</p>
+<p>Both loops advance through <code>next</code> and terminate at null because the input structure is a finite singly linked list.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>n</code> be the number of nodes in the list.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th style="text-align: right">Time</th>
+<th style="text-align: right">Extra space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First pass, allocate and insert copies</td>
+<td style="text-align: right">O(n) expected</td>
+<td style="text-align: right">O(n) map and O(n) copied nodes</td>
+</tr>
+<tr>
+<td>Second pass, assign two references per node</td>
+<td style="text-align: right">O(n) expected</td>
+<td style="text-align: right">O(1) beyond existing structures</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right">O(n) expected</td>
+<td style="text-align: right">O(n)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hash map insertion and lookup are expected O(1) per operation, giving expected O(n) time overall. A pathological hash distribution can degrade individual operations, but the standard interview analysis assumes expected constant-time hashing. The map stores one entry per original node, and the output itself contains n nodes. Auxiliary space is O(n), even if the output nodes are reported separately, because the map also holds O(n) references.</p>
+<h2 id="edge-cases-and-common-mistakes"><a class="anchor" href="#edge-cases-and-common-mistakes" aria-label="Link to this section">#</a>Edge cases and common mistakes</h2>
+<ul>
+<li><strong>Empty list:</strong> return null immediately. No map or node allocation is needed.</li>
+<li><strong>One node with <code>random</code> pointing to itself:</strong> the copy's <code>random</code> must point to the copy, not to the original node.</li>
+<li><strong>All random pointers are null:</strong> the second pass assigns null for each copied random pointer.</li>
+<li><strong>Random pointers point backward or forward:</strong> both work because all clones exist before wiring begins.</li>
+<li><strong>Duplicate values:</strong> use original node references as map keys. Values do not uniquely identify nodes.</li>
+<li><strong>Accidentally reusing an original target:</strong> never assign <code>copy.random = cur.random</code> or <code>copy.next = cur.next</code>. Those statements would make the copied structure refer into the original list.</li>
+</ul>
+<p>One subtle implementation requirement is key semantics. The map must distinguish node objects, not merely their values. This is naturally true for the LeetCode node definitions used by these solutions. A custom class with value-based equality needs an identity-aware mapping strategy.</p>
+<h2 id="alternative-interweaving-copied-nodes"><a class="anchor" href="#alternative-interweaving-copied-nodes" aria-label="Link to this section">#</a>Alternative: interweaving copied nodes</h2>
+<p>There is another common solution that uses O(1) auxiliary space. It inserts each copied node immediately after its original (<code>A -&gt; A&#x27; -&gt; B -&gt; B&#x27;</code>), assigns copied random pointers through <code>original.random.next</code>, and then separates the two interleaved lists.</p>
+<p>That approach reduces auxiliary map storage, but temporarily mutates the input list and requires careful restoration. It also depends on the interleaving invariant remaining intact while random pointers are assigned. For production code or an interview where clarity and preserving the input are priorities, the hash map version is often the better default. Use interweaving when constant auxiliary space is an explicit requirement and the temporary mutation is acceptable.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/copy-list-with-random-pointer/" target="_blank" rel="noopener">LeetCode 138: Copy List with Random Pointer</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0138-copy-list-with-random-pointer.kt" target="_blank" rel="noopener">Kotlin solution in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0138-copy-list-with-random-pointer.py" target="_blank" rel="noopener">Python solution in synchz/leetcode</a></li>
+</ul>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -135,7 +323,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0135-candy/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">135. Candy</span></a><a class="pn-link pn-next" href="../../problems/0146-lru-cache/" rel="next"><span class="pn-label">Next</span><span class="pn-title">146. LRU Cache</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#problem-statement-and-constraints">Problem statement and constraints</a></li><li class="toc-l2"><a href="#why-a-value-by-value-copy-is-insufficient">Why a value-by-value copy is insufficient</a></li><li class="toc-l2"><a href="#the-two-pass-hash-map-approach">The two-pass hash map approach</a></li><li class="toc-l2"><a href="#walkthrough-resolving-forward-and-backward-references">Walkthrough: resolving forward and backward references</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#correctness-argument">Correctness argument</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-and-common-mistakes">Edge cases and common mistakes</a></li><li class="toc-l2"><a href="#alternative-interweaving-copied-nodes">Alternative: interweaving copied nodes</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

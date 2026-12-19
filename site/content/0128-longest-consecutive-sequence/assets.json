@@ -1,0 +1,15 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "longest-consecutive-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "longest-consecutive-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:longest-consecutive-flow-fallback.png"
+  }
+}

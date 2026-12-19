@@ -1,0 +1,15 @@
+{
+  "00-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "02-two-pass-walkthrough.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:03-two-pass-walkthrough-fallback.png"
+  },
+  "03-two-pass-walkthrough-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  }
+}

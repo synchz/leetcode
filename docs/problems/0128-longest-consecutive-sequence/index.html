@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>128. Longest Consecutive Sequence · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 128. Longest Consecutive Sequence (Medium) solved in Kotlin and Python. Put all numbers in a set. Only start counting from a number whose predecessor is not in the set, then walk upward while the next number exists. Each number is visited a constant number of times.">
+<meta name="description" content="Difficulty: Medium Study list: Top Interview 150 Pattern: Hash set, sequence boundaries Expected complexity: O(n) time and O(n) auxiliary space">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="128. Longest Consecutive Sequence · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 128. Longest Consecutive Sequence (Medium) solved in Kotlin and Python. Put all numbers in a set. Only start counting from a number whose predecessor is not in the set, then walk upward while the next number exists. Each number is visited a constant number of times.">
+<meta property="og:description" content="Difficulty: Medium Study list: Top Interview 150 Pattern: Hash set, sequence boundaries Expected complexity: O(n) time and O(n) auxiliary space">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">128. Longest Consecutive Sequence</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#128</p>
   <h1>Longest Consecutive Sequence</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-12">2026-12-12</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/longest-consecutive-sequence/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,261 @@
   <dl><div><dt>Runtime</dt><dd>52 ms</dd></div><div><dt>Memory</dt><dd>36.61 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Put all numbers in a set. Only start counting from a number whose predecessor is not in the set, then walk upward while the next number exists. Each number is visited a constant number of times.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(n)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Difficulty:</strong> Medium
+<strong>Study list:</strong> Top Interview 150
+<strong>Pattern:</strong> Hash set, sequence boundaries
+<strong>Expected complexity:</strong> O(n) time and O(n) auxiliary space</p>
+<p><a href="https://leetcode.com/problems/longest-consecutive-sequence/" target="_blank" rel="noopener">Problem statement on LeetCode</a></p>
+<h2 id="the-decision-that-makes-this-linear"><a class="anchor" href="#the-decision-that-makes-this-linear" aria-label="Link to this section">#</a>The decision that makes this linear</h2>
+<p>Given an unsorted array of integers, return the length of the longest run of consecutive values. The values do not need to be adjacent in the input array, and duplicates do not extend a run.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  [100, 4, 200, 1, 3, 2]</span>
+<span class="ln">Output: 4</span>
+<span class="ln"></span>
+<span class="ln">The longest consecutive run is 1, 2, 3, 4.</span></code></pre></div>
+<p>The constraint that shapes the solution is the required O(n) time complexity. Sorting would make the problem straightforward, but sorting costs O(n log n). The useful observation is that a number can begin a consecutive run only when its predecessor is absent.</p>
+<p>Put every value in a hash set. For each distinct value <code>num</code>, check whether <code>num - 1</code> exists. If it does, skip the value because an earlier number owns that run. If it does not, count upward while <code>current + 1</code> exists.</p>
+<p>This gives each maximal consecutive run exactly one starting point.</p>
+<figure class="figure"><a href="assets/cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/cover.png" alt="Cover: Longest Consecutive Sequence, sequence boundary idea"></a></figure>
+<h2 id="why-sorting-is-not-the-target-approach"><a class="anchor" href="#why-sorting-is-not-the-target-approach" aria-label="Link to this section">#</a>Why sorting is not the target approach</h2>
+<p>A sorting solution orders the values and scans adjacent entries, ignoring duplicates and resetting the current streak when a gap appears. Its time complexity is O(n log n), dominated by sorting. It is a useful baseline, and it is often the simplest solution when the input is small or sorted output is needed elsewhere.</p>
+<p>The O(n) requirement changes the data structure choice. We need fast membership checks, not an ordered collection. A hash set answers whether a predecessor or successor is present without sorting the entire input.</p>
+<p>A set also removes duplicates. The input <code>[1, 2, 2, 3]</code> represents the same consecutive values as <code>[1, 2, 3]</code>, so deduplication is exactly what the problem needs.</p>
+<h2 id="the-algorithm"><a class="anchor" href="#the-algorithm" aria-label="Link to this section">#</a>The algorithm</h2>
+<p>Let <code>seen</code> contain all distinct input values.</p>
+<p>For each <code>num</code> in <code>seen</code>:</p>
+<ol>
+<li>If <code>num - 1</code> is present, do nothing. <code>num</code> is inside a run whose start is smaller.</li>
+<li>Otherwise, initialize <code>current = num</code> and <code>length = 1</code>.</li>
+<li>While <code>current + 1</code> is present, advance <code>current</code> and increment <code>length</code>.</li>
+<li>Update the global maximum.</li>
+</ol>
+<p>The outer loop visits each distinct value. The inner loop runs only for sequence starts.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">seen = set(nums)</span>
+<span class="ln">best = 0</span>
+<span class="ln"></span>
+<span class="ln">for num in seen:</span>
+<span class="ln">    if num - 1 is absent from seen:</span>
+<span class="ln">        current = num</span>
+<span class="ln">        length = 1</span>
+<span class="ln"></span>
+<span class="ln">        while current + 1 is present in seen:</span>
+<span class="ln">            current += 1</span>
+<span class="ln">            length += 1</span>
+<span class="ln"></span>
+<span class="ln">        best = max(best, length)</span>
+<span class="ln"></span>
+<span class="ln">return best</span></code></pre></div>
+<p>The predecessor check is the key. Without it, starting a forward scan from every value in a long run would repeat work. With it, the run <code>1, 2, 3, 4</code> is traversed only from <code>1</code>.</p>
+<h2 id="worked-example"><a class="anchor" href="#worked-example" aria-label="Link to this section">#</a>Worked example</h2>
+<p>Consider:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">nums = [100, 4, 200, 1, 3, 2, 2]</span>
+<span class="ln">seen = {1, 2, 3, 4, 100, 200}</span></code></pre></div>
+<p>The set contains six values because the duplicate <code>2</code> is stored once.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Candidate</th>
+<th style="text-align: right">Predecessor</th>
+<th>Decision</th>
+<th style="text-align: right">Run length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">100</td>
+<td style="text-align: right">99 absent</td>
+<td>Start and count 100</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td style="text-align: right">200</td>
+<td style="text-align: right">199 absent</td>
+<td>Start and count 200</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: right">0 absent</td>
+<td>Start and count 1, 2, 3, 4</td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td style="text-align: right">2</td>
+<td style="text-align: right">1 present</td>
+<td>Skip, already covered</td>
+<td style="text-align: right">-</td>
+</tr>
+<tr>
+<td style="text-align: right">3</td>
+<td style="text-align: right">2 present</td>
+<td>Skip, already covered</td>
+<td style="text-align: right">-</td>
+</tr>
+<tr>
+<td style="text-align: right">4</td>
+<td style="text-align: right">3 present</td>
+<td>Skip, already covered</td>
+<td style="text-align: right">-</td>
+</tr>
+</tbody>
+</table></div>
+<p>The iteration order of a hash set is not a contract. A runtime may examine these values in another order. That does not change the result: each run has one minimum value, and only that value passes the predecessor test.</p>
+<p>The GIF below follows one valid trace. It builds the set, rejects <code>100</code> and <code>200</code> as one-element runs, then expands the run beginning at <code>1</code>.</p>
+<figure class="figure"><a href="assets/longest-consecutive-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/longest-consecutive-flow.gif" alt="Animated trace of the set membership checks and sequence expansion"></a></figure>
+<p>If a platform does not play animated images, use the static trace:</p>
+<figure class="figure"><a href="assets/longest-consecutive-flow-fallback.png" class="zoom"><img loading="lazy" decoding="async" src="assets/longest-consecutive-flow-fallback.png" alt="Static fallback trace for Longest Consecutive Sequence"></a></figure>
+<h2 id="kotlin-solution"><a class="anchor" href="#kotlin-solution" aria-label="Link to this section">#</a>Kotlin solution</h2>
+<p>Source: <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0128-longest-consecutive-sequence.kt" target="_blank" rel="noopener"><code>kotlin/0128-longest-consecutive-sequence.kt</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">longestConsecutive</span>(nums: <span class="tok-t">IntArray</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> seen = nums.<span class="tok-f">toHashSet</span>()</span>
+<span class="ln">        <span class="tok-k">var</span> best = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> (num <span class="tok-k">in</span> seen) {</span>
+<span class="ln">            <span class="tok-k">if</span> (!seen.<span class="tok-f">contains</span>(num - <span class="tok-n">1</span>)) {</span>
+<span class="ln">                <span class="tok-k">var</span> current = num</span>
+<span class="ln">                <span class="tok-k">var</span> length = <span class="tok-n">1</span></span>
+<span class="ln">                <span class="tok-k">while</span> (seen.<span class="tok-f">contains</span>(current + <span class="tok-n">1</span>)) {</span>
+<span class="ln">                    current++</span>
+<span class="ln">                    length++</span>
+<span class="ln">                }</span>
+<span class="ln">                <span class="tok-k">if</span> (length &gt; best) best = length</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> best</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>toHashSet()</code> constructs the membership index and removes duplicates. The outer loop iterates over distinct values, which is sufficient because duplicate occurrences cannot change a consecutive run.</p>
+<p><code>!seen.contains(num - 1)</code> identifies the only candidate that should begin a run. The inner loop advances one integer at a time, checking whether the next value exists. <code>best</code> is updated after the run ends, so it stores the longest complete run found so far.</p>
+<p>The implementation uses <code>Int</code>. The problem constraints keep values within the range where checking <code>num - 1</code> and <code>current + 1</code> does not overflow a 32-bit signed integer.</p>
+<h2 id="python-solution"><a class="anchor" href="#python-solution" aria-label="Link to this section">#</a>Python solution</h2>
+<p>Source: <a href="https://github.com/synchz/leetcode/blob/main/python/0128-longest-consecutive-sequence.py" target="_blank" rel="noopener"><code>python/0128-longest-consecutive-sequence.py</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">from</span> typing <span class="tok-k">import</span> <span class="tok-t">List</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">longestConsecutive</span>(<span class="tok-l">self</span>, nums: <span class="tok-t">List</span>[int]) -&gt; int:</span>
+<span class="ln">        seen = <span class="tok-b">set</span>(nums)</span>
+<span class="ln">        best = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> num <span class="tok-k">in</span> seen:</span>
+<span class="ln">            <span class="tok-k">if</span> num - <span class="tok-n">1</span> <span class="tok-k">not</span> <span class="tok-k">in</span> seen:</span>
+<span class="ln">                current = num</span>
+<span class="ln">                length = <span class="tok-n">1</span></span>
+<span class="ln">                <span class="tok-k">while</span> current + <span class="tok-n">1</span> <span class="tok-k">in</span> seen:</span>
+<span class="ln">                    current += <span class="tok-n">1</span></span>
+<span class="ln">                    length += <span class="tok-n">1</span></span>
+<span class="ln">                best = <span class="tok-b">max</span>(best, length)</span>
+<span class="ln">        <span class="tok-k">return</span> best</span></code></pre></div>
+<p>Python's <code>set(nums)</code> has the same role as Kotlin's <code>toHashSet()</code>. The membership expressions <code>num - 1 not in seen</code> and <code>current + 1 in seen</code> are expected O(1) operations.</p>
+<p>The <code>max</code> call updates the best result after a run has been fully counted. The algorithm does not depend on the order in which Python iterates over the set.</p>
+<h2 id="correctness"><a class="anchor" href="#correctness" aria-label="Link to this section">#</a>Correctness</h2>
+<p>We can reason about the algorithm using maximal consecutive runs.</p>
+<p>A maximal consecutive run is a set of values <code>{s, s + 1, ..., e}</code> where every value between <code>s</code> and <code>e</code> exists in <code>seen</code>, while <code>s - 1</code> and <code>e + 1</code> do not.</p>
+<p><strong>Every run is counted.</strong> Its smallest value <code>s</code> is in <code>seen</code>, and <code>s - 1</code> is not. Therefore, the outer loop eventually processes <code>s</code> and starts the inner loop. Since every value from <code>s</code> through <code>e</code> exists, the loop advances through all of them. It stops at <code>e</code> because <code>e + 1</code> is absent. The recorded length is exactly <code>e - s + 1</code>.</p>
+<p><strong>No run is counted from an interior value.</strong> For any value <code>x</code> in the run where <code>x &gt; s</code>, its predecessor <code>x - 1</code> exists. The outer-loop condition fails, so the algorithm skips it. Consequently, the run is expanded only from <code>s</code>.</p>
+<p>Since every maximal run is counted once and the algorithm takes the maximum recorded length, <code>best</code> is the length of the longest consecutive run.</p>
+<p>The algorithm terminates because the inner loop strictly increments <code>current</code>, and it can do so only while the next integer belongs to the finite set <code>seen</code>.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>n</code> be the number of input elements and <code>m</code> the number of distinct values, where <code>m &lt;= n</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right">Expected time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build <code>seen</code></td>
+<td style="text-align: right">O(n)</td>
+</tr>
+<tr>
+<td>Outer iteration</td>
+<td style="text-align: right">O(m)</td>
+</tr>
+<tr>
+<td>Predecessor membership checks</td>
+<td style="text-align: right">O(m)</td>
+</tr>
+<tr>
+<td>All successor scans combined</td>
+<td style="text-align: right">O(m)</td>
+</tr>
+<tr>
+<td>Update the maximum</td>
+<td style="text-align: right">O(m)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right"><strong>O(n + m) = O(n)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The successor scans are linear in aggregate, not O(m²). Every value can be reached by the inner loop only from the smallest value of its maximal run. Interior values are skipped by the predecessor check in the outer loop. Across all runs, the inner loops therefore visit at most <code>m</code> values in total.</p>
+<p>The hash set uses O(m) auxiliary space. The algorithm uses O(1) additional scalar state. Since <code>m &lt;= n</code>, the overall auxiliary space complexity is O(n).</p>
+<p>These are expected hash-table bounds. A hash set provides expected constant-time membership operations; pathological collision behavior can degrade individual operations. The usual interview complexity for this solution is expected O(n) time and O(n) space.</p>
+<h2 id="edge-cases"><a class="anchor" href="#edge-cases" aria-label="Link to this section">#</a>Edge cases</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align: right">Output</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[]</code></td>
+<td style="text-align: right">0</td>
+<td>The set and outer loop are empty.</td>
+</tr>
+<tr>
+<td><code>[7]</code></td>
+<td style="text-align: right">1</td>
+<td>One value forms a run of length one.</td>
+</tr>
+<tr>
+<td><code>[1, 2, 0, 1]</code></td>
+<td style="text-align: right">3</td>
+<td>Duplicates do not extend the run <code>0, 1, 2</code>.</td>
+</tr>
+<tr>
+<td><code>[9, 1, 4, 7, 3, -1, 0, 5, 8, -2, 6]</code></td>
+<td style="text-align: right">7</td>
+<td>The longest run is <code>-2</code> through <code>4</code>.</td>
+</tr>
+<tr>
+<td><code>[5, 4, 3, 2, 1]</code></td>
+<td style="text-align: right">5</td>
+<td>Input order is irrelevant.</td>
+</tr>
+<tr>
+<td><code>[10, 30, 20]</code></td>
+<td style="text-align: right">1</td>
+<td>No values are consecutive.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A useful boundary case is a long run in reverse input order. The set discards input ordering, and the predecessor condition still identifies the minimum value. The result is unchanged.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<p><strong>Starting from every value.</strong> If every value starts a forward scan, a run of length <code>m</code> can be scanned from each of its <code>m</code> members. That produces quadratic work for a single long run. Always check the predecessor first.</p>
+<p><strong>Sorting and claiming O(n).</strong> Sorting is O(n log n). It may be a reasonable alternative if the requirement allows it, but it does not meet the linear-time target.</p>
+<p><strong>Counting duplicates.</strong> A repeated number is not a new consecutive value. Building a set naturally removes duplicates before the scan.</p>
+<p><strong>Assuming set iteration order.</strong> A hash set does not promise sorted iteration. Correctness comes from membership and the unique start condition, not traversal order.</p>
+<p><strong>Using a list for membership.</strong> Replacing <code>seen</code> with a list makes each membership check O(n) in the worst case. The repeated lookups can push the algorithm toward O(n²).</p>
+<h2 id="trade-offs-and-follow-up-questions"><a class="anchor" href="#trade-offs-and-follow-up-questions" aria-label="Link to this section">#</a>Trade-offs and follow-up questions</h2>
+<p>A sorting solution is easier to explain and avoids hash-table behavior, but it costs O(n log n) time. The hash-set solution uses additional memory to meet the expected O(n) time requirement. That is a good trade when the input is unsorted and the result is only a length.</p>
+<p>If the input is already sorted, a single pass can solve the problem without a hash set. If the task changes to return the actual sequence, retain its start and end values when a longer run is found, then materialize the range at the end. If values arrive as a stream and cannot be retained, this exact set-based approach no longer applies directly because a newly arriving value can connect two previously separate runs.</p>
+<p>The main interview signal is the boundary check. When a problem asks for consecutive values in an unsorted collection, ask whether the collection needs ordering or only membership. If only membership is needed, a hash set may remove the sorting cost.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/longest-consecutive-sequence/" target="_blank" rel="noopener">LeetCode 128: Longest Consecutive Sequence</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0128-longest-consecutive-sequence.kt" target="_blank" rel="noopener">Kotlin implementation in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0128-longest-consecutive-sequence.py" target="_blank" rel="noopener">Python implementation in synchz/leetcode</a></li>
+</ul>
+<hr>
+<p><em>The code listings above match the repository files linked in the references. Complexity describes expected hash-set behavior.</em></p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -133,7 +383,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0124-binary-tree-maximum-path-sum/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">124. Binary Tree Maximum Path Sum</span></a><a class="pn-link pn-next" href="../../problems/0129-sum-root-to-leaf-numbers/" rel="next"><span class="pn-label">Next</span><span class="pn-title">129. Sum Root to Leaf Numbers</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-decision-that-makes-this-linear">The decision that makes this linear</a></li><li class="toc-l2"><a href="#why-sorting-is-not-the-target-approach">Why sorting is not the target approach</a></li><li class="toc-l2"><a href="#the-algorithm">The algorithm</a></li><li class="toc-l2"><a href="#worked-example">Worked example</a></li><li class="toc-l2"><a href="#kotlin-solution">Kotlin solution</a></li><li class="toc-l2"><a href="#python-solution">Python solution</a></li><li class="toc-l2"><a href="#correctness">Correctness</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases">Edge cases</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#trade-offs-and-follow-up-questions">Trade-offs and follow-up questions</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>
