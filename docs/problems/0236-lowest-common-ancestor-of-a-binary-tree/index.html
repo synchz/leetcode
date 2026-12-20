@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>236. Lowest Common Ancestor of a Binary Tree · Kotlin &amp; Python DSA</title>
+<meta name="description" content="A binary tree gives you a reference to each node&#x27;s children, but it does not give you a way to move back to the parent. For the lowest common ancestor problem, that missing direction is useful. Once both target nodes have a known path to the root, the problem becomes a search for the first...">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="236. Lowest Common Ancestor of a Binary Tree · Kotlin &amp; Python DSA">
+<meta property="og:description" content="A binary tree gives you a reference to each node&#x27;s children, but it does not give you a way to move back to the parent. For the lowest common ancestor problem, that missing direction is useful. Once both target nodes have a known path to the root, the problem becomes a search for the first...">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t='dark';try{if(localStorage.getItem('theme')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');})();</script>
+</head>
+<body class="page-problem">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">{ }</span>
+      <span class="brand-text"><span class="brand-title">Kotlin &amp; Python DSA</span><span class="brand-sub">LeetCode Top Interview 150</span></span>
+    </a>
+    <nav class="header-actions" aria-label="Site">
+      <a class="icon-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="icon-btn-label">GitHub</span></a>
+      <a class="icon-btn" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" aria-label="Articles on Medium" title="Articles on Medium"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg><span class="icon-btn-label">Medium</span></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></svg><span class="icon-btn-label">LinkedIn</span></a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="container problem-layout with-toc">
+  <div class="problem-main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">236. Lowest Common Ancestor of a Binary Tree</li></ol></nav>
+<header class="problem-head">
+  <p class="problem-num">#236</p>
+  <h1>Lowest Common Ancestor of a Binary Tree</h1>
+  <div class="problem-meta">
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
+    <span class="meta-item">Solved <time datetime="2026-12-20">2026-12-20</time></span>
+  </div>
+  <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
+</header>
+<section class="lang-stats" aria-label="Submission stats"><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin<span class="result ok">Accepted</span></div>
+  <dl><div><dt>Runtime</dt><dd>338 ms</dd></div><div><dt>Memory</dt><dd>74.81 MB</dd></div></dl>
+</div><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
+  <dl><div><dt>Runtime</dt><dd>141 ms</dd></div><div><dt>Memory</dt><dd>46.33 MB</dd></div></dl>
+</div></section>
+<figure class="cover"><a href="assets/lc236-cover.png" class="zoom"><img src="assets/lc236-cover.png" alt="Lowest Common Ancestor of a Binary Tree cover image" width="1200" height="627" decoding="async" fetchpriority="high"></a></figure>
+<article class="prose article-body">
+<p>A binary tree gives you a reference to each node's children, but it does not give you a way to move back to the parent. For the lowest common ancestor problem, that missing direction is useful. Once both target nodes have a known path to the root, the problem becomes a search for the first common node on those paths.</p>
+<p>LeetCode 236 allows a tree with up to 100,000 nodes. A recursive solution is concise, but a heavily skewed tree can exhaust the call stack. An iterative approach avoids that risk at the cost of additional memory.</p>
+<h2 id="what-the-problem-asks"><a class="anchor" href="#what-the-problem-asks" aria-label="Link to this section">#</a>What the problem asks</h2>
+<p>Given a binary tree and references to two different nodes, <code>p</code> and <code>q</code>, return the deepest node that lies on both of their paths to the root. A node counts as its own ancestor.</p>
+<p>Consider the tree used in the official problem examples, with a different pair of targets for this walkthrough.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">          3</span>
+<span class="ln">        /   \</span>
+<span class="ln">       5     1</span>
+<span class="ln">      / \   / \</span>
+<span class="ln">     6   2 0   8</span>
+<span class="ln">        / \</span>
+<span class="ln">       7   4</span></code></pre></div>
+<p>The level-order representation is <code>[3,5,1,6,2,0,8,null,null,7,4]</code>. For <code>p = 7</code> and <code>q = 4</code>, the answer is the node with value <code>2</code>.</p>
+<p>The node with value <code>5</code> is also a common ancestor, but <code>2</code> is deeper. Return the actual node reference, rather than its integer value.</p>
+<p>This is a general binary tree, so there is no guarantee that smaller values appear on the left and larger values on the right. The official constraints guarantee:</p>
+<ul>
+<li>Between 2 and 100,000 nodes, with unique values from -10^9 to 10^9 inclusive.</li>
+<li>Both target nodes exist in the tree and are distinct.</li>
+</ul>
+<h2 id="start-with-the-paths-to-the-root"><a class="anchor" href="#start-with-the-paths-to-the-root" aria-label="Link to this section">#</a>Start with the paths to the root</h2>
+<p>One way to solve the problem is to find a path from the root to each target separately. Compare both paths from the beginning until they diverge. The last matching node is the lowest common ancestor.</p>
+<p>For the example, those paths are <code>[3,5,2,7]</code> and <code>[3,5,2,4]</code>. They share the prefix <code>[3,5,2]</code>, so the answer is <code>2</code>.</p>
+<p>Two depth-first searches can each visit up to <code>n</code> nodes. This is already O(n) time, but it repeats the search for shared parts of the tree. Recursive backtracking with mutable paths needs O(h) auxiliary space, where <code>h</code> is the height. Copying a whole path at every recursive call would add unnecessary work.</p>
+<p>Instead, visit the tree once as needed and remember each edge in the reverse direction. A breadth-first search (BFS) can record a child's parent as soon as the child is discovered. The search can stop once both targets are in the map. Every ancestor of either target must already have been discovered.</p>
+<h2 id="build-the-parent-map"><a class="anchor" href="#build-the-parent-map" aria-label="Link to this section">#</a>Build the parent map</h2>
+<p>The iterative solution uses these structures:</p>
+<ul>
+<li><code>parent</code>: a hash map from a node reference to its parent reference. The root maps to <code>null</code> (Python <code>None</code>).</li>
+<li><code>queue</code>: a FIFO queue of discovered nodes whose children have not yet been processed.</li>
+<li><code>ancestors</code>: a hash set containing <code>p</code> and every node on its path back to the root.</li>
+</ul>
+<p>Start with the root in the map and the queue. Remove the first node, record its left child if present, then its right child. Add each discovered child to the queue. Repeat while either target is missing from <code>parent</code>.</p>
+<p>A target does not have to be removed from the queue before we can use its recorded parent. We only need to discover it.</p>
+<h2 id="walk-through-the-example"><a class="anchor" href="#walk-through-the-example" aria-label="Link to this section">#</a>Walk through the example</h2>
+<p>For <code>p = 7</code> and <code>q = 4</code>, the following table shows the queue after each BFS iteration. The front of the queue is on the left.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Processed node</th>
+<th>New parent entries (child : parent)</th>
+<th>Queue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initialization</td>
+<td>3 : null</td>
+<td>[3]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5 : 3, 1 : 3</td>
+<td>[5, 1]</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6 : 5, 2 : 5</td>
+<td>[1, 6, 2]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0 : 1, 8 : 1</td>
+<td>[6, 2, 0, 8]</td>
+</tr>
+<tr>
+<td>6</td>
+<td>None</td>
+<td>[2, 0, 8]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>7 : 2, 4 : 2</td>
+<td>[0, 8, 7, 4]</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both targets have now been discovered. The queue still has four entries, but the next loop condition is false, so BFS stops.</p>
+<p>Starting with <code>node = p</code>, add the current node to <code>ancestors</code> and follow the parent map. The insertion order is <code>7, 2, 5, 3</code>. The set is unordered; the order shown here is the traversal order.</p>
+<p>Next, start at <code>q = 4</code>. The set does not contain <code>4</code>, so follow <code>parent[4]</code>. Before moving again, check whether the new node belongs to the set.</p>
+<p>The new node is <code>2</code>, which is already in <code>ancestors</code>. This is the first shared ancestor encountered while climbing from <code>q</code>, so the function returns that node.</p>
+<figure class="figure"><a href="assets/lc236-lca-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc236-lca-flow.gif" alt="Animated BFS flowchart showing the queue, parent entries, p ancestor set, and q climbing to the first shared ancestor, node 2."></a><figcaption>BFS records parents until both targets are known. The ancestor set then lets the climb from node 4 stop at node 2.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc236-lca-flow-fallback.png" class="zoom"><img src="assets/lc236-lca-flow-fallback.png" alt="Lowest Common Ancestor of a Binary Tree illustration" width="1200" height="2295" loading="lazy" decoding="async"></a></figure>
+
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>LeetCode supplies the <code>TreeNode</code> class. The solution works with node references and stores nullable parent references to represent the root's missing parent.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 236. Lowest Common Ancestor of a Binary Tree</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   BFS from the root, recording each node&#x27;s parent, until both p and q are seen.</span></span>
+<span class="ln"><span class="tok-c">//   Collect p and all its ancestors into a set, then walk up from q until reaching</span></span>
+<span class="ln"><span class="tok-c">//   a node in that set. Iterative, so deep skewed trees are fine.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(n) time, O(n) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c">/**</span></span>
+<span class="ln"><span class="tok-c"> * Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"> * class TreeNode(var `val`: Int = 0) {</span></span>
+<span class="ln"><span class="tok-c"> *     var left: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> *     var right: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> * }</span></span>
+<span class="ln"><span class="tok-c"> */</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">lowestCommonAncestor</span>(root: <span class="tok-t">TreeNode</span>?, p: <span class="tok-t">TreeNode</span>?, q: <span class="tok-t">TreeNode</span>?): <span class="tok-t">TreeNode</span>? {</span>
+<span class="ln">        <span class="tok-k">if</span> (root == <span class="tok-l">null</span>) <span class="tok-k">return</span> <span class="tok-l">null</span></span>
+<span class="ln">        <span class="tok-k">val</span> parent = <span class="tok-t">HashMap</span>&lt;<span class="tok-t">TreeNode</span>, <span class="tok-t">TreeNode</span>?&gt;()</span>
+<span class="ln">        parent[root] = <span class="tok-l">null</span></span>
+<span class="ln">        <span class="tok-k">val</span> queue = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">TreeNode</span>&gt;()</span>
+<span class="ln">        queue.<span class="tok-f">add</span>(root)</span>
+<span class="ln">        <span class="tok-k">while</span> (p !<span class="tok-k">in</span> parent || q !<span class="tok-k">in</span> parent) {</span>
+<span class="ln">            <span class="tok-k">val</span> node = queue.<span class="tok-f">removeFirst</span>()</span>
+<span class="ln">            node.left?.let { parent[<span class="tok-l">it</span>] = node; queue.<span class="tok-f">add</span>(<span class="tok-l">it</span>) }</span>
+<span class="ln">            node.right?.let { parent[<span class="tok-l">it</span>] = node; queue.<span class="tok-f">add</span>(<span class="tok-l">it</span>) }</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">val</span> ancestors = <span class="tok-t">HashSet</span>&lt;<span class="tok-t">TreeNode</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">var</span> node = p</span>
+<span class="ln">        <span class="tok-k">while</span> (node != <span class="tok-l">null</span>) {</span>
+<span class="ln">            ancestors.<span class="tok-f">add</span>(node)</span>
+<span class="ln">            node = parent[node]</span>
+<span class="ln">        }</span>
+<span class="ln">        node = q</span>
+<span class="ln">        <span class="tok-k">while</span> (node !<span class="tok-k">in</span> ancestors) {</span>
+<span class="ln">            node = parent[node]</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> node</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>Python uses a <code>deque</code> for constant-time queue operations at both ends. The explicit import makes the repository solution self-contained apart from the judge-provided <code>TreeNode</code> class.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">from</span> collections <span class="tok-k">import</span> deque</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c"># 236. Lowest Common Ancestor of a Binary Tree</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   BFS from the root, recording each node&#x27;s parent, until both p and q are seen.</span></span>
+<span class="ln"><span class="tok-c">#   Collect p and all its ancestors into a set, then walk up from q until reaching</span></span>
+<span class="ln"><span class="tok-c">#   a node in that set. Iterative, so deep skewed trees are fine.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(n) time, O(n) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c"># Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"># class TreeNode:</span></span>
+<span class="ln"><span class="tok-c">#     def __init__(self, x):</span></span>
+<span class="ln"><span class="tok-c">#         self.val = x</span></span>
+<span class="ln"><span class="tok-c">#         self.left = None</span></span>
+<span class="ln"><span class="tok-c">#         self.right = None</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">lowestCommonAncestor</span>(<span class="tok-l">self</span>, root: <span class="tok-s">&#x27;TreeNode&#x27;</span>, p: <span class="tok-s">&#x27;TreeNode&#x27;</span>, q: <span class="tok-s">&#x27;TreeNode&#x27;</span>) -&gt; <span class="tok-s">&#x27;TreeNode&#x27;</span>:</span>
+<span class="ln">        parent = {root: <span class="tok-l">None</span>}</span>
+<span class="ln">        queue = <span class="tok-f">deque</span>([root])</span>
+<span class="ln">        <span class="tok-k">while</span> p <span class="tok-k">not</span> <span class="tok-k">in</span> parent <span class="tok-k">or</span> q <span class="tok-k">not</span> <span class="tok-k">in</span> parent:</span>
+<span class="ln">            node = queue.<span class="tok-f">popleft</span>()</span>
+<span class="ln">            <span class="tok-k">for</span> child <span class="tok-k">in</span> (node.left, node.right):</span>
+<span class="ln">                <span class="tok-k">if</span> child:</span>
+<span class="ln">                    parent[child] = node</span>
+<span class="ln">                    queue.<span class="tok-f">append</span>(child)</span>
+<span class="ln"></span>
+<span class="ln">        ancestors = <span class="tok-b">set</span>()</span>
+<span class="ln">        node = p</span>
+<span class="ln">        <span class="tok-k">while</span> node:</span>
+<span class="ln">            ancestors.<span class="tok-f">add</span>(node)</span>
+<span class="ln">            node = parent[node]</span>
+<span class="ln">        node = q</span>
+<span class="ln">        <span class="tok-k">while</span> node <span class="tok-k">not</span> <span class="tok-k">in</span> ancestors:</span>
+<span class="ln">            node = parent[node]</span>
+<span class="ln">        <span class="tok-k">return</span> node</span></code></pre></div>
+<h2 id="why-the-update-order-matters"><a class="anchor" href="#why-the-update-order-matters" aria-label="Link to this section">#</a>Why the update order matters</h2>
+<p>In both versions, the parent map doubles as the record of discovered nodes. Record the parent before adding a child to the queue. If the target is that child, the next BFS condition can safely stop the search.</p>
+<p>In Kotlin, <code>p !in parent</code> checks key membership. Checking <code>parent[p] == null</code> instead would be wrong when <code>p</code> is the root, because its parent is deliberately null. Python has the same distinction between <code>p in parent</code> and <code>parent.get(p)</code>.</p>
+<p>The map and set use node objects as keys. With LeetCode's ordinary node classes, they distinguish objects by identity. The algorithm does not need to compare numeric values, even though this problem guarantees unique values.</p>
+<p>The Kotlin signature permits nullable references, but the problem guarantees non-null targets in a nonempty tree. The queue removal without an empty check relies on that guarantee. Python relies on the same precondition when it calls <code>popleft()</code>.</p>
+<h2 id="why-this-returns-the-lowest-common-ancestor"><a class="anchor" href="#why-this-returns-the-lowest-common-ancestor" aria-label="Link to this section">#</a>Why this returns the lowest common ancestor</h2>
+<p>There are two properties to establish.</p>
+<p>First, whenever a node is added to <code>parent</code>, its parent is recorded correctly, and its entire ancestor chain is already recorded. This is true initially because the root has no parent. During BFS, each new child is reached from a node already present in the map, so recording the edge preserves the property.</p>
+<p>A finite tree has a unique root-to-node path. Each non-root node is discovered once because it has exactly one parent. Since both targets exist, BFS eventually discovers them and terminates.</p>
+<p>Second, after the first upward traversal, <code>ancestors</code> contains exactly the chain from <code>p</code> through the root. During the climb from <code>q</code>, each previously visited node has failed the membership test, so none is a common ancestor.</p>
+<p>Moving to a parent decreases depth by one. The first membership match therefore has the greatest depth among all common ancestors. There must be a match because both chains include the root. The function returns that match, which also handles the case where a target is itself the lowest common ancestor.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let <code>n</code> be the number of nodes, <code>h</code> the height in edges and <code>w</code> the maximum number of nodes at any level.</p>
+<p>BFS discovers at most <code>n</code> nodes and processes each discovered edge at most once. Standard hash map insertions and lookups take expected amortized O(1) time; queue operations are amortized O(1). The ancestor traversal and the climb from <code>q</code> each take at most <code>h + 1</code> steps.</p>
+<p>The resulting worst-case traversal size is O(n), and the expected total time is O(n) under ordinary hash behavior. Pathological hashing can degrade individual map or set operations, so this is not an unconditional deterministic linear-time guarantee.</p>
+<p>The map uses O(n) auxiliary space in the worst case, the queue O(w) and the set O(h + 1). Together that is O(n) auxiliary space. The returned node already exists, so output storage is O(1).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Time</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two DFS path searches with backtracking</td>
+<td>O(n) worst case</td>
+<td>O(h + 1)</td>
+</tr>
+<tr>
+<td>Iterative BFS with parent map and set</td>
+<td>O(n) expected, worst-case tree coverage</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Recursive one-pass DFS</td>
+<td>O(n) worst case</td>
+<td>O(h + 1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The recursive one-pass DFS can return a target when it encounters one, return the current node when both child calls find a non-null candidate, or propagate the single candidate upward. That version can use less memory in a balanced tree. For a depth near 100,000, however, an iterative implementation is a reasonable choice because it does not consume one call frame per tree level.</p>
+<h2 id="edge-cases-worth-testing"><a class="anchor" href="#edge-cases-worth-testing" aria-label="Link to this section">#</a>Edge cases worth testing</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tree (level order)</th>
+<th style="text-align: right">p</th>
+<th style="text-align: right">q</th>
+<th style="text-align: right">Expected node</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[3,5,1,6,2,0,8,null,null,7,4]</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td>[3,5,1,6,2,0,8,null,null,7,4]</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">5</td>
+</tr>
+<tr>
+<td>[1,2]</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>[1,null,2,null,3]</td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">2</td>
+</tr>
+<tr>
+<td>[0,-2,9]</td>
+<td style="text-align: right">-2</td>
+<td style="text-align: right">9</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>[3,5,1,6,2,0,8,null,null,7,4]</td>
+<td style="text-align: right">7</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common mistake is to begin collecting ancestors at <code>parent[p]</code> instead of <code>p</code>. That omits <code>p</code> itself. For the official example with <code>p = 5</code> and <code>q = 4</code>, the incorrect set would contain only <code>3</code>, and the algorithm would return the root rather than <code>5</code>.</p>
+<p>Similarly, searching according to node values as if the tree were a BST fails because the input is not ordered.</p>
+<h2 id="what-changes-if-there-are-many-queries"><a class="anchor" href="#what-changes-if-there-are-many-queries" aria-label="Link to this section">#</a>What changes if there are many queries?</h2>
+<p>For one query, building a parent map and climbing the paths is enough. If the tree remains unchanged and thousands of queries arrive, rebuild nothing for each individual search. Store parent pointers and depths once and consider binary lifting: preprocess O(n log n) ancestor entries for O(log n) queries, rather than performing an O(h) climb for each query.</p>
+<p>The decision depends on the number of queries, tree height and memory budget. For a single query on a potentially deep tree, I would keep the iterative parent-map implementation. It makes the stored state and termination condition easy to inspect.</p>
+<h2 id="references-and-source-code"><a class="anchor" href="#references-and-source-code" aria-label="Link to this section">#</a>References and source code</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/" target="_blank" rel="noopener">LeetCode 236: Lowest Common Ancestor of a Binary Tree</a> (Medium, Top Interview 150)</li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0236-lowest-common-ancestor-of-a-binary-tree.kt" target="_blank" rel="noopener">Kotlin solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0236-lowest-common-ancestor-of-a-binary-tree.py" target="_blank" rel="noopener">Python solution</a></li>
+</ul>
+</article>
+
+<section class="code-section" id="code" aria-labelledby="code-heading">
+  <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
+  <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
+  <div class="tabpanel" role="tabpanel" id="code-kotlin" aria-labelledby="tab-kotlin">
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0236-lowest-common-ancestor-of-a-binary-tree.kt</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/kotlin/0236-lowest-common-ancestor-of-a-binary-tree.kt" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-kotlin"><span class="ln"><span class="tok-c">// 236. Lowest Common Ancestor of a Binary Tree</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   BFS from the root, recording each node&#x27;s parent, until both p and q are seen.</span></span>
+<span class="ln"><span class="tok-c">//   Collect p and all its ancestors into a set, then walk up from q until reaching</span></span>
+<span class="ln"><span class="tok-c">//   a node in that set. Iterative, so deep skewed trees are fine.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(n) time, O(n) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c">/**</span></span>
+<span class="ln"><span class="tok-c"> * Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"> * class TreeNode(var `val`: Int = 0) {</span></span>
+<span class="ln"><span class="tok-c"> *     var left: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> *     var right: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> * }</span></span>
+<span class="ln"><span class="tok-c"> */</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">lowestCommonAncestor</span>(root: <span class="tok-t">TreeNode</span>?, p: <span class="tok-t">TreeNode</span>?, q: <span class="tok-t">TreeNode</span>?): <span class="tok-t">TreeNode</span>? {</span>
+<span class="ln">        <span class="tok-k">if</span> (root == <span class="tok-l">null</span>) <span class="tok-k">return</span> <span class="tok-l">null</span></span>
+<span class="ln">        <span class="tok-k">val</span> parent = <span class="tok-t">HashMap</span>&lt;<span class="tok-t">TreeNode</span>, <span class="tok-t">TreeNode</span>?&gt;()</span>
+<span class="ln">        parent[root] = <span class="tok-l">null</span></span>
+<span class="ln">        <span class="tok-k">val</span> queue = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">TreeNode</span>&gt;()</span>
+<span class="ln">        queue.<span class="tok-f">add</span>(root)</span>
+<span class="ln">        <span class="tok-k">while</span> (p !<span class="tok-k">in</span> parent || q !<span class="tok-k">in</span> parent) {</span>
+<span class="ln">            <span class="tok-k">val</span> node = queue.<span class="tok-f">removeFirst</span>()</span>
+<span class="ln">            node.left?.let { parent[<span class="tok-l">it</span>] = node; queue.<span class="tok-f">add</span>(<span class="tok-l">it</span>) }</span>
+<span class="ln">            node.right?.let { parent[<span class="tok-l">it</span>] = node; queue.<span class="tok-f">add</span>(<span class="tok-l">it</span>) }</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">val</span> ancestors = <span class="tok-t">HashSet</span>&lt;<span class="tok-t">TreeNode</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">var</span> node = p</span>
+<span class="ln">        <span class="tok-k">while</span> (node != <span class="tok-l">null</span>) {</span>
+<span class="ln">            ancestors.<span class="tok-f">add</span>(node)</span>
+<span class="ln">            node = parent[node]</span>
+<span class="ln">        }</span>
+<span class="ln">        node = q</span>
+<span class="ln">        <span class="tok-k">while</span> (node !<span class="tok-k">in</span> ancestors) {</span>
+<span class="ln">            node = parent[node]</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> node</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+</div><div class="tabpanel" role="tabpanel" id="code-python" aria-labelledby="tab-python" data-inactive>
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0236-lowest-common-ancestor-of-a-binary-tree.py</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/python/0236-lowest-common-ancestor-of-a-binary-tree.py" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-python"><span class="ln"><span class="tok-c"># 236. Lowest Common Ancestor of a Binary Tree</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   BFS from the root, recording each node&#x27;s parent, until both p and q are seen.</span></span>
+<span class="ln"><span class="tok-c">#   Collect p and all its ancestors into a set, then walk up from q until reaching</span></span>
+<span class="ln"><span class="tok-c">#   a node in that set. Iterative, so deep skewed trees are fine.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(n) time, O(n) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c"># Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"># class TreeNode:</span></span>
+<span class="ln"><span class="tok-c">#     def __init__(self, x):</span></span>
+<span class="ln"><span class="tok-c">#         self.val = x</span></span>
+<span class="ln"><span class="tok-c">#         self.left = None</span></span>
+<span class="ln"><span class="tok-c">#         self.right = None</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">lowestCommonAncestor</span>(<span class="tok-l">self</span>, root: <span class="tok-s">&#x27;TreeNode&#x27;</span>, p: <span class="tok-s">&#x27;TreeNode&#x27;</span>, q: <span class="tok-s">&#x27;TreeNode&#x27;</span>) -&gt; <span class="tok-s">&#x27;TreeNode&#x27;</span>:</span>
+<span class="ln">        parent = {root: <span class="tok-l">None</span>}</span>
+<span class="ln">        queue = <span class="tok-f">deque</span>([root])</span>
+<span class="ln">        <span class="tok-k">while</span> p <span class="tok-k">not</span> <span class="tok-k">in</span> parent <span class="tok-k">or</span> q <span class="tok-k">not</span> <span class="tok-k">in</span> parent:</span>
+<span class="ln">            node = queue.<span class="tok-f">popleft</span>()</span>
+<span class="ln">            <span class="tok-k">for</span> child <span class="tok-k">in</span> (node.left, node.right):</span>
+<span class="ln">                <span class="tok-k">if</span> child:</span>
+<span class="ln">                    parent[child] = node</span>
+<span class="ln">                    queue.<span class="tok-f">append</span>(child)</span>
+<span class="ln"></span>
+<span class="ln">        ancestors = <span class="tok-b">set</span>()</span>
+<span class="ln">        node = p</span>
+<span class="ln">        <span class="tok-k">while</span> node:</span>
+<span class="ln">            ancestors.<span class="tok-f">add</span>(node)</span>
+<span class="ln">            node = parent[node]</span>
+<span class="ln">        node = q</span>
+<span class="ln">        <span class="tok-k">while</span> node <span class="tok-k">not</span> <span class="tok-k">in</span> ancestors:</span>
+<span class="ln">            node = parent[node]</span>
+<span class="ln">        <span class="tok-k">return</span> node</span></code></pre></div>
+</div>
+</section>
+<aside class="star-cta" aria-label="Support this project">
+  <span class="star-cta-icon"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.19L12 17.2l-5.56 2.91 1.06-6.19L3 9.53l6.22-.9L12 3Z"/></svg></span>
+  <p class="star-cta-text"><strong>Found this solution helpful?</strong> A star on GitHub is appreciated.</p>
+  <a class="btn star-cta-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Star on GitHub</a>
+</aside>
+<nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0222-count-complete-tree-nodes/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">222. Count Complete Tree Nodes</span></a><a class="pn-link pn-next" href="../../problems/0238-product-of-array-except-self/" rel="next"><span class="pn-label">Next</span><span class="pn-title">238. Product of Array Except Self</span></a></nav>
+  </div>
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#what-the-problem-asks">What the problem asks</a></li><li class="toc-l2"><a href="#start-with-the-paths-to-the-root">Start with the paths to the root</a></li><li class="toc-l2"><a href="#build-the-parent-map">Build the parent map</a></li><li class="toc-l2"><a href="#walk-through-the-example">Walk through the example</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-update-order-matters">Why the update order matters</a></li><li class="toc-l2"><a href="#why-this-returns-the-lowest-common-ancestor">Why this returns the lowest common ancestor</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-worth-testing">Edge cases worth testing</a></li><li class="toc-l2"><a href="#what-changes-if-there-are-many-queries">What changes if there are many queries?</a></li><li class="toc-l2"><a href="#references-and-source-code">References and source code</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Kotlin &amp; Python DSA · LeetCode Top Interview 150</p>
+    <p><a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · Solutions in Kotlin &amp; Python</p>
+  </div>
+</footer>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+  <img alt="">
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

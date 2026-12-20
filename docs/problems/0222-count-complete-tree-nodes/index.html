@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>222. Count Complete Tree Nodes · Kotlin &amp; Python DSA</title>
+<meta name="description" content="LeetCode 222 asks us to count the nodes of a complete binary tree in less than O(n) time. A regular depth-first traversal can produce the right answer, but it still reads every node.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="222. Count Complete Tree Nodes · Kotlin &amp; Python DSA">
+<meta property="og:description" content="LeetCode 222 asks us to count the nodes of a complete binary tree in less than O(n) time. A regular depth-first traversal can produce the right answer, but it still reads every node.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t='dark';try{if(localStorage.getItem('theme')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');})();</script>
+</head>
+<body class="page-problem">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">{ }</span>
+      <span class="brand-text"><span class="brand-title">Kotlin &amp; Python DSA</span><span class="brand-sub">LeetCode Top Interview 150</span></span>
+    </a>
+    <nav class="header-actions" aria-label="Site">
+      <a class="icon-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="icon-btn-label">GitHub</span></a>
+      <a class="icon-btn" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" aria-label="Articles on Medium" title="Articles on Medium"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg><span class="icon-btn-label">Medium</span></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></svg><span class="icon-btn-label">LinkedIn</span></a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="container problem-layout with-toc">
+  <div class="problem-main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">222. Count Complete Tree Nodes</li></ol></nav>
+<header class="problem-head">
+  <p class="problem-num">#222</p>
+  <h1>Count Complete Tree Nodes</h1>
+  <div class="problem-meta">
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
+    <span class="meta-item">Solved <time datetime="2026-12-20">2026-12-20</time></span>
+  </div>
+  <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/count-complete-tree-nodes/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
+</header>
+<section class="lang-stats" aria-label="Submission stats"><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin<span class="result ok">Accepted</span></div>
+  <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>54.72 MB</dd></div></dl>
+</div><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
+  <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>23.73 MB</dd></div></dl>
+</div></section>
+<figure class="cover"><a href="assets/lc222-cover.png" class="zoom"><img src="assets/lc222-cover.png" alt="Count Complete Tree Nodes cover image" width="1200" height="627" decoding="async" fetchpriority="high"></a></figure>
+<article class="prose article-body">
+<p>LeetCode 222 asks us to count the nodes of a complete binary tree in less than O(n) time. A regular depth-first traversal can produce the right answer, but it still reads every node.</p>
+<p>The useful constraint is that the tree is complete. We can calculate the size of one entire part of the tree at each step and continue into the other part.</p>
+<h2 id="what-the-problem-guarantees"><a class="anchor" href="#what-the-problem-guarantees" aria-label="Link to this section">#</a>What the problem guarantees</h2>
+<p>Given the root of a complete binary tree, return its node count. All levels before the last are filled, and the last level has no gaps before its final node.</p>
+<p>For example, <code>root = [1, 2, 3, 4, 5, 6]</code> contains six nodes. The final level has nodes 4, 5 and 6, but no node after 6.</p>
+<p>The input may contain zero to 50,000 nodes, with values from 0 to 50,000. Values may repeat. We are counting nodes, not distinct values or the sum of their values.</p>
+<p>A complete tree is not necessarily perfect. A perfect tree has every level filled, including its last level.</p>
+<h2 id="why-counting-every-node-is-unnecessary"><a class="anchor" href="#why-counting-every-node-is-unnecessary" aria-label="Link to this section">#</a>Why counting every node is unnecessary</h2>
+<p>The straightforward recursive solution returns zero for an empty tree. For every other node, it adds one to the counts of the left and right children.</p>
+<p>This takes O(n) time because each node is visited once. The recursion uses O(log n) auxiliary space for a complete tree. On an arbitrary skewed tree, that stack could instead grow to O(n).</p>
+<p>There is nothing wrong with this approach for a general binary tree. Here, however, it ignores the completeness guarantee and fails the sublinear requirement.</p>
+<p>Consider a perfect subtree with height h, where height counts the number of nodes on its leftmost path. Its levels contain 1, 2, 4 and so on, up to 2^(h - 1) nodes.</p>
+<p>Their sum is 2^h - 1. An empty subtree has height zero, so the same formula gives zero.</p>
+<p>Once we know that a subtree is perfect, reading its individual descendants is unnecessary.</p>
+<h2 id="identify-which-subtree-is-perfect"><a class="anchor" href="#identify-which-subtree-is-perfect" aria-label="Link to this section">#</a>Identify which subtree is perfect</h2>
+<p>At the current node, measure the leftmost path of each child. Call the results <code>leftHeight</code> and <code>rightHeight</code> in Kotlin. Python uses <code>left_height</code> and <code>right_height</code>.</p>
+<p>Because a complete tree fills its last level from the left, only two cases are possible:</p>
+<ul>
+<li>The heights are equal. The right subtree reaches the same deepest level as the left subtree, which means the left subtree must already be perfect. Count the left subtree and the current node, then move right.</li>
+<li>The left height is one greater than the right height. The right subtree does not reach the deepest level. Every level above that is filled, so the right subtree must be perfect at its shorter height. Count the right subtree and the current node, then move left.</li>
+</ul>
+<p>For a perfect subtree with height h, adding its parent gives (2^h - 1) + 1 = 2^h. In code, this is <code>1 shl h</code> in Kotlin and <code>1 &lt;&lt; h</code> in Python.</p>
+<p>We do not need a stack, queue or recursion. The algorithm maintains a running <code>count</code> and one pointer, <code>node</code>, to the remaining subtree. The height helper uses a temporary pointer and counter.</p>
+<h2 id="walk-through-six-nodes"><a class="anchor" href="#walk-through-six-nodes" aria-label="Link to this section">#</a>Walk through six nodes</h2>
+<p>Consider the official example <code>[1, 2, 3, 4, 5, 6]</code>.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">        1</span>
+<span class="ln">      /   \</span>
+<span class="ln">     2     3</span>
+<span class="ln">    / \   /</span>
+<span class="ln">   4   5 6</span></code></pre></div>
+<p>At node 1, the left spine of child 2 is 2, 4, so its height is 2. The left spine of child 3 is 3, 6, also height 2.</p>
+<p>The heights match. The left subtree contains three nodes, and including node 1 gives four. Set <code>count = 4</code> and move to node 3.</p>
+<p>At node 3, the left subtree has height 1 and the right subtree has height 0. Which side can we count without exploring it?</p>
+<p>The right subtree is empty and therefore perfect for height zero. Adding the current node gives 2^0 = 1. Now <code>count = 5</code>, and we move to node 6.</p>
+<p>Both child heights at node 6 are zero. The equal-height branch adds one, then moves to its missing right child. The loop ends with <code>count = 6</code>.</p>
+<figure class="figure"><a href="assets/lc222-count-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc222-count-flow.gif" alt="Animated flowchart of left-spine comparisons and counted nodes for the six-node tree"></a><figcaption>At each iteration, the highlighted branch counts the current node and a perfect child subtree. The remaining subtree becomes the next input.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc222-count-flow-fallback.png" class="zoom"><img src="assets/lc222-count-flow-fallback.png" alt="Count Complete Tree Nodes illustration" width="1200" height="1160" loading="lazy" decoding="async"></a></figure>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Current node</th>
+<th style="text-align: right">Left height</th>
+<th style="text-align: right">Right height</th>
+<th style="text-align: right">Add</th>
+<th style="text-align: right">Count after</th>
+<th>Next node</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">5</td>
+<td>6</td>
+</tr>
+<tr>
+<td>6</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">6</td>
+<td>null</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice that node 6 appears in the height measurement at node 1, but it is not included in the first count. Measuring a spine tells us about tree shape. It does not count individual nodes.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>The existing Kotlin solution uses a nullable pointer and an iterative height helper. LeetCode supplies the <code>TreeNode</code> definition.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 222. Count Complete Tree Nodes</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/count-complete-tree-nodes/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   At each node, measure the left spine height of its left and right subtrees.</span></span>
+<span class="ln"><span class="tok-c">//   If they match, the left subtree is perfect, so add it plus the node and move</span></span>
+<span class="ln"><span class="tok-c">//   right. Otherwise the right subtree is perfect one level shorter, so add it plus</span></span>
+<span class="ln"><span class="tok-c">//   the node and move left. Each step drops a level and costs O(log n) to measure.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(log^2 n) time, O(1) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c">/**</span></span>
+<span class="ln"><span class="tok-c"> * Example:</span></span>
+<span class="ln"><span class="tok-c"> * var ti = TreeNode(5)</span></span>
+<span class="ln"><span class="tok-c"> * var v = ti.`val`</span></span>
+<span class="ln"><span class="tok-c"> * Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"> * class TreeNode(var `val`: Int) {</span></span>
+<span class="ln"><span class="tok-c"> *     var left: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> *     var right: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> * }</span></span>
+<span class="ln"><span class="tok-c"> */</span></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">countNodes</span>(root: <span class="tok-t">TreeNode</span>?): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">var</span> count = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> node = root</span>
+<span class="ln">        <span class="tok-k">while</span> (node != <span class="tok-l">null</span>) {</span>
+<span class="ln">            <span class="tok-k">val</span> leftHeight = <span class="tok-f">height</span>(node.left)</span>
+<span class="ln">            <span class="tok-k">val</span> rightHeight = <span class="tok-f">height</span>(node.right)</span>
+<span class="ln">            <span class="tok-k">if</span> (leftHeight == rightHeight) {</span>
+<span class="ln">                count += <span class="tok-n">1</span> shl leftHeight</span>
+<span class="ln">                node = node.right</span>
+<span class="ln">            } <span class="tok-k">else</span> {</span>
+<span class="ln">                count += <span class="tok-n">1</span> shl rightHeight</span>
+<span class="ln">                node = node.left</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> count</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">fun</span> <span class="tok-f">height</span>(start: <span class="tok-t">TreeNode</span>?): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">var</span> h = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> node = start</span>
+<span class="ln">        <span class="tok-k">while</span> (node != <span class="tok-l">null</span>) {</span>
+<span class="ln">            h++</span>
+<span class="ln">            node = node.left</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> h</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The <code>while (node != null)</code> condition handles the empty tree without any special case before the loop.</p>
+<p>The expression <code>1 shl leftHeight</code> computes an integer power of two. Under the 50,000-node limit, the largest possible child height is 15, so the shift and all additions fit in a Kotlin <code>Int</code>. For an unconstrained tree API, a wider numeric type or an explicit overflow check would be necessary.</p>
+<p>The helper follows only <code>left</code> references. It never measures an entire subtree.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>The Python version makes the same decisions. LeetCode provides the node class and the typing context for <code>Optional</code>.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 222. Count Complete Tree Nodes</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/count-complete-tree-nodes/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   At each node, measure the left spine height of its left and right subtrees.</span></span>
+<span class="ln"><span class="tok-c">#   If they match, the left subtree is perfect, so add it plus the node and move</span></span>
+<span class="ln"><span class="tok-c">#   right. Otherwise the right subtree is perfect one level shorter, so add it plus</span></span>
+<span class="ln"><span class="tok-c">#   the node and move left. Each step drops a level and costs O(log n) to measure.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(log^2 n) time, O(1) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c"># Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"># class TreeNode:</span></span>
+<span class="ln"><span class="tok-c">#     def __init__(self, val=0, left=None, right=None):</span></span>
+<span class="ln"><span class="tok-c">#         self.val = val</span></span>
+<span class="ln"><span class="tok-c">#         self.left = left</span></span>
+<span class="ln"><span class="tok-c">#         self.right = right</span></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">countNodes</span>(<span class="tok-l">self</span>, root: <span class="tok-t">Optional</span>[<span class="tok-t">TreeNode</span>]) -&gt; int:</span>
+<span class="ln">        count = <span class="tok-n">0</span></span>
+<span class="ln">        node = root</span>
+<span class="ln">        <span class="tok-k">while</span> node:</span>
+<span class="ln">            left_height = <span class="tok-l">self</span>.<span class="tok-f">_height</span>(node.left)</span>
+<span class="ln">            right_height = <span class="tok-l">self</span>.<span class="tok-f">_height</span>(node.right)</span>
+<span class="ln">            <span class="tok-k">if</span> left_height == right_height:</span>
+<span class="ln">                count += <span class="tok-n">1</span> &lt;&lt; left_height</span>
+<span class="ln">                node = node.right</span>
+<span class="ln">            <span class="tok-k">else</span>:</span>
+<span class="ln">                count += <span class="tok-n">1</span> &lt;&lt; right_height</span>
+<span class="ln">                node = node.left</span>
+<span class="ln">        <span class="tok-k">return</span> count</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">_height</span>(<span class="tok-l">self</span>, node):</span>
+<span class="ln">        h = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">while</span> node:</span>
+<span class="ln">            h += <span class="tok-n">1</span></span>
+<span class="ln">            node = node.left</span>
+<span class="ln">        <span class="tok-k">return</span> h</span></code></pre></div>
+<p>Python's <code>&lt;&lt;</code> operator shifts the integer left, producing the same power of two. Python integers can grow beyond a fixed 32-bit range, although the constraints here do not require that flexibility.</p>
+<p>Both implementations update the count before moving the pointer. Once the pointer moves to a child, the parent and the other child's subtree have already been accounted for.</p>
+<h2 id="why-this-returns-the-exact-count"><a class="anchor" href="#why-this-returns-the-exact-count" aria-label="Link to this section">#</a>Why this returns the exact count</h2>
+<p>Use the following loop invariant: <code>count + size(node)</code> equals the total number of nodes in the original tree. Here, <code>size(null) = 0</code>.</p>
+<p>Initially, <code>count = 0</code> and <code>node = root</code>, so the invariant holds.</p>
+<p>Suppose it holds at the beginning of an iteration. The remaining subtree is itself complete because every subtree of a complete binary tree is complete.</p>
+<p>If the child heights are equal, the left subtree is perfect. We add its exact size, plus one for the current node, and keep the right subtree as the remainder.</p>
+<p>If the heights differ, the right subtree is perfect. We add that subtree's exact size plus one for the current node, and keep the left subtree instead.</p>
+<p>In either case, the nodes we add are disjoint from the nodes still represented by <code>node</code>. Moving the pointer preserves the invariant.</p>
+<p>Each iteration moves down one level, so eventually the pointer becomes null. The remaining size is then zero. The invariant becomes <code>count = size(root)</code>, which is the required answer.</p>
+<p>This proof depends on completeness. For an arbitrary tree, equal child left-spine heights do not guarantee that either subtree is perfect.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let n be the number of nodes and H be the number of levels in the tree. For nonempty complete trees, H = floor(log2(n)) + 1.</p>
+<p>The main loop runs at most H times. At each iteration, the two height measurements follow left spines whose lengths are at most the current remaining height minus one.</p>
+<p>The work is bounded by a decreasing sum of heights: O(H + (H - 1) + ... + 1) = O(H^2). In the worst case, a perfect tree realizes that quadratic-in-height work because both spines are scanned at each level.</p>
+<p>For nonempty trees, the worst-case time is O(log^2 n), which is sublinear in n. An empty tree takes O(1) time. Integer additions and shifts have constant cost within the given limits.</p>
+<p>The algorithm uses a fixed number of pointers and integer counters. There is no recursion or collection, so auxiliary space is O(1).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Time</th>
+<th>Auxiliary space on complete trees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recursive traversal</td>
+<td>O(n)</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>Iterative perfect-subtree counting</td>
+<td>O(log^2 n)</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="edge-cases-and-a-useful-follow-up"><a class="anchor" href="#edge-cases-and-a-useful-follow-up" aria-label="Link to this section">#</a>Edge cases and a useful follow-up</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level-order input</th>
+<th style="text-align: right">Expected count</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[]</code></td>
+<td style="text-align: right">0</td>
+<td>Loop never starts</td>
+</tr>
+<tr>
+<td><code>[1]</code></td>
+<td style="text-align: right">1</td>
+<td>Both child heights are zero</td>
+</tr>
+<tr>
+<td><code>[1, 2]</code></td>
+<td style="text-align: right">2</td>
+<td>Right subtree is empty</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3]</code></td>
+<td style="text-align: right">3</td>
+<td>Perfect tree</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3, 4]</code></td>
+<td style="text-align: right">4</td>
+<td>Only the first slot of the last level is filled</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3, 4, 5, 6]</code></td>
+<td style="text-align: right">6</td>
+<td>Both branches occur</td>
+</tr>
+<tr>
+<td><code>[0, 0, 0]</code></td>
+<td style="text-align: right">3</td>
+<td>Values do not affect the answer</td>
+</tr>
+<tr>
+<td>Complete tree with 50,000 nodes</td>
+<td style="text-align: right">50,000</td>
+<td>Upper input bound</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common error is adding <code>2^h - 1</code> and then moving to the other subtree. That counts the perfect child but forgets the current node. In this algorithm the addition must be <code>2^h</code>.</p>
+<p>Another interview follow-up is to count by binary-searching the occupied slots on the last level. Each existence check follows a path from the root in O(log n) time, and there are O(log n) checks. An iterative version also uses O(1) auxiliary space. Both methods exploit the same left-filled structure, but the perfect-subtree approach avoids maintaining index bounds for the last level.</p>
+<p>If the completeness guarantee were removed, which step of the proof would fail first?</p>
+<h2 id="problem-and-implementations"><a class="anchor" href="#problem-and-implementations" aria-label="Link to this section">#</a>Problem and implementations</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/count-complete-tree-nodes/" target="_blank" rel="noopener">LeetCode 222: Count Complete Tree Nodes</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0222-count-complete-tree-nodes.kt" target="_blank" rel="noopener">Kotlin solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0222-count-complete-tree-nodes.py" target="_blank" rel="noopener">Python solution</a></li>
+</ul>
+</article>
+
+<section class="code-section" id="code" aria-labelledby="code-heading">
+  <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
+  <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
+  <div class="tabpanel" role="tabpanel" id="code-kotlin" aria-labelledby="tab-kotlin">
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0222-count-complete-tree-nodes.kt</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/kotlin/0222-count-complete-tree-nodes.kt" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-kotlin"><span class="ln"><span class="tok-c">// 222. Count Complete Tree Nodes</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/count-complete-tree-nodes/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   At each node, measure the left spine height of its left and right subtrees.</span></span>
+<span class="ln"><span class="tok-c">//   If they match, the left subtree is perfect, so add it plus the node and move</span></span>
+<span class="ln"><span class="tok-c">//   right. Otherwise the right subtree is perfect one level shorter, so add it plus</span></span>
+<span class="ln"><span class="tok-c">//   the node and move left. Each step drops a level and costs O(log n) to measure.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(log^2 n) time, O(1) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c">/**</span></span>
+<span class="ln"><span class="tok-c"> * Example:</span></span>
+<span class="ln"><span class="tok-c"> * var ti = TreeNode(5)</span></span>
+<span class="ln"><span class="tok-c"> * var v = ti.`val`</span></span>
+<span class="ln"><span class="tok-c"> * Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"> * class TreeNode(var `val`: Int) {</span></span>
+<span class="ln"><span class="tok-c"> *     var left: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> *     var right: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> * }</span></span>
+<span class="ln"><span class="tok-c"> */</span></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">countNodes</span>(root: <span class="tok-t">TreeNode</span>?): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">var</span> count = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> node = root</span>
+<span class="ln">        <span class="tok-k">while</span> (node != <span class="tok-l">null</span>) {</span>
+<span class="ln">            <span class="tok-k">val</span> leftHeight = <span class="tok-f">height</span>(node.left)</span>
+<span class="ln">            <span class="tok-k">val</span> rightHeight = <span class="tok-f">height</span>(node.right)</span>
+<span class="ln">            <span class="tok-k">if</span> (leftHeight == rightHeight) {</span>
+<span class="ln">                count += <span class="tok-n">1</span> shl leftHeight</span>
+<span class="ln">                node = node.right</span>
+<span class="ln">            } <span class="tok-k">else</span> {</span>
+<span class="ln">                count += <span class="tok-n">1</span> shl rightHeight</span>
+<span class="ln">                node = node.left</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> count</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">fun</span> <span class="tok-f">height</span>(start: <span class="tok-t">TreeNode</span>?): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">var</span> h = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> node = start</span>
+<span class="ln">        <span class="tok-k">while</span> (node != <span class="tok-l">null</span>) {</span>
+<span class="ln">            h++</span>
+<span class="ln">            node = node.left</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> h</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+</div><div class="tabpanel" role="tabpanel" id="code-python" aria-labelledby="tab-python" data-inactive>
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0222-count-complete-tree-nodes.py</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/python/0222-count-complete-tree-nodes.py" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-python"><span class="ln"><span class="tok-c"># 222. Count Complete Tree Nodes</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/count-complete-tree-nodes/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   At each node, measure the left spine height of its left and right subtrees.</span></span>
+<span class="ln"><span class="tok-c">#   If they match, the left subtree is perfect, so add it plus the node and move</span></span>
+<span class="ln"><span class="tok-c">#   right. Otherwise the right subtree is perfect one level shorter, so add it plus</span></span>
+<span class="ln"><span class="tok-c">#   the node and move left. Each step drops a level and costs O(log n) to measure.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(log^2 n) time, O(1) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c"># Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"># class TreeNode:</span></span>
+<span class="ln"><span class="tok-c">#     def __init__(self, val=0, left=None, right=None):</span></span>
+<span class="ln"><span class="tok-c">#         self.val = val</span></span>
+<span class="ln"><span class="tok-c">#         self.left = left</span></span>
+<span class="ln"><span class="tok-c">#         self.right = right</span></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">countNodes</span>(<span class="tok-l">self</span>, root: <span class="tok-t">Optional</span>[<span class="tok-t">TreeNode</span>]) -&gt; int:</span>
+<span class="ln">        count = <span class="tok-n">0</span></span>
+<span class="ln">        node = root</span>
+<span class="ln">        <span class="tok-k">while</span> node:</span>
+<span class="ln">            left_height = <span class="tok-l">self</span>.<span class="tok-f">_height</span>(node.left)</span>
+<span class="ln">            right_height = <span class="tok-l">self</span>.<span class="tok-f">_height</span>(node.right)</span>
+<span class="ln">            <span class="tok-k">if</span> left_height == right_height:</span>
+<span class="ln">                count += <span class="tok-n">1</span> &lt;&lt; left_height</span>
+<span class="ln">                node = node.right</span>
+<span class="ln">            <span class="tok-k">else</span>:</span>
+<span class="ln">                count += <span class="tok-n">1</span> &lt;&lt; right_height</span>
+<span class="ln">                node = node.left</span>
+<span class="ln">        <span class="tok-k">return</span> count</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">_height</span>(<span class="tok-l">self</span>, node):</span>
+<span class="ln">        h = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">while</span> node:</span>
+<span class="ln">            h += <span class="tok-n">1</span></span>
+<span class="ln">            node = node.left</span>
+<span class="ln">        <span class="tok-k">return</span> h</span></code></pre></div>
+</div>
+</section>
+<aside class="star-cta" aria-label="Support this project">
+  <span class="star-cta-icon"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.19L12 17.2l-5.56 2.91 1.06-6.19L3 9.53l6.22-.9L12 3Z"/></svg></span>
+  <p class="star-cta-text"><strong>Found this solution helpful?</strong> A star on GitHub is appreciated.</p>
+  <a class="btn star-cta-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Star on GitHub</a>
+</aside>
+<nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0219-contains-duplicate-ii/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">219. Contains Duplicate II</span></a><a class="pn-link pn-next" href="../../problems/0236-lowest-common-ancestor-of-a-binary-tree/" rel="next"><span class="pn-label">Next</span><span class="pn-title">236. Lowest Common Ancestor of a Binary Tree</span></a></nav>
+  </div>
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#what-the-problem-guarantees">What the problem guarantees</a></li><li class="toc-l2"><a href="#why-counting-every-node-is-unnecessary">Why counting every node is unnecessary</a></li><li class="toc-l2"><a href="#identify-which-subtree-is-perfect">Identify which subtree is perfect</a></li><li class="toc-l2"><a href="#walk-through-six-nodes">Walk through six nodes</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-this-returns-the-exact-count">Why this returns the exact count</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-and-a-useful-follow-up">Edge cases and a useful follow-up</a></li><li class="toc-l2"><a href="#problem-and-implementations">Problem and implementations</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Kotlin &amp; Python DSA · LeetCode Top Interview 150</p>
+    <p><a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · Solutions in Kotlin &amp; Python</p>
+  </div>
+</footer>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+  <img alt="">
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

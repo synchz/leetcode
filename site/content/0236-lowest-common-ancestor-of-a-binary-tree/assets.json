@@ -1,0 +1,15 @@
+{
+  "lc236-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "lc236-lca-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "lc236-lca-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc236-lca-flow-fallback.png"
+  }
+}

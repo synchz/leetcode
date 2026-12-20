@@ -1,0 +1,15 @@
+{
+  "lc222-count-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "lc222-count-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc222-count-flow-fallback.png"
+  },
+  "lc222-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  }
+}
