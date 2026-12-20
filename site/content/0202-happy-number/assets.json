@@ -1,0 +1,21 @@
+{
+  "lc202-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 202, Happy Number. The sequence 19, 82, 68, 100 and 1 shows repeated sums of squared digits. Reaching 1 means the input is happy; a repeated value means the sequence is trapped in a cycle.",
+    "caption": "The digit-square sequence from 19 reaches 1 after four transformations."
+  },
+  "lc202-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static trace of 19, 82, 68, 100 and 1. The digit calculations are 1 squared plus 9 squared, 8 squared plus 2 squared, 6 squared plus 8 squared, and 1 squared plus two zero squares. The final value is 1.",
+    "caption": "Four rows show the complete transformation path from 19 to 1 and the visited values after each insertion."
+  },
+  "lc202-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc202-flow-trace.png",
+    "alt": "Animated flowchart and state trace for input 19. The current value changes from 19 to 82 to 68 to 100 to 1. The seen set grows to contain 19, 82, 68 and 100, and the terminal check succeeds.",
+    "caption": "Each iteration records the current value, calculates its squared-digit sum and advances to the next state. The flow exits when the value becomes 1."
+  }
+}

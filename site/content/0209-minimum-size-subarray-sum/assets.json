@@ -1,0 +1,21 @@
+{
+  "lc209-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 209, Minimum Size Subarray Sum. The array 2, 3, 1, 2, 4, 3 is shown with the final two values 4 and 3 highlighted as the minimum window. The target is 7 and the minimum length is 2.",
+    "caption": "The positive-number array is reduced to the shortest qualifying window, `[4, 3]`, for target `7`."
+  },
+  "lc209-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static trace for target 7 and values 2, 3, 1, 2, 4, 3. The sum first reaches 8 with window length 4, then reaches 7 with length 3, and finally reaches 7 with window 4, 3 and length 2. The returned answer is 2.",
+    "caption": "The table records each qualifying window and left-side removal, ending with the minimum window `[4, 3]`."
+  },
+  "lc209-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc209-flow-trace.png",
+    "alt": "Animated sliding-window trace for target 7 and array 2, 3, 1, 2, 4, 3. The right pointer advances through the array. At sum 8, the window shrinks from length 4; later it reaches length 3 and finally length 2 for window 4, 3. The best length remains 2.",
+    "caption": "The right pointer expands the window; each qualifying sum triggers repeated left-side removals until the sum falls below 7."
+  }
+}

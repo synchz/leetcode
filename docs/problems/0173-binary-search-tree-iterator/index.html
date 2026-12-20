@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>173. Binary Search Tree Iterator · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 173. Binary Search Tree Iterator (Medium) solved in Kotlin and Python. Keep a stack holding the path of left children that are still unvisited. next() pops the top node, which is the smallest remaining value, then pushes the left spine of its right subtree. hasNext() just checks the stack.">
+<meta name="description" content="Build an inorder BST iterator with a left-spine stack, O(h) space, and amortized O(1) next operations.">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="173. Binary Search Tree Iterator · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 173. Binary Search Tree Iterator (Medium) solved in Kotlin and Python. Keep a stack holding the path of left children that are still unvisited. next() pops the top node, which is the smallest remaining value, then pushes the left spine of its right subtree. hasNext() just checks the stack.">
+<meta property="og:description" content="Build an inorder BST iterator with a left-spine stack, O(h) space, and amortized O(1) next operations.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">173. Binary Search Tree Iterator</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#173</p>
   <h1>Binary Search Tree Iterator</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-19">2026-12-19</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/binary-search-tree-iterator/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,362 @@
   <dl><div><dt>Runtime</dt><dd>23 ms</dd></div><div><dt>Memory</dt><dd>25.34 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Keep a stack holding the path of left children that are still unvisited. next() pops the top node, which is the smallest remaining value, then pushes the left spine of its right subtree. hasNext() just checks the stack.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(h)</code><span class="cx-detail">,  space</span></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p>A BST already stores its values in an order that an inorder traversal can expose. The iterator problem is about producing that order one value at a time without first copying every value into another collection.</p>
+<p>The useful state is smaller than a traversal result. Keep only the nodes whose inorder visit is still pending along the active path. A stack represents that path, and each call to <code>next()</code> advances it just far enough to identify the next smallest value.</p>
+<figure class="figure"><a href="assets/lc173-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lc173-cover.png" alt="LeetCode 173 cover: a binary search tree with the next inorder node highlighted and a compact stack holding the pending left path."></a><figcaption>The iterator returns the leftmost pending node and keeps only the ancestors needed to resume inorder traversal.</figcaption></figure>
+<h2 id="understand-the-required-iterator"><a class="anchor" href="#understand-the-required-iterator" aria-label="Link to this section">#</a>Understand the required iterator</h2>
+<p><a href="https://leetcode.com/problems/binary-search-tree-iterator/" target="_blank" rel="noopener">LeetCode 173. Binary Search Tree Iterator</a> is a Medium problem in the Top Interview 150 list. Implement a class with three operations:</p>
+<ul>
+<li><code>BSTIterator(root)</code> initializes an iterator over the supplied BST.</li>
+<li><code>next()</code> advances the iterator and returns the next smallest value.</li>
+<li><code>hasNext()</code> reports whether another value remains.</li>
+</ul>
+<p>The first <code>next()</code> must return the smallest value in the tree. LeetCode guarantees that every <code>next()</code> call is valid, so the implementation does not need to define behavior for calling it after exhaustion.</p>
+<p>The official example uses this tree:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">        7</span>
+<span class="ln">       / \</span>
+<span class="ln">      3   15</span>
+<span class="ln">         /  \</span>
+<span class="ln">        9    20</span></code></pre></div>
+<p>The input operation sequence is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">[&quot;BSTIterator&quot;, &quot;next&quot;, &quot;next&quot;, &quot;hasNext&quot;, &quot;next&quot;,</span>
+<span class="ln"> &quot;hasNext&quot;, &quot;next&quot;, &quot;hasNext&quot;, &quot;next&quot;, &quot;hasNext&quot;]</span></code></pre></div>
+<p>The corresponding output is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">[null, 3, 7, true, 9, true, 15, true, 20, false]</span></code></pre></div>
+<p>The constraints allow up to 100,000 nodes, node values from 0 through 1,000,000, and up to 100,000 calls to <code>next()</code> and <code>hasNext()</code>. The follow-up asks for average O(1) operation time and O(h) memory, where <code>h</code> is the tree height. Those bounds rule out storing the complete traversal when the iterator can retain only a path through the tree. <a href="https://leetcode.com/problems/binary-search-tree-iterator/description/" target="_blank" rel="noopener">Official statement</a></p>
+<h2 id="the-traversal-order-gives-us-the-invariant"><a class="anchor" href="#the-traversal-order-gives-us-the-invariant" aria-label="Link to this section">#</a>The traversal order gives us the invariant</h2>
+<p>Inorder traversal visits a node in this order:</p>
+<ol>
+<li>Visit its left subtree.</li>
+<li>Visit the node itself.</li>
+<li>Visit its right subtree.</li>
+</ol>
+<p>For a binary search tree, every value in the left subtree is smaller than the node, and every value in the right subtree is larger. Therefore, inorder traversal produces the values in ascending order.</p>
+<p>A recursive inorder traversal is easy to write, but an iterator cannot simply return the complete result from one method call. It needs to pause between values and preserve enough traversal state to resume later.</p>
+<p>There are two obvious ways to preserve that state.</p>
+<h3 id="option-1-materialize-the-traversal"><a class="anchor" href="#option-1-materialize-the-traversal" aria-label="Link to this section">#</a>Option 1: Materialize the traversal</h3>
+<p>Run a complete inorder traversal in the constructor and append every value to a list. Keep an integer cursor. <code>next()</code> reads the cursor position and increments it; <code>hasNext()</code> compares the cursor with the list size.</p>
+<p>This gives O(1) time for each operation, but initialization visits all n nodes and the stored traversal consumes O(n) additional space. It also does work for values the caller may never request. If the caller reads only the first few values, most of that materialized list was unnecessary.</p>
+<h3 id="option-2-preserve-the-active-path"><a class="anchor" href="#option-2-preserve-the-active-path" aria-label="Link to this section">#</a>Option 2: Preserve the active path</h3>
+<p>A recursive traversal pauses at each node while it explores the left subtree. The call stack implicitly stores the ancestors that still need to be visited. We can represent the same information explicitly with a stack.</p>
+<p>For inorder traversal, the next node is always the leftmost node that has not yet been returned. Push the root and follow left children until there is no left child. The stack top is now the next value.</p>
+<p>After returning a node, its left subtree and the node itself are finished. The only remaining region that can follow it is its right subtree. To prepare the next value, push the leftmost path of that right subtree.</p>
+<p>That is the entire iterator state transition.</p>
+<h2 id="what-the-stack-stores"><a class="anchor" href="#what-the-stack-stores" aria-label="Link to this section">#</a>What the stack stores</h2>
+<p>The stack contains node references, not copied values. Its top is the next node that inorder traversal would visit. Nodes below the top are ancestors whose own visit must wait until the current left-side work is complete.</p>
+<p>The invariant is:</p>
+<blockquote>
+<p>The stack contains the pending nodes on the current inorder path, with the next node to return at the top. Every node already returned is absent from the stack, and every node not yet visited is either on the stack or inside the right subtree of a node on the stack.</p>
+</blockquote>
+<p>The second part matters. A node does not have to be on the stack yet if it is still inside a right subtree that has not become active. When its ancestor is popped, <code>pushLeft</code> exposes that subtree's leftmost path.</p>
+<h3 id="initialization-push-the-roots-left-spine"><a class="anchor" href="#initialization-push-the-roots-left-spine" aria-label="Link to this section">#</a>Initialization: push the root's left spine</h3>
+<p>For the example tree, start at 7:</p>
+<ul>
+<li>Push 7, then move to its left child 3.</li>
+<li>Push 3. It has no left child, so stop.</li>
+</ul>
+<p>The stack, shown from bottom to top, is <code>[7, 3]</code>. The top value 3 is the smallest value in the tree, so the first <code>next()</code> call is ready without any additional search.</p>
+<h3 id="next-pop-then-expose-the-right-subtree"><a class="anchor" href="#next-pop-then-expose-the-right-subtree" aria-label="Link to this section">#</a><code>next()</code>: pop, then expose the right subtree</h3>
+<p>The operation has a strict order:</p>
+<ol>
+<li>Pop the top node. It is the next inorder node.</li>
+<li>Push the left spine beginning at that node's right child.</li>
+<li>Return the popped node's value.</li>
+</ol>
+<p>Why does the right subtree matter? Once the current node is returned, its left subtree and itself are complete. Its right subtree is the only part of its local inorder traversal that remains. Pushing that subtree's left spine puts its smallest node at the top of the stack.</p>
+<p>Do not push the popped node's right child alone and stop. If that child has a left subtree, the leftmost descendant must be returned first.</p>
+<h3 id="hasnext-inspect-the-pending-path"><a class="anchor" href="#hasnext-inspect-the-pending-path" aria-label="Link to this section">#</a><code>hasNext()</code>: inspect the pending path</h3>
+<p>The stack is empty exactly when no unvisited node remains. No traversal is needed. Checking whether the stack is nonempty is O(1) time.</p>
+<h2 id="dry-run-follow-every-stack-change"><a class="anchor" href="#dry-run-follow-every-stack-change" aria-label="Link to this section">#</a>Dry run: follow every stack change</h2>
+<p>Use the tree <code>[7, 3, 15, null, null, 9, 20]</code>. Stack entries below are written from bottom to top.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right">Node popped</th>
+<th>Right-subtree path pushed</th>
+<th>Stack after operation</th>
+<th style="text-align: right">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initialize</td>
+<td style="text-align: right"></td>
+<td>Push 7, then 3</td>
+<td><code>[7, 3]</code></td>
+<td style="text-align: right"></td>
+</tr>
+<tr>
+<td><code>next()</code></td>
+<td style="text-align: right">3</td>
+<td>None</td>
+<td><code>[7]</code></td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td><code>next()</code></td>
+<td style="text-align: right">7</td>
+<td>Push 15, then 9</td>
+<td><code>[15, 9]</code></td>
+<td style="text-align: right">7</td>
+</tr>
+<tr>
+<td><code>hasNext()</code></td>
+<td style="text-align: right"></td>
+<td>No mutation</td>
+<td><code>[15, 9]</code></td>
+<td style="text-align: right"><code>true</code></td>
+</tr>
+<tr>
+<td><code>next()</code></td>
+<td style="text-align: right">9</td>
+<td>None</td>
+<td><code>[15]</code></td>
+<td style="text-align: right">9</td>
+</tr>
+<tr>
+<td><code>hasNext()</code></td>
+<td style="text-align: right"></td>
+<td>No mutation</td>
+<td><code>[15]</code></td>
+<td style="text-align: right"><code>true</code></td>
+</tr>
+<tr>
+<td><code>next()</code></td>
+<td style="text-align: right">15</td>
+<td>Push 20</td>
+<td><code>[20]</code></td>
+<td style="text-align: right">15</td>
+</tr>
+<tr>
+<td><code>hasNext()</code></td>
+<td style="text-align: right"></td>
+<td>No mutation</td>
+<td><code>[20]</code></td>
+<td style="text-align: right"><code>true</code></td>
+</tr>
+<tr>
+<td><code>next()</code></td>
+<td style="text-align: right">20</td>
+<td>None</td>
+<td><code>[]</code></td>
+<td style="text-align: right">20</td>
+</tr>
+<tr>
+<td><code>hasNext()</code></td>
+<td style="text-align: right"></td>
+<td>No mutation</td>
+<td><code>[]</code></td>
+<td style="text-align: right"><code>false</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The second call is the important transition. After popping 7, the algorithm enters its right subtree rooted at 15. It pushes 15 and then its left child 9. The stack top becomes 9, which is smaller than 15 and must be returned first.</p>
+<p>The animation below follows the same operation order and example. The active node and stack are highlighted together so the stack contents can be checked against each decision.</p>
+<figure class="figure"><a href="assets/lc173-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc173-operation-flow.gif" alt="Animated flowchart: the iterator initializes the left spine, pops each next inorder node, pushes the left spine of its right subtree and finishes with an empty stack."></a><figcaption>Each node is pushed when its path becomes active and popped exactly once. The right subtree is added only after its parent is returned.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc173-flow-trace.png" class="zoom"><img src="assets/lc173-flow-trace.png" alt="Static stack trace for the BST iterator. The stack changes from [7, 3] to [7], [15, 9], [15], [20] and finally empty as the iterator returns 3, 7, 9, 15 and 20." width="1440" height="1080" loading="lazy" decoding="async"></a><figcaption>The trace shows every pop and left-spine push for the five returned values.</figcaption></figure>
+
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>The repository implementation uses Kotlin's <code>ArrayDeque&lt;TreeNode&gt;</code>. <code>add</code> appends to the end, and <code>removeLast</code> removes the last element, so the end of the deque acts as the stack top.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 173. Binary Search Tree Iterator</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/binary-search-tree-iterator/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Keep a stack holding the path of left children that are still unvisited.</span></span>
+<span class="ln"><span class="tok-c">//   next() pops the top node, which is the smallest remaining value, then pushes</span></span>
+<span class="ln"><span class="tok-c">//   the left spine of its right subtree. hasNext() just checks the stack.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: next() and hasNext() amortized O(1) time, O(h) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c">/**</span></span>
+<span class="ln"><span class="tok-c"> * Example:</span></span>
+<span class="ln"><span class="tok-c"> * var ti = TreeNode(5)</span></span>
+<span class="ln"><span class="tok-c"> * var v = ti.`val`</span></span>
+<span class="ln"><span class="tok-c"> * Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"> * class TreeNode(var `val`: Int) {</span></span>
+<span class="ln"><span class="tok-c"> *     var left: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> *     var right: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> * }</span></span>
+<span class="ln"><span class="tok-c"> */</span></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">BSTIterator</span>(root: <span class="tok-t">TreeNode</span>?) {</span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">val</span> stack = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">TreeNode</span>&gt;()</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">init</span> {</span>
+<span class="ln">        <span class="tok-f">pushLeft</span>(root)</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">next</span>(): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> node = stack.<span class="tok-f">removeLast</span>()</span>
+<span class="ln">        <span class="tok-f">pushLeft</span>(node.right)</span>
+<span class="ln">        <span class="tok-k">return</span> node.<span class="tok-s">`val`</span></span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">hasNext</span>(): <span class="tok-t">Boolean</span> {</span>
+<span class="ln">        <span class="tok-k">return</span> stack.<span class="tok-f">isNotEmpty</span>()</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">private</span> <span class="tok-k">fun</span> <span class="tok-f">pushLeft</span>(start: <span class="tok-t">TreeNode</span>?) {</span>
+<span class="ln">        <span class="tok-k">var</span> node = start</span>
+<span class="ln">        <span class="tok-k">while</span> (node != <span class="tok-l">null</span>) {</span>
+<span class="ln">            stack.<span class="tok-f">add</span>(node)</span>
+<span class="ln">            node = node.left</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>pushLeft</code> is the only helper because initialization and every right-subtree transition need exactly the same operation. It walks downward while storing each node before following its left child. When the loop ends, the leftmost node is at the top.</p>
+<p><code>next()</code> removes that top node before calling <code>pushLeft(node.right)</code>. This order is important: the popped node has already been selected as the next inorder result, while its right subtree becomes the newly pending region. The method then returns the node value.</p>
+<p>Kotlin's nullable node references are handled at the boundary. <code>pushLeft</code> accepts a nullable start node, so a missing right child naturally performs zero pushes. <code>removeLast()</code> is safe under the problem guarantee that <code>next()</code> is called only when another value exists.</p>
+<p>Source: <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0173-binary-search-tree-iterator.kt" target="_blank" rel="noopener">Kotlin implementation in synchz/leetcode</a>.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>Python uses a list as the stack. <code>append</code> pushes and <code>pop</code> removes the last element. The algorithm and state invariant are identical to the Kotlin version.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 173. Binary Search Tree Iterator</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/binary-search-tree-iterator/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Keep a stack holding the path of left children that are still unvisited.</span></span>
+<span class="ln"><span class="tok-c">#   next() pops the top node, which is the smallest remaining value, then pushes</span></span>
+<span class="ln"><span class="tok-c">#   the left spine of its right subtree. hasNext() just checks the stack.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: next() and hasNext() amortized O(1) time, O(h) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c"># Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"># class TreeNode:</span></span>
+<span class="ln"><span class="tok-c">#     def __init__(self, val=0, left=None, right=None):</span></span>
+<span class="ln"><span class="tok-c">#         self.val = val</span></span>
+<span class="ln"><span class="tok-c">#         self.left = left</span></span>
+<span class="ln"><span class="tok-c">#         self.right = right</span></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">BSTIterator</span>:</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">__init__</span>(<span class="tok-l">self</span>, root: <span class="tok-t">Optional</span>[<span class="tok-t">TreeNode</span>]):</span>
+<span class="ln">        <span class="tok-l">self</span>.stack = []</span>
+<span class="ln">        <span class="tok-l">self</span>.<span class="tok-f">_push_left</span>(root)</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-b">next</span>(<span class="tok-l">self</span>) -&gt; int:</span>
+<span class="ln">        node = <span class="tok-l">self</span>.stack.<span class="tok-f">pop</span>()</span>
+<span class="ln">        <span class="tok-l">self</span>.<span class="tok-f">_push_left</span>(node.right)</span>
+<span class="ln">        <span class="tok-k">return</span> node.val</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">hasNext</span>(<span class="tok-l">self</span>) -&gt; bool:</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-f">bool</span>(<span class="tok-l">self</span>.stack)</span>
+<span class="ln"></span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">_push_left</span>(<span class="tok-l">self</span>, node):</span>
+<span class="ln">        <span class="tok-k">while</span> node:</span>
+<span class="ln">            <span class="tok-l">self</span>.stack.<span class="tok-f">append</span>(node)</span>
+<span class="ln">            node = node.left</span></code></pre></div>
+<p><code>bool(self.stack)</code> returns <code>False</code> for an empty list and <code>True</code> otherwise. It does not consume an element, so repeated <code>hasNext()</code> calls leave the iterator unchanged.</p>
+<p>The helper <code>_push_left</code> has the same responsibility as the Kotlin helper. Python's <code>None</code> ends the loop, whether the initial root is absent or a popped node has no right child. The LeetCode input guarantees a nonempty tree, but the helper itself handles <code>None</code> without special-case code.</p>
+<p>Source: <a href="https://github.com/synchz/leetcode/blob/main/python/0173-binary-search-tree-iterator.py" target="_blank" rel="noopener">Python implementation in synchz/leetcode</a>.</p>
+<h2 id="why-the-algorithm-is-correct"><a class="anchor" href="#why-the-algorithm-is-correct" aria-label="Link to this section">#</a>Why the algorithm is correct</h2>
+<p>The proof follows the stack invariant.</p>
+<p><strong>Initialization.</strong> <code>pushLeft(root)</code> pushes the root and every node reached by repeatedly taking a left child. The final top is the leftmost node. No node in the tree can be smaller, because every ancestor is greater than or equal to its left descendants and every right subtree is greater than its root. Thus the stack top is the first node in inorder order. The remaining ancestors are pending visits, and right subtrees remain reachable from those ancestors.</p>
+<p><strong>Preservation after <code>next()</code>.</strong> Assume the stack top is the smallest unreturned node. Popping it returns the correct next value. Its left subtree has already been processed, and the node itself is now complete. Its right subtree is the next region in inorder order. Pushing the left spine of that right subtree places its smallest node above the pending ancestors. If the right subtree is empty, no new node is pushed and the next pending ancestor remains on top. In either case, the invariant holds for the next call.</p>
+<p><strong>Exhaustion.</strong> Every unreturned node is either represented on the stack or belongs to a right subtree that will be exposed when its ancestor is popped. If the stack is empty, no such pending node remains. Conversely, if a node remains unreturned, the traversal path to it leaves a pending ancestor on the stack. Therefore, <code>hasNext()</code> returns <code>true</code> exactly when another inorder value exists.</p>
+<p>By induction over calls to <code>next()</code>, every returned value is the next value in inorder order. Since inorder traversal of a BST is sorted, the iterator returns the BST values in ascending order.</p>
+<h2 id="complexity-distinguish-one-call-from-a-complete-traversal"><a class="anchor" href="#complexity-distinguish-one-call-from-a-complete-traversal" aria-label="Link to this section">#</a>Complexity: distinguish one call from a complete traversal</h2>
+<p>Let:</p>
+<ul>
+<li><code>n</code> be the number of nodes in the tree.</li>
+<li><code>h</code> be the height of the tree, measured in nodes along the longest root-to-leaf path.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right">Worst-case cost for one call</th>
+<th style="text-align: right">Amortized cost across a full traversal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Constructor</td>
+<td style="text-align: right">O(h) time</td>
+<td style="text-align: right">Not applicable</td>
+</tr>
+<tr>
+<td><code>next()</code></td>
+<td style="text-align: right">O(h) time</td>
+<td style="text-align: right">O(1) time</td>
+</tr>
+<tr>
+<td><code>hasNext()</code></td>
+<td style="text-align: right">O(1) time</td>
+<td style="text-align: right">O(1) time</td>
+</tr>
+<tr>
+<td>Complete iteration</td>
+<td style="text-align: right">O(n) time</td>
+<td style="text-align: right">O(n) total</td>
+</tr>
+<tr>
+<td>Auxiliary stack</td>
+<td style="text-align: right">O(h) space</td>
+<td style="text-align: right">O(h) space</td>
+</tr>
+</tbody>
+</table></div>
+<p>A single <code>next()</code> can be O(h) because <code>pushLeft</code> may descend an entire left spine. That does not happen for every call. Across a complete traversal, each node is pushed once and popped once. The total stack work is therefore O(n), spread across n calls to <code>next()</code>. The amortized cost per <code>next()</code> is O(1).</p>
+<p>The stack holds at most one active path of pending nodes, so its maximum size is O(h). A balanced tree has height O(log n), while a completely skewed tree can have height O(n). The algorithm therefore uses O(log n) stack space for a balanced tree and O(n) in the worst-shaped tree.</p>
+<p>The constructor also takes O(h), because it pushes only the initial left spine. It does not traverse nodes that are not needed to establish the first result.</p>
+<h2 id="edge-cases-and-implementation-mistakes"><a class="anchor" href="#edge-cases-and-implementation-mistakes" aria-label="Link to this section">#</a>Edge cases and implementation mistakes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tree shape</th>
+<th>Inorder output</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single node <code>8</code></td>
+<td><code>[8]</code></td>
+<td>One <code>next()</code> empties the stack.</td>
+</tr>
+<tr>
+<td>Only left children <code>8 &lt;- 5 &lt;- 2</code></td>
+<td><code>[2, 5, 8]</code></td>
+<td>Initialization stores the full left spine.</td>
+</tr>
+<tr>
+<td>Only right children <code>2 -&gt; 5 -&gt; 8</code></td>
+<td><code>[2, 5, 8]</code></td>
+<td>Each pop exposes the next right child.</td>
+</tr>
+<tr>
+<td>Root with a right subtree that has a left child</td>
+<td><code>[3, 7, 9, 15, 20]</code></td>
+<td><code>pushLeft</code> must descend beyond the immediate right child.</td>
+</tr>
+<tr>
+<td>Empty root</td>
+<td><code>[]</code></td>
+<td>The helper leaves the stack empty; the platform problem itself supplies at least one node.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The common mistake is pushing only <code>node.right</code> after a pop. On the example tree, popping 7 and pushing only 15 would make 15 the next result, skipping 9. Always push the entire left spine of the right subtree.</p>
+<p>Another mistake is building a list of all values in the constructor and calling that O(h) space. A complete traversal list stores O(n) values, regardless of the tree height. The explicit stack is the part that meets the follow-up memory requirement.</p>
+<p>A third mistake is describing every <code>next()</code> call as worst-case O(1). A call may push several nodes. The O(1) claim is amortized over the complete traversal, because no node is pushed or popped more than once.</p>
+<h2 id="interview-follow-ups"><a class="anchor" href="#interview-follow-ups" aria-label="Link to this section">#</a>Interview follow-ups</h2>
+<p><strong>Can the iterator use Morris traversal and O(1) auxiliary space?</strong> Morris inorder traversal temporarily changes tree pointers to create return paths. It can achieve O(1) auxiliary space, but it mutates the input tree during iteration and must restore every temporary link correctly. That is a poor default when the caller expects the tree to remain unchanged or another reader may access it concurrently. The explicit stack is easier to reason about and leaves the tree untouched.</p>
+<p><strong>Can the iterator support reverse sorted order?</strong> Yes. Reverse inorder visits right subtree, node, then left subtree. Initialize by pushing the right spine, then after popping a node push the right spine of its left subtree. The same amortized analysis applies.</p>
+<p><strong>What if the tree changes while the iterator is active?</strong> This implementation assumes the tree structure remains stable during iteration. Inserting or removing nodes can make the saved path inconsistent with the current tree. A production iterator would need a defined mutation policy, such as fail-fast version checks, snapshot semantics or externally synchronized access.</p>
+<p><strong>What if callers can invoke <code>next()</code> after exhaustion?</strong> The LeetCode contract rules that out. A reusable API could throw a clear exception when the stack is empty, or expose an optional result type. That behavior should be part of the API contract rather than relying on a deque or list implementation's incidental empty-pop exception.</p>
+<h2 id="references-and-source-attribution"><a class="anchor" href="#references-and-source-attribution" aria-label="Link to this section">#</a>References and source attribution</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/binary-search-tree-iterator/" target="_blank" rel="noopener">LeetCode 173. Binary Search Tree Iterator</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0173-binary-search-tree-iterator.kt" target="_blank" rel="noopener">Kotlin source file</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0173-binary-search-tree-iterator.py" target="_blank" rel="noopener">Python source file</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/LICENSE" target="_blank" rel="noopener">Repository MIT License</a></li>
+</ul>
+<p>The Kotlin and Python implementations are reproduced from the public repository <code>synchz/leetcode</code>, licensed under the MIT License (Copyright (c) 2026 synchz). The algorithm explanation and worked trace are original explanatory material.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -171,7 +522,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0167-two-sum-ii-input-array-is-sorted/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">167. Two Sum II - Input Array Is Sorted</span></a><a class="pn-link pn-next" href="../../problems/0189-rotate-array/" rel="next"><span class="pn-label">Next</span><span class="pn-title">189. Rotate Array</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#understand-the-required-iterator">Understand the required iterator</a></li><li class="toc-l2"><a href="#the-traversal-order-gives-us-the-invariant">The traversal order gives us the invariant</a></li><li class="toc-l3"><a href="#option-1-materialize-the-traversal">Option 1: Materialize the traversal</a></li><li class="toc-l3"><a href="#option-2-preserve-the-active-path">Option 2: Preserve the active path</a></li><li class="toc-l2"><a href="#what-the-stack-stores">What the stack stores</a></li><li class="toc-l3"><a href="#initialization-push-the-roots-left-spine">Initialization: push the root&#x27;s left spine</a></li><li class="toc-l3"><a href="#next-pop-then-expose-the-right-subtree">next(): pop, then expose the right subtree</a></li><li class="toc-l3"><a href="#hasnext-inspect-the-pending-path">hasNext(): inspect the pending path</a></li><li class="toc-l2"><a href="#dry-run-follow-every-stack-change">Dry run: follow every stack change</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-algorithm-is-correct">Why the algorithm is correct</a></li><li class="toc-l2"><a href="#complexity-distinguish-one-call-from-a-complete-traversal">Complexity: distinguish one call from a complete traversal</a></li><li class="toc-l2"><a href="#edge-cases-and-implementation-mistakes">Edge cases and implementation mistakes</a></li><li class="toc-l2"><a href="#interview-follow-ups">Interview follow-ups</a></li><li class="toc-l2"><a href="#references-and-source-attribution">References and source attribution</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

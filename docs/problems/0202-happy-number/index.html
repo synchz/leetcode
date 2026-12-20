@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>202. Happy Number · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 202. Happy Number (Easy) solved in Kotlin and Python. Repeatedly replace the number with the sum of squares of its digits. Keep a set of values already seen; if we reach 1 the number is happy, and if a value repeats we are in a cycle and it is not.">
+<meta name="description" content="Difficulty: Easy Study list: Top Interview 150 Topics: Hash Table, Math, Cycle Detection Problem: LeetCode 202: Happy Number">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="202. Happy Number · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 202. Happy Number (Easy) solved in Kotlin and Python. Repeatedly replace the number with the sum of squares of its digits. Keep a set of values already seen; if we reach 1 the number is happy, and if a value repeats we are in a cycle and it is not.">
+<meta property="og:description" content="Difficulty: Easy Study list: Top Interview 150 Topics: Hash Table, Math, Cycle Detection Problem: LeetCode 202: Happy Number">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">202. Happy Number</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#202</p>
   <h1>Happy Number</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-easy">Easy</span>
+    <span class="badge diff diff-easy">Easy</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-12">2026-12-12</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/happy-number/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,12 +51,235 @@
   <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>19.36 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Repeatedly replace the number with the sum of squares of its digits. Keep a set of values already seen; if we reach 1 the number is happy, and if a value repeats we are in a cycle and it is not.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(log n)</code><span class="cx-detail">per step with a short cycle</span></li><li><span class="cx-label">Space</span><code class="cx">O(log n)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<figure class="figure"><a href="assets/lc202-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lc202-cover.png" alt="Cover: LeetCode 202 Happy Number. The sequence 19, 82, 68, 100, 1 shows repeated sums of squared digits and the successful terminal state."></a><figcaption>The digit-square sequence from 19 reaches 1 after four transformations.</figcaption></figure>
+<p><strong>Difficulty:</strong> Easy
+<strong>Study list:</strong> Top Interview 150
+<strong>Topics:</strong> Hash Table, Math, Cycle Detection
+<strong>Problem:</strong> <a href="https://leetcode.com/problems/happy-number/" target="_blank" rel="noopener">LeetCode 202: Happy Number</a></p>
+<h2 id="the-problem"><a class="anchor" href="#the-problem" aria-label="Link to this section">#</a>The problem</h2>
+<p>Given a positive integer <code>n</code>, repeatedly replace it with the sum of the squares of its decimal digits. Return <code>true</code> if the sequence reaches <code>1</code>. If it enters a cycle that does not contain <code>1</code>, return <code>false</code>.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  n = 19</span>
+<span class="ln">Output: true</span>
+<span class="ln"></span>
+<span class="ln">19 -&gt; 82 -&gt; 68 -&gt; 100 -&gt; 1</span></code></pre></div>
+<p>The constraint is <code>1 &lt;= n &lt;= 2^31 - 1</code>. The key detail is that the process may continue forever unless we detect a repeated state. A loop that only checks whether the current value is <code>1</code> has no termination guarantee.</p>
+<p>The official statement also includes <code>n = 2</code>, which is not happy. Its sequence eventually repeats <code>4</code>, so it never reaches <code>1</code>.</p>
+<h2 id="start-with-the-transformation"><a class="anchor" href="#start-with-the-transformation" aria-label="Link to this section">#</a>Start with the transformation</h2>
+<p>For a value <code>x</code>, define one transformation as:</p>
+<p>[
+f(x)=\sum_{d \in \text{decimal digits of }x} d^2
+]</p>
+<p>We can compute this without converting the number to a string. The remainder operation extracts the last digit, and integer division removes it:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">digit = x % 10</span>
+<span class="ln">sum += digit * digit</span>
+<span class="ln">x = x / 10</span></code></pre></div>
+<p>For <code>x = 82</code>, the loop reads <code>2</code> and then <code>8</code>:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">sum = 0</span>
+<span class="ln">sum = 0 + 2² = 4</span>
+<span class="ln">sum = 4 + 8² = 68</span></code></pre></div>
+<p>The value after the digit loop is the next state in the sequence.</p>
+<h2 id="why-a-visited-set-is-enough"><a class="anchor" href="#why-a-visited-set-is-enough" aria-label="Link to this section">#</a>Why a visited set is enough</h2>
+<p>The transformation is deterministic: the same input value always produces the same next value. That property makes a repeated value conclusive.</p>
+<p>Suppose the sequence reaches a value already processed. From that point onward, every future value is forced to repeat in exactly the same order. The sequence has entered a cycle. Since the loop has already checked for <code>1</code>, a repeated value means the cycle does not contain <code>1</code>, and the answer is <code>false</code>.</p>
+<p>A hash set stores each state before transforming it. At the start of an iteration:</p>
+<ul>
+<li>If <code>current == 1</code>, the number is happy.</li>
+<li>If inserting <code>current</code> fails because it is already present, a cycle has been found.</li>
+<li>Otherwise, transform the digits and continue.</li>
+</ul>
+<p>This is the core invariant: <strong>every value in <code>seen</code> has already been processed once.</strong> A duplicate therefore proves that the deterministic sequence has returned to an earlier point.</p>
+<h2 id="walk-through-the-successful-example"><a class="anchor" href="#walk-through-the-successful-example" aria-label="Link to this section">#</a>Walk through the successful example</h2>
+<p>Start with <code>current = 19</code> and an empty set.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Iteration</th>
+<th style="text-align: right">Current</th>
+<th>Digit calculation</th>
+<th style="text-align: right">Next value</th>
+<th>Seen after insertion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: right">19</td>
+<td>(1^2 + 9^2)</td>
+<td style="text-align: right">82</td>
+<td><code>{19}</code></td>
+</tr>
+<tr>
+<td style="text-align: right">2</td>
+<td style="text-align: right">82</td>
+<td>(8^2 + 2^2)</td>
+<td style="text-align: right">68</td>
+<td><code>{19, 82}</code></td>
+</tr>
+<tr>
+<td style="text-align: right">3</td>
+<td style="text-align: right">68</td>
+<td>(6^2 + 8^2)</td>
+<td style="text-align: right">100</td>
+<td><code>{19, 82, 68}</code></td>
+</tr>
+<tr>
+<td style="text-align: right">4</td>
+<td style="text-align: right">100</td>
+<td>(1^2 + 0^2 + 0^2)</td>
+<td style="text-align: right">1</td>
+<td><code>{19, 82, 68, 100}</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>After the final digit scan, <code>current</code> becomes <code>1</code>. The next loop condition fails, and the method returns <code>true</code>.</p>
+<figure class="figure"><a href="assets/lc202-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc202-operation-flow.gif" alt="Animated flowchart: the algorithm inserts each current value into a visited set, calculates its squared-digit sum, and updates the current value from 19 to 82 to 68 to 100 to 1."></a><figcaption>The active step and the state panel advance together. The path exits as soon as the transformed value becomes 1.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc202-flow-trace.png" class="zoom"><img src="assets/lc202-flow-trace.png" alt="Static trace of 19, 82, 68, 100 and 1. The digit calculations are 1 squared plus 9 squared, 8 squared plus 2 squared, 6 squared plus 8 squared, and 1 squared plus two zero squares. The final value is 1." width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>Four rows show the complete transformation path from 19 to 1 and the visited values after each insertion.</figcaption></figure>
 
+<p>If the target renderer cannot play animated GIFs, replace the animation at this exact location with <code>assets/lc202-flow-trace.png</code>. The fallback is included in the package but is not displayed alongside the GIF by default.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>The repository implementation uses <code>HashSet&lt;Int&gt;</code> and combines the cycle check with insertion:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">isHappy</span>(n: <span class="tok-t">Int</span>): <span class="tok-t">Boolean</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> seen = <span class="tok-t">HashSet</span>&lt;<span class="tok-t">Int</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">var</span> current = n</span>
+<span class="ln">        <span class="tok-k">while</span> (current != <span class="tok-n">1</span> &amp;&amp; seen.<span class="tok-f">add</span>(current)) {</span>
+<span class="ln">            <span class="tok-k">var</span> sum = <span class="tok-n">0</span></span>
+<span class="ln">            <span class="tok-k">var</span> rest = current</span>
+<span class="ln">            <span class="tok-k">while</span> (rest &gt; <span class="tok-n">0</span>) {</span>
+<span class="ln">                <span class="tok-k">val</span> digit = rest % <span class="tok-n">10</span></span>
+<span class="ln">                sum += digit * digit</span>
+<span class="ln">                rest /= <span class="tok-n">10</span></span>
+<span class="ln">            }</span>
+<span class="ln">            current = sum</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> current == <span class="tok-n">1</span></span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>seen.add(current)</code> returns <code>true</code> only when the value was not already in the set. This makes the loop condition compact without changing the order of operations. The current value is inserted before its digits are consumed, so a later return to that value is detected.</p>
+<p>The inner loop uses <code>rest</code>, rather than modifying <code>current</code> directly. That keeps the current state intact until its full digit sum has been calculated. Once the scan finishes, <code>current = sum</code> advances the sequence exactly once.</p>
+<p>The final return handles both exits. Reaching <code>1</code> returns <code>true</code>; failing the set insertion means the loop stopped on a repeated non-one value, so it returns <code>false</code>.</p>
+<p><strong>Repository source:</strong> <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0202-happy-number.kt" target="_blank" rel="noopener">kotlin/0202-happy-number.kt</a></p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">isHappy</span>(<span class="tok-l">self</span>, n: int) -&gt; bool:</span>
+<span class="ln">        seen = <span class="tok-b">set</span>()</span>
+<span class="ln">        current = n</span>
+<span class="ln">        <span class="tok-k">while</span> current != <span class="tok-n">1</span> <span class="tok-k">and</span> current <span class="tok-k">not</span> <span class="tok-k">in</span> seen:</span>
+<span class="ln">            seen.<span class="tok-f">add</span>(current)</span>
+<span class="ln">            total = <span class="tok-n">0</span></span>
+<span class="ln">            <span class="tok-k">while</span> current &gt; <span class="tok-n">0</span>:</span>
+<span class="ln">                digit = current % <span class="tok-n">10</span></span>
+<span class="ln">                total += digit * digit</span>
+<span class="ln">                current //= <span class="tok-n">10</span></span>
+<span class="ln">            current = total</span>
+<span class="ln">        <span class="tok-k">return</span> current == <span class="tok-n">1</span></span></code></pre></div>
+<p>Python checks membership and inserts in two statements. The inner loop consumes <code>current</code> directly, then assigns the computed total back to it. That is safe because the old value is no longer needed after all of its digits have been processed.</p>
+<p>Use <code>//</code> for integer division. A regular <code>/</code> would produce a floating-point value and would break the remainder-based digit extraction on the next iteration.</p>
+<p><strong>Repository source:</strong> <a href="https://github.com/synchz/leetcode/blob/main/python/0202-happy-number.py" target="_blank" rel="noopener">python/0202-happy-number.py</a></p>
+<h2 id="why-the-algorithm-is-correct"><a class="anchor" href="#why-the-algorithm-is-correct" aria-label="Link to this section">#</a>Why the algorithm is correct</h2>
+<p>Consider the sequence (x_0, x_1, x_2, \ldots), where (x_0=n) and (x_{i+1}=f(x_i)).</p>
+<p>There are two possible outcomes relevant to the method:</p>
+<ol>
+<li>Some state is <code>1</code>. The problem defines that number as happy, and the method returns <code>true</code>.</li>
+<li>A state repeats before reaching <code>1</code>. Because <code>f</code> is deterministic, the next state after each occurrence must be identical. Every later state therefore repeats the same cycle, so the sequence cannot reach <code>1</code>. The method returns <code>false</code>.</li>
+</ol>
+<p>The loop cannot continue forever without triggering one of these outcomes under the problem's positive-integer constraints. For a number with <code>d</code> decimal digits, one transformation is at most <code>81d</code>, because every digit is at most <code>9</code>. With the 32-bit input limit, the first transformed value is at most <code>810</code>. Subsequent states stay in a small finite range. Since the set records visited states, a repeated value must eventually occur unless the sequence reaches <code>1</code>.</p>
+<p>The implementation therefore returns <code>true</code> exactly for happy numbers.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>d</code> be the number of decimal digits in the current value, so one digit-sum transformation takes (O(d)) time. For the usual interview analysis, the sequence has a short bounded tail after the first transformation, so the overall time is stated as <strong>(O(\log n))</strong>, dominated by processing the input's digits. The visited set uses <strong>(O(\log n))</strong> space under the standard bound used for this solution.</p>
+<p>There is a useful constraint-specific refinement. Since LeetCode limits <code>n</code> to a signed 32-bit positive integer, the first transformed value is at most <code>810</code>. All later values are in a fixed finite range, so both the number of stored states and the number of later transformations are bounded by constants for this problem. Under that fixed-width constraint, the practical bound is constant auxiliary space after the first reduction. The repository's stated (O(\log n)) bound is the conventional general interview description.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extract digits of a value with <code>d</code> digits</td>
+<td>(O(d))</td>
+</tr>
+<tr>
+<td>Hash-set insertion or membership</td>
+<td>(O(1)) average</td>
+</tr>
+<tr>
+<td>Standard total time bound</td>
+<td>(O(\log n))</td>
+</tr>
+<tr>
+<td>Standard auxiliary-space bound</td>
+<td>(O(\log n))</td>
+</tr>
+</tbody>
+</table></div>
+<p>The set is auxiliary storage. The method does not allocate a second representation of the number or mutate the input.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Input</th>
+<th>Expected</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right"><code>1</code></td>
+<td><code>true</code></td>
+<td>Already at the terminal state</td>
+</tr>
+<tr>
+<td style="text-align: right"><code>7</code></td>
+<td><code>true</code></td>
+<td>Its sequence reaches <code>1</code></td>
+</tr>
+<tr>
+<td style="text-align: right"><code>19</code></td>
+<td><code>true</code></td>
+<td><code>19 -&gt; 82 -&gt; 68 -&gt; 100 -&gt; 1</code></td>
+</tr>
+<tr>
+<td style="text-align: right"><code>2</code></td>
+<td><code>false</code></td>
+<td>Enters the non-happy cycle</td>
+</tr>
+<tr>
+<td style="text-align: right"><code>10</code></td>
+<td><code>true</code></td>
+<td><code>1² + 0² = 1</code></td>
+</tr>
+<tr>
+<td style="text-align: right"><code>2,147,483,647</code></td>
+<td><code>false</code></td>
+<td>Its sequence enters the same non-happy cycle that contains <code>4</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the non-happy example, the cycle is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">2 -&gt; 4 -&gt; 16 -&gt; 37 -&gt; 58 -&gt; 89 -&gt; 145 -&gt; 42 -&gt; 20 -&gt; 4</span></code></pre></div>
+<p>When <code>4</code> appears for the second time, <code>seen.add(4)</code> in Kotlin returns <code>false</code>; Python's <code>current not in seen</code> condition also fails. Both implementations exit and return <code>false</code>.</p>
+<p>A common mistake is to add a fixed iteration limit, such as 100 transformations, and assume that reaching the limit means the number is unhappy. That makes correctness depend on an arbitrary constant. The set checks the actual mathematical condition and does not need a guessed cutoff.</p>
+<h2 id="the-floyd-cycle-detection-alternative"><a class="anchor" href="#the-floyd-cycle-detection-alternative" aria-label="Link to this section">#</a>The Floyd cycle-detection alternative</h2>
+<p>A hash set is easy to explain and makes the repeated state explicit. There is also a constant-space alternative: treat the digit transformation as a linked sequence and use Floyd's tortoise-and-hare algorithm.</p>
+<p>The slow pointer advances once per round, while the fast pointer applies the transformation twice. If the sequence reaches <code>1</code>, return <code>true</code>. If the pointers meet at a value other than <code>1</code>, the sequence contains a cycle and the answer is <code>false</code>.</p>
+<p>That approach removes the visited set, but it requires careful handling of the terminal value and the meeting condition. For this implementation, the set version is easier to audit because the repeated state is directly visible. Floyd's method is a useful follow-up when an interviewer asks for (O(1)) auxiliary space.</p>
+<h2 id="interview-takeaways"><a class="anchor" href="#interview-takeaways" aria-label="Link to this section">#</a>Interview takeaways</h2>
+<p>The useful pattern here is broader than digit arithmetic. Whenever a process repeatedly maps one state to exactly one next state, ask whether a state can repeat. A visited set detects the first repetition directly; Floyd's algorithm can detect a cycle without storing all visited states.</p>
+<p>For this problem, the important implementation detail is to preserve the current value until its digit scan is complete, then advance the sequence once. The set check gives the loop a real termination condition, including for inputs that never reach <code>1</code>.</p>
+<p><strong>Next question:</strong> When would you choose Floyd's cycle detection over a visited set, even if the set version is simpler to read?</p>
+<hr>
+<h3 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h3>
+<ul>
+<li><a href="https://leetcode.com/problems/happy-number/" target="_blank" rel="noopener">Official LeetCode problem statement</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0202-happy-number.kt" target="_blank" rel="noopener">Kotlin solution in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0202-happy-number.py" target="_blank" rel="noopener">Python solution in synchz/leetcode</a></li>
+</ul>
+</article>
+<section class="gallery-section" aria-labelledby="gallery"><h2 id="gallery">Visuals</h2><div class="gallery"><figure><a href="assets/gif-contact-sheet.png" class="zoom"><img src="assets/gif-contact-sheet.png" alt="Happy Number illustration" width="1140" height="2800" loading="lazy" decoding="async"></a></figure></div></section>
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
   <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
@@ -129,7 +352,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0189-rotate-array/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">189. Rotate Array</span></a><a class="pn-link pn-next" href="../../problems/0209-minimum-size-subarray-sum/" rel="next"><span class="pn-label">Next</span><span class="pn-title">209. Minimum Size Subarray Sum</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-problem">The problem</a></li><li class="toc-l2"><a href="#start-with-the-transformation">Start with the transformation</a></li><li class="toc-l2"><a href="#why-a-visited-set-is-enough">Why a visited set is enough</a></li><li class="toc-l2"><a href="#walk-through-the-successful-example">Walk through the successful example</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-algorithm-is-correct">Why the algorithm is correct</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#the-floyd-cycle-detection-alternative">The Floyd cycle-detection alternative</a></li><li class="toc-l2"><a href="#interview-takeaways">Interview takeaways</a></li><li class="toc-l3"><a href="#references">References</a></li><li class="toc-l2"><a href="#gallery">Visuals</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

@@ -1,0 +1,15 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "two-sum-ii-walkthrough-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "two-sum-ii-walkthrough.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:two-sum-ii-walkthrough-fallback.png"
+  }
+}

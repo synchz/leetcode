@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>167. Two Sum II - Input Array Is Sorted · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 167. Two Sum II - Input Array Is Sorted (Medium) solved in Kotlin and Python. Start one pointer at each end of the sorted array. If the pair sums to less than the target move the left pointer up, if more move the right pointer down, until the pair matches.">
+<meta name="description" content="Medium · Top Interview 150 · Two pointers">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="167. Two Sum II - Input Array Is Sorted · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 167. Two Sum II - Input Array Is Sorted (Medium) solved in Kotlin and Python. Start one pointer at each end of the sorted array. If the pair sums to less than the target move the left pointer up, if more move the right pointer down, until the pair matches.">
+<meta property="og:description" content="Medium · Top Interview 150 · Two pointers">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">167. Two Sum II - Input Array Is Sorted</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#167</p>
   <h1>Two Sum II - Input Array Is Sorted</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-07">2026-12-07</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,277 @@
   <dl><div><dt>Runtime</dt><dd>8 ms</dd></div><div><dt>Memory</dt><dd>22.32 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Start one pointer at each end of the sorted array. If the pair sums to less than the target move the left pointer up, if more move the right pointer down, until the pair matches.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Medium · Top Interview 150 · Two pointers</strong></p>
+<figure class="figure"><a href="assets/cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/cover.png" alt="Cover: Two Sum II, Use the Sorted Order to Eliminate Pairs"></a></figure>
+<p>A sorted array changes the search. Instead of checking every pair or storing complements in a hash map, start at both ends and use the order to rule out an entire set of candidates after each comparison.</p>
+<p>The important part is not the pointer movement itself. It is knowing why moving one pointer cannot skip the answer.</p>
+<h2 id="problem-statement"><a class="anchor" href="#problem-statement" aria-label="Link to this section">#</a>Problem statement</h2>
+<p>Given a non-decreasing, 1-indexed integer array <code>numbers</code> and an integer <code>target</code>, return the two distinct indices whose values sum to <code>target</code>. The first index must be smaller than the second. The problem guarantees exactly one valid pair and requires constant extra space.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  numbers = [2, 7, 11, 15], target = 9</span>
+<span class="ln">Output: [1, 2]</span></code></pre></div>
+<p>The values <code>2</code> and <code>7</code> add to <code>9</code>, and the returned positions are 1-based.</p>
+<p>The constraints that shape the solution are:</p>
+<ul>
+<li><code>2 &lt;= numbers.length &lt;= 3 * 10^4</code></li>
+<li><code>-1000 &lt;= numbers[i] &lt;= 1000</code></li>
+<li><code>numbers</code> is sorted in non-decreasing order.</li>
+<li><code>-1000 &lt;= target &lt;= 1000</code></li>
+<li>Exactly one solution exists, and an element cannot be used twice.</li>
+<li>The algorithm must use <code class="cx">O(1)</code> extra space.</li>
+</ul>
+<p>The sorted order and the space requirement are the decisive clues. A hash map can find complements in linear time, but it needs linear additional storage. The two-pointer method meets both requirements.</p>
+<h2 id="start-with-the-simplest-approach"><a class="anchor" href="#start-with-the-simplest-approach" aria-label="Link to this section">#</a>Start with the simplest approach</h2>
+<p>A direct solution checks every pair <code>(i, j)</code> where <code>i &lt; j</code>:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">for i from 0 to n - 2:</span>
+<span class="ln">    for j from i + 1 to n - 1:</span>
+<span class="ln">        if numbers[i] + numbers[j] == target:</span>
+<span class="ln">            return [i + 1, j + 1]</span></code></pre></div>
+<p>It is easy to reason about, uses constant extra space, and eventually finds the answer. However, it can inspect close to <code>n * (n - 1) / 2</code> pairs. That is <code class="cx">O(n^2)</code> time.</p>
+<p>A hash map improves the time to <code class="cx">O(n)</code> on average by remembering previously seen values and their indices. It also uses <code class="cx">O(n)</code> extra space, which conflicts with the problem requirement. The array already provides useful information, so storing another representation is unnecessary.</p>
+<h2 id="derive-the-two-pointer-search"><a class="anchor" href="#derive-the-two-pointer-search" aria-label="Link to this section">#</a>Derive the two-pointer search</h2>
+<p>Set <code>left</code> to the first index and <code>right</code> to the last index. These positions give the smallest and largest remaining values because the array is sorted.</p>
+<p>Calculate:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">sum = numbers[left] + numbers[right]</span></code></pre></div>
+<p>There are only three outcomes.</p>
+<ol>
+<li><strong>The sum equals the target.</strong> The two positions are the answer. Return their indices after adding one.</li>
+<li><strong>The sum is smaller than the target.</strong> Move <code>left</code> one position right.</li>
+<li><strong>The sum is larger than the target.</strong> Move <code>right</code> one position left.</li>
+</ol>
+<p>Why can each move discard candidates safely?</p>
+<h3 id="when-the-sum-is-too-small"><a class="anchor" href="#when-the-sum-is-too-small" aria-label="Link to this section">#</a>When the sum is too small</h3>
+<p>Suppose <code>numbers[left] + numbers[right] &lt; target</code>.</p>
+<p><code>numbers[right]</code> is the largest value still under consideration. Pairing it with any index from <code>left</code> through <code>right - 1</code> cannot produce a larger sum than the current pair, because those values are no greater than <code>numbers[right]</code> and the left value is fixed at <code>numbers[left]</code> or larger only if we change it. More directly, for the current <code>left</code>, every candidate partner at or before <code>right</code> is at most <code>numbers[right]</code>. Since even the largest partner is insufficient, <code>numbers[left]</code> cannot be part of a valid pair with any remaining right-side candidate.</p>
+<p>Discard that left value by incrementing <code>left</code>.</p>
+<h3 id="when-the-sum-is-too-large"><a class="anchor" href="#when-the-sum-is-too-large" aria-label="Link to this section">#</a>When the sum is too large</h3>
+<p>Suppose <code>numbers[left] + numbers[right] &gt; target</code>.</p>
+<p><code>numbers[left]</code> is the smallest remaining value. Pairing it with any index from <code>left + 1</code> through <code>right</code> produces a sum at least as large as the current pair. If even the smallest available left value makes the sum too large with <code>numbers[right]</code>, then <code>numbers[right]</code> cannot be part of a valid pair with any remaining left-side candidate.</p>
+<p>Discard that right value by decrementing <code>right</code>.</p>
+<p>Each comparison removes one index from the candidate range. No discarded index can belong to the answer, so the search preserves the unique valid pair until it is found.</p>
+<h2 id="walk-through-the-pointers"><a class="anchor" href="#walk-through-the-pointers" aria-label="Link to this section">#</a>Walk through the pointers</h2>
+<p>Use <code>numbers = [2, 7, 11, 15]</code> and <code>target = 9</code>.</p>
+<figure class="figure"><a href="assets/two-sum-ii-walkthrough.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/two-sum-ii-walkthrough.gif" alt="Two Sum II pointer walkthrough: the left and right pointers converge as invalid endpoints are eliminated"></a></figure>
+<figure class="figure figure-wide"><a href="assets/two-sum-ii-walkthrough-fallback.png" class="zoom"><img src="assets/two-sum-ii-walkthrough-fallback.png" alt="Two Sum II - Input Array Is Sorted illustration" width="1500" height="640" loading="lazy" decoding="async"></a></figure>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Step</th>
+<th style="text-align: right"><code>left</code></th>
+<th style="text-align: right"><code>right</code></th>
+<th>Values</th>
+<th style="text-align: right">Sum</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">3</td>
+<td><code>2 + 15</code></td>
+<td style="text-align: right">17</td>
+<td>Too large. Decrement <code>right</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right">2</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">2</td>
+<td><code>2 + 11</code></td>
+<td style="text-align: right">13</td>
+<td>Too large. Decrement <code>right</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right">3</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+<td><code>2 + 7</code></td>
+<td style="text-align: right">9</td>
+<td>Match. Return <code>[1, 2]</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>At the first comparison, <code>15</code> is too large even when paired with the smallest available value, <code>2</code>. Therefore, <code>15</code> cannot participate in a valid pair. The next comparison proves the same for <code>11</code>. The remaining pair matches the target.</p>
+<p>Notice that the algorithm does not move both pointers after a comparison. It moves only the endpoint that the sorted-order argument has ruled out. Moving both would discard candidates without proving they are invalid.</p>
+<h2 id="the-invariant-and-correctness-argument"><a class="anchor" href="#the-invariant-and-correctness-argument" aria-label="Link to this section">#</a>The invariant and correctness argument</h2>
+<p>At the start of every iteration, if the solution has not already been returned, the unique valid pair is contained in the inclusive range from <code>left</code> to <code>right</code>.</p>
+<p>Initially, <code>left = 0</code> and <code>right = n - 1</code>, so the invariant holds because every array position is in the candidate range.</p>
+<p>For an iteration:</p>
+<ul>
+<li>If the sum equals <code>target</code>, the algorithm returns two distinct positions because the loop condition requires <code>left &lt; right</code>.</li>
+<li>If the sum is smaller, the current left value cannot pair with any remaining value at or before <code>right</code>. Incrementing <code>left</code> therefore preserves the invariant.</li>
+<li>If the sum is larger, the current right value cannot pair with any remaining value at or after <code>left</code>. Decrementing <code>right</code> therefore preserves the invariant.</li>
+</ul>
+<p>The loop stops when the pointers meet. At that point, fewer than two candidate positions remain, so no valid pair can exist inside the range. The problem guarantees a solution, and the invariant says that solution must remain in the range. Therefore, under the problem guarantee, the loop returns before the pointers meet.</p>
+<p>The fallback empty array in both supplied implementations is defensive behavior for inputs outside the stated guarantee. It does not change the proof for valid problem inputs.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>File: <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0167-two-sum-ii-input-array-is-sorted.kt" target="_blank" rel="noopener"><code>kotlin/0167-two-sum-ii-input-array-is-sorted.kt</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 167. Two Sum II - Input Array Is Sorted</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Start one pointer at each end of the sorted array. If the pair sums to</span></span>
+<span class="ln"><span class="tok-c">//   less than the target move the left pointer up, if more move the right</span></span>
+<span class="ln"><span class="tok-c">//   pointer down, until the pair matches.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: time O(n), space O(1)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">twoSum</span>(numbers: <span class="tok-t">IntArray</span>, target: <span class="tok-t">Int</span>): <span class="tok-t">IntArray</span> {</span>
+<span class="ln">        <span class="tok-k">var</span> left = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> right = numbers.size - <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">while</span> (left &lt; right) {</span>
+<span class="ln">            <span class="tok-k">val</span> sum = numbers[left] + numbers[right]</span>
+<span class="ln">            <span class="tok-k">if</span> (sum == target) <span class="tok-k">return</span> <span class="tok-f">intArrayOf</span>(left + <span class="tok-n">1</span>, right + <span class="tok-n">1</span>)</span>
+<span class="ln">            <span class="tok-k">if</span> (sum &lt; target) left++ <span class="tok-k">else</span> right--</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-f">intArrayOf</span>()</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>left</code> and <code>right</code> are zero-based array offsets. The return statement adds one to each because the problem asks for 1-based positions. The <code>while (left &lt; right)</code> condition prevents the same element from being used twice.</p>
+<p>Kotlin uses <code>IntArray</code> for the input and output, avoiding boxed integer collections. The <code>sum</code> is an <code>Int</code>. That is safe under the stated bounds because each value is between <code>-1000</code> and <code>1000</code>, so the pair sum is between <code>-2000</code> and <code>2000</code>.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>File: <a href="https://github.com/synchz/leetcode/blob/main/python/0167-two-sum-ii-input-array-is-sorted.py" target="_blank" rel="noopener"><code>python/0167-two-sum-ii-input-array-is-sorted.py</code></a></p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 167. Two Sum II - Input Array Is Sorted</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Start one pointer at each end of the sorted array. If the pair sums to</span></span>
+<span class="ln"><span class="tok-c">#   less than the target move the left pointer up, if more move the right</span></span>
+<span class="ln"><span class="tok-c">#   pointer down, until the pair matches.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: time O(n), space O(1)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">twoSum</span>(<span class="tok-l">self</span>, numbers: <span class="tok-t">List</span>[int], target: int) -&gt; <span class="tok-t">List</span>[int]:</span>
+<span class="ln">        left, right = <span class="tok-n">0</span>, <span class="tok-b">len</span>(numbers) - <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">while</span> left &lt; right:</span>
+<span class="ln">            total = numbers[left] + numbers[right]</span>
+<span class="ln">            <span class="tok-k">if</span> total == target:</span>
+<span class="ln">                <span class="tok-k">return</span> [left + <span class="tok-n">1</span>, right + <span class="tok-n">1</span>]</span>
+<span class="ln">            <span class="tok-k">if</span> total &lt; target:</span>
+<span class="ln">                left += <span class="tok-n">1</span></span>
+<span class="ln">            <span class="tok-k">else</span>:</span>
+<span class="ln">                right -= <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">return</span> []</span></code></pre></div>
+<p>The Python implementation follows the same decisions and update order. <code>left, right = 0, len(numbers) - 1</code> initializes both ends in one assignment. The returned list is also converted to 1-based indexing.</p>
+<p>The snippet uses the judge-provided <code>List</code> type. In a standalone Python module, add <code>from typing import List</code> before the class definition.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>n</code> be the number of elements in <code>numbers</code>.</p>
+<p><strong>Time: <code class="cx">O(n)</code>.</strong> Each loop iteration moves either <code>left</code> one position right or <code>right</code> one position left. Neither pointer ever moves backward, and the distance between them starts at <code>n - 1</code>. There can be at most <code>n - 1</code> iterations. Each iteration performs a constant number of array reads, an addition, comparisons and one pointer update. Total time is linear.</p>
+<p><strong>Auxiliary space: <code class="cx">O(1)</code>.</strong> The algorithm stores only two indices and one sum. It does not allocate a hash map, copy the array, sort the input or use recursion. The returned two-element array/list is output storage, not auxiliary working space.</p>
+<p>For comparison:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th style="text-align: right">Time</th>
+<th style="text-align: right">Auxiliary space</th>
+<th>Uses sorted order?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check every pair</td>
+<td style="text-align: right"><code class="cx">O(n^2)</code></td>
+<td style="text-align: right"><code class="cx">O(1)</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Hash map</td>
+<td style="text-align: right"><code class="cx">O(n)</code> average</td>
+<td style="text-align: right"><code class="cx">O(n)</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Binary search for each complement</td>
+<td style="text-align: right"><code class="cx">O(n log n)</code></td>
+<td style="text-align: right"><code class="cx">O(1)</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Two pointers</td>
+<td style="text-align: right"><code class="cx">O(n)</code></td>
+<td style="text-align: right"><code class="cx">O(1)</code></td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two-pointer approach is the best fit for the stated constraints because it meets both the linear-time target and constant-space requirement.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align: right">Target</th>
+<th>Output</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[2, 7]</code></td>
+<td style="text-align: right">9</td>
+<td><code>[1, 2]</code></td>
+<td>Minimum array length.</td>
+</tr>
+<tr>
+<td><code>[-1, 0]</code></td>
+<td style="text-align: right">-1</td>
+<td><code>[1, 2]</code></td>
+<td>Negative values and a negative target.</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3, 4, 5]</code></td>
+<td style="text-align: right">6</td>
+<td><code>[1, 5]</code></td>
+<td>A pair at opposite ends.</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3, 4, 6]</code></td>
+<td style="text-align: right">10</td>
+<td><code>[4, 5]</code></td>
+<td>Several pointer moves before the match.</td>
+</tr>
+<tr>
+<td><code>[1, 1, 3, 5]</code></td>
+<td style="text-align: right">2</td>
+<td><code>[1, 2]</code></td>
+<td>Duplicate values at distinct positions.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The array is non-decreasing, not strictly increasing. Equal values are allowed, and the same value may be used twice only when it occurs at two different indices. The <code>left &lt; right</code> condition handles that distinction.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<ul>
+<li><strong>Returning zero-based indices.</strong> The array offsets are zero-based, but the required answer is 1-based. Add one to both positions.</li>
+<li><strong>Moving the wrong pointer.</strong> A sum below the target requires a larger candidate, so move <code>left</code>. A sum above the target requires a smaller candidate, so move <code>right</code>.</li>
+<li><strong>Moving both pointers.</strong> Only one endpoint is proven impossible on each comparison. Moving both can skip the answer.</li>
+<li><strong>Using a hash map by habit.</strong> It gives linear average time but violates the constant-extra-space requirement.</li>
+<li><strong>Stopping on <code>left &lt;= right</code>.</strong> The same element cannot be used twice, so the loop must require <code>left &lt; right</code>.</li>
+<li><strong>Assuming strict sorting.</strong> Non-decreasing order permits duplicates. The proof relies on monotonic order, not unique values.</li>
+</ul>
+<h2 id="interview-follow-ups"><a class="anchor" href="#interview-follow-ups" aria-label="Link to this section">#</a>Interview follow-ups</h2>
+<p><strong>What if the input were not sorted?</strong> The pointer decisions would no longer be valid. A hash map is a natural alternative when extra space is allowed. Sorting first changes the original positions and costs <code class="cx">O(n log n)</code> time; preserving original indices would require storing them.</p>
+<p><strong>Could binary search solve it with constant extra space?</strong> Yes. For each first index, binary-search the suffix for <code>target - numbers[i]</code>. That uses <code class="cx">O(n log n)</code> time and <code class="cx">O(1)</code> auxiliary space, but it repeats a logarithmic search where two pointers can make one linear pass.</p>
+<p><strong>Why not use a sliding window?</strong> A sliding window normally maintains a contiguous range. This problem asks for two positions that need not be adjacent. The two endpoints are independent candidates, so the two-pointer pattern is the right model.</p>
+<p><strong>Does the method still work with negative numbers?</strong> Yes. The proof uses sorted order and comparisons with the target, not non-negative values.</p>
+<h2 id="key-takeaway"><a class="anchor" href="#key-takeaway" aria-label="Link to this section">#</a>Key takeaway</h2>
+<p>When an array is sorted, a comparison between its smallest and largest remaining values can eliminate one endpoint completely. The pointer movement is justified by the ordering, which is why the algorithm can discard candidates without backtracking.</p>
+<p>For Two Sum II, that gives a single pass, constant auxiliary space and the required 1-based result.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" target="_blank" rel="noopener">LeetCode 167: Two Sum II, Input Array Is Sorted</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0167-two-sum-ii-input-array-is-sorted.kt" target="_blank" rel="noopener">Kotlin solution in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0167-two-sum-ii-input-array-is-sorted.py" target="_blank" rel="noopener">Python solution in synchz/leetcode</a></li>
+</ul>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -123,7 +389,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0155-min-stack/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">155. Min Stack</span></a><a class="pn-link pn-next" href="../../problems/0173-binary-search-tree-iterator/" rel="next"><span class="pn-label">Next</span><span class="pn-title">173. Binary Search Tree Iterator</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#problem-statement">Problem statement</a></li><li class="toc-l2"><a href="#start-with-the-simplest-approach">Start with the simplest approach</a></li><li class="toc-l2"><a href="#derive-the-two-pointer-search">Derive the two-pointer search</a></li><li class="toc-l3"><a href="#when-the-sum-is-too-small">When the sum is too small</a></li><li class="toc-l3"><a href="#when-the-sum-is-too-large">When the sum is too large</a></li><li class="toc-l2"><a href="#walk-through-the-pointers">Walk through the pointers</a></li><li class="toc-l2"><a href="#the-invariant-and-correctness-argument">The invariant and correctness argument</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#interview-follow-ups">Interview follow-ups</a></li><li class="toc-l2"><a href="#key-takeaway">Key takeaway</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

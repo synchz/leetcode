@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>209. Minimum Size Subarray Sum · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 209. Minimum Size Subarray Sum (Medium) solved in Kotlin and Python. Keep a sliding window with a running sum. Grow it to the right, and while the sum is at least the target, record the window length and shrink it from the left. The smallest recorded length is the answer.">
+<meta name="description" content="Medium · Top Interview 150 · Sliding Window · O(n) time and O(1) auxiliary space">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="209. Minimum Size Subarray Sum · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 209. Minimum Size Subarray Sum (Medium) solved in Kotlin and Python. Keep a sliding window with a running sum. Grow it to the right, and while the sum is at least the target, record the window length and shrink it from the left. The smallest recorded length is the answer.">
+<meta property="og:description" content="Medium · Top Interview 150 · Sliding Window · O(n) time and O(1) auxiliary space">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">209. Minimum Size Subarray Sum</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#209</p>
   <h1>Minimum Size Subarray Sum</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-08">2026-12-08</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/minimum-size-subarray-sum/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,298 @@
   <dl><div><dt>Runtime</dt><dd>15 ms</dd></div><div><dt>Memory</dt><dd>30.47 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Keep a sliding window with a running sum. Grow it to the right, and while the sum is at least the target, record the window length and shrink it from the left. The smallest recorded length is the answer.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Medium · Top Interview 150 · Sliding Window · O(n) time and O(1) auxiliary space</strong></p>
+<p>Given an array of positive integers, find the shortest contiguous subarray whose sum is at least <code>target</code>. Return <code>0</code> when no such subarray exists.</p>
+<figure class="figure"><a href="assets/lc209-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/lc209-cover.png" alt="LeetCode 209 cover: Minimum Size Subarray Sum"></a><figcaption>The positive-number array is reduced to the shortest qualifying window, `[4, 3]`, for target `7`.</figcaption></figure>
+<p>The important constraint is that every number is positive. That gives the window a useful property: extending it to the right cannot decrease its sum, and removing an element from the left cannot increase its sum. We can use that monotonic behavior to move each pointer in one direction and solve the problem in linear time.</p>
+<h2 id="problem-statement-and-constraints"><a class="anchor" href="#problem-statement-and-constraints" aria-label="Link to this section">#</a>Problem statement and constraints</h2>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">target = 7</span>
+<span class="ln">nums = [2, 3, 1, 2, 4, 3]</span>
+<span class="ln">Output: 2</span></code></pre></div>
+<p>The subarray <code>[4, 3]</code> has sum <code>7</code> and length <code>2</code>. No one-element subarray reaches the target, so length <code>2</code> is minimal.</p>
+<p>The official constraints are:</p>
+<ul>
+<li><code>1 &lt;= target &lt;= 10^9</code></li>
+<li><code>1 &lt;= nums.length &lt;= 10^5</code></li>
+<li><code>1 &lt;= nums[i] &lt;= 10^4</code></li>
+</ul>
+<p>The subarray must be contiguous. We cannot choose values from separate positions and treat them as one candidate. The comparison is <code>sum &gt;= target</code>, not <code>sum &gt; target</code>.</p>
+<h2 id="why-checking-every-subarray-is-expensive"><a class="anchor" href="#why-checking-every-subarray-is-expensive" aria-label="Link to this section">#</a>Why checking every subarray is expensive</h2>
+<p>A direct solution chooses every starting index, extends the end index, and accumulates values until the sum reaches the target. Since the values are positive, it can stop extending that particular start as soon as the threshold is reached.</p>
+<p>There are still O(n²) possible start and end pairs in the worst case. With up to 100,000 values, that is too much repeated work.</p>
+<p>The repeated work is the overlap between adjacent candidates. If one window starts at index <code>i</code> and the next starts at <code>i + 1</code>, most of their values are shared. Recalculating each sum throws away that overlap.</p>
+<h2 id="the-sliding-window-observation"><a class="anchor" href="#the-sliding-window-observation" aria-label="Link to this section">#</a>The sliding-window observation</h2>
+<p>Maintain a window from <code>left</code> through <code>right</code>, inclusive, and a running <code>sum</code> for exactly those elements. The loop follows two rules:</p>
+<ol>
+<li>Move <code>right</code> from left to right, adding each new value once.</li>
+<li>Whenever <code>sum &gt;= target</code>, record the current length, remove <code>nums[left]</code>, and advance <code>left</code>. Keep shrinking while the window still qualifies.</li>
+</ol>
+<p>The second rule is the key to finding a minimum. A qualifying window is not necessarily the shortest window ending at <code>right</code>. Removing its leftmost value may leave the sum at or above the target, producing a shorter candidate with the same right boundary. We must keep removing values until the window no longer qualifies.</p>
+<p>Because every <code>nums[i]</code> is positive, removing the leftmost value strictly reduces the sum. Once the sum falls below the target, removing more values cannot make this same right boundary qualify again. The next chance to reach the target comes from extending <code>right</code>.</p>
+<h3 id="what-each-variable-stores"><a class="anchor" href="#what-each-variable-stores" aria-label="Link to this section">#</a>What each variable stores</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>left</code></td>
+<td>Index of the first element currently in the window</td>
+</tr>
+<tr>
+<td><code>right</code></td>
+<td>Index of the newest element added to the window</td>
+</tr>
+<tr>
+<td><code>sum</code> / <code>total</code></td>
+<td>Sum of all values from <code>left</code> through <code>right</code></td>
+</tr>
+<tr>
+<td><code>best</code></td>
+<td>Smallest qualifying window length seen so far</td>
+</tr>
+</tbody>
+</table></div>
+<p>The window length is <code>right - left + 1</code>, because both endpoints are included.</p>
+<h2 id="walk-through-the-example"><a class="anchor" href="#walk-through-the-example" aria-label="Link to this section">#</a>Walk through the example</h2>
+<p>Use <code>target = 7</code> and <code>nums = [2, 3, 1, 2, 4, 3]</code>.</p>
+<p>The right pointer adds values until the window qualifies. The left pointer then removes values one at a time, updating the best length before each removal.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Window</th>
+<th style="text-align: right">Sum</th>
+<th style="text-align: right">Best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add index 0, value 2</td>
+<td><code>[2]</code></td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">—</td>
+</tr>
+<tr>
+<td>Add index 1, value 3</td>
+<td><code>[2, 3]</code></td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">—</td>
+</tr>
+<tr>
+<td>Add index 2, value 1</td>
+<td><code>[2, 3, 1]</code></td>
+<td style="text-align: right">6</td>
+<td style="text-align: right">—</td>
+</tr>
+<tr>
+<td>Add index 3, value 2</td>
+<td><code>[2, 3, 1, 2]</code></td>
+<td style="text-align: right">8</td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td>Remove left value 2</td>
+<td><code>[3, 1, 2]</code></td>
+<td style="text-align: right">6</td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td>Add index 4, value 4</td>
+<td><code>[3, 1, 2, 4]</code></td>
+<td style="text-align: right">10</td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td>Remove left value 3</td>
+<td><code>[1, 2, 4]</code></td>
+<td style="text-align: right">7</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td>Remove left value 1</td>
+<td><code>[2, 4]</code></td>
+<td style="text-align: right">6</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td>Add index 5, value 3</td>
+<td><code>[2, 4, 3]</code></td>
+<td style="text-align: right">9</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td>Remove left value 2</td>
+<td><code>[4, 3]</code></td>
+<td style="text-align: right">7</td>
+<td style="text-align: right">2</td>
+</tr>
+<tr>
+<td>Remove left value 4</td>
+<td><code>[3]</code></td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>At the last qualifying window, <code>[4, 3]</code> reaches the target with length <code>2</code>. Removing <code>4</code> makes the sum <code>3</code>, so shrinking stops. The scan has no more values to add, and the best answer remains <code>2</code>.</p>
+<figure class="figure"><a href="assets/lc209-operation-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc209-operation-flow.gif" alt="Animated sliding-window trace for LeetCode 209"></a><figcaption>The animation follows the right expansion and every left shrink. The highlighted window, running sum and best length all use the same example as the code.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc209-flow-trace.png" class="zoom"><img src="assets/lc209-flow-trace.png" alt="Static trace for target 7 and values 2, 3, 1, 2, 4, 3. The sum first reaches 8 with window length 4, then reaches 7 with length 3, and finally reaches 7 with window 4, 3 and length 2. The returned answer is 2." width="1440" height="1150" loading="lazy" decoding="async"></a><figcaption>The table records each qualifying window and left-side removal, ending with the minimum window `[4, 3]`.</figcaption></figure>
+
+<h2 id="kotlin-solution"><a class="anchor" href="#kotlin-solution" aria-label="Link to this section">#</a>Kotlin solution</h2>
+<p>The Kotlin implementation uses <code>Int.MAX_VALUE</code> as the initial sentinel. If the sentinel is unchanged after the scan, no qualifying window was found.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 209. Minimum Size Subarray Sum</span></span>
+<span class="ln"><span class="tok-c">// [https://leetcode.com/problems/minimum-size-subarray-sum/](https://leetcode.com/problems/minimum-size-subarray-sum/)</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Keep a sliding window with a running sum. Grow it to the right, and</span></span>
+<span class="ln"><span class="tok-c">//   while the sum is at least the target, record the window length and</span></span>
+<span class="ln"><span class="tok-c">//   shrink it from the left. The smallest recorded length is the answer.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: time O(n), space O(1)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">minSubArrayLen</span>(target: <span class="tok-t">Int</span>, nums: <span class="tok-t">IntArray</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">var</span> left = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> sum = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> best = <span class="tok-t">Int</span>.<span class="tok-t">MAX_VALUE</span></span>
+<span class="ln">        <span class="tok-k">for</span> (right <span class="tok-k">in</span> nums.indices) {</span>
+<span class="ln">            sum += nums[right]</span>
+<span class="ln">            <span class="tok-k">while</span> (sum &gt;= target) {</span>
+<span class="ln">                best = <span class="tok-f">minOf</span>(best, right - left + <span class="tok-n">1</span>)</span>
+<span class="ln">                sum -= nums[left]</span>
+<span class="ln">                left++</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-k">if</span> (best == <span class="tok-t">Int</span>.<span class="tok-t">MAX_VALUE</span>) <span class="tok-n">0</span> <span class="tok-k">else</span> best</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>for (right in nums.indices)</code> adds every array element exactly once. The inner <code>while</code> is not an extra scan over the full array for each <code>right</code>: it advances <code>left</code>, and <code>left</code> never moves backward.</p>
+<p>The update order matters. First compare the current qualifying window with <code>best</code>. Then subtract <code>nums[left]</code>, and only then increment <code>left</code>. This keeps <code>sum</code> synchronized with the new window. Moving <code>left</code> before subtracting would leave the running sum inconsistent with the indexes.</p>
+<p>The maximum possible sum is <code>10^5 * 10^4 = 10^9</code>, which fits in a signed 32-bit integer. Therefore Kotlin <code>Int</code> is sufficient under the stated constraints.</p>
+<h2 id="python-solution"><a class="anchor" href="#python-solution" aria-label="Link to this section">#</a>Python solution</h2>
+<p>Python uses <code>len(nums) + 1</code> as a sentinel. A valid non-empty subarray cannot be longer than <code>len(nums)</code>, so the sentinel cannot be confused with a valid answer.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 209. Minimum Size Subarray Sum</span></span>
+<span class="ln"><span class="tok-c"># [https://leetcode.com/problems/minimum-size-subarray-sum/](https://leetcode.com/problems/minimum-size-subarray-sum/)</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Keep a sliding window with a running sum. Grow it to the right, and</span></span>
+<span class="ln"><span class="tok-c">#   while the sum is at least the target, record the window length and</span></span>
+<span class="ln"><span class="tok-c">#   shrink it from the left. The smallest recorded length is the answer.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: time O(n), space O(1)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">from</span> typing <span class="tok-k">import</span> <span class="tok-t">List</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">minSubArrayLen</span>(<span class="tok-l">self</span>, target: int, nums: <span class="tok-t">List</span>[int]) -&gt; int:</span>
+<span class="ln">        left = <span class="tok-n">0</span></span>
+<span class="ln">        total = <span class="tok-n">0</span></span>
+<span class="ln">        best = <span class="tok-b">len</span>(nums) + <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">for</span> right <span class="tok-k">in</span> <span class="tok-b">range</span>(<span class="tok-b">len</span>(nums)):</span>
+<span class="ln">            total += nums[right]</span>
+<span class="ln">            <span class="tok-k">while</span> total &gt;= target:</span>
+<span class="ln">                best = <span class="tok-b">min</span>(best, right - left + <span class="tok-n">1</span>)</span>
+<span class="ln">                total -= nums[left]</span>
+<span class="ln">                left += <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-n">0</span> <span class="tok-k">if</span> best == <span class="tok-b">len</span>(nums) + <span class="tok-n">1</span> <span class="tok-k">else</span> best</span></code></pre></div>
+<p>The Python code uses <code>total</code> where the Kotlin code uses <code>sum</code>. The logic and update order are the same. Python integers also avoid fixed-width overflow, although the problem constraints already keep the maximum sum within the Kotlin <code>Int</code> range.</p>
+<h2 id="why-the-algorithm-is-correct"><a class="anchor" href="#why-the-algorithm-is-correct" aria-label="Link to this section">#</a>Why the algorithm is correct</h2>
+<p>We can establish correctness from the behavior of the window and the order in which candidates are recorded.</p>
+<p><strong>1. The running sum always describes the current window.</strong> Initially, the window is empty and the sum is zero. Each right expansion adds exactly the newly included value. Each left shrink subtracts exactly the value being removed. Therefore, after every update, the running sum equals the sum of the elements between <code>left</code> and <code>right</code>.</p>
+<p><strong>2. Every possible optimal window is considered or improved by a recorded window.</strong> Fix a right endpoint <code>r</code>. The algorithm adds <code>nums[r]</code>, then repeatedly removes the leftmost value while the window sum is at least the target. The first qualifying window at this endpoint is the largest qualifying window ending at <code>r</code>. Each shrink produces the next shorter suffix ending at <code>r</code>. Because all values are positive, once a shrink makes the sum smaller than the target, every further shrink at this same endpoint would also fail. Thus, the loop records every qualifying suffix ending at <code>r</code>, including the shortest one.</p>
+<p><strong>3. The global minimum is retained.</strong> Every qualifying window ending at every right endpoint is examined during that endpoint's shrink loop. <code>best</code> is updated with the minimum of its previous value and the current qualifying length. It therefore stores the shortest qualifying window seen across the complete scan.</p>
+<p>If <code>best</code> is still the sentinel, no window ever reached the target, so returning <code>0</code> matches the required behavior. Otherwise, <code>best</code> is the minimum valid length.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>n</code> be <code>nums.length</code>.</p>
+<ul>
+<li><strong>Time: O(n).</strong> The right pointer advances exactly <code>n</code> times. The left pointer also advances at most <code>n</code> times because it never moves backward and cannot pass the right boundary. Although there is a nested <code>while</code>, its total number of iterations across the whole algorithm is at most <code>n</code>. Each iteration performs constant-time arithmetic and comparisons.</li>
+<li><strong>Auxiliary space: O(1).</strong> The algorithm stores a fixed number of indexes, sums and a best-length value. It does not allocate a prefix-sum array or another collection. The input array is not counted as auxiliary space.</li>
+</ul>
+<p>This is an amortized argument over the full scan: each element enters the window once and leaves it at most once.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align: right">Expected</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>target = 7</code>, <code>nums = [2,3,1,2,4,3]</code></td>
+<td style="text-align: right"><code>2</code></td>
+<td>The shortest window is <code>[4,3]</code>.</td>
+</tr>
+<tr>
+<td><code>target = 4</code>, <code>nums = [1,4,4]</code></td>
+<td style="text-align: right"><code>1</code></td>
+<td>A single value can meet the target.</td>
+</tr>
+<tr>
+<td><code>target = 11</code>, <code>nums = [1,1,1,1,1,1,1,1]</code></td>
+<td style="text-align: right"><code>0</code></td>
+<td>The total sum never reaches the target.</td>
+</tr>
+<tr>
+<td><code>target = 5</code>, <code>nums = [5]</code></td>
+<td style="text-align: right"><code>1</code></td>
+<td>The only element meets the target exactly.</td>
+</tr>
+<tr>
+<td><code>target = 10</code>, <code>nums = [1,2,3,4]</code></td>
+<td style="text-align: right"><code>4</code></td>
+<td>Only the full array qualifies.</td>
+</tr>
+<tr>
+<td><code>target = 8</code>, <code>nums = [8,1,1]</code></td>
+<td style="text-align: right"><code>1</code></td>
+<td>The first element is already sufficient.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exact-match cases are useful because they catch an incorrect <code>sum &gt; target</code> condition. The no-solution case checks that the sentinel is converted to <code>0</code> rather than returned as an answer.</p>
+<h2 id="why-positivity-is-essential"><a class="anchor" href="#why-positivity-is-essential" aria-label="Link to this section">#</a>Why positivity is essential</h2>
+<p>This sliding-window method depends on every value being positive. If negative numbers were allowed, removing a value from the left could increase the sum, and adding a value to the right could decrease it. The current rule for deciding when to stop shrinking would no longer be valid.</p>
+<p>For arrays that can contain negative values, a different approach is needed. A prefix-sum array combined with a monotonic deque can solve the shortest-subarray-at-least-target variant in O(n) time, but it maintains a different invariant and is not a drop-in replacement for this loop.</p>
+<h2 id="the-on-log-n-follow-up"><a class="anchor" href="#the-on-log-n-follow-up" aria-label="Link to this section">#</a>The O(n log n) follow-up</h2>
+<p>The problem also asks whether an O(n log n) solution is possible. One option is prefix sums plus binary search.</p>
+<p>Build <code>prefix</code> where <code>prefix[k]</code> is the sum of the first <code>k</code> elements, with <code>prefix[0] = 0</code>. For a start index <code>i</code>, a subarray ending before prefix position <code>j</code> qualifies when:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">prefix[j] - prefix[i] &gt;= target</span></code></pre></div>
+<p>Rearrange it:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">prefix[j] &gt;= prefix[i] + target</span></code></pre></div>
+<p>Since every input value is positive, the prefix-sum array is strictly increasing. Binary search can find the first <code>j</code> that reaches this threshold. Repeat for every start index and minimize <code>j - i</code>. Building the prefix array takes O(n), and <code>n</code> binary searches take O(n log n) time with O(n) extra space.</p>
+<p>This alternative is useful when the task naturally asks for many searches over a monotonic prefix structure. For this single minimum-window query, the two-pointer solution avoids both the extra array and the logarithmic factor.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a>Common mistakes</h2>
+<ul>
+<li><strong>Using <code>if</code> instead of <code>while</code>.</strong> One removal may leave the sum above the target. Continue shrinking until the current window is no longer valid.</li>
+<li><strong>Recording after removing the left value.</strong> The candidate length must be measured before the element leaves the window.</li>
+<li><strong>Forgetting the inclusive endpoint.</strong> The length is <code>right - left + 1</code>, not <code>right - left</code>.</li>
+<li><strong>Using <code>&gt;</code> instead of <code>&gt;=</code>.</strong> A window whose sum equals the target is valid.</li>
+<li><strong>Applying the same logic to negative values.</strong> The monotonic behavior that makes this window safe would be gone.</li>
+<li><strong>Recomputing the window sum.</strong> Add and subtract only the values crossing the boundaries. Re-summing the window would bring back repeated work.</li>
+</ul>
+<h2 id="interview-takeaway"><a class="anchor" href="#interview-takeaway" aria-label="Link to this section">#</a>Interview takeaway</h2>
+<p>When a problem asks for a shortest contiguous range whose sum reaches a threshold, check whether all values are positive. If they are, ask whether extending one boundary and shrinking the other moves the sum in predictable directions. That property often turns a quadratic search into a linear sliding window.</p>
+<p>The useful detail in this problem is the inner <code>while</code>: it enumerates the qualifying suffixes for the current right endpoint, from longest to shortest, and stops at the first invalid one. Since each pointer only moves forward, the nested loops still perform O(n) total work.</p>
+<h2 id="references-and-verified-implementations"><a class="anchor" href="#references-and-verified-implementations" aria-label="Link to this section">#</a>References and verified implementations</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/minimum-size-subarray-sum/" target="_blank" rel="noopener">LeetCode 209: Minimum Size Subarray Sum</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0209-minimum-size-subarray-sum.kt" target="_blank" rel="noopener">Kotlin implementation in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0209-minimum-size-subarray-sum.py" target="_blank" rel="noopener">Python implementation in synchz/leetcode</a></li>
+</ul>
+<p>The Kotlin and Python files were read from the repository before preparing this article. The implementations in this article follow those files.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -130,7 +417,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0202-happy-number/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">202. Happy Number</span></a><a class="pn-link pn-next" href="../../problems/0219-contains-duplicate-ii/" rel="next"><span class="pn-label">Next</span><span class="pn-title">219. Contains Duplicate II</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#problem-statement-and-constraints">Problem statement and constraints</a></li><li class="toc-l2"><a href="#why-checking-every-subarray-is-expensive">Why checking every subarray is expensive</a></li><li class="toc-l2"><a href="#the-sliding-window-observation">The sliding-window observation</a></li><li class="toc-l3"><a href="#what-each-variable-stores">What each variable stores</a></li><li class="toc-l2"><a href="#walk-through-the-example">Walk through the example</a></li><li class="toc-l2"><a href="#kotlin-solution">Kotlin solution</a></li><li class="toc-l2"><a href="#python-solution">Python solution</a></li><li class="toc-l2"><a href="#why-the-algorithm-is-correct">Why the algorithm is correct</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#why-positivity-is-essential">Why positivity is essential</a></li><li class="toc-l2"><a href="#the-on-log-n-follow-up">The O(n log n) follow-up</a></li><li class="toc-l2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-l2"><a href="#interview-takeaway">Interview takeaway</a></li><li class="toc-l2"><a href="#references-and-verified-implementations">References and verified implementations</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

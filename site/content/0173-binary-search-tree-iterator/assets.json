@@ -1,0 +1,21 @@
+{
+  "lc173-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 173 Binary Search Tree Iterator. A BST with root 7, left child 3, right child 15, and children 9 and 20 under 15. Node 3 is highlighted as the next inorder value. The stack contains 7 below 3. The iterator uses O(h) auxiliary space.",
+    "caption": "The iterator returns the leftmost pending node and keeps only the ancestors needed to resume inorder traversal."
+  },
+  "lc173-flow-trace.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Static stack trace for the BST iterator. The stack changes from [7, 3] to [7], [15, 9], [15], [20] and finally empty as the iterator returns 3, 7, 9, 15 and 20.",
+    "caption": "The trace shows every pop and left-spine push for the five returned values."
+  },
+  "lc173-operation-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc173-flow-trace.png",
+    "alt": "Animated iterator flow for the BST rooted at 7. The stack initializes to [7, 3], then successive calls return 3, 7, 9, 15 and 20. After popping 7, the iterator pushes 15 and then 9. The final stack is empty and `hasNext()` returns false.",
+    "caption": "Popping a node exposes its right subtree, but the iterator pushes the entire left spine so the smallest pending value stays on top."
+  }
+}
