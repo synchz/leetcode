@@ -1,0 +1,15 @@
+{
+  "cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "last-index-map-walkthrough.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:last-index-map-walkthrough.png"
+  },
+  "last-index-map-walkthrough.png": {
+    "role": "inline",
+    "placement": "inline"
+  }
+}

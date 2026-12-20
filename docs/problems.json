@@ -373,7 +373,7 @@
     "difficulty": "Easy",
     "date": "2026-12-12",
     "slug": "0219-contains-duplicate-ii",
-    "article": false
+    "article": true
   },
   {
     "number": 238,
@@ -397,7 +397,7 @@
     "difficulty": "Medium",
     "date": "2026-12-11",
     "slug": "0289-game-of-life",
-    "article": false
+    "article": true
   },
   {
     "number": 380,
@@ -413,6 +413,6 @@
     "difficulty": "Medium",
     "date": "2026-12-13",
     "slug": "0452-minimum-number-of-arrows-to-burst-balloons",
-    "article": false
+    "article": true
   }
 ]

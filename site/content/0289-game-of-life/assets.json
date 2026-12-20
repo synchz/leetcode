@@ -1,0 +1,15 @@
+{
+  "cover-game-of-life.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "game-of-life-in-place-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "game-of-life-in-place-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:game-of-life-in-place-flow-fallback.png"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "00-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "01-greedy-interval-trace.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:02-greedy-interval-trace-fallback.png"
+  },
+  "02-greedy-interval-trace-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  }
+}

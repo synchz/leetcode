@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>219. Contains Duplicate II · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 219. Contains Duplicate II (Easy) solved in Kotlin and Python. Store the last index where each value was seen in a map. When a value shows up again, check if the gap to its last index is at most k.">
+<meta name="description" content="Use a hash map to remember the most recent index of each value, then check whether a repeated value is still within the allowed distance.">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="219. Contains Duplicate II · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 219. Contains Duplicate II (Easy) solved in Kotlin and Python. Store the last index where each value was seen in a map. When a value shows up again, check if the gap to its last index is at most k.">
+<meta property="og:description" content="Use a hash map to remember the most recent index of each value, then check whether a repeated value is still within the allowed distance.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">219. Contains Duplicate II</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#219</p>
   <h1>Contains Duplicate II</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-easy">Easy</span>
+    <span class="badge diff diff-easy">Easy</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-12">2026-12-12</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/contains-duplicate-ii/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,255 @@
   <dl><div><dt>Runtime</dt><dd>54 ms</dd></div><div><dt>Memory</dt><dd>39.13 MB</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Store the last index where each value was seen in a map. When a value shows up again, check if the gap to its last index is at most k.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(n)</code></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><em>Use a hash map to remember the most recent index of each value, then check whether a repeated value is still within the allowed distance.</em></p>
+<figure class="figure"><a href="assets/cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/cover.png" alt="Cover: LeetCode 219 Contains Duplicate II"></a></figure>
+<h2 id="the-distance-matters-as-much-as-the-duplicate"><a class="anchor" href="#the-distance-matters-as-much-as-the-duplicate" aria-label="Link to this section">#</a>The distance matters as much as the duplicate</h2>
+<p>A duplicate value does not automatically make the answer <code>true</code>. The two occurrences must also be close enough in the array.</p>
+<p>For example, in <code>nums = [1, 2, 3, 1]</code> with <code>k = 3</code>, the value <code>1</code> appears at indices <code>0</code> and <code>3</code>. Their distance is exactly <code>3</code>, so the answer is <code>true</code>.</p>
+<p>Now change <code>k</code> to <code>2</code>. The same array contains a duplicate, but the two occurrences are too far apart. The answer becomes <code>false</code>.</p>
+<p>LeetCode 219 asks whether there are distinct indices <code>i</code> and <code>j</code> such that:</p>
+<p>[
+nums[i] = nums[j] \quad \text{and} \quad |i-j| \leq k
+]</p>
+<p>The constraints allow up to (10^5) elements, values from (-10^9) to (10^9), and (k) from <code>0</code> to (10^5`. That makes checking every pair unnecessarily expensive. The important part is that we only need to compare the current occurrence with the closest previous occurrence of the same value. <a href="https://leetcode.com/problems/contains-duplicate-ii/" target="_blank" rel="noopener">Problem statement</a>.</p>
+<h2 id="start-with-the-direct-approach"><a class="anchor" href="#start-with-the-direct-approach" aria-label="Link to this section">#</a>Start with the direct approach</h2>
+<p>A straightforward solution checks each index against later indices no more than <code>k</code> positions away.</p>
+<p>For every <code>i</code>, inspect <code>j</code> from <code>i + 1</code> through <code>min(n - 1, i + k)</code>. If <code>nums[i] == nums[j]</code>, return <code>true</code>.</p>
+<p>This is easy to reason about, but it repeats comparisons. In the worst case, each element is compared with as many as <code>k</code> following elements. The time complexity is (O(n \cdot \min(n,k))), while auxiliary space is (O(1)).</p>
+<p>With an array of 100,000 distinct values and a large <code>k</code>, the nested loops can perform billions of comparisons. We can avoid that repeated work by remembering where each value last appeared.</p>
+<h2 id="keep-the-latest-index-not-every-index"><a class="anchor" href="#keep-the-latest-index-not-every-index" aria-label="Link to this section">#</a>Keep the latest index, not every index</h2>
+<p>Use a hash map whose key is an array value and whose value is the most recent index where that number appeared.</p>
+<p>For each position <code>i</code>:</p>
+<ol>
+<li>Look up <code>nums[i]</code> in the map.</li>
+<li>If it exists, calculate <code>i - previousIndex</code>.</li>
+<li>Return <code>true</code> when that distance is at most <code>k</code>.</li>
+<li>Otherwise, store the current index for this value.</li>
+</ol>
+<p>The map only needs the latest index. The array is scanned from left to right, so the latest earlier occurrence is always the closest earlier occurrence. Any older occurrence is farther away and cannot produce a better distance.</p>
+<p>This is the key observation. We do not need a list of all positions for each number, and we do not need to scan backward through the array.</p>
+<h2 id="walk-through-the-example"><a class="anchor" href="#walk-through-the-example" aria-label="Link to this section">#</a>Walk through the example</h2>
+<p>Consider:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">nums = [1, 2, 3, 1]</span>
+<span class="ln">k = 3</span></code></pre></div>
+<p>The map starts empty.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right">Index</th>
+<th style="text-align: right">Value</th>
+<th>Map before lookup</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right">0</td>
+<td style="text-align: right">1</td>
+<td><code>{}</code></td>
+<td>New value. Store <code>1 -&gt; 0</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right">1</td>
+<td style="text-align: right">2</td>
+<td><code>{1: 0}</code></td>
+<td>New value. Store <code>2 -&gt; 1</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right">2</td>
+<td style="text-align: right">3</td>
+<td><code>{1: 0, 2: 1}</code></td>
+<td>New value. Store <code>3 -&gt; 2</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right">3</td>
+<td style="text-align: right">1</td>
+<td><code>{1: 0, 2: 1, 3: 2}</code></td>
+<td>Previous index is <code>0</code>. Gap is <code>3</code>. Return <code>true</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>At index <code>3</code>, the map tells us that <code>1</code> was last seen at index <code>0</code>.</p>
+<p>[
+3 - 0 = 3 \leq k
+]</p>
+<p>The condition is satisfied, so the function returns immediately. There is no reason to inspect the rest of the array.</p>
+<figure class="figure"><a href="assets/last-index-map-walkthrough.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/last-index-map-walkthrough.gif" alt="Animated walkthrough: the map records each latest index and detects the repeated value at distance three"></a></figure>
+<p>The static version below shows the same sequence if the reader cannot view the animation.</p>
+<figure class="figure"><a href="assets/last-index-map-walkthrough.png" class="zoom"><img loading="lazy" decoding="async" src="assets/last-index-map-walkthrough.png" alt="Static walkthrough fallback: four array positions, the last-index map, and the successful distance check"></a></figure>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>The implementation uses <code>HashMap&lt;Int, Int&gt;</code>. Each key is an integer from the input array, and each value is the most recent index where that integer appeared.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 219. Contains Duplicate II</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/contains-duplicate-ii/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Easy</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Store the last index where each value was seen in a map.</span></span>
+<span class="ln"><span class="tok-c">//   When a value shows up again, check if the gap to its last index is at most k.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: time O(n), space O(n)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">containsNearbyDuplicate</span>(nums: <span class="tok-t">IntArray</span>, k: <span class="tok-t">Int</span>): <span class="tok-t">Boolean</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> lastIndex = <span class="tok-t">HashMap</span>&lt;<span class="tok-t">Int</span>, <span class="tok-t">Int</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> nums.indices) {</span>
+<span class="ln">            <span class="tok-k">val</span> previous = lastIndex[nums[i]]</span>
+<span class="ln">            <span class="tok-k">if</span> (previous != <span class="tok-l">null</span> &amp;&amp; i - previous &lt;= k) <span class="tok-k">return</span> <span class="tok-l">true</span></span>
+<span class="ln">            lastIndex[nums[i]] = i</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-l">false</span></span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>lastIndex[nums[i]]</code> returns the stored index or <code>null</code> when the value has not appeared. The null check separates a first occurrence from a repeated value.</p>
+<p>The distance check happens before the map is updated. That order matters: the map must contain an earlier index when we compare it with the current one. After the check fails, the current index replaces the old one.</p>
+<p>Kotlin uses <code>Int</code> for both indices and <code>k</code>. The maximum array length is (10^5), so the subtraction is safely within the integer range.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>Python dictionaries provide the same mapping from value to most recent index.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 219. Contains Duplicate II</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/contains-duplicate-ii/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Easy</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Store the last index where each value was seen in a map.</span></span>
+<span class="ln"><span class="tok-c">#   When a value shows up again, check if the gap to its last index is at most k.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: time O(n), space O(n)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">from</span> typing <span class="tok-k">import</span> <span class="tok-t">List</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">containsNearbyDuplicate</span>(<span class="tok-l">self</span>, nums: <span class="tok-t">List</span>[int], k: int) -&gt; bool:</span>
+<span class="ln">        last_index = {}</span>
+<span class="ln">        <span class="tok-k">for</span> i, num <span class="tok-k">in</span> <span class="tok-b">enumerate</span>(nums):</span>
+<span class="ln">            <span class="tok-k">if</span> num <span class="tok-k">in</span> last_index <span class="tok-k">and</span> i - last_index[num] &lt;= k:</span>
+<span class="ln">                <span class="tok-k">return</span> <span class="tok-l">True</span></span>
+<span class="ln">            last_index[num] = i</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-l">False</span></span></code></pre></div>
+<p><code>enumerate(nums)</code> gives both the index and value during the scan. The expression <code>num in last_index</code> checks whether the key exists. Only then do we read its previous index and calculate the gap.</p>
+<p>As in Kotlin, the update happens after the comparison. Replacing the stored index first would make the distance zero and could incorrectly treat the current element as its own duplicate.</p>
+<h2 id="why-checking-only-the-latest-occurrence-is-correct"><a class="anchor" href="#why-checking-only-the-latest-occurrence-is-correct" aria-label="Link to this section">#</a>Why checking only the latest occurrence is correct</h2>
+<p>The map invariant is:</p>
+<blockquote>
+<p>Before processing index <code>i</code>, each value in the map points to its greatest index strictly less than <code>i</code>.</p>
+</blockquote>
+<p>The invariant holds initially because the map is empty. When a value appears for the first time, its current index is inserted. When it appears again and the algorithm continues, the current index replaces its earlier index. Therefore, before the next iteration, the map again stores the latest processed position for every value.</p>
+<p>Now suppose the current value at index <code>i</code> has appeared before. Let <code>p</code> be its latest previous index.</p>
+<p>Every earlier occurrence <code>q</code> of that value satisfies:</p>
+<p>[
+q \leq p &lt; i
+]</p>
+<p>Therefore:</p>
+<p>[
+i-p \leq i-q
+]</p>
+<p>The latest occurrence gives the smallest distance to the current index. If <code>i - p</code> is greater than <code>k</code>, every older occurrence is even farther away. There is no valid pair ending at <code>i</code>.</p>
+<p>If <code>i - p</code> is at most <code>k</code>, the pair <code>(p, i)</code> satisfies both requirements: the indices are distinct, the values are equal, and the distance is within the limit. Returning <code>true</code> is correct.</p>
+<p>If the scan finishes without finding such a pair, no valid pair exists. The function returns <code>false</code>.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>n</code> be the number of elements in <code>nums</code> and <code>d</code> the number of distinct values encountered.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation or resource</th>
+<th style="text-align: right">Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Array traversal</td>
+<td style="text-align: right">(O(n))</td>
+</tr>
+<tr>
+<td>Hash map lookup per element</td>
+<td style="text-align: right">(O(1)) expected</td>
+</tr>
+<tr>
+<td>Hash map update per element</td>
+<td style="text-align: right">(O(1)) expected</td>
+</tr>
+<tr>
+<td>Total time</td>
+<td style="text-align: right">(O(n)) expected</td>
+</tr>
+<tr>
+<td>Auxiliary space</td>
+<td style="text-align: right">(O(d)), bounded by (O(n))</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each element is visited once. Each iteration performs a constant number of expected-time hash map operations. This gives expected (O(n)) time.</p>
+<p>The space complexity is (O(d)), because the map has one entry per distinct value seen. In the worst case, every value is different, so the map holds <code>n</code> entries and uses (O(n)) auxiliary space.</p>
+<p>Hash map operations are expected constant time, not a strict worst-case guarantee for every possible hash distribution. The (O(n)) time claim relies on normal hash table behavior.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align: right"><code>k</code></th>
+<th>Output</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[1]</code></td>
+<td style="text-align: right">1</td>
+<td><code>false</code></td>
+<td>There is only one index.</td>
+</tr>
+<tr>
+<td><code>[1, 1]</code></td>
+<td style="text-align: right">0</td>
+<td><code>false</code></td>
+<td>Distinct indices cannot have distance zero.</td>
+</tr>
+<tr>
+<td><code>[1, 1]</code></td>
+<td style="text-align: right">1</td>
+<td><code>true</code></td>
+<td>The repeated values are adjacent.</td>
+</tr>
+<tr>
+<td><code>[1, 2, 1]</code></td>
+<td style="text-align: right">2</td>
+<td><code>true</code></td>
+<td>The repeated value is exactly two positions away.</td>
+</tr>
+<tr>
+<td><code>[1, 2, 1]</code></td>
+<td style="text-align: right">1</td>
+<td><code>false</code></td>
+<td>The gap is greater than the allowed distance.</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3, 1, 1]</code></td>
+<td style="text-align: right">1</td>
+<td><code>true</code></td>
+<td>The last two values form a valid pair.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>k = 0</code> case is useful because it exposes a common mistake. The current element must not count as a duplicate of itself. The map lookup occurs before the update, and the condition requires an earlier stored index. Since the array index always increases, the gap between a current index and a previous index is positive. It can never be at most zero.</p>
+<p>Another common mistake is using <code>&lt; k</code> instead of <code>&lt;= k</code>. The problem says <em>at most</em> <code>k</code>, so a pair exactly <code>k</code> positions apart is valid.</p>
+<h2 id="could-a-sliding-window-use-less-memory"><a class="anchor" href="#could-a-sliding-window-use-less-memory" aria-label="Link to this section">#</a>Could a sliding window use less memory?</h2>
+<p>Yes. A second valid approach keeps a hash set containing only the values in the previous <code>k</code> positions. Before checking the current value, remove the element that has moved outside that window. If the current value is already in the set, a nearby duplicate exists.</p>
+<p>That approach also takes expected (O(n)) time and uses (O(\min(n,k))) auxiliary space. It can use less memory when <code>k</code> is small.</p>
+<p>The map solution is still my preferred implementation here. It is compact, does not need a separate left pointer or removal bookkeeping, and its correctness follows directly from the closest-previous-occurrence property. The trade-off is that the map can retain entries for values seen long ago, even though those values can no longer match a future occurrence within <code>k</code>.</p>
+<h2 id="a-useful-rule-for-similar-problems"><a class="anchor" href="#a-useful-rule-for-similar-problems" aria-label="Link to this section">#</a>A useful rule for similar problems</h2>
+<p>When a problem asks whether a repeated value occurs within a distance limit, ask which previous occurrence gives the smallest distance to the current position. For a left-to-right scan, that is the most recent occurrence.</p>
+<p>This pattern appears in problems involving nearby duplicates, recent events, and distance-bounded matching. The map stores only the state needed to answer the next query.</p>
+<p>The detail to remember during implementation is the update order: <strong>check the previous index first, then store the current one.</strong></p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/contains-duplicate-ii/" target="_blank" rel="noopener">LeetCode 219: Contains Duplicate II</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0219-contains-duplicate-ii.kt" target="_blank" rel="noopener">Kotlin solution in synchz/leetcode</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0219-contains-duplicate-ii.py" target="_blank" rel="noopener">Python solution in synchz/leetcode</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hash_table" target="_blank" rel="noopener">Hash table</a></li>
+</ul>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -119,7 +363,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0209-minimum-size-subarray-sum/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">209. Minimum Size Subarray Sum</span></a><a class="pn-link pn-next" href="../../problems/0238-product-of-array-except-self/" rel="next"><span class="pn-label">Next</span><span class="pn-title">238. Product of Array Except Self</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-distance-matters-as-much-as-the-duplicate">The distance matters as much as the duplicate</a></li><li class="toc-l2"><a href="#start-with-the-direct-approach">Start with the direct approach</a></li><li class="toc-l2"><a href="#keep-the-latest-index-not-every-index">Keep the latest index, not every index</a></li><li class="toc-l2"><a href="#walk-through-the-example">Walk through the example</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-checking-only-the-latest-occurrence-is-correct">Why checking only the latest occurrence is correct</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#could-a-sliding-window-use-less-memory">Could a sliding window use less memory?</a></li><li class="toc-l2"><a href="#a-useful-rule-for-similar-problems">A useful rule for similar problems</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

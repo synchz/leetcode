@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>452. Minimum Number of Arrows to Burst Balloons · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 452. Minimum Number of Arrows to Burst Balloons (Medium) solved in Kotlin and Python. Sort the balloons by end position. Shoot at the end of the first balloon and only shoot again when the next balloon starts after the last arrow.">
+<meta name="description" content="Medium · Top Interview 150 · Greedy · Intervals">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="452. Minimum Number of Arrows to Burst Balloons · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 452. Minimum Number of Arrows to Burst Balloons (Medium) solved in Kotlin and Python. Sort the balloons by end position. Shoot at the end of the first balloon and only shoot again when the next balloon starts after the last arrow.">
+<meta property="og:description" content="Medium · Top Interview 150 · Greedy · Intervals">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">452. Minimum Number of Arrows to Burst Balloons</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#452</p>
   <h1>Minimum Number of Arrows to Burst Balloons</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-13">2026-12-13</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -51,11 +51,255 @@
   <dl><div><dt>Runtime</dt><dd>—</dd></div><div><dt>Memory</dt><dd>—</dd></div></dl>
 </div></section>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Sort the balloons by end position. Shoot at the end of the first balloon and only shoot again when the next balloon starts after the last arrow.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n log n)</code></li><li><span class="cx-label">Space</span><code class="cx">O(1)</code><span class="cx-detail">extra</span></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<article class="prose article-body">
+<p><strong>Medium · Top Interview 150 · Greedy · Intervals</strong></p>
+<figure class="figure"><a href="assets/00-cover.png" class="zoom"><img loading="lazy" decoding="async" src="assets/00-cover.png" alt="Cover: Minimum Number of Arrows to Burst Balloons"></a></figure>
+<p>The useful decision in this problem is where to place the next arrow. If the goal is to burst as many remaining balloons as possible with one shot, place that arrow at the earliest finishing point among them.</p>
+<p>That choice gives the arrow the best chance of intersecting every interval that could still be covered. Sorting by balloon end positions makes the decision straightforward: keep the end of the last arrow, and shoot again only when the next balloon starts strictly after it.</p>
+<h2 id="problem-statement"><a class="anchor" href="#problem-statement" aria-label="Link to this section">#</a>Problem statement</h2>
+<p>Each balloon is represented by an interval <code>[xStart, xEnd]</code> on a horizontal axis. An arrow shot at coordinate <code>x</code> bursts every balloon whose interval contains <code>x</code>, including either endpoint.</p>
+<p>Return the minimum number of arrows required to burst all balloons.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">points = [[10,16], [2,8], [1,6], [7,12]]</span>
+<span class="ln">output = 2</span></code></pre></div>
+<p>One arrow at coordinate <code>6</code> bursts <code>[1,6]</code> and <code>[2,8]</code>. A second arrow at coordinate <code>12</code> bursts <code>[7,12]</code> and <code>[10,16]</code>.</p>
+<p>The important detail is that the intervals are closed. If an arrow is at <code>6</code>, a balloon starting at <code>6</code> is also burst. Therefore, a new arrow is needed only when <code>start &gt; lastArrow</code>, not when <code>start &gt;= lastArrow</code>.</p>
+<p>The problem guarantees at least one balloon, so initializing the answer to one and reading <code>points[0]</code> is valid.</p>
+<h2 id="why-sorting-by-start-is-not-the-useful-decision"><a class="anchor" href="#why-sorting-by-start-is-not-the-useful-decision" aria-label="Link to this section">#</a>Why sorting by start is not the useful decision</h2>
+<p>A first attempt might sort balloons by their starting coordinate and place an arrow at the start of each uncovered balloon. That does not maximize overlap. A balloon that starts early can extend far to the right, while another balloon may finish much sooner.</p>
+<p>The right endpoint gives a stronger decision. Consider the first balloon after sorting by end. Any valid solution must place an arrow somewhere inside this balloon. Among all possible positions inside it, its right endpoint is the position that leaves the largest remaining portion of the number line available to intersect later balloons.</p>
+<p>That is the greedy choice.</p>
+<h2 id="greedy-strategy"><a class="anchor" href="#greedy-strategy" aria-label="Link to this section">#</a>Greedy strategy</h2>
+<p>Sort the intervals in ascending order of their end coordinate. Then:</p>
+<ol>
+<li>Place the first arrow at the end of the first interval.</li>
+<li>Keep that coordinate in <code>last</code>.</li>
+<li>Scan the remaining intervals in sorted order.</li>
+<li>If the next interval starts at or before <code>last</code>, the existing arrow bursts it.</li>
+<li>If its start is greater than <code>last</code>, the existing arrow cannot reach it. Add an arrow at this interval's end and update <code>last</code>.</li>
+</ol>
+<p>The state is deliberately small:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>arrows</code></td>
+<td>Number of arrows placed so far</td>
+</tr>
+<tr>
+<td><code>last</code></td>
+<td>Coordinate of the most recently placed arrow</td>
+</tr>
+<tr>
+<td><code>start</code></td>
+<td>Left endpoint of the interval currently being examined</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td>Right endpoint of the current interval</td>
+</tr>
+</tbody>
+</table></div>
+<p>The arrow position does not need to be stored in a collection. Since intervals are sorted by end, every new arrow can be placed at the current interval's end.</p>
+<h2 id="walk-through-the-example"><a class="anchor" href="#walk-through-the-example" aria-label="Link to this section">#</a>Walk through the example</h2>
+<p>Start with:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">[[10,16], [2,8], [1,6], [7,12]]</span></code></pre></div>
+<p>After sorting by end:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">[1,6], [2,8], [7,12], [10,16]</span></code></pre></div>
+<p>The scan proceeds as follows.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Interval</th>
+<th>Check</th>
+<th>Decision</th>
+<th style="text-align: right"><code>arrows</code></th>
+<th style="text-align: right"><code>last</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[1,6]</code></td>
+<td>First interval</td>
+<td>Shoot at 6</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">6</td>
+</tr>
+<tr>
+<td><code>[2,8]</code></td>
+<td><code>2 &lt;= 6</code></td>
+<td>Reuse arrow at 6</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">6</td>
+</tr>
+<tr>
+<td><code>[7,12]</code></td>
+<td><code>7 &gt; 6</code></td>
+<td>Shoot at 12</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">12</td>
+</tr>
+<tr>
+<td><code>[10,16]</code></td>
+<td><code>10 &lt;= 12</code></td>
+<td>Reuse arrow at 12</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">12</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure"><a href="assets/01-greedy-interval-trace.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/01-greedy-interval-trace.gif" alt="Animated greedy trace: the scan reuses the arrow at 6, then places a second arrow at 12"></a></figure>
+<figure class="figure figure-wide"><a href="assets/02-greedy-interval-trace-fallback.png" class="zoom"><img src="assets/02-greedy-interval-trace-fallback.png" alt="Minimum Number of Arrows to Burst Balloons illustration" width="1600" height="900" loading="lazy" decoding="async"></a></figure>
+
+<p>The static version of the same trace is available as <code>02-greedy-interval-trace-fallback.png</code>. It shows the final two arrow positions and all four intervals.</p>
+<p>The answer is <code>2</code>.</p>
+<h2 id="kotlin-solution"><a class="anchor" href="#kotlin-solution" aria-label="Link to this section">#</a>Kotlin solution</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 452. Minimum Number of Arrows to Burst Balloons</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Sort the balloons by end position. Shoot at the end of the first balloon and</span></span>
+<span class="ln"><span class="tok-c">//   only shoot again when the next balloon starts after the last arrow.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: time O(n log n), space O(1) extra</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">findMinArrowShots</span>(points: <span class="tok-t">Array</span>&lt;<span class="tok-t">IntArray</span>&gt;): <span class="tok-t">Int</span> {</span>
+<span class="ln">        points.sortWith { a, b -&gt; a[<span class="tok-n">1</span>].<span class="tok-f">compareTo</span>(b[<span class="tok-n">1</span>]) }</span>
+<span class="ln">        <span class="tok-k">var</span> arrows = <span class="tok-n">1</span></span>
+<span class="ln">        <span class="tok-k">var</span> last = points[<span class="tok-n">0</span>][<span class="tok-n">1</span>]</span>
+<span class="ln">        <span class="tok-k">for</span> (i <span class="tok-k">in</span> <span class="tok-n">1</span> until points.size) {</span>
+<span class="ln">            <span class="tok-k">if</span> (points[i][<span class="tok-n">0</span>] &gt; last) {</span>
+<span class="ln">                arrows++</span>
+<span class="ln">                last = points[i][<span class="tok-n">1</span>]</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> arrows</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>sortWith</code> orders the array by <code>a[1]</code>, the end coordinate. <code>compareTo</code> compares integer values without subtracting them, which avoids overflow in a comparator when endpoints are large.</p>
+<p>The first interval establishes the initial arrow. The loop starts at index <code>1</code> because that interval has already been covered. When <code>points[i][0] &gt; last</code>, the current interval begins beyond the existing arrow, so the algorithm places a new arrow at its end. Otherwise, the current arrow lies inside the interval and no state change is required.</p>
+<h2 id="python-solution"><a class="anchor" href="#python-solution" aria-label="Link to this section">#</a>Python solution</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 452. Minimum Number of Arrows to Burst Balloons</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Sort the balloons by end position. Shoot at the end of the first balloon and</span></span>
+<span class="ln"><span class="tok-c">#   only shoot again when the next balloon starts after the last arrow.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: time O(n log n), space O(1) extra</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">from</span> typing <span class="tok-k">import</span> <span class="tok-t">List</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">findMinArrowShots</span>(<span class="tok-l">self</span>, points: <span class="tok-t">List</span>[<span class="tok-t">List</span>[int]]) -&gt; int:</span>
+<span class="ln">        points.<span class="tok-f">sort</span>(key=<span class="tok-k">lambda</span> x: x[<span class="tok-n">1</span>])</span>
+<span class="ln">        arrows = <span class="tok-n">1</span></span>
+<span class="ln">        last = points[<span class="tok-n">0</span>][<span class="tok-n">1</span>]</span>
+<span class="ln">        <span class="tok-k">for</span> start, end <span class="tok-k">in</span> points[<span class="tok-n">1</span>:]:</span>
+<span class="ln">            <span class="tok-k">if</span> start &gt; last:</span>
+<span class="ln">                arrows += <span class="tok-n">1</span></span>
+<span class="ln">                last = end</span>
+<span class="ln">        <span class="tok-k">return</span> arrows</span></code></pre></div>
+<p>Python's <code>list.sort</code> also sorts in place. The key function reads the right endpoint of each interval. Tuple unpacking in the loop gives the current interval's two endpoints directly.</p>
+<p>The update order matters. When a new arrow is required, increment the count and move <code>last</code> to the current interval's end. If the interval overlaps the current arrow, leave <code>last</code> unchanged. Moving it for every interval would be incorrect because it could move the arrow past the intersection shared by the intervals already covered.</p>
+<p>The slice <code>points[1:]</code> creates a new list containing all intervals except the first. This does not change the result, but it uses additional linear memory. A Python implementation that iterates by index or with <code>itertools.islice</code> can avoid that slice allocation.</p>
+<h2 id="why-the-greedy-choice-is-optimal"><a class="anchor" href="#why-the-greedy-choice-is-optimal" aria-label="Link to this section">#</a>Why the greedy choice is optimal</h2>
+<p>Let the first interval after sorting by end be <code>I = [s, e]</code>, where <code>e</code> is the smallest right endpoint among all remaining intervals.</p>
+<p>Every valid solution must shoot an arrow somewhere inside <code>I</code>. Take an optimal solution and consider the arrow that bursts <code>I</code>. Its position is some coordinate <code>p</code> where <code>s &lt;= p &lt;= e</code>.</p>
+<p>We can move that arrow from <code>p</code> to <code>e</code> without increasing the number of arrows or leaving any previously covered interval unburst. For any other interval covered by the arrow at <code>p</code>, its left endpoint is at most <code>p</code>, and its right endpoint is at least <code>p</code>. Since <code>e</code> is the smallest right endpoint among the remaining intervals, that interval's right endpoint is at least <code>e</code>. Its left endpoint is also at most <code>p</code>, which is at most <code>e</code>. Therefore, it still contains <code>e</code>.</p>
+<p>So there is an optimal solution whose first arrow is at <code>e</code>. The algorithm makes exactly that choice. It then removes every interval containing <code>e</code> from consideration and applies the same reasoning to the remaining intervals.</p>
+<p>Repeating this argument establishes that every greedy arrow can be part of an optimal solution. Once the scan finishes, every interval has been covered, so the number of arrows returned is minimum.</p>
+<h2 id="complexity-analysis"><a class="anchor" href="#complexity-analysis" aria-label="Link to this section">#</a>Complexity analysis</h2>
+<p>Let <code>n</code> be the number of balloons.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right">Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sort by end coordinate</td>
+<td style="text-align: right"><code class="cx">O(n log n)</code></td>
+</tr>
+<tr>
+<td>Scan the sorted intervals</td>
+<td style="text-align: right"><code class="cx">O(n)</code></td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right"><code class="cx">O(n log n)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The scan uses constant state: two integer variables for the count and last arrow coordinate, plus loop variables. However, the total auxiliary-space bound depends on the sorting implementation.</p>
+<p>The supplied comments say <code>O(1) extra</code>, describing the scan state and excluding sorting workspace. That is not a strict end-to-end bound. Python's Timsort can use <code class="cx">O(n)</code> temporary storage, and the <code>points[1:]</code> slice also allocates <code class="cx">O(n)</code> references. Kotlin/JVM object-array sorting can also use temporary storage. A precise portable statement for these supplied implementations is <code class="cx">O(n log n)</code> time and up to <code class="cx">O(n)</code> auxiliary space, including sorting and the Python slice. The input array/list is sorted in place.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align: right">Expected output</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[[5,7]]</code></td>
+<td style="text-align: right"><code>1</code></td>
+<td>One interval needs one arrow.</td>
+</tr>
+<tr>
+<td><code>[[1,2],[2,3]]</code></td>
+<td style="text-align: right"><code>1</code></td>
+<td>The shared endpoint <code>2</code> bursts both.</td>
+</tr>
+<tr>
+<td><code>[[1,2],[3,4]]</code></td>
+<td style="text-align: right"><code>2</code></td>
+<td>The intervals do not overlap.</td>
+</tr>
+<tr>
+<td><code>[[1,10],[2,3],[4,5]]</code></td>
+<td style="text-align: right"><code>2</code></td>
+<td>The short intervals need separate shots at 3 and 5.</td>
+</tr>
+<tr>
+<td><code>[[1,6],[2,6],[3,6]]</code></td>
+<td style="text-align: right"><code>1</code></td>
+<td>All intervals share the endpoint 6.</td>
+</tr>
+<tr>
+<td><code>[[-5,-1],[-2,0],[1,3]]</code></td>
+<td style="text-align: right"><code>2</code></td>
+<td>Negative coordinates work with the same comparisons.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common bug is changing the condition to <code>start &gt;= last</code>. That treats intervals as half-open and adds an unnecessary arrow when one balloon starts exactly where the previous arrow lands.</p>
+<p>Another mistake is sorting by start coordinate but keeping the same update logic. The proof depends on selecting the smallest end coordinate first. Sorting by the wrong endpoint removes the property that makes the greedy choice safe.</p>
+<h2 id="when-this-pattern-applies"><a class="anchor" href="#when-this-pattern-applies" aria-label="Link to this section">#</a>When this pattern applies</h2>
+<p>This is the same interval greedy pattern used when selecting the minimum number of points that hit every interval. The intervals can represent time windows, ranges on a number line, or coverage requirements. The key condition is that one selected point can satisfy every interval containing it.</p>
+<p>For a related problem, compare this with interval scheduling, where the objective is to select the maximum number of non-overlapping intervals. Both approaches sort by end time, but their decisions differ: interval scheduling accepts an interval when it starts after the last accepted end, while this problem places a point at an interval's end and reuses it for every interval containing that point.</p>
+<h2 id="references-and-implementations"><a class="anchor" href="#references-and-implementations" aria-label="Link to this section">#</a>References and implementations</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/" target="_blank" rel="noopener">LeetCode 452: Minimum Number of Arrows to Burst Balloons</a></li>
+<li>Kotlin source path: <code>kotlin/0452-minimum-number-of-arrows-to-burst-balloons.kt</code></li>
+<li>Python source path: <code>python/0452-minimum-number-of-arrows-to-burst-balloons.py</code></li>
+</ul>
+<p>The implementations above preserve the supplied algorithm and interfaces. The complexity note clarifies the extra memory used by sorting and, in Python, the slice.</p>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -124,7 +368,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0380-insert-delete-getrandom-o1/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">380. Insert Delete GetRandom O(1)</span></a><span class="pn-link pn-next is-empty"></span></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#problem-statement">Problem statement</a></li><li class="toc-l2"><a href="#why-sorting-by-start-is-not-the-useful-decision">Why sorting by start is not the useful decision</a></li><li class="toc-l2"><a href="#greedy-strategy">Greedy strategy</a></li><li class="toc-l2"><a href="#walk-through-the-example">Walk through the example</a></li><li class="toc-l2"><a href="#kotlin-solution">Kotlin solution</a></li><li class="toc-l2"><a href="#python-solution">Python solution</a></li><li class="toc-l2"><a href="#why-the-greedy-choice-is-optimal">Why the greedy choice is optimal</a></li><li class="toc-l2"><a href="#complexity-analysis">Complexity analysis</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#when-this-pattern-applies">When this pattern applies</a></li><li class="toc-l2"><a href="#references-and-implementations">References and implementations</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>
