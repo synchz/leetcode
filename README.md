@@ -61,6 +61,7 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-19 | 173 | [Binary Search Tree Iterator](https://leetcode.com/problems/binary-search-tree-iterator/) | Medium | 2 | [Kotlin](kotlin/0173-binary-search-tree-iterator.kt), [Python](python/0173-binary-search-tree-iterator.py) |
 | 2026-12-20 | 222 | [Count Complete Tree Nodes](https://leetcode.com/problems/count-complete-tree-nodes/) | Medium | 2 | [Kotlin](kotlin/0222-count-complete-tree-nodes.kt), [Python](python/0222-count-complete-tree-nodes.py) |
 | 2026-12-20 | 236 | [Lowest Common Ancestor of a Binary Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) | Medium | 2 | [Kotlin](kotlin/0236-lowest-common-ancestor-of-a-binary-tree.kt), [Python](python/0236-lowest-common-ancestor-of-a-binary-tree.py) |
+| 2026-12-20 | 199 | [Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/) | Medium | 2 | [Kotlin](kotlin/0199-binary-tree-right-side-view.kt), [Python](python/0199-binary-tree-right-side-view.py) |
 
 ## License
 
