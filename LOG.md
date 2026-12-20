@@ -104,6 +104,10 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-19 | 124. Binary Tree Maximum Path Sum | Kotlin | Accepted | 38 ms | 59.91 MB | 0 |
 | 2026-12-19 | 173. Binary Search Tree Iterator | Python | Accepted | 23 ms | 25.34 MB | 2 |
 | 2026-12-19 | 173. Binary Search Tree Iterator | Kotlin | Accepted | 56 ms | 62.92 MB | 0 |
+| 2026-12-20 | 222. Count Complete Tree Nodes | Python | Accepted | 0 ms | 23.73 MB | 2 |
+| 2026-12-20 | 222. Count Complete Tree Nodes | Kotlin | Accepted | 0 ms | 54.72 MB | 0 |
+| 2026-12-20 | 236. Lowest Common Ancestor of a Binary Tree | Python | Accepted | 141 ms | 46.33 MB | 2 |
+| 2026-12-20 | 236. Lowest Common Ancestor of a Binary Tree | Kotlin | Accepted | 338 ms | 74.81 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -127,3 +131,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-17 | 6 | 6 |
 | 2026-12-18 | 6 | 6 |
 | 2026-12-19 | 6 | 6 |
+| 2026-12-20 | 4 | 6 |
