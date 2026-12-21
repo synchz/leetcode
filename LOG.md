@@ -114,6 +114,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-21 | 230. Kth Smallest Element in a BST | Kotlin | Accepted | 17 ms | 52.62 MB | 0 |
 | 2026-12-21 | 98. Validate Binary Search Tree | Python | Accepted | 2 ms | 21.02 MB | 2 |
 | 2026-12-21 | 98. Validate Binary Search Tree | Kotlin | Accepted | 20 ms | 51.45 MB | 0 |
+| 2026-12-21 | 102. Binary Tree Level Order Traversal | Python | Accepted | 1 ms | 19.76 MB | 2 |
+| 2026-12-21 | 102. Binary Tree Level Order Traversal | Kotlin | Accepted | 21 ms | 52.50 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -138,4 +140,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-18 | 6 | 6 |
 | 2026-12-19 | 6 | 6 |
 | 2026-12-20 | 6 | 6 |
-| 2026-12-21 | 4 | 6 |
+| 2026-12-21 | 6 | 6 |
