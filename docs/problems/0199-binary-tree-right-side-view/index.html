@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>199. Binary Tree Right Side View · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 199. Binary Tree Right Side View (Medium) solved in Kotlin and Python. Use BFS with a queue to traverse the binary tree level by level from left to right. For each level, process all nodes currently in the queue and enqueue their non-null children. The last node processed at each level...">
+<meta name="description" content="Following right child pointers feels like a reasonable way to find the right side of a binary tree. It breaks as soon as the right subtree ends before the left subtree. A node from the left subtree may be the only visible node at a deeper level.">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="199. Binary Tree Right Side View · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 199. Binary Tree Right Side View (Medium) solved in Kotlin and Python. Use BFS with a queue to traverse the binary tree level by level from left to right. For each level, process all nodes currently in the queue and enqueue their non-null children. The last node processed at each level...">
+<meta property="og:description" content="Following right child pointers feels like a reasonable way to find the right side of a binary tree. It breaks as soon as the right subtree ends before the left subtree. A node from the left subtree may be the only visible node at a deeper level.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">199. Binary Tree Right Side View</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#199</p>
   <h1>Binary Tree Right Side View</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-20">2026-12-20</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/binary-tree-right-side-view/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -50,13 +50,283 @@
   <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
   <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>19.13 MB</dd></div></dl>
 </div></section>
-
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Use BFS with a queue to traverse the binary tree level by level from left to right. For each level, process all nodes currently in the queue and enqueue their non-null children. The last node processed at each level is the rightmost visible node, so append its value to the result list.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(w)</code><span class="cx-detail">,  space where w is the maximum width of the tree</span></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
-
+<figure class="cover"><a href="assets/lc199-cover.png" class="zoom"><img src="assets/lc199-cover.png" alt="Binary tree with root 1, children 2 and 3, and left descendants 4 and 5. Lines from visible nodes 1, 3, 4 and 5 extend to the right; the output is [1, 3, 4, 5]." width="1600" height="900" decoding="async" fetchpriority="high"></a><figcaption>The visible node at each depth can come from either subtree.</figcaption></figure>
+<article class="prose article-body">
+<p>Following right child pointers feels like a reasonable way to find the right side of a binary tree. It breaks as soon as the right subtree ends before the left subtree. A node from the left subtree may be the only visible node at a deeper level.</p>
+<p>The useful decision is to select one node per depth. Breadth-first search (BFS) gives us the nodes at each depth in order. We can then keep the last node and move on without storing an entire level in a separate list.</p>
+<h2 id="what-the-problem-asks"><a class="anchor" href="#what-the-problem-asks" aria-label="Link to this section">#</a>What the problem asks</h2>
+<p><a href="https://leetcode.com/problems/binary-tree-right-side-view/" target="_blank" rel="noopener">LeetCode 199. Binary Tree Right Side View</a> is a Medium problem in the Top Interview 150 list. Given the root of a binary tree, return the value of the rightmost existing node at each depth, in increasing depth order.</p>
+<p>The tree contains 0 to 100 nodes, and each node value is between -100 and 100 inclusive. Values need not be distinct. There is no ordering requirement on values.</p>
+<p>Take the second example from the problem:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  [1, 2, 3, 4, null, null, null, 5]</span>
+<span class="ln">Output: [1, 3, 4, 5]</span>
+<span class="ln"></span>
+<span class="ln">        1</span>
+<span class="ln">       / \</span>
+<span class="ln">      2   3</span>
+<span class="ln">     /</span>
+<span class="ln">    4</span>
+<span class="ln">   /</span>
+<span class="ln">  5</span></code></pre></div>
+<p>At depth 1, node 3 is visible. At depth 2, node 4 is visible even though it belongs to the left subtree. At depth 3, node 5 is visible. We return values from the top of the tree down.</p>
+<p>The array representation describes the tree in level order, with <code>null</code> marking missing children. The function itself receives a <code>TreeNode</code> reference rather than this array.</p>
+<h2 id="why-following-the-right-branch-fails"><a class="anchor" href="#why-following-the-right-branch-fails" aria-label="Link to this section">#</a>Why following the right branch fails</h2>
+<p>Suppose we walk from the root to its right child whenever possible, falling back to its left child otherwise. In the example above, we visit 1 and 3. Node 3 has no children, so the walk ends and returns <code>[1, 3]</code>.</p>
+<p>The error is that we have discarded node 2 and everything below it. The visibility rule is defined across an entire level, not within the children of a single node.</p>
+<p>One straightforward correct approach is to traverse the tree level by level, store the values for every level, and then read the last value from each list. It takes O(n) time, but storing the complete traversal requires O(n) additional space.</p>
+<p>BFS already visits the nodes of each level from left to right when we enqueue left children before right children. We can remove the separate level lists and collect the final value directly. The time complexity stays O(n), but the working storage now depends on how wide the tree gets.</p>
+<h2 id="capture-the-level-size-before-processing-children"><a class="anchor" href="#capture-the-level-size-before-processing-children" aria-label="Link to this section">#</a>Capture the level size before processing children</h2>
+<p>A FIFO queue holds the nodes that still need to be processed. At the start, it contains only the root. For each level:</p>
+<ol>
+<li>Save the current queue size as <code>levelSize</code> in Kotlin or <code>level_size</code> in Python.</li>
+<li>Remove exactly that many nodes from the front, using a zero-based index <code>i</code>.</li>
+<li>When <code>i == levelSize - 1</code> (or <code>i == level_size - 1</code>), append the current node's value to <code>result</code>.</li>
+<li>Enqueue its non-null left child first, then its non-null right child. After all nodes of the current level have been processed, repeat with the next level.</li>
+</ol>
+<p>The order of the last two operations follows the implementations below: record the value if the node is the last of its level, then enqueue its children.</p>
+<p>The saved level size matters because the queue changes during the loop. Children of the next level arrive while nodes from the current level are still being processed. Using the live size as the loop boundary would mix the two levels.</p>
+<h2 id="walk-through-the-queue"><a class="anchor" href="#walk-through-the-queue" aria-label="Link to this section">#</a>Walk through the queue</h2>
+<p>We start with <code>queue = [1]</code> and an empty <code>result</code>. The animation follows the actual operation order, including the test for the last index before the child enqueue operations.</p>
+<figure class="figure"><a href="assets/lc199-bfs-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc199-bfs-flow.gif" alt="Animated BFS flowchart and queue trace for nodes 1, 2, 3, 4 and 5, selecting 1, 3, 4 and 5 at successive depths."></a><figcaption>The saved level size separates the current level from newly queued children. Only the last processed node at each depth contributes to the output.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align: right">Saved level size</th>
+<th>Removed node (i)</th>
+<th>Queue after children</th>
+<th>Result after iteration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td style="text-align: right">1</td>
+<td>1 (0)</td>
+<td>[2, 3]</td>
+<td>[1]</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right">2</td>
+<td>2 (0)</td>
+<td>[3, 4]</td>
+<td>[1]</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right">2</td>
+<td>3 (1)</td>
+<td>[4]</td>
+<td>[1, 3]</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right">1</td>
+<td>4 (0)</td>
+<td>[5]</td>
+<td>[1, 3, 4]</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right">1</td>
+<td>5 (0)</td>
+<td>[]</td>
+<td>[1, 3, 4, 5]</td>
+</tr>
+</tbody>
+</table></div>
+<p>The important transition happens when node 2 is removed. Its left child, 4, joins the queue behind node 3, so the queue becomes <code>[3, 4]</code>. Which node should contribute to the result for depth 1?</p>
+<p>It is node 3. The saved level size is still 2 and the next index is 1. Node 4 is waiting for depth 2, even though it is already in the same queue.</p>
+<p>After node 3 is removed, the following iteration of the outer loop takes a new snapshot of the queue size. That is how node 4 becomes visible at depth 2.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>The implementation uses Kotlin's <code>ArrayDeque&lt;TreeNode&gt;</code> and returns a <code>List&lt;Int&gt;</code>. The <code>TreeNode</code> definition is supplied by LeetCode.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 199. Binary Tree Right Side View</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/binary-tree-right-side-view/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Use BFS with a queue to traverse the binary tree level by level from left</span></span>
+<span class="ln"><span class="tok-c">//   to right. For each level, process all nodes currently in the queue and</span></span>
+<span class="ln"><span class="tok-c">//   enqueue their non-null children. The last node processed at each level is</span></span>
+<span class="ln"><span class="tok-c">//   the rightmost visible node, so append its value to the result list.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(n) time, O(w) space where w is the maximum width of the tree</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c">/**</span></span>
+<span class="ln"><span class="tok-c"> * Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"> * class TreeNode(var `val`: Int = 0) {</span></span>
+<span class="ln"><span class="tok-c"> *     var left: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> *     var right: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> * }</span></span>
+<span class="ln"><span class="tok-c"> */</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">rightSideView</span>(root: <span class="tok-t">TreeNode</span>?): <span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt; {</span>
+<span class="ln">        <span class="tok-k">if</span> (root == <span class="tok-l">null</span>) <span class="tok-k">return</span> <span class="tok-f">emptyList</span>()</span>
+<span class="ln">        <span class="tok-k">val</span> result = mutableListOf&lt;<span class="tok-t">Int</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">val</span> queue = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">TreeNode</span>&gt;()</span>
+<span class="ln">        queue.<span class="tok-f">addLast</span>(root)</span>
+<span class="ln">        <span class="tok-k">while</span> (queue.<span class="tok-f">isNotEmpty</span>()) {</span>
+<span class="ln">            <span class="tok-k">val</span> levelSize = queue.size</span>
+<span class="ln">            <span class="tok-k">for</span> (i <span class="tok-k">in</span> <span class="tok-n">0</span> until levelSize) {</span>
+<span class="ln">                <span class="tok-k">val</span> node = queue.<span class="tok-f">removeFirst</span>()</span>
+<span class="ln">                <span class="tok-k">if</span> (i == levelSize - <span class="tok-n">1</span>) {</span>
+<span class="ln">                    result.<span class="tok-f">add</span>(node.<span class="tok-s">`val`</span>)</span>
+<span class="ln">                }</span>
+<span class="ln">                node.left?.let { queue.<span class="tok-f">addLast</span>(<span class="tok-l">it</span>) }</span>
+<span class="ln">                node.right?.let { queue.<span class="tok-f">addLast</span>(<span class="tok-l">it</span>) }</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> result</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>removeFirst()</code> gets the oldest pending node. <code>addLast()</code> places each child after the previously queued nodes. The safe call with <code>?.let</code> means missing children never enter the queue, and backticks around <code>val</code> allow access to the field whose name is a Kotlin keyword.</p>
+<p>The range <code>0 until levelSize</code> excludes the upper bound. The last index is therefore <code>levelSize - 1</code>. Since the root is checked before queue initialization, every queued reference is non-null.</p>
+<p>Source: <a href="https://github.com/synchz/leetcode/blob/main/kotlin/0199-binary-tree-right-side-view.kt" target="_blank" rel="noopener">Kotlin solution in the repository</a>.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>The Python solution follows the same traversal with <code>collections.deque</code>. LeetCode supplies <code>TreeNode</code> and the typing names used in the method signature. To run the source outside that environment, provide the node class and import <code>Optional</code> and <code>List</code> from <code>typing</code>.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 199. Binary Tree Right Side View</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/binary-tree-right-side-view/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Use BFS with a queue to traverse the binary tree level by level from left</span></span>
+<span class="ln"><span class="tok-c">#   to right. For each level, process all nodes currently in the queue and</span></span>
+<span class="ln"><span class="tok-c">#   enqueue their non-null children. The last node processed at each level is</span></span>
+<span class="ln"><span class="tok-c">#   the rightmost visible node, so append its value to the result list.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(n) time, O(w) space where w is the maximum width of the tree</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c"># Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"># class TreeNode:</span></span>
+<span class="ln"><span class="tok-c">#     def __init__(self, val=0, left=None, right=None):</span></span>
+<span class="ln"><span class="tok-c">#         self.val = val</span></span>
+<span class="ln"><span class="tok-c">#         self.left = left</span></span>
+<span class="ln"><span class="tok-c">#         self.right = right</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">from</span> collections <span class="tok-k">import</span> deque</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">rightSideView</span>(<span class="tok-l">self</span>, root: <span class="tok-t">Optional</span>[<span class="tok-t">TreeNode</span>]) -&gt; <span class="tok-t">List</span>[int]:</span>
+<span class="ln">        <span class="tok-k">if</span> <span class="tok-k">not</span> root:</span>
+<span class="ln">            <span class="tok-k">return</span> []</span>
+<span class="ln">        result = []</span>
+<span class="ln">        queue = <span class="tok-f">deque</span>([root])</span>
+<span class="ln">        <span class="tok-k">while</span> queue:</span>
+<span class="ln">            level_size = <span class="tok-b">len</span>(queue)</span>
+<span class="ln">            <span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-b">range</span>(level_size):</span>
+<span class="ln">                node = queue.<span class="tok-f">popleft</span>()</span>
+<span class="ln">                <span class="tok-k">if</span> i == level_size - <span class="tok-n">1</span>:</span>
+<span class="ln">                    result.<span class="tok-f">append</span>(node.val)</span>
+<span class="ln">                <span class="tok-k">if</span> node.left:</span>
+<span class="ln">                    queue.<span class="tok-f">append</span>(node.left)</span>
+<span class="ln">                <span class="tok-k">if</span> node.right:</span>
+<span class="ln">                    queue.<span class="tok-f">append</span>(node.right)</span>
+<span class="ln">        <span class="tok-k">return</span> result</span></code></pre></div>
+<p>Use <code>popleft()</code> instead of <code>list.pop(0)</code>. A Python list would have to shift its remaining elements on every removal from the front. On a wide tree, those shifts can make the traversal quadratic in the number of nodes.</p>
+<p>The <code>range(level_size)</code> object fixes the number of iterations for the current depth, so enqueuing children does not extend that loop.</p>
+<p>Source: <a href="https://github.com/synchz/leetcode/blob/main/python/0199-binary-tree-right-side-view.py" target="_blank" rel="noopener">Python solution in the repository</a>.</p>
+<h2 id="why-the-last-node-is-always-correct"><a class="anchor" href="#why-the-last-node-is-always-correct" aria-label="Link to this section">#</a>Why the last node is always correct</h2>
+<p>The invariant at the beginning of each outer iteration is that the queue contains exactly the existing nodes of one depth, ordered from left to right. The result already contains the rightmost node value from each earlier depth.</p>
+<p>Initially, the queue contains only the root, so the invariant holds for depth 0. The result is empty.</p>
+<p>Assume the invariant holds at depth d. We remove exactly the saved number of nodes. Because the queue is FIFO, the children added at the back cannot be removed before all the original nodes have been processed. Among those original nodes, the one removed at index <code>levelSize - 1</code> is the rightmost.</p>
+<p>Every node of depth d + 1 is a child of exactly one node at depth d. By processing the parents in left-to-right order and adding their existing left child before their existing right child, we enqueue the next depth in left-to-right order. Omitting missing children does not change the relative order of the existing ones.</p>
+<p>At the end of the inner loop, no nodes from depth d remain. The queue therefore contains exactly depth d + 1, or is empty. This preserves the invariant.</p>
+<p>Each real node is added and removed once, and no null placeholders are queued. For a finite tree, the queue eventually becomes empty. We have then selected exactly one value per nonempty depth, in top-to-bottom order.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let n be the number of nodes, w the maximum number of existing nodes at any depth, and h the number of nonempty levels (zero for the empty tree).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Time</th>
+<th>Auxiliary space</th>
+<th>Output space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BFS storing all levels</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(h)</td>
+</tr>
+<tr>
+<td>BFS selecting the final node</td>
+<td>O(n)</td>
+<td>O(w)</td>
+<td>O(h)</td>
+</tr>
+<tr>
+<td>Right-first recursive DFS</td>
+<td>O(n)</td>
+<td>O(h)</td>
+<td>O(h)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both BFS implementations perform one dequeue and at most two child enqueues per node. Kotlin's resizable deque has amortized O(1) additions and constant-time removal at the ends; Python's deque has approximately O(1) operations at both ends. Growing the result list also has amortized O(1) append cost. The total running time is O(n).</p>
+<p>During a level transition, the queue may contain some nodes from the current depth and some from the next. It is bounded by the combined sizes of two adjacent levels, at most 2w, so the auxiliary space is O(w). The queue can reach w at a level boundary, giving a tight asymptotic bound for nonempty trees. The output stores h values and is counted separately. Including the output, total extra storage is O(w + h).</p>
+<p>A balanced tree can have a final level containing about half its nodes, so w can be O(n). A chain has w = 1 and h = n: the queue stays constant in size, but the output still grows to n values.</p>
+<h2 id="edge-cases-and-a-common-mistake"><a class="anchor" href="#edge-cases-and-a-common-mistake" aria-label="Link to this section">#</a>Edge cases and a common mistake</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input (level order)</th>
+<th>Expected</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[]</td>
+<td>[]</td>
+<td>Empty tree</td>
+</tr>
+<tr>
+<td>[0]</td>
+<td>[0]</td>
+<td>One node, including zero</td>
+</tr>
+<tr>
+<td>[1, null, 3]</td>
+<td>[1, 3]</td>
+<td>Right child only</td>
+</tr>
+<tr>
+<td>[1, 2, null, 4]</td>
+<td>[1, 2, 4]</td>
+<td>Left chain remains visible</td>
+</tr>
+<tr>
+<td>[1, 2, 3, null, 5, null, 4]</td>
+<td>[1, 3, 4]</td>
+<td>Sparse children on both sides</td>
+</tr>
+<tr>
+<td>[1, 2, 3, 4, null, null, null, 5]</td>
+<td>[1, 3, 4, 5]</td>
+<td>Left subtree extends deeper</td>
+</tr>
+<tr>
+<td>[-100, 100, 100]</td>
+<td>[-100, 100]</td>
+<td>Duplicate and boundary values</td>
+</tr>
+</tbody>
+</table></div>
+<p>Do not use the largest value at a level. The rightmost node can have a smaller numerical value than any of its neighbors. Also avoid changing the enqueue order without changing which node gets selected: right-before-left traversal needs the first node of the level, not the last.</p>
+<h2 id="when-a-depth-first-approach-makes-sense"><a class="anchor" href="#when-a-depth-first-approach-makes-sense" aria-label="Link to this section">#</a>When a depth-first approach makes sense</h2>
+<p>Another valid solution is a preorder DFS that visits the right child before the left child. The first time we reach a depth, we append the node's value, then continue exploring both subtrees.</p>
+<p>The condition can be expressed as <code>depth == result.size</code> when depth starts at zero. The first visit at each depth is the rightmost node because the DFS explores every right subtree before the corresponding left subtree.</p>
+<p>This still visits every node and takes O(n) time. Its recursive call stack uses O(h) auxiliary memory, which can be smaller than the BFS queue in a wide, shallow tree. A skewed tree reverses the comparison: DFS can need O(n) stack space while BFS uses O(1) queue space. The recursion depth is limited by the runtime stack, though the problem's 100-node bound is modest.</p>
+<p>I prefer BFS for this problem when the explanation centers on levels. The level boundary is explicit, and adapting the solution for the left side view requires only selecting the first node rather than the last. If the input can be very wide and height is bounded, right-first DFS is worth considering.</p>
+<p>The useful pattern is to process a fixed snapshot of a changing queue. It also applies to level-order traversal and any tree problem where a decision must be made once per depth.</p>
+</article>
+<section class="gallery-section" aria-labelledby="gallery"><h2 id="gallery">Visuals</h2><div class="gallery"><figure><a href="assets/lc199-bfs-flow-fallback.png" class="zoom"><img src="assets/lc199-bfs-flow-fallback.png" alt="Binary Tree Right Side View illustration" width="1600" height="900" loading="lazy" decoding="async"></a></figure></div></section>
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
   <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
@@ -156,7 +426,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0189-rotate-array/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">189. Rotate Array</span></a><a class="pn-link pn-next" href="../../problems/0202-happy-number/" rel="next"><span class="pn-label">Next</span><span class="pn-title">202. Happy Number</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#what-the-problem-asks">What the problem asks</a></li><li class="toc-l2"><a href="#why-following-the-right-branch-fails">Why following the right branch fails</a></li><li class="toc-l2"><a href="#capture-the-level-size-before-processing-children">Capture the level size before processing children</a></li><li class="toc-l2"><a href="#walk-through-the-queue">Walk through the queue</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-last-node-is-always-correct">Why the last node is always correct</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-and-a-common-mistake">Edge cases and a common mistake</a></li><li class="toc-l2"><a href="#when-a-depth-first-approach-makes-sense">When a depth-first approach makes sense</a></li><li class="toc-l2"><a href="#gallery">Visuals</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

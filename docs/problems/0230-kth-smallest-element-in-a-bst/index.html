@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>230. Kth Smallest Element in a BST · Kotlin &amp; Python DSA</title>
+<meta name="description" content="If you need the third smallest value in a binary search tree (BST), visiting every node can be unnecessary. The tree already gives you an ordering guarantee. The problem is to use that guarantee without losing track of the ancestors you still need to visit.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="230. Kth Smallest Element in a BST · Kotlin &amp; Python DSA">
+<meta property="og:description" content="If you need the third smallest value in a binary search tree (BST), visiting every node can be unnecessary. The tree already gives you an ordering guarantee. The problem is to use that guarantee without losing track of the ancestors you still need to visit.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t='dark';try{if(localStorage.getItem('theme')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');})();</script>
+</head>
+<body class="page-problem">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">{ }</span>
+      <span class="brand-text"><span class="brand-title">Kotlin &amp; Python DSA</span><span class="brand-sub">LeetCode Top Interview 150</span></span>
+    </a>
+    <nav class="header-actions" aria-label="Site">
+      <a class="icon-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="icon-btn-label">GitHub</span></a>
+      <a class="icon-btn" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" aria-label="Articles on Medium" title="Articles on Medium"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg><span class="icon-btn-label">Medium</span></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></svg><span class="icon-btn-label">LinkedIn</span></a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="container problem-layout with-toc">
+  <div class="problem-main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">230. Kth Smallest Element in a BST</li></ol></nav>
+<header class="problem-head">
+  <p class="problem-num">#230</p>
+  <h1>Kth Smallest Element in a BST</h1>
+  <div class="problem-meta">
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
+    <span class="meta-item">Solved <time datetime="2026-12-21">2026-12-21</time></span>
+  </div>
+  <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
+</header>
+<section class="lang-stats" aria-label="Submission stats"><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin<span class="result ok">Accepted</span></div>
+  <dl><div><dt>Runtime</dt><dd>17 ms</dd></div><div><dt>Memory</dt><dd>52.62 MB</dd></div></dl>
+</div><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
+  <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>22.40 MB</dd></div></dl>
+</div></section>
+<figure class="cover"><a href="assets/lc230-cover.png" class="zoom"><img src="assets/lc230-cover.png" alt="A six-node BST rooted at 5. With k equal to 3, the traversal visits 1, 2 and 3 in order and returns 3. Node 5 remains pending; nodes 4 and 6 have not been pushed." width="1600" height="900" decoding="async" fetchpriority="high"></a><figcaption>Finding the third smallest BST value with an iterative inorder traversal.</figcaption></figure>
+<article class="prose article-body">
+<p>If you need the third smallest value in a binary search tree (BST), visiting every node can be unnecessary. The tree already gives you an ordering guarantee. The problem is to use that guarantee without losing track of the ancestors you still need to visit.</p>
+<p>LeetCode 230 is a Medium problem from Top Interview 150. It is a useful exercise in recognizing when an ordered traversal can stop early, rather than building an entire intermediate collection.</p>
+<h2 id="what-the-problem-asks"><a class="anchor" href="#what-the-problem-asks" aria-label="Link to this section">#</a>What the problem asks</h2>
+<p>Given the root of a BST and a rank <code>k</code>, return the value at that rank when the node values are arranged in increasing order. Ranks start at one, so <code>k = 1</code> means the minimum value.</p>
+<p>For example, the official input <code>root = [3,1,4,null,2]</code>, with <code>k = 1</code>, returns <code>1</code>.</p>
+<p>The <a href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/" target="_blank" rel="noopener">original problem</a> guarantees:</p>
+<ul>
+<li>The tree contains <code>n</code> nodes, where <code>1 &lt;= k &lt;= n &lt;= 10^4</code>.</li>
+<li>Node values range from <code>0</code> through <code>10^4</code>.</li>
+</ul>
+<p>The important constraint is that the input is a BST. Every value in the left subtree of a node is smaller than the node's value, and every value in the right subtree is greater. The tree need not be balanced.</p>
+<h2 id="start-with-the-ordering-guarantee"><a class="anchor" href="#start-with-the-ordering-guarantee" aria-label="Link to this section">#</a>Start with the ordering guarantee</h2>
+<p>One straightforward approach is to visit all nodes, collect their values, sort the collection, and return the value at index <code>k - 1</code>.</p>
+<p>That works even for an ordinary binary tree. But sorting does work that the BST has already made unnecessary. A traversal in the order left subtree, current node, right subtree produces the values in increasing order.</p>
+<p>A better baseline is therefore to perform an inorder traversal and collect the values in a list. This takes linear time without sorting, but it still visits every node and stores every value before indexing the list.</p>
+<p>For this problem, I prefer an iterative traversal with an early return. We only need one value, and there is no requirement to build the sorted list. Once the traversal visits its kth node, the remaining nodes cannot change the answer.</p>
+<h2 id="what-the-stack-represents"><a class="anchor" href="#what-the-stack-represents" aria-label="Link to this section">#</a>What the stack represents</h2>
+<p>A recursive inorder traversal would descend into the left subtree before processing the current node. The call stack would remember the ancestors that need to be processed after that subtree finishes.</p>
+<p>We can represent that pending work explicitly with a stack.</p>
+<ul>
+<li><code>node</code> points to the subtree whose left path we still need to explore.</li>
+<li><code>stack</code> stores nodes that have been discovered but have not yet been visited in inorder.</li>
+<li>The remaining rank, <code>left</code> in Kotlin or <code>k</code> in Python, tracks how many visits are still needed.</li>
+</ul>
+<p>Push the current node and move to its left child until there is no further left child. Pop the top node. This is the next node in ascending order, so decrement the remaining rank.</p>
+<p>If the remaining rank is zero, return the popped node's value immediately. Otherwise, move to that node's right child and repeat. The right subtree may contain smaller values than an ancestor still on the stack, which is why we must explore it before popping that ancestor.</p>
+<p>The outer loop continues while either a subtree remains to be explored or the stack contains pending nodes.</p>
+<h2 id="walk-through-the-official-second-example"><a class="anchor" href="#walk-through-the-official-second-example" aria-label="Link to this section">#</a>Walk through the official second example</h2>
+<p>Use <code>root = [5,3,6,2,4,null,null,1]</code> and <code>k = 3</code>.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">        5</span>
+<span class="ln">       / \</span>
+<span class="ln">      3   6</span>
+<span class="ln">     / \</span>
+<span class="ln">    2   4</span>
+<span class="ln">   /</span>
+<span class="ln">  1</span></code></pre></div>
+<p>The full inorder sequence would be <code>[1, 2, 3, 4, 5, 6]</code>. We use it here as a reference for the dry run, not as a collection that the algorithm builds.</p>
+<p>The trace below uses Kotlin's name <code>left</code> for the remaining rank. The rightmost entry in each stack is the top. A pop is the actual inorder visit.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Stack after operation</th>
+<th style="text-align: right">Remaining rank</th>
+<th>Next action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start at 5</td>
+<td>[]</td>
+<td style="text-align: right">3</td>
+<td>Explore the left path</td>
+</tr>
+<tr>
+<td>Push 5</td>
+<td>[5]</td>
+<td style="text-align: right">3</td>
+<td>Move to 3</td>
+</tr>
+<tr>
+<td>Push 3</td>
+<td>[5, 3]</td>
+<td style="text-align: right">3</td>
+<td>Move to 2</td>
+</tr>
+<tr>
+<td>Push 2</td>
+<td>[5, 3, 2]</td>
+<td style="text-align: right">3</td>
+<td>Move to 1</td>
+</tr>
+<tr>
+<td>Push 1</td>
+<td>[5, 3, 2, 1]</td>
+<td style="text-align: right">3</td>
+<td>Left child is null</td>
+</tr>
+<tr>
+<td>Pop 1</td>
+<td>[5, 3, 2]</td>
+<td style="text-align: right">2</td>
+<td>Right child is null</td>
+</tr>
+<tr>
+<td>Pop 2</td>
+<td>[5, 3]</td>
+<td style="text-align: right">1</td>
+<td>Right child is null</td>
+</tr>
+<tr>
+<td>Pop 3</td>
+<td>[5]</td>
+<td style="text-align: right">0</td>
+<td>Return 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>After pushing 1, there are four nodes in the stack, yet no node has been counted. Which node gets counted first? It is 1, because its left subtree is empty and it is at the top of the stack.</p>
+<figure class="figure"><a href="assets/lc230-inorder-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc230-inorder-flow.gif" alt="Animated flowchart tracing the left descent, stack pops, remaining rank and return of 3."></a><figcaption>The algorithm stops on the third pop. Nodes 4 and 6 are never pushed, and node 5 remains pending.</figcaption></figure>
+<p>Notice that the stack is not a sorted output list. It holds the work that we have deferred. Pushing 5 does not mean that 5 is the smallest value. We count it only once its left subtree has been visited.</p>
+<h2 id="kotlin-solution"><a class="anchor" href="#kotlin-solution" aria-label="Link to this section">#</a>Kotlin solution</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 230. Kth Smallest Element in a BST</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/kth-smallest-element-in-a-bst/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Run an iterative inorder traversal of the BST with a stack. Inorder visits</span></span>
+<span class="ln"><span class="tok-c">//   values in ascending order, so the k-th node popped from the stack is the</span></span>
+<span class="ln"><span class="tok-c">//   k-th smallest value. Stop as soon as k nodes have been popped.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(n) time, O(h) space where h is the height of the tree</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">kthSmallest</span>(root: <span class="tok-t">TreeNode</span>?, k: <span class="tok-t">Int</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> stack = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">TreeNode</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">var</span> node = root</span>
+<span class="ln">        <span class="tok-k">var</span> left = k</span>
+<span class="ln">        <span class="tok-k">while</span> (stack.<span class="tok-f">isNotEmpty</span>() || node != <span class="tok-l">null</span>) {</span>
+<span class="ln">            <span class="tok-k">while</span> (node != <span class="tok-l">null</span>) {</span>
+<span class="ln">                stack.<span class="tok-f">addLast</span>(node)</span>
+<span class="ln">                node = node.left</span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">val</span> cur = stack.<span class="tok-f">removeLast</span>()</span>
+<span class="ln">            left--</span>
+<span class="ln">            <span class="tok-k">if</span> (left == <span class="tok-n">0</span>) <span class="tok-k">return</span> cur.<span class="tok-s">`val`</span></span>
+<span class="ln">            node = cur.right</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> -<span class="tok-n">1</span></span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>ArrayDeque&lt;TreeNode&gt;()</code> stores the pending node references. The implementation uses the same end of the deque for <code>addLast</code> and <code>removeLast</code>, giving it last-in, first-out behavior.</p>
+<p>The parameter <code>k</code> is immutable in Kotlin, so the implementation copies it to <code>left</code>. It decrements that counter after popping a node, not during the descent. The property named <code>val</code> needs backticks in Kotlin because <code>val</code> is a keyword.</p>
+<p>The final <code>return -1</code> is a fallback if traversal is exhausted without finding the requested rank. Valid problem inputs cannot reach it.</p>
+<p><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0230-kth-smallest-element-in-a-bst.kt" target="_blank" rel="noopener">Kotlin implementation on GitHub</a></p>
+<h2 id="python-solution"><a class="anchor" href="#python-solution" aria-label="Link to this section">#</a>Python solution</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 230. Kth Smallest Element in a BST</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/kth-smallest-element-in-a-bst/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Run an iterative inorder traversal of the BST with a stack. Inorder visits</span></span>
+<span class="ln"><span class="tok-c">#   values in ascending order, so the k-th node popped from the stack is the</span></span>
+<span class="ln"><span class="tok-c">#   k-th smallest value. Stop as soon as k nodes have been popped.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(n) time, O(h) space where h is the height of the tree</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">kthSmallest</span>(<span class="tok-l">self</span>, root: <span class="tok-t">Optional</span>[<span class="tok-t">TreeNode</span>], k: int) -&gt; int:</span>
+<span class="ln">        stack = []</span>
+<span class="ln">        node = root</span>
+<span class="ln">        <span class="tok-k">while</span> stack <span class="tok-k">or</span> node:</span>
+<span class="ln">            <span class="tok-k">while</span> node:</span>
+<span class="ln">                stack.<span class="tok-f">append</span>(node)</span>
+<span class="ln">                node = node.left</span>
+<span class="ln">            node = stack.<span class="tok-f">pop</span>()</span>
+<span class="ln">            k -= <span class="tok-n">1</span></span>
+<span class="ln">            <span class="tok-k">if</span> k == <span class="tok-n">0</span>:</span>
+<span class="ln">                <span class="tok-k">return</span> node.val</span>
+<span class="ln">            node = node.right</span>
+<span class="ln">        <span class="tok-k">return</span> -<span class="tok-n">1</span></span></code></pre></div>
+<p>Python uses the end of a list as a stack. <code>append()</code> pushes a node and <code>pop()</code> removes the most recently appended node. Both are amortized constant-time operations when used at that end.</p>
+<p>This implementation reuses the name <code>node</code> for the popped node and decrements the local parameter <code>k</code>. That does not modify any tree node or the caller's integer. The traversal order and stopping condition are the same as in Kotlin.</p>
+<p>Both listings use the <code>TreeNode</code> definition provided by LeetCode; Python also relies on the platform-provided <code>Optional</code> type name.</p>
+<p><a href="https://github.com/synchz/leetcode/blob/main/python/0230-kth-smallest-element-in-a-bst.py" target="_blank" rel="noopener">Python implementation on GitHub</a></p>
+<h2 id="why-the-kth-pop-is-correct"><a class="anchor" href="#why-the-kth-pop-is-correct" aria-label="Link to this section">#</a>Why the kth pop is correct</h2>
+<p>Consider the moment immediately before a pop, after the inner loop has exhausted the current left path.</p>
+<p>All nodes popped in earlier iterations form an initial segment of the inorder traversal. The stack contains the ancestors and other pending nodes required to resume it. The node at the top has no unprocessed left subtree, so it is the next node in inorder.</p>
+<p>This holds initially because the first left descent reaches the minimum node. After a pop, moving to its right child and descending left prepares the smallest value in that right subtree, if it exists. When the right subtree is empty, the next pending ancestor is already on the stack. This preserves the traversal order at the next pop.</p>
+<p>Inorder visits a BST in ascending value order. After exactly <code>i</code> pops, the traversal has therefore visited the <code>i</code> smallest values and the remaining rank is the original <code>k - i</code>.</p>
+<p>When that counter becomes zero, exactly <code>k</code> nodes have been visited. The last popped value is the kth smallest.</p>
+<p>Each node can be pushed and popped at most once. The tree is finite, and the valid-rank guarantee means the traversal must reach the kth pop before it runs out of nodes.</p>
+<h2 id="derive-the-costs"><a class="anchor" href="#derive-the-costs" aria-label="Link to this section">#</a>Derive the costs</h2>
+<p>Let <code>n</code> be the total node count, <code>h</code> the tree height measured in nodes on the longest root-to-leaf path, and <code>k</code> the requested rank.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Time</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Collect all values and comparison sort</td>
+<td>O(n log n) worst case</td>
+<td>O(n), including the value list</td>
+</tr>
+<tr>
+<td>Collect full inorder sequence</td>
+<td>O(n)</td>
+<td>O(n), including the list</td>
+</tr>
+<tr>
+<td>Iterative inorder with early return</td>
+<td>O(h + k), O(n) worst case</td>
+<td>O(h)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The repository comments give the conservative <code class="cx">O(n)</code> time bound. We can be more precise for the early-return implementation.</p>
+<p>Exactly <code>k</code> nodes are popped. Each push either corresponds to a node that will be popped before returning or a node still pending at the end. At most <code>h</code> pending nodes can remain, so there are at most <code>k + h</code> pushes. There can never be more than <code>n</code> pushes in total.</p>
+<p>With amortized constant-time stack operations, the time bound is <code class="cx">O(min(n, h + k))</code>, commonly expressed as <code class="cx">O(h + k)</code> with an <code class="cx">O(n)</code> worst case. The stack holds at most <code>h</code> references. Returning an integer needs constant output space.</p>
+<p>On a balanced BST, <code>h = O(log n)</code>, so the bound becomes <code class="cx">O(log n + k)</code>. For a left-skewed tree, we might need to push all <code>n</code> nodes before the first pop, even if <code>k = 1</code>. Early termination does not guarantee logarithmic time.</p>
+<h2 id="edge-cases-that-matter"><a class="anchor" href="#edge-cases-that-matter" aria-label="Link to this section">#</a>Edge cases that matter</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tree in level order</th>
+<th style="text-align: right">k</th>
+<th style="text-align: right">Expected</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[0]</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">0</td>
+<td>Single node, minimum allowed value</td>
+</tr>
+<tr>
+<td>[3,1,4,null,2]</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">1</td>
+<td>Stop at the minimum</td>
+</tr>
+<tr>
+<td>[3,1,4,null,2]</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">2</td>
+<td>Explore a popped node's right subtree</td>
+</tr>
+<tr>
+<td>[3,1,4,null,2]</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">4</td>
+<td>Stop at the maximum</td>
+</tr>
+<tr>
+<td>[4,3,null,2,null,1]</td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">1</td>
+<td>Full left descent before the first pop</td>
+</tr>
+<tr>
+<td>[1,null,2,null,3,null,4]</td>
+<td style="text-align: right">4</td>
+<td style="text-align: right">4</td>
+<td>Right-skewed tree</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two errors are particularly easy to make. Decrementing the rank when pushing a node counts discovery order, not sorted order. And setting the current node to its right child before saving or reading the popped value can lose the answer or dereference null.</p>
+<p>A recursive traversal can be written with the same early stopping rule, provided the return condition propagates through the callers. An explicit stack keeps that condition local to one loop and avoids dependence on the recursion depth limit.</p>
+<h2 id="follow-up-when-the-tree-changes-frequently"><a class="anchor" href="#follow-up-when-the-tree-changes-frequently" aria-label="Link to this section">#</a>Follow-up: when the tree changes frequently</h2>
+<p>The original problem also asks how to optimize repeated rank queries when nodes are inserted and deleted.</p>
+<p>For a single query, the inorder stack avoids extra metadata. If queries are frequent, augment each node with the size of its subtree. At a given node, let <code>L</code> be the number of nodes in its left subtree.</p>
+<ul>
+<li>If <code>k &lt;= L</code>, continue in the left subtree.</li>
+<li>If <code>k == L + 1</code>, return the current value.</li>
+<li>Otherwise, subtract <code>L + 1</code> from <code>k</code> and continue in the right subtree.</li>
+</ul>
+<p>This turns rank selection into a single root-to-leaf descent, costing <code class="cx">O(h)</code> time and <code class="cx">O(1)</code> auxiliary space for an iterative query. The size field must be maintained after every insertion and deletion, including any tree rotations. That is <code class="cx">O(h)</code> update work along the affected path with constant additional metadata per node.</p>
+<p>A balanced order-statistic tree gives logarithmic query and update time. An unbalanced BST can still require linear time. The trade-off is maintenance of subtree counts in exchange for faster repeated selection, rather than storing every inorder value on each query.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/" target="_blank" rel="noopener">LeetCode 230: Kth Smallest Element in a BST</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0230-kth-smallest-element-in-a-bst.kt" target="_blank" rel="noopener">Kotlin source</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0230-kth-smallest-element-in-a-bst.py" target="_blank" rel="noopener">Python source</a></li>
+</ul>
+</article>
+<section class="gallery-section" aria-labelledby="gallery"><h2 id="gallery">Visuals</h2><div class="gallery"><figure><a href="assets/lc230-inorder-flow-fallback.png" class="zoom"><img src="assets/lc230-inorder-flow-fallback.png" alt="Kth Smallest Element in a BST illustration" width="1600" height="1000" loading="lazy" decoding="async"></a></figure></div></section>
+<section class="code-section" id="code" aria-labelledby="code-heading">
+  <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
+  <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
+  <div class="tabpanel" role="tabpanel" id="code-kotlin" aria-labelledby="tab-kotlin">
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0230-kth-smallest-element-in-a-bst.kt</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/kotlin/0230-kth-smallest-element-in-a-bst.kt" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-kotlin"><span class="ln"><span class="tok-c">// 230. Kth Smallest Element in a BST</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/kth-smallest-element-in-a-bst/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Run an iterative inorder traversal of the BST with a stack. Inorder visits</span></span>
+<span class="ln"><span class="tok-c">//   values in ascending order, so the k-th node popped from the stack is the</span></span>
+<span class="ln"><span class="tok-c">//   k-th smallest value. Stop as soon as k nodes have been popped.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(n) time, O(h) space where h is the height of the tree</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">kthSmallest</span>(root: <span class="tok-t">TreeNode</span>?, k: <span class="tok-t">Int</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> stack = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">TreeNode</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">var</span> node = root</span>
+<span class="ln">        <span class="tok-k">var</span> left = k</span>
+<span class="ln">        <span class="tok-k">while</span> (stack.<span class="tok-f">isNotEmpty</span>() || node != <span class="tok-l">null</span>) {</span>
+<span class="ln">            <span class="tok-k">while</span> (node != <span class="tok-l">null</span>) {</span>
+<span class="ln">                stack.<span class="tok-f">addLast</span>(node)</span>
+<span class="ln">                node = node.left</span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">val</span> cur = stack.<span class="tok-f">removeLast</span>()</span>
+<span class="ln">            left--</span>
+<span class="ln">            <span class="tok-k">if</span> (left == <span class="tok-n">0</span>) <span class="tok-k">return</span> cur.<span class="tok-s">`val`</span></span>
+<span class="ln">            node = cur.right</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> -<span class="tok-n">1</span></span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+</div><div class="tabpanel" role="tabpanel" id="code-python" aria-labelledby="tab-python" data-inactive>
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0230-kth-smallest-element-in-a-bst.py</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/python/0230-kth-smallest-element-in-a-bst.py" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-python"><span class="ln"><span class="tok-c"># 230. Kth Smallest Element in a BST</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/kth-smallest-element-in-a-bst/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Run an iterative inorder traversal of the BST with a stack. Inorder visits</span></span>
+<span class="ln"><span class="tok-c">#   values in ascending order, so the k-th node popped from the stack is the</span></span>
+<span class="ln"><span class="tok-c">#   k-th smallest value. Stop as soon as k nodes have been popped.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(n) time, O(h) space where h is the height of the tree</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">kthSmallest</span>(<span class="tok-l">self</span>, root: <span class="tok-t">Optional</span>[<span class="tok-t">TreeNode</span>], k: int) -&gt; int:</span>
+<span class="ln">        stack = []</span>
+<span class="ln">        node = root</span>
+<span class="ln">        <span class="tok-k">while</span> stack <span class="tok-k">or</span> node:</span>
+<span class="ln">            <span class="tok-k">while</span> node:</span>
+<span class="ln">                stack.<span class="tok-f">append</span>(node)</span>
+<span class="ln">                node = node.left</span>
+<span class="ln">            node = stack.<span class="tok-f">pop</span>()</span>
+<span class="ln">            k -= <span class="tok-n">1</span></span>
+<span class="ln">            <span class="tok-k">if</span> k == <span class="tok-n">0</span>:</span>
+<span class="ln">                <span class="tok-k">return</span> node.val</span>
+<span class="ln">            node = node.right</span>
+<span class="ln">        <span class="tok-k">return</span> -<span class="tok-n">1</span></span></code></pre></div>
+</div>
+</section>
+<aside class="star-cta" aria-label="Support this project">
+  <span class="star-cta-icon"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.19L12 17.2l-5.56 2.91 1.06-6.19L3 9.53l6.22-.9L12 3Z"/></svg></span>
+  <p class="star-cta-text"><strong>Found this solution helpful?</strong> A star on GitHub is appreciated.</p>
+  <a class="btn star-cta-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Star on GitHub</a>
+</aside>
+<nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0222-count-complete-tree-nodes/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">222. Count Complete Tree Nodes</span></a><a class="pn-link pn-next" href="../../problems/0236-lowest-common-ancestor-of-a-binary-tree/" rel="next"><span class="pn-label">Next</span><span class="pn-title">236. Lowest Common Ancestor of a Binary Tree</span></a></nav>
+  </div>
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#what-the-problem-asks">What the problem asks</a></li><li class="toc-l2"><a href="#start-with-the-ordering-guarantee">Start with the ordering guarantee</a></li><li class="toc-l2"><a href="#what-the-stack-represents">What the stack represents</a></li><li class="toc-l2"><a href="#walk-through-the-official-second-example">Walk through the official second example</a></li><li class="toc-l2"><a href="#kotlin-solution">Kotlin solution</a></li><li class="toc-l2"><a href="#python-solution">Python solution</a></li><li class="toc-l2"><a href="#why-the-kth-pop-is-correct">Why the kth pop is correct</a></li><li class="toc-l2"><a href="#derive-the-costs">Derive the costs</a></li><li class="toc-l2"><a href="#edge-cases-that-matter">Edge cases that matter</a></li><li class="toc-l2"><a href="#follow-up-when-the-tree-changes-frequently">Follow-up: when the tree changes frequently</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#gallery">Visuals</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Kotlin &amp; Python DSA · LeetCode Top Interview 150</p>
+    <p><a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · Solutions in Kotlin &amp; Python</p>
+  </div>
+</footer>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+  <img alt="">
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

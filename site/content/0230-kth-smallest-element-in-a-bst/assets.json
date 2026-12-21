@@ -1,0 +1,14 @@
+{
+  "lc230-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "A six-node BST rooted at 5. With k equal to 3, the traversal visits 1, 2 and 3 in order and returns 3. Node 5 remains pending; nodes 4 and 6 have not been pushed.",
+    "caption": "Finding the third smallest BST value with an iterative inorder traversal."
+  },
+  "lc230-inorder-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "alt": "Animated flowchart of the inorder stack. Push 5, 3, 2 and 1 while descending left; the rank stays 3. Pop 1, 2 and 3, reducing the rank to 2, 1 and 0. Return 3 with 5 still on the stack. The rightmost stack item is the top. Amber marks an active step or pointer, cyan identifies pending nodes, and teal marks visited nodes and the final answer.",
+    "caption": "The algorithm stops on the third pop. Nodes 4 and 6 are never pushed, and node 5 remains pending."
+  }
+}
