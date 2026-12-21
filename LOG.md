@@ -110,6 +110,10 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-20 | 236. Lowest Common Ancestor of a Binary Tree | Kotlin | Accepted | 338 ms | 74.81 MB | 0 |
 | 2026-12-20 | 199. Binary Tree Right Side View | Python | Accepted | 0 ms | 19.13 MB | 2 |
 | 2026-12-20 | 199. Binary Tree Right Side View | Kotlin | Accepted | 24 ms | 51.53 MB | 0 |
+| 2026-12-21 | 230. Kth Smallest Element in a BST | Python | Accepted | 0 ms | 22.40 MB | 2 |
+| 2026-12-21 | 230. Kth Smallest Element in a BST | Kotlin | Accepted | 17 ms | 52.62 MB | 0 |
+| 2026-12-21 | 98. Validate Binary Search Tree | Python | Accepted | 2 ms | 21.02 MB | 2 |
+| 2026-12-21 | 98. Validate Binary Search Tree | Kotlin | Accepted | 20 ms | 51.45 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -134,3 +138,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-18 | 6 | 6 |
 | 2026-12-19 | 6 | 6 |
 | 2026-12-20 | 6 | 6 |
+| 2026-12-21 | 4 | 6 |

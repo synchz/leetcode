@@ -62,6 +62,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-20 | 222 | [Count Complete Tree Nodes](https://leetcode.com/problems/count-complete-tree-nodes/) | Medium | 2 | [Kotlin](kotlin/0222-count-complete-tree-nodes.kt), [Python](python/0222-count-complete-tree-nodes.py) |
 | 2026-12-20 | 236 | [Lowest Common Ancestor of a Binary Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) | Medium | 2 | [Kotlin](kotlin/0236-lowest-common-ancestor-of-a-binary-tree.kt), [Python](python/0236-lowest-common-ancestor-of-a-binary-tree.py) |
 | 2026-12-20 | 199 | [Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/) | Medium | 2 | [Kotlin](kotlin/0199-binary-tree-right-side-view.kt), [Python](python/0199-binary-tree-right-side-view.py) |
+| 2026-12-21 | 230 | [Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) | Medium | 2 | [Kotlin](kotlin/0230-kth-smallest-element-in-a-bst.kt), [Python](python/0230-kth-smallest-element-in-a-bst.py) |
+| 2026-12-21 | 98 | [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) | Medium | 2 | [Kotlin](kotlin/0098-validate-binary-search-tree.kt), [Python](python/0098-validate-binary-search-tree.py) |
 
 ## License
 
