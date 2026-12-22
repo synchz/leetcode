@@ -1,4 +1,4 @@
-# 0200. Number of Islands
+# 200. Number of Islands
 # https://leetcode.com/problems/number-of-islands/
 # Difficulty: Medium
 # List: Top Interview 150
