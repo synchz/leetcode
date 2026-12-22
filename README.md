@@ -65,6 +65,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-21 | 230 | [Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) | Medium | 2 | [Kotlin](kotlin/0230-kth-smallest-element-in-a-bst.kt), [Python](python/0230-kth-smallest-element-in-a-bst.py) |
 | 2026-12-21 | 98 | [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) | Medium | 2 | [Kotlin](kotlin/0098-validate-binary-search-tree.kt), [Python](python/0098-validate-binary-search-tree.py) |
 | 2026-12-21 | 102 | [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) | Medium | 2 | [Kotlin](kotlin/0102-binary-tree-level-order-traversal.kt), [Python](python/0102-binary-tree-level-order-traversal.py) |
+| 2026-12-22 | 103 | [Binary Tree Zigzag Level Order Traversal](https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/) | Medium | 2 | [Kotlin](kotlin/0103-binary-tree-zigzag-level-order-traversal.kt), [Python](python/0103-binary-tree-zigzag-level-order-traversal.py) |
+| 2026-12-22 | 200 | [Number of Islands](https://leetcode.com/problems/number-of-islands/) | Medium | 2 | [Kotlin](kotlin/0200-number-of-islands.kt), [Python](python/0200-number-of-islands.py) |
 
 ## License
 
