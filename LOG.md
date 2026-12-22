@@ -116,6 +116,12 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-21 | 98. Validate Binary Search Tree | Kotlin | Accepted | 20 ms | 51.45 MB | 0 |
 | 2026-12-21 | 102. Binary Tree Level Order Traversal | Python | Accepted | 1 ms | 19.76 MB | 2 |
 | 2026-12-21 | 102. Binary Tree Level Order Traversal | Kotlin | Accepted | 21 ms | 52.50 MB | 0 |
+| 2026-12-22 | 103. Binary Tree Zigzag Level Order Traversal | Python | Accepted | 0 ms | 19.34 MB | 2 |
+| 2026-12-22 | 103. Binary Tree Zigzag Level Order Traversal | Kotlin | Accepted | 24 ms | 51.27 MB | 0 |
+| 2026-12-22 | 200. Number of Islands | Python | Accepted | 249 ms | 21.29 MB | 2 |
+| 2026-12-22 | 200. Number of Islands | Kotlin | Accepted | 197 ms | 60.62 MB | 0 |
+| 2026-12-22 | 130. Surrounded Regions | Python | Accepted | 3 ms | 22.12 MB | 2 |
+| 2026-12-22 | 130. Surrounded Regions | Kotlin | Accepted | 23 ms | 55.43 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -141,4 +147,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-19 | 6 | 6 |
 | 2026-12-20 | 6 | 6 |
 | 2026-12-21 | 6 | 6 |
-| 2026-12-22 | 4 | 6 |
+| 2026-12-22 | 6 | 6 |
