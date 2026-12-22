@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>102. Binary Tree Level Order Traversal · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 102. Binary Tree Level Order Traversal (Medium) solved in Kotlin and Python. Use BFS with a queue to traverse the binary tree level by level from left to right. At each step, snapshot the current queue size to process all nodes belonging to the current level, collect their values into a...">
+<meta name="description" content="The queue in a breadth-first traversal can contain nodes from two different depths at the same time. If you use its changing size to decide when a level ends, you can put children in the same output list as their parents.">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="102. Binary Tree Level Order Traversal · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 102. Binary Tree Level Order Traversal (Medium) solved in Kotlin and Python. Use BFS with a queue to traverse the binary tree level by level from left to right. At each step, snapshot the current queue size to process all nodes belonging to the current level, collect their values into a...">
+<meta property="og:description" content="The queue in a breadth-first traversal can contain nodes from two different depths at the same time. If you use its changing size to decide when a level ends, you can put children in the same output list as their parents.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">102. Binary Tree Level Order Traversal</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#102</p>
   <h1>Binary Tree Level Order Traversal</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-21">2026-12-21</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -50,12 +50,306 @@
   <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
   <dl><div><dt>Runtime</dt><dd>1 ms</dd></div><div><dt>Memory</dt><dd>19.76 MB</dd></div></dl>
 </div></section>
+<figure class="cover"><a href="assets/lc102-cover.png" class="zoom"><img src="assets/lc102-cover.png" alt="LeetCode 102, Binary Tree Level Order Traversal. A tree rooted at 3 has children 9 and 20, with 15 and 7 under 20. The three completed levels are [3], [9, 20], and [15, 7]. Capture the queue size before processing each level." width="1200" height="675" decoding="async" fetchpriority="high"></a><figcaption>Breadth-first traversal groups nodes by depth with a fixed queue size for each level.</figcaption></figure>
+<article class="prose article-body">
+<p>The queue in a breadth-first traversal can contain nodes from two different depths at the same time. If you use its changing size to decide when a level ends, you can put children in the same output list as their parents.</p>
+<p>LeetCode 102 is a useful problem for understanding how to keep those boundaries intact. Capture the queue size before processing a level, and you know exactly how many nodes belong to it.</p>
+<h2 id="understand-the-required-output"><a class="anchor" href="#understand-the-required-output" aria-label="Link to this section">#</a>Understand the required output</h2>
+<p>Given the root of a binary tree, return a list of lists. Each inner list contains the values at one depth, ordered from left to right. Start at the root and finish at the deepest occupied level.</p>
+<p>For the official example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">        3</span>
+<span class="ln">       / \</span>
+<span class="ln">      9   20</span>
+<span class="ln">         /  \</span>
+<span class="ln">        15   7</span>
+<span class="ln"></span>
+<span class="ln">Input:  [3, 9, 20, null, null, 15, 7]</span>
+<span class="ln">Output: [[3], [9, 20], [15, 7]]</span></code></pre></div>
+<p>The empty tree returns an empty list. The problem is marked Medium, permits zero to 2,000 nodes, and allows values from -1,000 to 1,000. The values may repeat. The tree structure, rather than the value of a node, determines where it appears in the result.</p>
+<h2 id="why-walking-the-tree-once-per-depth-wastes-work"><a class="anchor" href="#why-walking-the-tree-once-per-depth-wastes-work" aria-label="Link to this section">#</a>Why walking the tree once per depth wastes work</h2>
+<p>One straightforward approach is to calculate the height and then traverse the tree separately for each depth. For depth zero, collect the root. For depth one, revisit the root and collect its children. Continue until every level has been collected.</p>
+<p>This works, provided the traversal visits left children before right children. The problem is that every pass walks through the upper part of the tree again.</p>
+<p>In a chain of n nodes, collecting the deepest level requires visiting all n nodes. The previous pass visits n - 1, and so on. The total number of visits grows quadratically. A better approach should visit each node once and still know where its level ends.</p>
+<h2 id="use-breadth-first-search-with-a-fixed-level-boundary"><a class="anchor" href="#use-breadth-first-search-with-a-fixed-level-boundary" aria-label="Link to this section">#</a>Use breadth-first search with a fixed level boundary</h2>
+<p>Breadth-first search (BFS) uses a first-in, first-out queue. Start by adding the root. Remove nodes from the front and add their children to the back, left child first.</p>
+<p>The queue controls the order of visits. To group those visits by depth, we need a second piece of information: the number of nodes waiting at the beginning of the current level.</p>
+<p>The implementation uses three structures:</p>
+<ul>
+<li><code>queue</code> holds references to nodes that have been discovered but not processed.</li>
+<li><code>level</code> collects the values from the current depth only.</li>
+<li><code>res</code> stores finished levels in order.</li>
+</ul>
+<p>At the start of each outer iteration, capture the current queue length. Process exactly that many nodes, append each value to <code>level</code>, and enqueue any existing children. Append the finished <code>level</code> to <code>res</code> before starting another iteration.</p>
+<p>The newly added children must wait for the next outer iteration, even though they are already in the queue. In the complete tree with values 1 through 7, removing node 2 leaves the queue [3, 4, 5]. Node 3 is still at the current depth, while 4 and 5 are one level deeper.</p>
+<h2 id="walk-through-the-queue"><a class="anchor" href="#walk-through-the-queue" aria-label="Link to this section">#</a>Walk through the queue</h2>
+<p>Use the tree from the official example. In the table, the left side of the queue is its front. A snapshot is taken once per level, before removing its first node.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right">Snapshot</th>
+<th>Queue after operation</th>
+<th>Current level</th>
+<th>Completed result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enqueue root</td>
+<td style="text-align: right">1</td>
+<td>[3]</td>
+<td>[]</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>Remove 3, add 9 and 20</td>
+<td style="text-align: right">1</td>
+<td>[9, 20]</td>
+<td>[3]</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>Commit level</td>
+<td style="text-align: right">1</td>
+<td>[9, 20]</td>
+<td>[3]</td>
+<td>[[3]]</td>
+</tr>
+<tr>
+<td>Start next level</td>
+<td style="text-align: right">2</td>
+<td>[9, 20]</td>
+<td>[]</td>
+<td>[[3]]</td>
+</tr>
+<tr>
+<td>Remove 9</td>
+<td style="text-align: right">2</td>
+<td>[20]</td>
+<td>[9]</td>
+<td>[[3]]</td>
+</tr>
+<tr>
+<td>Remove 20, add 15 and 7</td>
+<td style="text-align: right">2</td>
+<td>[15, 7]</td>
+<td>[9, 20]</td>
+<td>[[3]]</td>
+</tr>
+<tr>
+<td>Commit level</td>
+<td style="text-align: right">2</td>
+<td>[15, 7]</td>
+<td>[9, 20]</td>
+<td>[[3], [9, 20]]</td>
+</tr>
+<tr>
+<td>Start next level</td>
+<td style="text-align: right">2</td>
+<td>[15, 7]</td>
+<td>[]</td>
+<td>[[3], [9, 20]]</td>
+</tr>
+<tr>
+<td>Remove 15</td>
+<td style="text-align: right">2</td>
+<td>[7]</td>
+<td>[15]</td>
+<td>[[3], [9, 20]]</td>
+</tr>
+<tr>
+<td>Remove 7</td>
+<td style="text-align: right">2</td>
+<td>[]</td>
+<td>[15, 7]</td>
+<td>[[3], [9, 20]]</td>
+</tr>
+<tr>
+<td>Commit level</td>
+<td style="text-align: right">2</td>
+<td>[]</td>
+<td>[15, 7]</td>
+<td>[[3], [9, 20], [15, 7]]</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure"><a href="assets/lc102-bfs-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc102-bfs-flow.gif" alt="Animated BFS flowchart showing the tree, fixed queue length, remaining nodes, growing current level and completed result."></a><figcaption>The fixed count keeps newly enqueued children out of the level currently being processed.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc102-bfs-flow-fallback.png" class="zoom"><img src="assets/lc102-bfs-flow-fallback.png" alt="Three panels show the queue snapshots [3], [9, 20], and [15, 7], with counts 1, 2, and 2. The queue after the third level is empty. The completed output is [[3], [9, 20], [15, 7]]." width="1200" height="675" loading="lazy" decoding="async"></a><figcaption>Each pass processes the initial queue length and commits one complete level.</figcaption></figure>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Use BFS with a queue to traverse the binary tree level by level from left to right. At each step, snapshot the current queue size to process all nodes belonging to the current level, collect their values into a list, and enqueue their non-null children for the next level.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code><span class="cx-detail">,  space</span></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<p>After removing 20, the queue contains two nodes again. Should the current iteration process them? No. Its initial count was two, and both 9 and 20 have been processed. The values 15 and 7 belong to the next depth.</p>
+<p>The empty queue after processing 7 does not skip the final output. The inner loop finishes, the final level is appended, and the next outer condition ends the traversal.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 102. Binary Tree Level Order Traversal</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/binary-tree-level-order-traversal/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Use BFS with a queue to traverse the binary tree level by level from left</span></span>
+<span class="ln"><span class="tok-c">//   to right. At each step, snapshot the current queue size to process all</span></span>
+<span class="ln"><span class="tok-c">//   nodes belonging to the current level, collect their values into a list,</span></span>
+<span class="ln"><span class="tok-c">//   and enqueue their non-null children for the next level.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(n) time, O(n) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c">/**</span></span>
+<span class="ln"><span class="tok-c"> * Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"> * class TreeNode(var `val`: Int = 0) {</span></span>
+<span class="ln"><span class="tok-c"> *     var left: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> *     var right: TreeNode? = null</span></span>
+<span class="ln"><span class="tok-c"> * }</span></span>
+<span class="ln"><span class="tok-c"> */</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">levelOrder</span>(root: <span class="tok-t">TreeNode</span>?): <span class="tok-t">List</span>&lt;<span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt;&gt; {</span>
+<span class="ln">        <span class="tok-k">if</span> (root == <span class="tok-l">null</span>) <span class="tok-k">return</span> <span class="tok-f">emptyList</span>()</span>
+<span class="ln">        <span class="tok-k">val</span> res = mutableListOf&lt;<span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt;&gt;()</span>
+<span class="ln">        <span class="tok-k">val</span> queue = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">TreeNode</span>&gt;()</span>
+<span class="ln">        queue.<span class="tok-f">addLast</span>(root)</span>
+<span class="ln">        <span class="tok-k">while</span> (queue.<span class="tok-f">isNotEmpty</span>()) {</span>
+<span class="ln">            <span class="tok-k">val</span> size = queue.size</span>
+<span class="ln">            <span class="tok-k">val</span> level = <span class="tok-t">ArrayList</span>&lt;<span class="tok-t">Int</span>&gt;(size)</span>
+<span class="ln">            <span class="tok-k">for</span> (i <span class="tok-k">in</span> <span class="tok-n">0</span> until size) {</span>
+<span class="ln">                <span class="tok-k">val</span> node = queue.<span class="tok-f">removeFirst</span>()</span>
+<span class="ln">                level.<span class="tok-f">add</span>(node.<span class="tok-s">`val`</span>)</span>
+<span class="ln">                node.left?.let { queue.<span class="tok-f">addLast</span>(<span class="tok-l">it</span>) }</span>
+<span class="ln">                node.right?.let { queue.<span class="tok-f">addLast</span>(<span class="tok-l">it</span>) }</span>
+<span class="ln">            }</span>
+<span class="ln">            res.<span class="tok-f">add</span>(level)</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> res</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>Notice how <code>val size = queue.size</code> sits outside the inner loop. The range <code>0 until size</code> contains exactly that many indices. Adding children cannot change the range.</p>
+<p><code>ArrayDeque&lt;TreeNode&gt;</code> uses <code>removeFirst()</code> and <code>addLast()</code> for efficient queue operations. <code>ArrayList&lt;Int&gt;(size)</code> reserves enough initial capacity for the current level, but its logical length starts at zero. Each call to <code>level.add</code> inserts one value.</p>
+<p>The backticks around <code>val</code> are necessary because <code>val</code> is a Kotlin keyword. The null check at the beginning handles an empty tree, and the safe calls with <code>let</code> ensure that only existing children enter the queue.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 102. Binary Tree Level Order Traversal</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/binary-tree-level-order-traversal/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Use BFS with a queue to traverse the binary tree level by level from left</span></span>
+<span class="ln"><span class="tok-c">#   to right. At each step, snapshot the current queue size to process all</span></span>
+<span class="ln"><span class="tok-c">#   nodes belonging to the current level, collect their values into a list,</span></span>
+<span class="ln"><span class="tok-c">#   and enqueue their non-null children for the next level.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(n) time, O(n) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c"># Definition for a binary tree node.</span></span>
+<span class="ln"><span class="tok-c"># class TreeNode:</span></span>
+<span class="ln"><span class="tok-c">#     def __init__(self, val=0, left=None, right=None):</span></span>
+<span class="ln"><span class="tok-c">#         self.val = val</span></span>
+<span class="ln"><span class="tok-c">#         self.left = left</span></span>
+<span class="ln"><span class="tok-c">#         self.right = right</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">from</span> collections <span class="tok-k">import</span> deque</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">levelOrder</span>(<span class="tok-l">self</span>, root: <span class="tok-t">Optional</span>[<span class="tok-t">TreeNode</span>]) -&gt; <span class="tok-t">List</span>[<span class="tok-t">List</span>[int]]:</span>
+<span class="ln">        <span class="tok-k">if</span> <span class="tok-k">not</span> root:</span>
+<span class="ln">            <span class="tok-k">return</span> []</span>
+<span class="ln">        res = []</span>
+<span class="ln">        queue = <span class="tok-f">deque</span>([root])</span>
+<span class="ln">        <span class="tok-k">while</span> queue:</span>
+<span class="ln">            level = []</span>
+<span class="ln">            <span class="tok-k">for</span> _ <span class="tok-k">in</span> <span class="tok-b">range</span>(<span class="tok-b">len</span>(queue)):</span>
+<span class="ln">                node = queue.<span class="tok-f">popleft</span>()</span>
+<span class="ln">                level.<span class="tok-f">append</span>(node.val)</span>
+<span class="ln">                <span class="tok-k">if</span> node.left:</span>
+<span class="ln">                    queue.<span class="tok-f">append</span>(node.left)</span>
+<span class="ln">                <span class="tok-k">if</span> node.right:</span>
+<span class="ln">                    queue.<span class="tok-f">append</span>(node.right)</span>
+<span class="ln">            res.<span class="tok-f">append</span>(level)</span>
+<span class="ln">        <span class="tok-k">return</span> res</span></code></pre></div>
+<p>Python evaluates <code>range(len(queue))</code> once when entering the loop. It therefore captures the same level boundary as the explicit <code>size</code> in Kotlin. The deque may change inside the loop, but the range does not.</p>
+<p>Use <code>deque.popleft()</code> to remove from the front. A regular Python list with <code>pop(0)</code> shifts the remaining elements and can make the traversal quadratic on wide trees.</p>
+<p>Both solutions use the node type provided by LeetCode. The Python repository snippet also assumes that the judge provides the <code>Optional</code> and <code>List</code> typing names; import them from <code>typing</code> when using the snippet in a standalone script.</p>
+<h2 id="why-the-algorithm-is-correct"><a class="anchor" href="#why-the-algorithm-is-correct" aria-label="Link to this section">#</a>Why the algorithm is correct</h2>
+<p>The invariant at the start of each outer iteration is that the queue contains exactly the nodes at the current depth in left-to-right order.</p>
+<p>Initially the queue holds just the root, which is the entire first level. The invariant holds.</p>
+<p>Assume it holds for some depth d. The snapshot captures the number of nodes at that depth. Each removal consumes one of those nodes, because any children added during that iteration go to the back, behind all unprocessed nodes of depth d.</p>
+<p>The nodes are removed in their existing left-to-right order. Their children are inserted in parent order, with each left child preceding its right sibling. Consequently, after exactly the captured number of removals, <code>level</code> contains all values at depth d in order, and the queue holds exactly the nodes at depth d + 1 in order.</p>
+<p>Appending <code>level</code> preserves the required ordering of the outer list and establishes the invariant for the next iteration.</p>
+<p>In a tree, every non-root node has exactly one parent. It enters the queue once, is removed once, and cannot be reintroduced. With finitely many nodes, the queue eventually becomes empty. No occupied level is missed.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let n be the node count, h the number of occupied levels, and w the maximum number of nodes at any one level.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Time</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traverse separately for each depth</td>
+<td>O(nh), worst-case O(n²)</td>
+<td>O(h) recursion stack</td>
+</tr>
+<tr>
+<td>Queue with level-size snapshot</td>
+<td>O(n)</td>
+<td>O(w) queue</td>
+</tr>
+</tbody>
+</table></div>
+<p>With separate traversals, computing the height takes O(n) time and O(h) stack space. Each depth pass visits at most n nodes. For a chain, the sum of prefix lengths is n(n + 1)/2, so the quadratic worst case is attainable.</p>
+<p>With BFS, each of the n nodes is inserted and removed once. Kotlin's deque insertions are amortized O(1) with occasional resizing, and front removal takes O(1). Python's deque supports O(1) operations at both ends. Each value joins one level list, and the aggregate list allocation and insertion work is O(n).</p>
+<p>The queue can temporarily hold the unprocessed suffix of one level and the discovered prefix of the next. Its length is bounded by the sum of the widths of two consecutive levels, at most 2w. At the beginning of the widest level it holds w nodes, so its peak size is Θ(w) for a nonempty tree.</p>
+<p>The returned nested lists store n values and h inner lists, requiring O(n) output space because h is at most n. The current level buffer becomes an output list without copying its elements. Including the result, space is O(n); excluding it, the queue needs O(w) auxiliary space. This explains the broader O(n) space bound in the repository comments.</p>
+<h2 id="edge-cases-worth-testing"><a class="anchor" href="#edge-cases-worth-testing" aria-label="Link to this section">#</a>Edge cases worth testing</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected output</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[]</td>
+<td>[]</td>
+<td>Empty tree</td>
+</tr>
+<tr>
+<td>[1]</td>
+<td>[[1]]</td>
+<td>One level, no children</td>
+</tr>
+<tr>
+<td>[1, null, 2, null, 3]</td>
+<td>[[1], [2], [3]]</td>
+<td>Right-only chain</td>
+</tr>
+<tr>
+<td>[0, -2, -2, 5, null, null, 5]</td>
+<td>[[0], [-2, -2], [5, 5]]</td>
+<td>Repeated values, sparse levels</td>
+</tr>
+<tr>
+<td>[1, 2, 3, 4, 5, 6, 7]</td>
+<td>[[1], [2, 3], [4, 5, 6, 7]]</td>
+<td>Wide level and child order</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common mistake is to use a loop condition such as <code>i &lt; queue.size</code> that reads the queue length after every removal and insertion. On the official example, it can consume 9 while still processing the root level because adding 9 and 20 increases the queue length. The opposite problem occurs when removing leaf nodes makes the queue shrink.</p>
+<p>Capture the count once instead. In Python, the existing <code>range(len(queue))</code> already does this.</p>
+<h2 id="when-depth-first-search-is-also-a-reasonable-choice"><a class="anchor" href="#when-depth-first-search-is-also-a-reasonable-choice" aria-label="Link to this section">#</a>When depth-first search is also a reasonable choice</h2>
+<p>Another O(n) solution uses depth-first search (DFS) with an explicit depth argument. Create a new result list when visiting a depth for the first time, append the current value to that depth's list, and visit left before right.</p>
+<p>DFS uses O(h) recursive stack space, instead of the O(w) queue space used by BFS. On a wide, shallow tree, DFS can require less auxiliary memory. On a long chain, recursion can exhaust the language's call stack, particularly with the problem's 2,000-node limit in Python.</p>
+<p>I prefer the iterative BFS solution for this particular output contract. It produces each level as a complete unit without recursion or depth indexing, which also makes it easy to adapt to returning the maximum value or the rightmost node on each level.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" rel="noopener">LeetCode 102: Binary Tree Level Order Traversal</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0102-binary-tree-level-order-traversal.kt" target="_blank" rel="noopener">Kotlin solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0102-binary-tree-level-order-traversal.py" target="_blank" rel="noopener">Python solution</a></li>
+</ul>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -154,9 +448,9 @@
   <p class="star-cta-text"><strong>Found this solution helpful?</strong> A star on GitHub is appreciated.</p>
   <a class="btn star-cta-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Star on GitHub</a>
 </aside>
-<nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0098-validate-binary-search-tree/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">98. Validate Binary Search Tree</span></a><a class="pn-link pn-next" href="../../problems/0105-construct-binary-tree-from-preorder-and-inorder-traversal/" rel="next"><span class="pn-label">Next</span><span class="pn-title">105. Construct Binary Tree from Preorder and Inorder Traversal</span></a></nav>
+<nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0098-validate-binary-search-tree/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">98. Validate Binary Search Tree</span></a><a class="pn-link pn-next" href="../../problems/0103-binary-tree-zigzag-level-order-traversal/" rel="next"><span class="pn-label">Next</span><span class="pn-title">103. Binary Tree Zigzag Level Order Traversal</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#understand-the-required-output">Understand the required output</a></li><li class="toc-l2"><a href="#why-walking-the-tree-once-per-depth-wastes-work">Why walking the tree once per depth wastes work</a></li><li class="toc-l2"><a href="#use-breadth-first-search-with-a-fixed-level-boundary">Use breadth-first search with a fixed level boundary</a></li><li class="toc-l2"><a href="#walk-through-the-queue">Walk through the queue</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-algorithm-is-correct">Why the algorithm is correct</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-worth-testing">Edge cases worth testing</a></li><li class="toc-l2"><a href="#when-depth-first-search-is-also-a-reasonable-choice">When depth-first search is also a reasonable choice</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

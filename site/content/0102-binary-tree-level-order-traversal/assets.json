@@ -1,0 +1,21 @@
+{
+  "lc102-bfs-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Three panels show the queue snapshots [3], [9, 20], and [15, 7], with counts 1, 2, and 2. The queue after the third level is empty. The completed output is [[3], [9, 20], [15, 7]].",
+    "caption": "Each pass processes the initial queue length and commits one complete level."
+  },
+  "lc102-bfs-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc102-bfs-flow-fallback.png",
+    "alt": "Animated BFS flowchart showing the tree, fixed queue length, remaining nodes, growing current level and completed result.",
+    "caption": "The fixed count keeps newly enqueued children out of the level currently being processed."
+  },
+  "lc102-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "LeetCode 102, Binary Tree Level Order Traversal. A tree rooted at 3 has children 9 and 20, with 15 and 7 under 20. The three completed levels are [3], [9, 20], and [15, 7]. Capture the queue size before processing each level.",
+    "caption": "Breadth-first traversal groups nodes by depth with a fixed queue size for each level."
+  }
+}

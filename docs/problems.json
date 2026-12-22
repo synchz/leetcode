@@ -213,7 +213,7 @@
     "difficulty": "Medium",
     "date": "2026-12-21",
     "slug": "0098-validate-binary-search-tree",
-    "article": false
+    "article": true
   },
   {
     "number": 102,
@@ -221,6 +221,14 @@
     "difficulty": "Medium",
     "date": "2026-12-21",
     "slug": "0102-binary-tree-level-order-traversal",
+    "article": true
+  },
+  {
+    "number": 103,
+    "title": "Binary Tree Zigzag Level Order Traversal",
+    "difficulty": "Medium",
+    "date": "2026-12-22",
+    "slug": "0103-binary-tree-zigzag-level-order-traversal",
     "article": false
   },
   {
@@ -286,6 +294,14 @@
     "date": "2026-12-18",
     "slug": "0129-sum-root-to-leaf-numbers",
     "article": true
+  },
+  {
+    "number": 130,
+    "title": "Surrounded Regions",
+    "difficulty": "Medium",
+    "date": "2026-12-22",
+    "slug": "0130-surrounded-regions",
+    "article": false
   },
   {
     "number": 134,
@@ -374,6 +390,14 @@
     "date": "2026-12-20",
     "slug": "0199-binary-tree-right-side-view",
     "article": true
+  },
+  {
+    "number": 200,
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "date": "2026-12-22",
+    "slug": "0200-number-of-islands",
+    "article": false
   },
   {
     "number": 202,

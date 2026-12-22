@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>98. Validate Binary Search Tree · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 98. Validate Binary Search Tree (Medium) solved in Kotlin and Python. Run an iterative inorder traversal with a stack and remember the previously visited value. In a valid BST inorder values are strictly increasing, so if any value is not greater than the previous one, the tree is invalid.">
+<meta name="description" content="Checking the immediate children of a node is not enough to validate a binary search tree. A descendant can satisfy its parent&#x27;s ordering rule and still violate a constraint imposed by an ancestor.">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="98. Validate Binary Search Tree · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 98. Validate Binary Search Tree (Medium) solved in Kotlin and Python. Run an iterative inorder traversal with a stack and remember the previously visited value. In a valid BST inorder values are strictly increasing, so if any value is not greater than the previous one, the tree is invalid.">
+<meta property="og:description" content="Checking the immediate children of a node is not enough to validate a binary search tree. A descendant can satisfy its parent&#x27;s ordering rule and still violate a constraint imposed by an ancestor.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">98. Validate Binary Search Tree</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#98</p>
   <h1>Validate Binary Search Tree</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-21">2026-12-21</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -50,12 +50,276 @@
   <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
   <dl><div><dt>Runtime</dt><dd>2 ms</dd></div><div><dt>Memory</dt><dd>21.02 MB</dd></div></dl>
 </div></section>
+<figure class="cover"><a href="assets/lc98-cover.png" class="zoom"><img src="assets/lc98-cover.png" alt="Validate Binary Search Tree cover image" width="1600" height="900" decoding="async" fetchpriority="high"></a></figure>
+<article class="prose article-body">
+<p>Checking the immediate children of a node is not enough to validate a binary search tree. A descendant can satisfy its parent's ordering rule and still violate a constraint imposed by an ancestor.</p>
+<p>LeetCode 98 is a useful exercise in turning that global constraint into a local comparison during traversal.</p>
+<h2 id="the-task"><a class="anchor" href="#the-task" aria-label="Link to this section">#</a>The task</h2>
+<p>Given the root of a binary tree, return whether the entire tree satisfies the binary search tree (BST) property. Every value in a node's left subtree must be smaller than the node's value, and every value in its right subtree must be larger. Equality is invalid.</p>
+<p>The <a href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" rel="noopener">official problem</a> is Medium difficulty and belongs to Top Interview 150. There are 1 to 10,000 nodes, and each value can be any signed 32-bit integer, including both endpoints.</p>
+<p>For example, <code>[2, 1, 3]</code> returns <code>true</code>. The input is a level-order representation of the tree, but the function receives a <code>TreeNode</code>, not an array.</p>
+<h2 id="why-comparing-children-fails"><a class="anchor" href="#why-comparing-children-fails" aria-label="Link to this section">#</a>Why comparing children fails</h2>
+<p>Consider this example, represented by <code>[10, 5, 15, null, null, 6, 20]</code>:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">        10</span>
+<span class="ln">       /  \</span>
+<span class="ln">      5    15</span>
+<span class="ln">          /  \</span>
+<span class="ln">         6    20</span></code></pre></div>
+<p>Each immediate child is on the correct side of its parent. In particular, 6 is smaller than 15. However, 6 belongs to the right subtree of 10, where every value must be greater than 10. The answer is <code>false</code>.</p>
+<p>One straightforward correct approach is to scan each node's entire left and right subtree, verify their values against the node, and repeat for every descendant. That works, but ancestors and descendants inspect overlapping sets of nodes.</p>
+<p>A chain of n nodes can require roughly (n − 1) + (n − 2) + ... + 1 comparisons. We can avoid those repeated scans by choosing a traversal whose order already encodes the BST property.</p>
+<h2 id="derive-the-inorder-approach"><a class="anchor" href="#derive-the-inorder-approach" aria-label="Link to this section">#</a>Derive the inorder approach</h2>
+<p>Inorder traversal visits the left subtree, then the current node, then the right subtree. In a valid BST, this produces a strictly increasing sequence.</p>
+<p>For the example above, the full inorder sequence would be <code>5, 10, 6, 15, 20</code>. The first violation occurs when 6 follows 10. We can stop immediately without visiting 15 or 20.</p>
+<p>There is no need to store the complete sequence. Keep only the last visited value and compare it with the next one.</p>
+<p>The iterative version uses:</p>
+<ul>
+<li>A stack of nodes whose left paths are being explored and whose values have not yet been visited.</li>
+<li>A current traversal pointer, <code>node</code>, used to descend left or begin a right subtree.</li>
+<li>A nullable <code>prev</code>, which holds the last value accepted in inorder traversal.</li>
+</ul>
+<p>Push nodes while following left links. Once there is no further left node, pop the stack and visit that node. If a previous value exists and the current value is less than or equal to it, return <code>false</code>. Otherwise, update <code>prev</code> and continue from the popped node's right child.</p>
+<p>This repeats until the stack is empty and there is no subtree left to explore.</p>
+<h2 id="walk-through-the-ancestor-violation"><a class="anchor" href="#walk-through-the-ancestor-violation" aria-label="Link to this section">#</a>Walk through the ancestor violation</h2>
+<p>The stack below is written from bottom to top. A node is visited only after it is popped; pushing a node does not validate its value yet.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Stack after operation</th>
+<th>Previous value</th>
+<th>Next action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Push 10, descend to 5</td>
+<td>[10]</td>
+<td>None</td>
+<td>Push 5</td>
+</tr>
+<tr>
+<td>Push 5, reach null</td>
+<td>[10, 5]</td>
+<td>None</td>
+<td>Pop 5</td>
+</tr>
+<tr>
+<td>Pop and accept 5</td>
+<td>[10]</td>
+<td>5</td>
+<td>Right child is null</td>
+</tr>
+<tr>
+<td>Pop and accept 10</td>
+<td>[]</td>
+<td>10</td>
+<td>Move to 15</td>
+</tr>
+<tr>
+<td>Push 15, descend to 6</td>
+<td>[15]</td>
+<td>10</td>
+<td>Push 6</td>
+</tr>
+<tr>
+<td>Push 6, reach null</td>
+<td>[15, 6]</td>
+<td>10</td>
+<td>Pop 6</td>
+</tr>
+<tr>
+<td>Pop 6, compare 6 &lt;= 10</td>
+<td>[15]</td>
+<td>10 (unchanged)</td>
+<td>Return false</td>
+</tr>
+</tbody>
+</table></div>
+<p>After accepting 10, the traversal enters the right subtree. The next value to visit is 6, not 15. Predict the comparison before the stack pops 6: is 6 strictly greater than 10?</p>
+<p>It is not, so the algorithm returns <code>false</code> before updating <code>prev</code> or visiting the remaining nodes.</p>
+<figure class="figure"><a href="assets/lc98-inorder-validation.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc98-inorder-validation.gif" alt="Animated inorder stack and flowchart for the tree rooted at 10. The accepted values are 5 and 10, then 6 fails the strict increasing check."></a><figcaption>The stack retains 15 when 6 fails the comparison. Early termination avoids visiting the remaining values.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc98-inorder-validation-fallback.png" class="zoom"><img src="assets/lc98-inorder-validation-fallback.png" alt="Validate Binary Search Tree illustration" width="1600" height="900" loading="lazy" decoding="async"></a></figure>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Run an iterative inorder traversal with a stack and remember the previously visited value. In a valid BST inorder values are strictly increasing, so if any value is not greater than the previous one, the tree is invalid.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(h)</code><span class="cx-detail">,  space where h is the height of the tree</span></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>The following implementation uses an explicit stack to avoid recursive calls, even on a deep tree. LeetCode supplies the <code>TreeNode</code> class.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 98. Validate Binary Search Tree</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/validate-binary-search-tree/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Run an iterative inorder traversal with a stack and remember the previously</span></span>
+<span class="ln"><span class="tok-c">//   visited value. In a valid BST inorder values are strictly increasing, so if</span></span>
+<span class="ln"><span class="tok-c">//   any value is not greater than the previous one, the tree is invalid.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(n) time, O(h) space where h is the height of the tree</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">isValidBST</span>(root: <span class="tok-t">TreeNode</span>?): <span class="tok-t">Boolean</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> stack = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">TreeNode</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">var</span> node = root</span>
+<span class="ln">        <span class="tok-k">var</span> prev: <span class="tok-t">Int</span>? = <span class="tok-l">null</span></span>
+<span class="ln">        <span class="tok-k">while</span> (stack.<span class="tok-f">isNotEmpty</span>() || node != <span class="tok-l">null</span>) {</span>
+<span class="ln">            <span class="tok-k">while</span> (node != <span class="tok-l">null</span>) {</span>
+<span class="ln">                stack.<span class="tok-f">addLast</span>(node)</span>
+<span class="ln">                node = node.left</span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">val</span> cur = stack.<span class="tok-f">removeLast</span>()</span>
+<span class="ln">            <span class="tok-k">if</span> (prev != <span class="tok-l">null</span> &amp;&amp; cur.<span class="tok-s">`val`</span> &lt;= prev) <span class="tok-k">return</span> <span class="tok-l">false</span></span>
+<span class="ln">            prev = cur.<span class="tok-s">`val`</span></span>
+<span class="ln">            node = cur.right</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-l">true</span></span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The inner loop pushes every node along a left path before the algorithm pops the next inorder node. <code>cur</code> refers to that popped node; the outer traversal pointer is updated to <code>cur.right</code> only after the comparison passes.</p>
+<p>Notice the nullable <code>Int?</code> for <code>prev</code>. Using <code>Int.MIN_VALUE</code> as a sentinel would incorrectly reject a valid first node whose value is exactly that minimum. Kotlin's backticks around <code>val</code> access the LeetCode field named after a language keyword.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 98. Validate Binary Search Tree</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/validate-binary-search-tree/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Run an iterative inorder traversal with a stack and remember the previously</span></span>
+<span class="ln"><span class="tok-c">#   visited value. In a valid BST inorder values are strictly increasing, so if</span></span>
+<span class="ln"><span class="tok-c">#   any value is not greater than the previous one, the tree is invalid.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(n) time, O(h) space where h is the height of the tree</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">isValidBST</span>(<span class="tok-l">self</span>, root: <span class="tok-t">Optional</span>[<span class="tok-t">TreeNode</span>]) -&gt; bool:</span>
+<span class="ln">        stack = []</span>
+<span class="ln">        node = root</span>
+<span class="ln">        prev = <span class="tok-l">None</span></span>
+<span class="ln">        <span class="tok-k">while</span> stack <span class="tok-k">or</span> node:</span>
+<span class="ln">            <span class="tok-k">while</span> node:</span>
+<span class="ln">                stack.<span class="tok-f">append</span>(node)</span>
+<span class="ln">                node = node.left</span>
+<span class="ln">            node = stack.<span class="tok-f">pop</span>()</span>
+<span class="ln">            <span class="tok-k">if</span> prev <span class="tok-k">is</span> <span class="tok-k">not</span> <span class="tok-l">None</span> <span class="tok-k">and</span> node.val &lt;= prev:</span>
+<span class="ln">                <span class="tok-k">return</span> <span class="tok-l">False</span></span>
+<span class="ln">            prev = node.val</span>
+<span class="ln">            node = node.right</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-l">True</span></span></code></pre></div>
+<p>Python's list provides the stack through <code>append()</code> and <code>pop()</code>. Here <code>node</code> is reassigned to the popped node, so it serves the role of Kotlin's <code>cur</code> during the comparison.</p>
+<p>Use <code>prev is not None</code> rather than <code>if prev</code>. Zero is a valid previous value, and a truthiness check would skip the comparison after visiting zero. The judge provides <code>TreeNode</code> and the usual typing context for <code>Optional</code>.</p>
+<p>Both versions use the same order: pop, compare, update the previous value only on success, then move right.</p>
+<h2 id="why-the-algorithm-is-correct"><a class="anchor" href="#why-the-algorithm-is-correct" aria-label="Link to this section">#</a>Why the algorithm is correct</h2>
+<p>There are two parts to the reasoning.</p>
+<p>First, every valid BST has a strictly increasing inorder traversal. For each node, its entire left subtree contains smaller values and its right subtree contains larger values. Applying the same property recursively to those subtrees gives increasing sequences that join in increasing order around the node.</p>
+<p>Conversely, suppose a binary tree has a strictly increasing inorder traversal. All nodes in a node's left subtree occur earlier in that sequence, so their values are smaller than its value. Every right subtree node occurs later and must be larger. This reasoning holds for each node, so the tree is a valid BST.</p>
+<p>The loop maintains an invariant: before each new value is checked, all previously accepted inorder values form a strictly increasing prefix, and <code>prev</code> contains its final value if the prefix is nonempty.</p>
+<p>A new value greater than <code>prev</code> preserves the invariant. A value less than or equal to <code>prev</code> breaks it and establishes that the tree is invalid. Strict comparisons also rule out duplicates, even when the duplicate nodes are separated by multiple levels.</p>
+<p>Each node is pushed and popped at most once. Therefore, traversal either terminates early with a violation or exhausts the finite tree. If the loop finishes, the entire inorder sequence is strictly increasing, which establishes the BST property.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let n be the number of nodes and h be the height measured in nodes along the longest root-to-leaf path.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Worst-case time</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rescan each subtree (recursive)</td>
+<td>O(n²)</td>
+<td>O(h)</td>
+</tr>
+<tr>
+<td>Materialize inorder values, then check</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Iterative inorder with previous value</td>
+<td>O(n)</td>
+<td>O(h)</td>
+</tr>
+<tr>
+<td>Recursive DFS with ancestor bounds</td>
+<td>O(n)</td>
+<td>O(h)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rescanning costs O(n²) on a chain because a succession of ancestors revisits almost the same subtree. A recursive implementation that retains no copied lists needs O(h) call stack space. Materializing all inorder values stores n values plus traversal state, even if a violation occurs early in the sequence.</p>
+<p>For the implemented approach, the total number of pushes and pops is at most 2n. Kotlin's <code>ArrayDeque</code> and Python's list provide amortized O(1) operations at the end, with occasional backing storage growth. Each comparison and pointer update takes constant time. That gives O(n) worst-case time overall, with early exit on the first failed comparison.</p>
+<p>The explicit stack contains at most h nodes at once. A balanced tree therefore needs O(log n) auxiliary space. An entirely left-skewed tree can need O(n) stack space; a right-skewed tree needs only a constant number of stack entries. The Boolean return value uses O(1) output space. No copy of the tree or complete traversal sequence is needed.</p>
+<h2 id="edge-cases-worth-testing"><a class="anchor" href="#edge-cases-worth-testing" aria-label="Link to this section">#</a>Edge cases worth testing</h2>
+<p>The examples use level-order notation unless a shape is stated explicitly.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[2, 1, 3]</td>
+<td>true</td>
+<td>Ordinary valid BST</td>
+</tr>
+<tr>
+<td>[5, 1, 4, null, null, 3, 6]</td>
+<td>false</td>
+<td>Invalid right child</td>
+</tr>
+<tr>
+<td>[10, 5, 15, null, null, 6, 20]</td>
+<td>false</td>
+<td>Ancestor violation</td>
+</tr>
+<tr>
+<td>[2, 2, 3]</td>
+<td>false</td>
+<td>Equality is rejected</td>
+</tr>
+<tr>
+<td>[0, null, 0]</td>
+<td>false</td>
+<td>Previous value zero is not absent</td>
+</tr>
+<tr>
+<td>[-2147483648]</td>
+<td>true</td>
+<td>Minimum integer as the first value</td>
+</tr>
+<tr>
+<td>[2147483647, -2147483648]</td>
+<td>true</td>
+<td>Both signed integer endpoints</td>
+</tr>
+<tr>
+<td>10,000 nodes in a descending left chain</td>
+<td>true</td>
+<td>Maximum-depth valid input</td>
+</tr>
+<tr>
+<td>10,000 nodes in an ascending right chain</td>
+<td>true</td>
+<td>Deep traversal without recursion</td>
+</tr>
+</tbody>
+</table></div>
+<p>A null root is outside the official input range, but both implementations naturally return <code>true</code> for an empty tree.</p>
+<p>The common mistake is using <code>&lt;</code> instead of <code>&lt;=</code> to detect a violation. That accepts duplicates even though the problem explicitly requires strict ordering.</p>
+<h2 id="when-ancestor-bounds-are-a-better-fit"><a class="anchor" href="#when-ancestor-bounds-are-a-better-fit" aria-label="Link to this section">#</a>When ancestor bounds are a better fit</h2>
+<p>Another linear-time solution passes an exclusive lower bound and upper bound into every subtree. The left child inherits the lower bound and receives its parent's value as the upper bound. The right child receives its parent's value as the lower bound and inherits the upper bound.</p>
+<p>This has the advantage of rejecting a value as soon as it violates any ancestor constraint, even before exploring its left subtree. Bounds must represent absence without excluding valid integer endpoints: nullable bounds or sufficiently wide integer sentinels work in Kotlin.</p>
+<p>For this problem, iterative inorder is a good default when the interview asks for a Boolean and tree depth may reach 10,000 nodes. It stores one earlier value and avoids recursive call-stack limits. Use explicit bounds when locating an invalid node and explaining which ancestor constraint was violated matters to the caller.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" rel="noopener">LeetCode 98: Validate Binary Search Tree</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0098-validate-binary-search-tree.kt" target="_blank" rel="noopener">Kotlin solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0098-validate-binary-search-tree.py" target="_blank" rel="noopener">Python solution</a></li>
+</ul>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -132,7 +396,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0092-reverse-linked-list-ii/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">92. Reverse Linked List II</span></a><a class="pn-link pn-next" href="../../problems/0102-binary-tree-level-order-traversal/" rel="next"><span class="pn-label">Next</span><span class="pn-title">102. Binary Tree Level Order Traversal</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-task">The task</a></li><li class="toc-l2"><a href="#why-comparing-children-fails">Why comparing children fails</a></li><li class="toc-l2"><a href="#derive-the-inorder-approach">Derive the inorder approach</a></li><li class="toc-l2"><a href="#walk-through-the-ancestor-violation">Walk through the ancestor violation</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-algorithm-is-correct">Why the algorithm is correct</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-worth-testing">Edge cases worth testing</a></li><li class="toc-l2"><a href="#when-ancestor-bounds-are-a-better-fit">When ancestor bounds are a better fit</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

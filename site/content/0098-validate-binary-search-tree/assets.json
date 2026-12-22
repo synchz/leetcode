@@ -1,0 +1,15 @@
+{
+  "lc98-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "lc98-inorder-validation-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "lc98-inorder-validation.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc98-inorder-validation-fallback.png"
+  }
+}
