@@ -68,6 +68,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-22 | 103 | [Binary Tree Zigzag Level Order Traversal](https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/) | Medium | 2 | [Kotlin](kotlin/0103-binary-tree-zigzag-level-order-traversal.kt), [Python](python/0103-binary-tree-zigzag-level-order-traversal.py) |
 | 2026-12-22 | 200 | [Number of Islands](https://leetcode.com/problems/number-of-islands/) | Medium | 2 | [Kotlin](kotlin/0200-number-of-islands.kt), [Python](python/0200-number-of-islands.py) |
 | 2026-12-22 | 130 | [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) | Medium | 2 | [Kotlin](kotlin/0130-surrounded-regions.kt), [Python](python/0130-surrounded-regions.py) |
+| 2026-12-23 | 133 | [Clone Graph](https://leetcode.com/problems/clone-graph/) | Medium | 2 | [Kotlin](kotlin/0133-clone-graph.kt), [Python](python/0133-clone-graph.py) |
+| 2026-12-23 | 207 | [Course Schedule](https://leetcode.com/problems/course-schedule/) | Medium | 2 | [Kotlin](kotlin/0207-course-schedule.kt), [Python](python/0207-course-schedule.py) |
 
 ## License
 

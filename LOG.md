@@ -122,6 +122,10 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-22 | 200. Number of Islands | Kotlin | Accepted | 197 ms | 60.62 MB | 0 |
 | 2026-12-22 | 130. Surrounded Regions | Python | Accepted | 3 ms | 22.12 MB | 2 |
 | 2026-12-22 | 130. Surrounded Regions | Kotlin | Accepted | 23 ms | 55.43 MB | 0 |
+| 2026-12-23 | 133. Clone Graph | Kotlin | Accepted | 163 ms | 50.73 MB | 2 |
+| 2026-12-23 | 133. Clone Graph | Python | Accepted | 49 ms | 19.68 MB | 0 |
+| 2026-12-23 | 207. Course Schedule | Kotlin | Accepted | 24 ms | 53.33 MB | 2 |
+| 2026-12-23 | 207. Course Schedule | Python | Accepted | 2 ms | 20.18 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -148,3 +152,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-20 | 6 | 6 |
 | 2026-12-21 | 6 | 6 |
 | 2026-12-22 | 6 | 6 |
+| 2026-12-23 | 4 | 6 |
