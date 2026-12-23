@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>200. Number of Islands · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 200. Number of Islands (Medium) solved in Kotlin and Python. Scan the grid. Each unvisited land cell starts a new island: count it, then flood fill its connected land with an iterative stack, marking cells as water in place so nothing is visited twice.">
+<meta name="description" content="The important decision in Number of Islands is when to mark a cell as visited. If two neighboring cells can add the same piece of land to the stack, the traversal does unnecessary work. Marking it when it enters the stack avoids that problem.">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="200. Number of Islands · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 200. Number of Islands (Medium) solved in Kotlin and Python. Scan the grid. Each unvisited land cell starts a new island: count it, then flood fill its connected land with an iterative stack, marking cells as water in place so nothing is visited twice.">
+<meta property="og:description" content="The important decision in Number of Islands is when to mark a cell as visited. If two neighboring cells can add the same piece of land to the stack, the traversal does unnecessary work. Marking it when it enters the stack avoids that problem.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">200. Number of Islands</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#200</p>
   <h1>Number of Islands</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-22">2026-12-22</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/number-of-islands/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -50,12 +50,296 @@
   <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
   <dl><div><dt>Runtime</dt><dd>249 ms</dd></div><div><dt>Memory</dt><dd>21.29 MB</dd></div></dl>
 </div></section>
-
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Scan the grid. Each unvisited land cell starts a new island: count it, then flood fill its connected land with an iterative stack, marking cells as water in place so nothing is visited twice.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(m*n)</code><span class="cx-detail">,  space in the worst case</span></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<figure class="cover"><a href="assets/lc200-cover.png" class="zoom"><img src="assets/lc200-cover.png" alt="Number of Islands cover image" width="1200" height="675" decoding="async" fetchpriority="high"></a></figure>
+<article class="prose article-body">
+<p>The important decision in Number of Islands is when to mark a cell as visited. If two neighboring cells can add the same piece of land to the stack, the traversal does unnecessary work. Marking it when it enters the stack avoids that problem.</p>
+<p>Once every cell belonging to an island has been marked, the next unvisited land cell must belong to a different island. That gives us a simple way to count connected components without building a separate graph.</p>
+<h2 id="what-the-problem-asks"><a class="anchor" href="#what-the-problem-asks" aria-label="Link to this section">#</a>What the problem asks</h2>
+<p><a href="https://leetcode.com/problems/number-of-islands/" target="_blank" rel="noopener">LeetCode 200: Number of Islands</a> is a Medium problem. Given a rectangular grid of characters, count the distinct groups of land cells. A <code>&#x27;1&#x27;</code> represents land, and <code>&#x27;0&#x27;</code> represents water. Cells connect through shared horizontal or vertical edges, never through corners.</p>
+<p>For example, take the second example from the problem:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">grid =</span>
+<span class="ln">1 1 0 0 0</span>
+<span class="ln">1 1 0 0 0</span>
+<span class="ln">0 0 1 0 0</span>
+<span class="ln">0 0 0 1 1</span>
+<span class="ln"></span>
+<span class="ln">Output: 3</span></code></pre></div>
+<p>The cell at (2, 2) touches the first group and the last group diagonally. It still forms an island of its own. Coordinates in this article are zero-based.</p>
+<p>The grid has between 1 and 300 rows and between 1 and 300 columns. Every cell contains one of the two characters. Therefore, the largest possible grid contains 90,000 cells. The required interface returns a single integer.</p>
+<h2 id="why-counting-land-cells-does-not-work"><a class="anchor" href="#why-counting-land-cells-does-not-work" aria-label="Link to this section">#</a>Why counting land cells does not work</h2>
+<p>The example contains seven land cells, but only three islands. Counting every <code>1</code> treats adjacent pieces of the same island as separate groups.</p>
+<p>One way to correct this is to start a traversal from every land cell and identify its entire connected group. For example, count a group only when the starting cell is the first cell of that group in row-major order. A fresh visited set lets each traversal find that first cell, but it repeatedly explores the same land. On an all-land grid of N cells, starting a full traversal from every cell requires O(N²) time.</p>
+<p>We can avoid repeated traversals by retaining visited information across the scan. A separate Boolean matrix would work. Since the problem permits changing the input grid, we can also replace visited land with water. Both methods allow a later scan to distinguish undiscovered land from cells that are already counted.</p>
+<h2 id="deriving-the-iterative-dfs-solution"><a class="anchor" href="#deriving-the-iterative-dfs-solution" aria-label="Link to this section">#</a>Deriving the iterative DFS solution</h2>
+<p>Treat each land cell as a vertex in a graph. Its possible edges are the four orthogonal neighbors. There is no need to construct adjacency lists because we can calculate those neighbors directly from a pair of coordinates.</p>
+<p>Scan the grid row by row. When <code>grid[r][c]</code> is water, move on. Otherwise, increment <code>count</code> and start a depth-first search (DFS) from that cell.</p>
+<p>The stack holds discovered land cells whose neighbors still need to be examined. Mark a cell as <code>&#x27;0&#x27;</code> immediately before adding it to the stack. When we remove the most recently added cell, check its neighbors in this order: down, up, right, left. Any valid neighbor that is still land is marked and pushed.</p>
+<p>Once the stack is empty, the entire connected island has been processed. Continue the original scan where it stopped.</p>
+<p>I prefer an explicit stack here because the largest input can contain 90,000 connected land cells. A recursive DFS can reach a depth proportional to the number of cells, which risks exceeding the language runtime's call stack limit.</p>
+<h2 id="walk-through-all-three-islands"><a class="anchor" href="#walk-through-all-three-islands" aria-label="Link to this section">#</a>Walk through all three islands</h2>
+<p>The stack is shown from bottom to top, so its rightmost entry is removed next. In the visual, visited cells display <code>0</code> with an outline that identifies their original island.</p>
+<figure class="figure"><a href="assets/lc200-dfs-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc200-dfs-flow.gif" alt="Animated DFS flowchart showing the grid, scan position, stack, and count until all three islands are consumed"></a></figure>
+<p>At (0, 0), the scan finds land. Set <code>count = 1</code>, mark the cell as water, and push (0, 0).</p>
+<p>Pop (0, 0). Its down neighbor (1, 0) and right neighbor (0, 1) are land. Mark both before pushing them. The stack is now <code>[(1, 0), (0, 1)]</code>.</p>
+<p>Which cell gets popped next? Since this is a stack, (0, 1) comes out first. It discovers (1, 1). When (1, 1) subsequently checks (1, 0), that cell is already marked as water even though it is still waiting on the stack. It is not added again.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Stack after processing</th>
+<th style="text-align: right">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discover (0, 0)</td>
+<td>[(0,0)]</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>Pop (0, 0)</td>
+<td>[(1,0), (0,1)]</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>Pop (0, 1)</td>
+<td>[(1,0), (1,1)]</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>Pop (1, 1)</td>
+<td>[(1,0)]</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>Pop (1, 0)</td>
+<td>[]</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>Discover and pop (2, 2)</td>
+<td>[]</td>
+<td style="text-align: right">2</td>
+</tr>
+<tr>
+<td>Discover (3, 3)</td>
+<td>[(3,3)]</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td>Pop (3, 3)</td>
+<td>[(3,4)]</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td>Pop (3, 4)</td>
+<td>[]</td>
+<td style="text-align: right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>After processing the first group, the row-by-row scan skips its four marked cells. It reaches (2, 2), the second island. The last group starts at (3, 3), and its traversal also marks (3, 4).</p>
+<p>At the end of the scan, all grid cells contain water and <code>count</code> is 3.</p>
+<figure class="figure figure-wide"><a href="assets/lc200-dfs-flow-fallback.png" class="zoom"><img src="assets/lc200-dfs-flow-fallback.png" alt="Number of Islands illustration" width="1200" height="675" loading="lazy" decoding="async"></a></figure>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 200. Number of Islands</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/number-of-islands/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Scan the grid. Each unvisited land cell starts a new island: count it, then flood</span></span>
+<span class="ln"><span class="tok-c">//   fill its connected land with an iterative stack, marking cells as water in place</span></span>
+<span class="ln"><span class="tok-c">//   so nothing is visited twice.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(m*n) time, O(m*n) space in the worst case</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">numIslands</span>(grid: <span class="tok-t">Array</span>&lt;<span class="tok-t">CharArray</span>&gt;): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> rows = grid.size</span>
+<span class="ln">        <span class="tok-k">val</span> cols = grid[<span class="tok-n">0</span>].size</span>
+<span class="ln">        <span class="tok-k">var</span> count = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">val</span> dirs = <span class="tok-f">arrayOf</span>(<span class="tok-f">intArrayOf</span>(<span class="tok-n">1</span>, <span class="tok-n">0</span>), <span class="tok-f">intArrayOf</span>(-<span class="tok-n">1</span>, <span class="tok-n">0</span>), <span class="tok-f">intArrayOf</span>(<span class="tok-n">0</span>, <span class="tok-n">1</span>), <span class="tok-f">intArrayOf</span>(<span class="tok-n">0</span>, -<span class="tok-n">1</span>))</span>
+<span class="ln">        <span class="tok-k">for</span> (r <span class="tok-k">in</span> <span class="tok-n">0</span> until rows) {</span>
+<span class="ln">            <span class="tok-k">for</span> (c <span class="tok-k">in</span> <span class="tok-n">0</span> until cols) {</span>
+<span class="ln">                <span class="tok-k">if</span> (grid[r][c] != <span class="tok-s">&#x27;1&#x27;</span>) <span class="tok-k">continue</span></span>
+<span class="ln">                count++</span>
+<span class="ln">                grid[r][c] = <span class="tok-s">&#x27;0&#x27;</span></span>
+<span class="ln">                <span class="tok-k">val</span> stack = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">IntArray</span>&gt;()</span>
+<span class="ln">                stack.<span class="tok-f">addLast</span>(<span class="tok-f">intArrayOf</span>(r, c))</span>
+<span class="ln">                <span class="tok-k">while</span> (stack.<span class="tok-f">isNotEmpty</span>()) {</span>
+<span class="ln">                    <span class="tok-k">val</span> cur = stack.<span class="tok-f">removeLast</span>()</span>
+<span class="ln">                    <span class="tok-k">for</span> (d <span class="tok-k">in</span> dirs) {</span>
+<span class="ln">                        <span class="tok-k">val</span> nx = cur[<span class="tok-n">0</span>] + d[<span class="tok-n">0</span>]</span>
+<span class="ln">                        <span class="tok-k">val</span> ny = cur[<span class="tok-n">1</span>] + d[<span class="tok-n">1</span>]</span>
+<span class="ln">                        <span class="tok-k">if</span> (nx <span class="tok-k">in</span> <span class="tok-n">0</span> until rows &amp;&amp; ny <span class="tok-k">in</span> <span class="tok-n">0</span> until cols &amp;&amp; grid[nx][ny] == <span class="tok-s">&#x27;1&#x27;</span>) {</span>
+<span class="ln">                            grid[nx][ny] = <span class="tok-s">&#x27;0&#x27;</span></span>
+<span class="ln">                            stack.<span class="tok-f">addLast</span>(<span class="tok-f">intArrayOf</span>(nx, ny))</span>
+<span class="ln">                        }</span>
+<span class="ln">                    }</span>
+<span class="ln">                }</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> count</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The <code>dirs</code> array stores the four row and column offsets. Each stack entry is an <code>IntArray</code> containing two coordinates. <code>addLast</code> and <code>removeLast</code> implement last-in, first-out behavior on Kotlin's <code>ArrayDeque</code>.</p>
+<p>The range checks must come before reading <code>grid[nx][ny]</code>. Kotlin's short-circuiting <code>&amp;&amp;</code> prevents the array access when either index is outside the grid. Notice that Kotlin uses character literals such as <code>&#x27;1&#x27;</code>, not the integer 1.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">from</span> typing <span class="tok-k">import</span> <span class="tok-t">List</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-c"># 200. Number of Islands</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/number-of-islands/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Scan the grid. Each unvisited land cell starts a new island: count it, then flood</span></span>
+<span class="ln"><span class="tok-c">#   fill its connected land with an iterative stack, marking cells as water in place</span></span>
+<span class="ln"><span class="tok-c">#   so nothing is visited twice.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(m*n) time, O(m*n) space in the worst case</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">numIslands</span>(<span class="tok-l">self</span>, grid: <span class="tok-t">List</span>[<span class="tok-t">List</span>[str]]) -&gt; int:</span>
+<span class="ln">        rows, cols = <span class="tok-b">len</span>(grid), <span class="tok-b">len</span>(grid[<span class="tok-n">0</span>])</span>
+<span class="ln">        count = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">for</span> r <span class="tok-k">in</span> <span class="tok-b">range</span>(rows):</span>
+<span class="ln">            <span class="tok-k">for</span> c <span class="tok-k">in</span> <span class="tok-b">range</span>(cols):</span>
+<span class="ln">                <span class="tok-k">if</span> grid[r][c] != <span class="tok-s">&quot;1&quot;</span>:</span>
+<span class="ln">                    <span class="tok-k">continue</span></span>
+<span class="ln">                count += <span class="tok-n">1</span></span>
+<span class="ln">                grid[r][c] = <span class="tok-s">&quot;0&quot;</span></span>
+<span class="ln">                stack = [(r, c)]</span>
+<span class="ln">                <span class="tok-k">while</span> stack:</span>
+<span class="ln">                    x, y = stack.<span class="tok-f">pop</span>()</span>
+<span class="ln">                    <span class="tok-k">for</span> nx, ny <span class="tok-k">in</span> ((x + <span class="tok-n">1</span>, y), (x - <span class="tok-n">1</span>, y), (x, y + <span class="tok-n">1</span>), (x, y - <span class="tok-n">1</span>)):</span>
+<span class="ln">                        <span class="tok-k">if</span> <span class="tok-n">0</span> &lt;= nx &lt; rows <span class="tok-k">and</span> <span class="tok-n">0</span> &lt;= ny &lt; cols <span class="tok-k">and</span> grid[nx][ny] == <span class="tok-s">&quot;1&quot;</span>:</span>
+<span class="ln">                            grid[nx][ny] = <span class="tok-s">&quot;0&quot;</span></span>
+<span class="ln">                            stack.<span class="tok-f">append</span>((nx, ny))</span>
+<span class="ln">        <span class="tok-k">return</span> count</span></code></pre></div>
+<p>Python uses a list of coordinate tuples as its stack. <code>append()</code> adds an entry to the end, and <code>pop()</code> removes the last entry. The chained comparisons check boundaries before indexing the grid.</p>
+<p>The import makes the type annotation usable outside LeetCode's environment. The traversal logic is identical to the Kotlin implementation.</p>
+<h2 id="why-the-algorithm-is-correct"><a class="anchor" href="#why-the-algorithm-is-correct" aria-label="Link to this section">#</a>Why the algorithm is correct</h2>
+<p>Consider the invariant just before the scan starts a new island: every previously counted island has been completely marked as water, and no land cell from a different island has been changed.</p>
+<p>When we find an unmarked land cell, it cannot belong to any previously counted island, by the invariant. Incrementing <code>count</code> therefore accounts for a new group.</p>
+<p>Every cell inserted during DFS is connected to the starting cell by a path of land. The traversal cannot cross water or take a diagonal step, so it never marks land from another island.</p>
+<p>It also cannot miss any part of the current island. Suppose a reachable cell remains unmarked when the stack becomes empty. Along a path from the starting point to that cell, consider the first unmarked cell. Its predecessor was discovered and eventually popped. During that pop, the algorithm checked the unmarked neighbor and would have marked and pushed it. This is a contradiction.</p>
+<p>Every pushed cell is marked first, so it can be pushed only once. The finite grid guarantees that the traversal terminates. The invariant is restored before the scan continues. When all positions have been inspected, no uncounted island remains, and <code>count</code> equals the number of connected components.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let m be the number of rows, n the number of columns, and N = m × n.</p>
+<p>The outer loop inspects N cells. Even if a cell has already been marked by DFS, the scan checks it once. Each original land cell enters and leaves the stack at most once, and each pop checks exactly four possible neighbors.</p>
+<p>The stack operations have amortized O(1) cost, so the traversal and scan together require O(m × n) time in the worst case. Array and list capacity growth is included in that amortized bound. Any algorithm must inspect every cell in the worst case to rule out an isolated island somewhere in the grid.</p>
+<p>The explicit stack may hold O(m × n) coordinate pairs in the worst case. Both Kotlin's two-element arrays and Python's two-element tuples use constant space per entry. Replacing land with water removes the need for a separate visited matrix, but it does not eliminate this stack cost. The single integer output requires O(1) space.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Worst-case time</th>
+<th>Auxiliary space</th>
+<th>Changes input?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repeated DFS from every land cell with fresh visited state</td>
+<td>O(N²)</td>
+<td>O(N)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Recursive DFS with in-place marking</td>
+<td>O(N)</td>
+<td>O(N) call stack</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Iterative DFS with in-place marking</td>
+<td>O(N)</td>
+<td>O(N) explicit stack</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Iterative DFS with separate visited matrix</td>
+<td>O(N)</td>
+<td>O(N)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>BFS with in-place marking</td>
+<td>O(N)</td>
+<td>O(N) upper bound</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="edge-cases-to-check"><a class="anchor" href="#edge-cases-to-check" aria-label="Link to this section">#</a>Edge cases to check</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input (one string per row)</th>
+<th style="text-align: right">Expected islands</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[&quot;0&quot;]</td>
+<td style="text-align: right">0</td>
+<td>No land</td>
+</tr>
+<tr>
+<td>[&quot;1&quot;]</td>
+<td style="text-align: right">1</td>
+<td>Single land cell</td>
+</tr>
+<tr>
+<td>[&quot;11&quot;, &quot;11&quot;]</td>
+<td style="text-align: right">1</td>
+<td>A fully connected block</td>
+</tr>
+<tr>
+<td>[&quot;10&quot;, &quot;01&quot;]</td>
+<td style="text-align: right">2</td>
+<td>Touching corners do not connect</td>
+</tr>
+<tr>
+<td>[&quot;10101&quot;]</td>
+<td style="text-align: right">3</td>
+<td>Separate groups in one row</td>
+</tr>
+<tr>
+<td>[&quot;1&quot;, &quot;0&quot;, &quot;1&quot;]</td>
+<td style="text-align: right">2</td>
+<td>Separate groups in one column</td>
+</tr>
+<tr>
+<td>A 300 by 300 all-land grid</td>
+<td style="text-align: right">1</td>
+<td>One large component</td>
+</tr>
+<tr>
+<td>A 300 by 300 alternating checkerboard</td>
+<td style="text-align: right">45,000</td>
+<td>Every land cell is isolated</td>
+</tr>
+</tbody>
+</table></div>
+<p>An empty grid is outside the stated constraints. Both repository implementations assume at least one row and one column.</p>
+<h2 id="common-mistake-marking-on-pop"><a class="anchor" href="#common-mistake-marking-on-pop" aria-label="Link to this section">#</a>Common mistake: marking on pop</h2>
+<p>In the example, (1, 0) is still pending when (1, 1) checks its neighbors. If the algorithm marks a cell only when popping it, (1, 0) may be added again before its original stack entry is processed.</p>
+<p>A carefully written implementation that skips already visited entries on pop can still produce the correct count, but it allows redundant stack entries and processing checks. Marking on push prevents duplication at the source and makes the invariant easier to explain.</p>
+<h2 id="when-to-choose-bfs-instead"><a class="anchor" href="#when-to-choose-bfs-instead" aria-label="Link to this section">#</a>When to choose BFS instead</h2>
+<p>Breadth-first search can solve the same problem by replacing the stack with a queue. Each newly discovered cell must still be marked before enqueueing. BFS processes cells in increasing distance from the island's starting point, but distance does not affect the number of islands.</p>
+<p>If the caller needs the original grid again, use a separate visited matrix instead of changing land to water. Copying the grid is another option, though it also costs O(m × n) time and space.</p>
+<p>The same connected-component pattern can be adapted to find the largest island by incrementing an area counter for each discovered cell. If the task instead allows diagonal connections, extend the neighbor offsets to include all eight directions.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/number-of-islands/" target="_blank" rel="noopener">LeetCode 200: Number of Islands</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0200-number-of-islands.kt" target="_blank" rel="noopener">Kotlin solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0200-number-of-islands.py" target="_blank" rel="noopener">Python solution</a></li>
+</ul>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -146,7 +430,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0199-binary-tree-right-side-view/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">199. Binary Tree Right Side View</span></a><a class="pn-link pn-next" href="../../problems/0202-happy-number/" rel="next"><span class="pn-label">Next</span><span class="pn-title">202. Happy Number</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#what-the-problem-asks">What the problem asks</a></li><li class="toc-l2"><a href="#why-counting-land-cells-does-not-work">Why counting land cells does not work</a></li><li class="toc-l2"><a href="#deriving-the-iterative-dfs-solution">Deriving the iterative DFS solution</a></li><li class="toc-l2"><a href="#walk-through-all-three-islands">Walk through all three islands</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-algorithm-is-correct">Why the algorithm is correct</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-to-check">Edge cases to check</a></li><li class="toc-l2"><a href="#common-mistake-marking-on-pop">Common mistake: marking on pop</a></li><li class="toc-l2"><a href="#when-to-choose-bfs-instead">When to choose BFS instead</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

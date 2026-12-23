@@ -1,0 +1,14 @@
+{
+  "lc200-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "lc200-dfs-flow-fallback.png": {
+    "role": "inline",
+    "placement": "after-walkthrough"
+  },
+  "lc200-dfs-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough"
+  }
+}

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>103. Binary Tree Zigzag Level Order Traversal · Kotlin &amp; Python DSA</title>
-<meta name="description" content="LeetCode 103. Binary Tree Zigzag Level Order Traversal (Medium) solved in Kotlin and Python. Run a BFS with a queue, level by level, and flip a direction flag after each level. On right-to-left levels, reverse the collected values before adding the level to the result.">
+<meta name="description" content="LeetCode 103 | Medium | Top Interview 150">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="103. Binary Tree Zigzag Level Order Traversal · Kotlin &amp; Python DSA">
-<meta property="og:description" content="LeetCode 103. Binary Tree Zigzag Level Order Traversal (Medium) solved in Kotlin and Python. Run a BFS with a queue, level by level, and flip a direction flag after each level. On right-to-left levels, reverse the collected values before adding the level to the result.">
+<meta property="og:description" content="LeetCode 103 | Medium | Top Interview 150">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -31,14 +31,14 @@
 </header>
 <main id="main" tabindex="-1">
 
-<div class="container problem-layout">
+<div class="container problem-layout with-toc">
   <div class="problem-main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">103. Binary Tree Zigzag Level Order Traversal</li></ol></nav>
 <header class="problem-head">
   <p class="problem-num">#103</p>
   <h1>Binary Tree Zigzag Level Order Traversal</h1>
   <div class="problem-meta">
-    <span class="badge diff diff-medium">Medium</span>
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
     <span class="meta-item">Solved <time datetime="2026-12-22">2026-12-22</time></span>
   </div>
   <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
@@ -50,12 +50,270 @@
   <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python<span class="result ok">Accepted</span></div>
   <dl><div><dt>Runtime</dt><dd>0 ms</dd></div><div><dt>Memory</dt><dd>19.34 MB</dd></div></dl>
 </div></section>
+<figure class="cover"><a href="assets/lc103-cover.png" class="zoom"><img src="assets/lc103-cover.png" alt="Binary Tree Zigzag Level Order Traversal cover image" width="1200" height="675" decoding="async" fetchpriority="high"></a></figure>
+<article class="prose article-body">
+<p>LeetCode 103 | Medium | Top Interview 150</p>
+<p>In a zigzag traversal, the direction changes after every level. That does not mean the order in which we add children to the BFS queue needs to change.</p>
+<p>A regular breadth-first search already gives us the correct groups of nodes. We can collect each group in normal order, reverse the values on alternate levels, and leave the traversal itself alone. The distinction matters when a tree has missing children or an uneven shape.</p>
+<h2 id="what-the-problem-asks-for"><a class="anchor" href="#what-the-problem-asks-for" aria-label="Link to this section">#</a>What the problem asks for</h2>
+<p>Given the root of a binary tree, return a nested list containing the values at each depth. Start at the root in left-to-right order, read the next level in right-to-left order, and keep alternating.</p>
+<p>Consider the first example from <a href="https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/" target="_blank" rel="noopener">LeetCode 103</a>.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input: [3, 9, 20, null, null, 15, 7]</span>
+<span class="ln"></span>
+<span class="ln">        3</span>
+<span class="ln">       / \</span>
+<span class="ln">      9   20</span>
+<span class="ln">         /  \</span>
+<span class="ln">        15   7</span>
+<span class="ln"></span>
+<span class="ln">Output: [[3], [20, 9], [15, 7]]</span></code></pre></div>
+<p>Every node belongs to exactly one output level. The tree can contain zero to 2,000 nodes, and each value is between -100 and 100 inclusive. Values need not be unique. We care about the positions of nodes, not their numeric order.</p>
+<h2 id="deriving-the-solution-from-ordinary-bfs"><a class="anchor" href="#deriving-the-solution-from-ordinary-bfs" aria-label="Link to this section">#</a>Deriving the solution from ordinary BFS</h2>
+<p>One straightforward method is to find the height of the tree, then traverse from the root for each depth, collecting that depth's nodes. Reverse alternate lists before storing them. This works, but it can repeatedly visit the upper part of the tree. On a chain of n nodes, collecting successive depths can take 1 + 2 + ... + n visits, or O(n²) time.</p>
+<p>BFS avoids that repeated traversal. Keep a queue of nodes that have been discovered but not processed. When a new level starts, the queue contains exactly that level's nodes in left-to-right order.</p>
+<p>The implementation needs four pieces of state:</p>
+<ul>
+<li><code>queue</code>: pending nodes, with the next node at the front.</li>
+<li><code>level</code>: values collected for the current depth.</li>
+<li><code>leftToRight</code> in Kotlin (<code>left_to_right</code> in Python): whether the current output stays in its original order.</li>
+<li><code>res</code>: the completed output levels.</li>
+</ul>
+<p>Capture the queue size at the beginning of each level. Remove exactly that many nodes from the front, append their values to <code>level</code>, and enqueue their existing children, left child first.</p>
+<p>Once the current level is complete, reverse <code>level</code> if the direction flag is false. Add it to <code>res</code> and flip the flag for the next iteration.</p>
+<p>I prefer this version in an interview over alternating which end of the queue to remove from. It keeps the traversal invariant simple, and reversing a list once per alternate level does not change the overall linear time bound.</p>
+<h2 id="walk-through-the-queue"><a class="anchor" href="#walk-through-the-queue" aria-label="Link to this section">#</a>Walk through the queue</h2>
+<p>The queue starts with <code>[3]</code> and <code>leftToRight = true</code>. The front of the queue is shown on the left.</p>
+<figure class="figure"><a href="assets/lc103-zigzag-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc103-zigzag-flow.gif" alt="Animated BFS flowchart showing the queue, collected level, direction and result for the tree rooted at 3."></a><figcaption>The queue always discovers children in normal left-to-right order. Only the completed output level is reversed.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc103-zigzag-flow-fallback.png" class="zoom"><img src="assets/lc103-zigzag-flow-fallback.png" alt="Binary Tree Zigzag Level Order Traversal illustration" width="1200" height="900" loading="lazy" decoding="async"></a></figure>
 
-<section class="prose notes" aria-labelledby="approach">
-<h2 id="approach">Approach</h2>
-<p>Run a BFS with a queue, level by level, and flip a direction flag after each level. On right-to-left levels, reverse the collected values before adding the level to the result.</p><h3 id="complexity">Complexity</h3><ul class="complexity"><li><span class="cx-label">Time</span><code class="cx">O(n)</code><span class="cx-detail">,  space</span></li></ul>
-<p class="notes-src">From the header notes in the solution files.</p>
-</section>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Operation</th>
+<th>Queue after operation</th>
+<th>Current level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Capture size = 1, remove 3</td>
+<td>[9, 20]</td>
+<td>[3]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Commit level, flip direction</td>
+<td>[9, 20]</td>
+<td>[3]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Capture size = 2, remove 9</td>
+<td>[20]</td>
+<td>[9]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Remove 20, append its children</td>
+<td>[15, 7]</td>
+<td>[9, 20]</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Reverse and commit, flip direction</td>
+<td>[15, 7]</td>
+<td>[20, 9]</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Capture size = 2, remove 15</td>
+<td>[7]</td>
+<td>[15]</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Remove 7</td>
+<td>[]</td>
+<td>[15, 7]</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Commit level, flip direction</td>
+<td>[]</td>
+<td>[15, 7]</td>
+</tr>
+</tbody>
+</table></div>
+<p>After removing 9, the queue contains 20. When we remove 20, its children are added as 15 followed by 7, even though this is a right-to-left output level.</p>
+<p>Pause at that point and predict the next queue. It is <code>[15, 7]</code>, not <code>[7, 15]</code>. We reverse the values <code>[9, 20]</code> before saving them, without changing the pending children.</p>
+<p>The third level therefore starts in the correct order. The final result is <code>[[3], [20, 9], [15, 7]]</code>.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>LeetCode supplies the <code>TreeNode</code> class. The following is the implementation in the public repository.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 103. Binary Tree Zigzag Level Order Traversal</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Run a BFS with a queue, level by level, and flip a direction flag after each</span></span>
+<span class="ln"><span class="tok-c">//   level. On right-to-left levels, reverse the collected values before adding the</span></span>
+<span class="ln"><span class="tok-c">//   level to the result.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(n) time, O(n) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">zigzagLevelOrder</span>(root: <span class="tok-t">TreeNode</span>?): <span class="tok-t">List</span>&lt;<span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt;&gt; {</span>
+<span class="ln">        <span class="tok-k">if</span> (root == <span class="tok-l">null</span>) <span class="tok-k">return</span> <span class="tok-f">emptyList</span>()</span>
+<span class="ln">        <span class="tok-k">val</span> res = mutableListOf&lt;<span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt;&gt;()</span>
+<span class="ln">        <span class="tok-k">val</span> queue = <span class="tok-t">ArrayDeque</span>&lt;<span class="tok-t">TreeNode</span>&gt;()</span>
+<span class="ln">        queue.<span class="tok-f">addLast</span>(root)</span>
+<span class="ln">        <span class="tok-k">var</span> leftToRight = <span class="tok-l">true</span></span>
+<span class="ln">        <span class="tok-k">while</span> (queue.<span class="tok-f">isNotEmpty</span>()) {</span>
+<span class="ln">            <span class="tok-k">val</span> size = queue.size</span>
+<span class="ln">            <span class="tok-k">val</span> level = <span class="tok-t">ArrayList</span>&lt;<span class="tok-t">Int</span>&gt;(size)</span>
+<span class="ln">            <span class="tok-k">for</span> (i <span class="tok-k">in</span> <span class="tok-n">0</span> until size) {</span>
+<span class="ln">                <span class="tok-k">val</span> node = queue.<span class="tok-f">removeFirst</span>()</span>
+<span class="ln">                level.<span class="tok-f">add</span>(node.<span class="tok-s">`val`</span>)</span>
+<span class="ln">                node.left?.let { queue.<span class="tok-f">addLast</span>(<span class="tok-l">it</span>) }</span>
+<span class="ln">                node.right?.let { queue.<span class="tok-f">addLast</span>(<span class="tok-l">it</span>) }</span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">if</span> (!leftToRight) level.<span class="tok-f">reverse</span>()</span>
+<span class="ln">            res.<span class="tok-f">add</span>(level)</span>
+<span class="ln">            leftToRight = !leftToRight</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> res</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><code>ArrayDeque&lt;TreeNode&gt;</code> provides efficient operations at both ends. Here we only need <code>addLast</code> and <code>removeFirst</code>.</p>
+<p><code>val size = queue.size</code> is important. The queue grows while processing children, so its current size cannot serve as the changing limit for this loop. <code>ArrayList&lt;Int&gt;(size)</code> reserves capacity for the current level, and <code>reverse()</code> modifies the collected list in place before it is added to <code>res</code>.</p>
+<p>Each level gets a new list. Flipping the flag after <code>res.add(level)</code> means the next iteration uses the opposite direction without changing any previously stored values.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>The judge supplies <code>TreeNode</code> and the typing names <code>Optional</code> and <code>List</code>. In a standalone script, import those typing names and define a node class.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 103. Binary Tree Zigzag Level Order Traversal</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Run a BFS with a queue, level by level, and flip a direction flag after each</span></span>
+<span class="ln"><span class="tok-c">#   level. On right-to-left levels, reverse the collected values before adding the</span></span>
+<span class="ln"><span class="tok-c">#   level to the result.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(n) time, O(n) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">from</span> collections <span class="tok-k">import</span> deque</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">zigzagLevelOrder</span>(<span class="tok-l">self</span>, root: <span class="tok-t">Optional</span>[<span class="tok-t">TreeNode</span>]) -&gt; <span class="tok-t">List</span>[<span class="tok-t">List</span>[int]]:</span>
+<span class="ln">        <span class="tok-k">if</span> <span class="tok-k">not</span> root:</span>
+<span class="ln">            <span class="tok-k">return</span> []</span>
+<span class="ln">        res = []</span>
+<span class="ln">        queue = <span class="tok-f">deque</span>([root])</span>
+<span class="ln">        left_to_right = <span class="tok-l">True</span></span>
+<span class="ln">        <span class="tok-k">while</span> queue:</span>
+<span class="ln">            level = []</span>
+<span class="ln">            <span class="tok-k">for</span> _ <span class="tok-k">in</span> <span class="tok-b">range</span>(<span class="tok-b">len</span>(queue)):</span>
+<span class="ln">                node = queue.<span class="tok-f">popleft</span>()</span>
+<span class="ln">                level.<span class="tok-f">append</span>(node.val)</span>
+<span class="ln">                <span class="tok-k">if</span> node.left:</span>
+<span class="ln">                    queue.<span class="tok-f">append</span>(node.left)</span>
+<span class="ln">                <span class="tok-k">if</span> node.right:</span>
+<span class="ln">                    queue.<span class="tok-f">append</span>(node.right)</span>
+<span class="ln">            <span class="tok-k">if</span> <span class="tok-k">not</span> left_to_right:</span>
+<span class="ln">                level.<span class="tok-f">reverse</span>()</span>
+<span class="ln">            res.<span class="tok-f">append</span>(level)</span>
+<span class="ln">            left_to_right = <span class="tok-k">not</span> left_to_right</span>
+<span class="ln">        <span class="tok-k">return</span> res</span></code></pre></div>
+<p>Python's <code>deque.popleft()</code> removes the front element in O(1) time. A plain list with <code>pop(0)</code> is a poor substitute, as it shifts the remaining elements on each removal.</p>
+<p>The expression <code>range(len(queue))</code> evaluates the length once for that loop, giving the same snapshot as Kotlin's <code>size</code>. The call to <code>level.reverse()</code> mutates the list and returns <code>None</code>; assigning its return value to <code>level</code> would lose the list.</p>
+<h2 id="why-the-algorithm-is-correct"><a class="anchor" href="#why-the-algorithm-is-correct" aria-label="Link to this section">#</a>Why the algorithm is correct</h2>
+<p>At the start of every outer loop iteration, the queue contains exactly the nodes at the current depth, ordered from left to right. The direction flag is true on even depths (starting at depth zero) and false on odd depths.</p>
+<p>Initially the queue contains only the root, so the invariant holds.</p>
+<p>Assume it holds at a given depth. Removing exactly the captured number of nodes visits every node at that depth once. Since the queue is FIFO and children are appended left first, then right, all children are placed after the remaining current-level nodes and in their proper left-to-right order. After the loop, the queue therefore contains exactly the next depth in its normal order.</p>
+<p>The collected values are already left to right. Keeping or reversing them according to the flag produces the required output for the current depth. Flipping the flag establishes the direction invariant for the next depth.</p>
+<p>Every non-root node is discovered once through its parent, and each discovered node is removed once. The finite tree eventually leaves the queue empty. At that point all levels have been emitted in the required order.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let n be the total number of nodes, h the height measured in levels, and w the maximum number of nodes at any depth.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Time</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repeated depth traversal</td>
+<td>O(nh) upper bound, O(n²) worst case</td>
+<td>O(h) recursive stack</td>
+</tr>
+<tr>
+<td>BFS with alternate reversal</td>
+<td>O(n)</td>
+<td>O(w)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The BFS performs n enqueues and n dequeues. Array-backed deque growth and list growth are amortized O(1) per insertion in Kotlin; Python deque append and removal at either end are O(1). Reversing a level with k values costs O(k). Each node appears in only one level, so the sum of all reversed level lengths is at most n. Total time remains O(n), with no sorting or repeated traversal.</p>
+<p>During an iteration, the queue may contain remaining nodes from the current depth together with discovered nodes from the next depth. It holds at most 2w nodes, which is O(w). The current level also holds at most w values. The reversal is in place, with O(1) extra working space.</p>
+<p>The returned nested lists contain n values and at most n level lists, so output storage is O(n). Including output, total space is O(n), matching the repository comments. Excluding it, the BFS uses O(w) auxiliary space, which can still be O(n) on a wide tree.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input (level order)</th>
+<th>Expected output</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[]</td>
+<td>[]</td>
+<td>Empty tree</td>
+</tr>
+<tr>
+<td>[1]</td>
+<td>[[1]]</td>
+<td>Single level</td>
+</tr>
+<tr>
+<td>[1, 2, null, 3]</td>
+<td>[[1], [2], [3]]</td>
+<td>Left-skewed tree</td>
+</tr>
+<tr>
+<td>[1, null, 2, null, 3]</td>
+<td>[[1], [2], [3]]</td>
+<td>Right-skewed tree</td>
+</tr>
+<tr>
+<td>[0, -1, -1]</td>
+<td>[[0], [-1, -1]]</td>
+<td>Duplicate and negative values</td>
+</tr>
+<tr>
+<td>[1, 2, 3, 4, null, null, 5]</td>
+<td>[[1], [3, 2], [4, 5]]</td>
+<td>Missing children and direction reset</td>
+</tr>
+</tbody>
+</table></div>
+<p>A useful mistake to test is enqueuing right children first on a right-to-left level. That can reverse the order of the <em>next</em> level, particularly when multiple parents have children. Another is flipping the flag after every node rather than every depth.</p>
+<h2 id="interview-follow-up-can-we-avoid-the-reversal"><a class="anchor" href="#interview-follow-up-can-we-avoid-the-reversal" aria-label="Link to this section">#</a>Interview follow-up: can we avoid the reversal?</h2>
+<p>Yes. If a level contains k nodes, allocate k output positions. For the i-th dequeued node, place its value at index i when moving left to right, or at index k - 1 - i otherwise. Continue enqueuing children in the same order.</p>
+<p>That version avoids the second pass over alternate levels, but still takes O(n) time and O(w) auxiliary space. It trades reversal for indexed placement and initialization. A separate deque for level values can also append at either end, but converting it to the required list still costs O(k).</p>
+<p>The practical choice is to keep the queue invariant clear. Use the simplest way to produce the required output order without making child discovery depend on that order.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/" target="_blank" rel="noopener">Official problem and constraints</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0103-binary-tree-zigzag-level-order-traversal.kt" target="_blank" rel="noopener">Kotlin solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0103-binary-tree-zigzag-level-order-traversal.py" target="_blank" rel="noopener">Python solution</a></li>
+</ul>
+</article>
 
 <section class="code-section" id="code" aria-labelledby="code-heading">
   <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
@@ -146,7 +404,7 @@
 </aside>
 <nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0102-binary-tree-level-order-traversal/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">102. Binary Tree Level Order Traversal</span></a><a class="pn-link pn-next" href="../../problems/0105-construct-binary-tree-from-preorder-and-inorder-traversal/" rel="next"><span class="pn-label">Next</span><span class="pn-title">105. Construct Binary Tree from Preorder and Inorder Traversal</span></a></nav>
   </div>
-  
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#what-the-problem-asks-for">What the problem asks for</a></li><li class="toc-l2"><a href="#deriving-the-solution-from-ordinary-bfs">Deriving the solution from ordinary BFS</a></li><li class="toc-l2"><a href="#walk-through-the-queue">Walk through the queue</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-algorithm-is-correct">Why the algorithm is correct</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#interview-follow-up-can-we-avoid-the-reversal">Interview follow-up: can we avoid the reversal?</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
 </div>
 
 </main>

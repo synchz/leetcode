@@ -70,7 +70,6 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-22 | 130 | [Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) | Medium | 2 | [Kotlin](kotlin/0130-surrounded-regions.kt), [Python](python/0130-surrounded-regions.py) |
 | 2026-12-23 | 133 | [Clone Graph](https://leetcode.com/problems/clone-graph/) | Medium | 2 | [Kotlin](kotlin/0133-clone-graph.kt), [Python](python/0133-clone-graph.py) |
 | 2026-12-23 | 207 | [Course Schedule](https://leetcode.com/problems/course-schedule/) | Medium | 2 | [Kotlin](kotlin/0207-course-schedule.kt), [Python](python/0207-course-schedule.py) |
-
 | 2026-12-23 | 210 | [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/) | Medium | 2 | [Kotlin](kotlin/0210-course-schedule-ii.kt), [Python](python/0210-course-schedule-ii.py) |
 
 ## License

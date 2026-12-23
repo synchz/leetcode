@@ -1,0 +1,15 @@
+{
+  "lc103-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "lc103-zigzag-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "lc103-zigzag-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc103-zigzag-flow-fallback.png"
+  }
+}
