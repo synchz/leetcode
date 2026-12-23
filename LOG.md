@@ -126,6 +126,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-23 | 133. Clone Graph | Python | Accepted | 49 ms | 19.68 MB | 0 |
 | 2026-12-23 | 207. Course Schedule | Kotlin | Accepted | 24 ms | 53.33 MB | 2 |
 | 2026-12-23 | 207. Course Schedule | Python | Accepted | 2 ms | 20.18 MB | 0 |
+| 2026-12-23 | 210. Course Schedule II | Python | Accepted | 1 ms | 20.12 MB | 2 |
+| 2026-12-23 | 210. Course Schedule II | Kotlin | Accepted | 22 ms | 52.01 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -152,4 +154,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-20 | 6 | 6 |
 | 2026-12-21 | 6 | 6 |
 | 2026-12-22 | 6 | 6 |
-| 2026-12-23 | 4 | 6 |
+| 2026-12-23 | 6 | 6 |
