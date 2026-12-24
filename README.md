@@ -71,6 +71,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-23 | 133 | [Clone Graph](https://leetcode.com/problems/clone-graph/) | Medium | 2 | [Kotlin](kotlin/0133-clone-graph.kt), [Python](python/0133-clone-graph.py) |
 | 2026-12-23 | 207 | [Course Schedule](https://leetcode.com/problems/course-schedule/) | Medium | 2 | [Kotlin](kotlin/0207-course-schedule.kt), [Python](python/0207-course-schedule.py) |
 | 2026-12-23 | 210 | [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/) | Medium | 2 | [Kotlin](kotlin/0210-course-schedule-ii.kt), [Python](python/0210-course-schedule-ii.py) |
+| 2026-12-24 | 399 | [Evaluate Division](https://leetcode.com/problems/evaluate-division/) | Medium | 2 | [Kotlin](kotlin/0399-evaluate-division.kt), [Python](python/0399-evaluate-division.py) |
+| 2026-12-24 | 909 | [Snakes and Ladders](https://leetcode.com/problems/snakes-and-ladders/) | Medium | 2 | [Kotlin](kotlin/0909-snakes-and-ladders.kt), [Python](python/0909-snakes-and-ladders.py) |
 
 ## License
 
