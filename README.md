@@ -73,6 +73,7 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-23 | 210 | [Course Schedule II](https://leetcode.com/problems/course-schedule-ii/) | Medium | 2 | [Kotlin](kotlin/0210-course-schedule-ii.kt), [Python](python/0210-course-schedule-ii.py) |
 | 2026-12-24 | 399 | [Evaluate Division](https://leetcode.com/problems/evaluate-division/) | Medium | 2 | [Kotlin](kotlin/0399-evaluate-division.kt), [Python](python/0399-evaluate-division.py) |
 | 2026-12-24 | 909 | [Snakes and Ladders](https://leetcode.com/problems/snakes-and-ladders/) | Medium | 2 | [Kotlin](kotlin/0909-snakes-and-ladders.kt), [Python](python/0909-snakes-and-ladders.py) |
+| 2026-12-24 | 433 | [Minimum Genetic Mutation](https://leetcode.com/problems/minimum-genetic-mutation/) | Medium | 2 | [Kotlin](kotlin/0433-minimum-genetic-mutation.kt), [Python](python/0433-minimum-genetic-mutation.py) |
 
 ## License
 
