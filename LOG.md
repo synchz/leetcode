@@ -134,6 +134,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-24 | 909. Snakes and Ladders | Kotlin | Accepted | 24 ms | 52.70 MB | 0 |
 | 2026-12-24 | 433. Minimum Genetic Mutation | Python | Accepted | 0 ms | 19.14 MB | 2 |
 | 2026-12-24 | 433. Minimum Genetic Mutation | Kotlin | Accepted | 19 ms | 49.87 MB | 0 |
+| 2026-12-25 | 127. Word Ladder | Python | Accepted | 181 ms | 20.40 MB | 4 |
+| 2026-12-25 | 127. Word Ladder | Kotlin | Accepted | 75 ms | 56.64 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -162,3 +164,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-22 | 6 | 6 |
 | 2026-12-23 | 6 | 6 |
 | 2026-12-24 | 6 | 6 |
+| 2026-12-25 | 4 | 6 |
