@@ -137,6 +137,9 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-25 | 127. Word Ladder | Python | Accepted | 181 ms | 20.40 MB | 4 |
 | 2026-12-25 | 127. Word Ladder | Kotlin | Accepted | 75 ms | 56.64 MB | 0 |
 
+| 2026-12-25 | 208. Implement Trie (Prefix Tree) | Python | Accepted | 68 ms | 37.17 MB | 2 |
+| 2026-12-25 | 208. Implement Trie (Prefix Tree) | Kotlin | Accepted | 70 ms | 69.08 MB | 0 |
+
 ## Daily points (target 6)
 
 | Date (IST) | Points | Target |
@@ -164,4 +167,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-22 | 6 | 6 |
 | 2026-12-23 | 6 | 6 |
 | 2026-12-24 | 6 | 6 |
-| 2026-12-25 | 4 | 6 |
+| 2026-12-25 | 6 | 6 |

@@ -76,6 +76,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-24 | 433 | [Minimum Genetic Mutation](https://leetcode.com/problems/minimum-genetic-mutation/) | Medium | 2 | [Kotlin](kotlin/0433-minimum-genetic-mutation.kt), [Python](python/0433-minimum-genetic-mutation.py) |
 | 2026-12-25 | 127 | [Word Ladder](https://leetcode.com/problems/word-ladder/) | Hard | 4 | [Kotlin](kotlin/0127-word-ladder.kt), [Python](python/0127-word-ladder.py) |
 
+| 2026-12-25 | 208 | [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/) | Medium | 2 | [Kotlin](kotlin/0208-implement-trie-prefix-tree.kt), [Python](python/0208-implement-trie-prefix-tree.py) |
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
