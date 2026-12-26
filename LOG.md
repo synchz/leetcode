@@ -144,6 +144,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-26 | 211. Design Add and Search Words Data Structure | Kotlin | Accepted | 202 ms | 293.85 MB | 0 |
 | 2026-12-26 | 212. Word Search II | Python | Accepted | 3823 ms | 21.49 MB | 4 |
 | 2026-12-26 | 212. Word Search II | Kotlin | Accepted | 114 ms | 51.97 MB | 0 |
+| 2026-12-26 | 17. Letter Combinations of a Phone Number | Python | Accepted | 0 ms | 19.02 MB | 2 |
+| 2026-12-26 | 17. Letter Combinations of a Phone Number | Kotlin | Accepted | 4 ms | 46.98 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -173,4 +175,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-23 | 6 | 6 |
 | 2026-12-24 | 6 | 6 |
 | 2026-12-25 | 6 | 6 |
-| 2026-12-26 | 6 | 6 |
+| 2026-12-26 | 8 | 6 |

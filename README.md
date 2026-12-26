@@ -80,6 +80,7 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 
 | 2026-12-26 | 211 | [Design Add and Search Words Data Structure](https://leetcode.com/problems/design-add-and-search-words-data-structure/) | Medium | 2 | [Kotlin](kotlin/0211-design-add-and-search-words-data-structure.kt), [Python](python/0211-design-add-and-search-words-data-structure.py) |
 | 2026-12-26 | 212 | [Word Search II](https://leetcode.com/problems/word-search-ii/) | Hard | 4 | [Kotlin](kotlin/0212-word-search-ii.kt), [Python](python/0212-word-search-ii.py) |
+| 2026-12-26 | 17 | [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) | Medium | 2 | [Kotlin](kotlin/0017-letter-combinations-of-a-phone-number.kt), [Python](python/0017-letter-combinations-of-a-phone-number.py) |
 
 ## License
 
