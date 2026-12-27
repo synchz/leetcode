@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>77. Combinations · Kotlin &amp; Python DSA</title>
+<meta name="description" content="When generating combinations, the next number depends on two things: the last number selected and how many positions still need to be filled. Both constraints can be enforced before making another recursive call.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="77. Combinations · Kotlin &amp; Python DSA">
+<meta property="og:description" content="When generating combinations, the next number depends on two things: the last number selected and how many positions still need to be filled. Both constraints can be enforced before making another recursive call.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t='dark';try{if(localStorage.getItem('theme')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');})();</script>
+</head>
+<body class="page-problem">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">{ }</span>
+      <span class="brand-text"><span class="brand-title">Kotlin &amp; Python DSA</span><span class="brand-sub">LeetCode Top Interview 150</span></span>
+    </a>
+    <nav class="header-actions" aria-label="Site">
+      <a class="icon-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="icon-btn-label">GitHub</span></a>
+      <a class="icon-btn" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" aria-label="Articles on Medium" title="Articles on Medium"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg><span class="icon-btn-label">Medium</span></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></svg><span class="icon-btn-label">LinkedIn</span></a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="container problem-layout with-toc">
+  <div class="problem-main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">77. Combinations</li></ol></nav>
+<header class="problem-head">
+  <p class="problem-num">#77</p>
+  <h1>Combinations</h1>
+  <div class="problem-meta">
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
+    <span class="meta-item">Solved <time datetime="2026-12-27">2026-12-27</time></span>
+  </div>
+  <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/combinations/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
+</header>
+<section class="lang-stats" aria-label="Submission stats"><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</div>
+  <dl><div><dt>Runtime</dt><dd>—</dd></div><div><dt>Memory</dt><dd>—</dd></div></dl>
+</div><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</div>
+  <dl><div><dt>Runtime</dt><dd>—</dd></div><div><dt>Memory</dt><dd>—</dd></div></dl>
+</div></section>
+<figure class="cover"><a href="assets/lc77-cover.png" class="zoom"><img src="assets/lc77-cover.png" alt="Combinations, LeetCode 77. A tree branches from the empty path to [1], [2] and [3], then to six distinct pairs. No branch starts with 4." width="1200" height="627" decoding="async" fetchpriority="high"></a><figcaption>The pruned search tree contains six completed selections for n = 4 and k = 2.</figcaption></figure>
+<article class="prose article-body">
+<p>When generating combinations, the next number depends on two things: the last number selected and how many positions still need to be filled. Both constraints can be enforced before making another recursive call.</p>
+<p>For LeetCode 77, that gives us a relatively small implementation with no duplicate results and no recursive calls into prefixes that cannot be completed.</p>
+<h2 id="the-problem"><a class="anchor" href="#the-problem" aria-label="Link to this section">#</a>The problem</h2>
+<p>Select exactly <code>k</code> distinct integers from 1 through <code>n</code> and return every possible selection. Order within a selection does not matter, so choosing 1 and 2 is the same as choosing 2 and 1. The output lists may appear in any order.</p>
+<p>For example:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">n = 4, k = 2</span>
+<span class="ln">[[1,2], [1,3], [1,4], [2,3], [2,4], [3,4]]</span></code></pre></div>
+<p>The <a href="https://leetcode.com/problems/combinations/" target="_blank" rel="noopener">official LeetCode problem</a> is rated Medium. It specifies <code>1 &lt;= n &lt;= 20</code> and <code>1 &lt;= k &lt;= n</code>. The function must return the actual selections, rather than just their count.</p>
+<h2 id="start-with-the-simplest-search"><a class="anchor" href="#start-with-the-simplest-search" aria-label="Link to this section">#</a>Start with the simplest search</h2>
+<p>We could enumerate all subsets of the numbers from 1 to <code>n</code> using a binary mask and keep only the ones containing <code>k</code> elements. There are <code>2^n</code> masks because each number can be included or excluded independently.</p>
+<p>Scanning all <code>n</code> positions for every mask takes O(n × 2^n) time. Even if a population count filters masks before we build their lists, we still enumerate all <code>2^n</code> possibilities. For <code>n = 20, k = 1</code>, there are only 20 answers, but the mask search considers 1,048,576 masks.</p>
+<p>Instead, build a selection directly. Once we choose 2 as the first number, the remaining numbers must be greater than 2. We do not need a visited set, and we never generate [2,1] after [1,2].</p>
+<p>This is backtracking: choose a candidate, explore the choices that follow it, then undo the choice before trying another candidate at the same level.</p>
+<h2 id="define-the-state-before-writing-recursion"><a class="anchor" href="#define-the-state-before-writing-recursion" aria-label="Link to this section">#</a>Define the state before writing recursion</h2>
+<p>The implementation uses four pieces of state:</p>
+<ul>
+<li><code>path</code>: a mutable list containing the numbers chosen so far.</li>
+<li><code>result</code>: the final list of completed selections, each stored as an independent snapshot.</li>
+<li><code>start</code>: the smallest candidate allowed in the current recursive call.</li>
+<li><code>need</code>: how many more numbers the current path requires, calculated as <code>k - path.size</code> in Kotlin.</li>
+</ul>
+<p>The root call is <code>backtrack(1)</code>, with an empty path. Whenever we select <code>num</code>, the next call starts at <code>num + 1</code>. The path therefore remains strictly increasing.</p>
+<p>When the path has exactly <code>k</code> numbers, save a copy and return to the caller. We can reuse the same working list because the caller removes the last candidate after recursion finishes.</p>
+<h2 id="prune-choices-that-cannot-fill-the-remaining-positions"><a class="anchor" href="#prune-choices-that-cannot-fill-the-remaining-positions" aria-label="Link to this section">#</a>Prune choices that cannot fill the remaining positions</h2>
+<p>Suppose we still need <code>need</code> numbers and the next candidate is <code>num</code>. Including that candidate, there are <code>n - num + 1</code> numbers available.</p>
+<p>For the branch to be feasible:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">n - num + 1 &gt;= need</span>
+<span class="ln">num &lt;= n - need + 1</span></code></pre></div>
+<p>That is the loop's inclusive upper bound. Kotlin uses <code>start..n - need + 1</code>. Python's range excludes its stop value, so the equivalent is <code>range(start, n - need + 2)</code>.</p>
+<p>For <code>n = 4, k = 2</code>, the root requires two numbers. Its last possible first choice is 3. Starting with 4 would leave no second number to select.</p>
+<p>I prefer applying this bound inside the candidate loop to generating incomplete branches and rejecting them later. The bound expresses the remaining capacity directly and reduces the number of recursive calls, particularly when <code>k</code> is close to <code>n</code>.</p>
+<h2 id="walk-through-n-4-k-2"><a class="anchor" href="#walk-through-n-4-k-2" aria-label="Link to this section">#</a>Walk through n = 4, k = 2</h2>
+<p>At the root, <code>start = 1</code>, <code>path = []</code> and <code>need = 2</code>. The root loop considers candidates 1, 2 and 3.</p>
+<p>After selecting 1, the next recursive call has <code>start = 2</code>, <code>path = [1]</code> and <code>need = 1</code>. Its loop can consider 2, 3 and 4.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Working path</th>
+<th>Saved selections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Choose 1</td>
+<td>[1]</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Choose 2, save, then return</td>
+<td>[1,2]</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Remove 2</td>
+<td>[1]</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Choose 3, save, then return</td>
+<td>[1,3]</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Remove 3</td>
+<td>[1]</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Choose 4, save, then return</td>
+<td>[1,4]</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Remove 4, then remove 1</td>
+<td>[]</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Choose 2 and explore 3, 4</td>
+<td>[] after restoration</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Choose 3 and explore 4</td>
+<td>[] after restoration</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p>After removing 2 from [1,2], what should the next candidate be? It is 3, because the caller resumes its existing loop. We do not restart at 1 or allocate a new working list.</p>
+<figure class="figure"><a href="assets/lc77-backtracking-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc77-backtracking-flow.gif" alt="Animated flowchart of the backtracking decisions, working path and six saved combinations"></a><figcaption>The flowchart follows every recursive call, save and undo operation for n = 4 and k = 2. The root loop ends at 3.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc77-backtracking-flow-fallback.png" class="zoom"><img src="assets/lc77-backtracking-flow-fallback.png" alt="Search tree for n = 4 and k = 2. The three first choices produce [1,2], [1,3], [1,4], [2,3], [2,4] and [3,4]. Four trace panels explain saving and removing choices." width="1200" height="850" loading="lazy" decoding="async"></a><figcaption>The complete search tree shows every valid pair and how the first branch is restored.</figcaption></figure>
+
+<p>The completed lists are [1,2], [1,3], [1,4], [2,3], [2,4] and [3,4]. At the end, the shared working path is empty again, but the result still contains all six lists.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 77. Combinations</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/combinations/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Build combinations with backtracking, choosing numbers in increasing order</span></span>
+<span class="ln"><span class="tok-c">//   from 1 to n. Add a number, recurse starting from the next one, then remove</span></span>
+<span class="ln"><span class="tok-c">//   it. Stop a branch early when the numbers left cannot fill the remaining</span></span>
+<span class="ln"><span class="tok-c">//   slots. When the path holds k numbers, record a copy.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(k * C(n, k)) time, O(k) auxiliary space (excluding output)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">combine</span>(n: <span class="tok-t">Int</span>, k: <span class="tok-t">Int</span>): <span class="tok-t">List</span>&lt;<span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt;&gt; {</span>
+<span class="ln">        <span class="tok-k">val</span> result = mutableListOf&lt;<span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt;&gt;()</span>
+<span class="ln">        <span class="tok-k">val</span> path = mutableListOf&lt;<span class="tok-t">Int</span>&gt;()</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">fun</span> <span class="tok-f">backtrack</span>(start: <span class="tok-t">Int</span>) {</span>
+<span class="ln">            <span class="tok-k">if</span> (path.size == k) {</span>
+<span class="ln">                result.<span class="tok-f">add</span>(path.<span class="tok-f">toList</span>())</span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">val</span> need = k - path.size</span>
+<span class="ln">            <span class="tok-k">for</span> (num <span class="tok-k">in</span> start..n - need + <span class="tok-n">1</span>) {</span>
+<span class="ln">                path.<span class="tok-f">add</span>(num)</span>
+<span class="ln">                <span class="tok-f">backtrack</span>(num + <span class="tok-n">1</span>)</span>
+<span class="ln">                path.<span class="tok-f">removeAt</span>(path.size - <span class="tok-n">1</span>)</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>(<span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> result</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0077-combinations.kt" target="_blank" rel="noopener">View the Kotlin solution</a>.</p>
+<p>The local function captures <code>path</code>, <code>result</code>, <code>n</code> and <code>k</code>. Each invocation has its own <code>start</code> and loop position, even though the lists are shared.</p>
+<p><code>path.toList()</code> stores a snapshot of the current selection. The later <code>removeAt(path.size - 1)</code> affects only the working path. Removing the final element of this array-backed mutable list does not require shifting the earlier elements.</p>
+<p>The inclusive IntRange is empty if its lower endpoint exceeds its upper endpoint. In this pruned search, every reachable incomplete prefix has at least one completion.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 77. Combinations</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/combinations/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Build combinations with backtracking, choosing numbers in increasing order</span></span>
+<span class="ln"><span class="tok-c">#   from 1 to n. Add a number, recurse starting from the next one, then remove</span></span>
+<span class="ln"><span class="tok-c">#   it. Stop a branch early when the numbers left cannot fill the remaining</span></span>
+<span class="ln"><span class="tok-c">#   slots. When the path holds k numbers, record a copy.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(k * C(n, k)) time, O(k) auxiliary space (excluding output)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">combine</span>(<span class="tok-l">self</span>, n: int, k: int) -&gt; <span class="tok-t">List</span>[<span class="tok-t">List</span>[int]]:</span>
+<span class="ln">        result = []</span>
+<span class="ln">        path = []</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">def</span> <span class="tok-f">backtrack</span>(start: int) -&gt; <span class="tok-l">None</span>:</span>
+<span class="ln">            <span class="tok-k">if</span> <span class="tok-b">len</span>(path) == k:</span>
+<span class="ln">                result.<span class="tok-f">append</span>(path[:])</span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            need = k - <span class="tok-b">len</span>(path)</span>
+<span class="ln">            <span class="tok-k">for</span> num <span class="tok-k">in</span> <span class="tok-b">range</span>(start, n - need + <span class="tok-n">2</span>):</span>
+<span class="ln">                path.<span class="tok-f">append</span>(num)</span>
+<span class="ln">                <span class="tok-f">backtrack</span>(num + <span class="tok-n">1</span>)</span>
+<span class="ln">                path.<span class="tok-f">pop</span>()</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>(<span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> result</span></code></pre></div>
+<p><a href="https://github.com/synchz/leetcode/blob/main/python/0077-combinations.py" target="_blank" rel="noopener">View the Python solution</a>.</p>
+<p>The file uses the LeetCode-provided <code>List</code> type. For standalone execution on Python versions that evaluate type annotations when defining the function, add <code>from typing import List</code>.</p>
+<p>Python's <code>path[:]</code> copies the selected numbers. <code>path.pop()</code> removes the last one, restoring the working list. The exclusive range endpoint is one higher than the Kotlin endpoint, so both loops consider exactly the same candidates.</p>
+<h2 id="why-the-algorithm-returns-every-selection-exactly-once"><a class="anchor" href="#why-the-algorithm-returns-every-selection-exactly-once" aria-label="Link to this section">#</a>Why the algorithm returns every selection exactly once</h2>
+<p>At the start of each call, the working path is a strictly increasing prefix of distinct numbers from 1 through <code>n</code>. If it is nonempty, <code>start</code> is one greater than its final number. The root satisfies the invariant with an empty path and <code>start = 1</code>.</p>
+<p>Selecting a candidate from the loop preserves the invariant because that candidate is at least <code>start</code>. The child call passes <code>num + 1</code>, preventing reuse and reverse ordering. After the child returns, removing the final element restores the parent's prefix.</p>
+<p>To see why no selection is missed, take any valid combination and arrange it in increasing order. At each step its next number is at least <code>start</code>. It must also be at most <code>n - need + 1</code>, because enough larger numbers exist in that combination to fill the remaining positions. Its branch therefore survives the pruning bound at every level.</p>
+<p>Each valid combination has exactly one increasing order. Since every loop candidate is considered once, that order corresponds to exactly one path in the search tree. No other path can generate it.</p>
+<p>Each recursive call increases the path length by one until it reaches <code>k</code>. The finite candidate loops and the base case guarantee termination.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let <code>n</code> be the size of the input range and <code>k</code> the size of each selection. The number of completed selections is the binomial coefficient C(n,k) = n! / (k! × (n-k)!).</p>
+<p>The pruned search visits only prefixes that can still be completed. Every visited node lies on at least one root-to-leaf path, and each of the C(n,k) leaves has a path of length <code>k</code> from the root. This bounds the total visited nodes by 1 + k × C(n,k).</p>
+<p>Each edge involves an append and a removal, which take amortized O(1) time for the working array-backed list. Each completed selection requires O(k) time to copy. The copying work alone is proportional to k × C(n,k), so the total time is Θ(k × C(n,k)).</p>
+<p>The maximum number of chosen elements is <code>k</code>, and the recursion uses at most <code>k + 1</code> frames. The auxiliary space is O(k). Retaining the output takes Θ(k × C(n,k)) additional space for the lists and their elements.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Time</th>
+<th>Auxiliary space, excluding results</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scan every binary mask</td>
+<td>O(n × 2^n)</td>
+<td>O(k) when retaining at most one eligible list</td>
+</tr>
+<tr>
+<td>Pruned backtracking</td>
+<td>Θ(k × C(n,k))</td>
+<td>O(k)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For <code>n = 20, k = 10</code>, C(20,10) is 184,756. Returning all selections necessarily stores 1,847,560 element positions. The output itself is the dominant cost; pruning cannot eliminate valid results.</p>
+<h2 id="edge-cases-and-a-mistake-worth-checking"><a class="anchor" href="#edge-cases-and-a-mistake-worth-checking" aria-label="Link to this section">#</a>Edge cases and a mistake worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n = 1, k = 1</td>
+<td>[[1]]</td>
+</tr>
+<tr>
+<td>n = 4, k = 1</td>
+<td>[[1], [2], [3], [4]]</td>
+</tr>
+<tr>
+<td>n = 4, k = 4</td>
+<td>[[1,2,3,4]]</td>
+</tr>
+<tr>
+<td>n = 3, k = 2</td>
+<td>[[1,2], [1,3], [2,3]]</td>
+</tr>
+<tr>
+<td>n = 20, k = 20</td>
+<td>One selection containing 1 through 20</td>
+</tr>
+</tbody>
+</table></div>
+<p>The common state-management mistake is appending the mutable <code>path</code> directly to <code>result</code>. If every result points to the same object, later backtracking changes earlier selections too. When the function finishes, those references point to the empty working list. Copying at the base case is part of correctness, rather than an optional optimization.</p>
+<p>An interview follow-up is to generate selections lazily instead of returning them all at once. If the consumer only needs a few selections, an iterator can avoid holding every result in memory. It still needs to protect each yielded selection from later mutation. If every selection must be materialized, the output cost remains unavoidable.</p>
+</article>
+
+<section class="code-section" id="code" aria-labelledby="code-heading">
+  <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
+  <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
+  <div class="tabpanel" role="tabpanel" id="code-kotlin" aria-labelledby="tab-kotlin">
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0077-combinations.kt</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/kotlin/0077-combinations.kt" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-kotlin"><span class="ln"><span class="tok-c">// 77. Combinations</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/combinations/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Build combinations with backtracking, choosing numbers in increasing order</span></span>
+<span class="ln"><span class="tok-c">//   from 1 to n. Add a number, recurse starting from the next one, then remove</span></span>
+<span class="ln"><span class="tok-c">//   it. Stop a branch early when the numbers left cannot fill the remaining</span></span>
+<span class="ln"><span class="tok-c">//   slots. When the path holds k numbers, record a copy.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(k * C(n, k)) time, O(k) auxiliary space (excluding output)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">combine</span>(n: <span class="tok-t">Int</span>, k: <span class="tok-t">Int</span>): <span class="tok-t">List</span>&lt;<span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt;&gt; {</span>
+<span class="ln">        <span class="tok-k">val</span> result = mutableListOf&lt;<span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt;&gt;()</span>
+<span class="ln">        <span class="tok-k">val</span> path = mutableListOf&lt;<span class="tok-t">Int</span>&gt;()</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">fun</span> <span class="tok-f">backtrack</span>(start: <span class="tok-t">Int</span>) {</span>
+<span class="ln">            <span class="tok-k">if</span> (path.size == k) {</span>
+<span class="ln">                result.<span class="tok-f">add</span>(path.<span class="tok-f">toList</span>())</span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">val</span> need = k - path.size</span>
+<span class="ln">            <span class="tok-k">for</span> (num <span class="tok-k">in</span> start..n - need + <span class="tok-n">1</span>) {</span>
+<span class="ln">                path.<span class="tok-f">add</span>(num)</span>
+<span class="ln">                <span class="tok-f">backtrack</span>(num + <span class="tok-n">1</span>)</span>
+<span class="ln">                path.<span class="tok-f">removeAt</span>(path.size - <span class="tok-n">1</span>)</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>(<span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> result</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+</div><div class="tabpanel" role="tabpanel" id="code-python" aria-labelledby="tab-python" data-inactive>
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0077-combinations.py</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/python/0077-combinations.py" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-python"><span class="ln"><span class="tok-c"># 77. Combinations</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/combinations/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Build combinations with backtracking, choosing numbers in increasing order</span></span>
+<span class="ln"><span class="tok-c">#   from 1 to n. Add a number, recurse starting from the next one, then remove</span></span>
+<span class="ln"><span class="tok-c">#   it. Stop a branch early when the numbers left cannot fill the remaining</span></span>
+<span class="ln"><span class="tok-c">#   slots. When the path holds k numbers, record a copy.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(k * C(n, k)) time, O(k) auxiliary space (excluding output)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">combine</span>(<span class="tok-l">self</span>, n: int, k: int) -&gt; <span class="tok-t">List</span>[<span class="tok-t">List</span>[int]]:</span>
+<span class="ln">        result = []</span>
+<span class="ln">        path = []</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">def</span> <span class="tok-f">backtrack</span>(start: int) -&gt; <span class="tok-l">None</span>:</span>
+<span class="ln">            <span class="tok-k">if</span> <span class="tok-b">len</span>(path) == k:</span>
+<span class="ln">                result.<span class="tok-f">append</span>(path[:])</span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            need = k - <span class="tok-b">len</span>(path)</span>
+<span class="ln">            <span class="tok-k">for</span> num <span class="tok-k">in</span> <span class="tok-b">range</span>(start, n - need + <span class="tok-n">2</span>):</span>
+<span class="ln">                path.<span class="tok-f">append</span>(num)</span>
+<span class="ln">                <span class="tok-f">backtrack</span>(num + <span class="tok-n">1</span>)</span>
+<span class="ln">                path.<span class="tok-f">pop</span>()</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>(<span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> result</span></code></pre></div>
+</div>
+</section>
+<aside class="star-cta" aria-label="Support this project">
+  <span class="star-cta-icon"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.19L12 17.2l-5.56 2.91 1.06-6.19L3 9.53l6.22-.9L12 3Z"/></svg></span>
+  <p class="star-cta-text"><strong>Found this solution helpful?</strong> A star on GitHub is appreciated.</p>
+  <a class="btn star-cta-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Star on GitHub</a>
+</aside>
+<nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0076-minimum-window-substring/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">76. Minimum Window Substring</span></a><a class="pn-link pn-next" href="../../problems/0080-remove-duplicates-from-sorted-array-ii/" rel="next"><span class="pn-label">Next</span><span class="pn-title">80. Remove Duplicates from Sorted Array II</span></a></nav>
+  </div>
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-problem">The problem</a></li><li class="toc-l2"><a href="#start-with-the-simplest-search">Start with the simplest search</a></li><li class="toc-l2"><a href="#define-the-state-before-writing-recursion">Define the state before writing recursion</a></li><li class="toc-l2"><a href="#prune-choices-that-cannot-fill-the-remaining-positions">Prune choices that cannot fill the remaining positions</a></li><li class="toc-l2"><a href="#walk-through-n-4-k-2">Walk through n = 4, k = 2</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-algorithm-returns-every-selection-exactly-once">Why the algorithm returns every selection exactly once</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-and-a-mistake-worth-checking">Edge cases and a mistake worth checking</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Kotlin &amp; Python DSA · LeetCode Top Interview 150</p>
+    <p><a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · Solutions in Kotlin &amp; Python</p>
+  </div>
+</footer>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+  <img alt="">
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

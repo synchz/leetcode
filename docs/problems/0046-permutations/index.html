@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>46. Permutations · Kotlin &amp; Python DSA</title>
+<meta name="description" content="Six distinct numbers have 720 possible arrangements. Any solution that returns every arrangement has to produce all 720, so the useful design decision is how to generate each one without repeating a number or corrupting a branch that has already finished.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="46. Permutations · Kotlin &amp; Python DSA">
+<meta property="og:description" content="Six distinct numbers have 720 possible arrangements. Any solution that returns every arrangement has to produce all 720, so the useful design decision is how to generate each one without repeating a number or corrupting a branch that has already finished.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t='dark';try{if(localStorage.getItem('theme')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');})();</script>
+</head>
+<body class="page-problem">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">{ }</span>
+      <span class="brand-text"><span class="brand-title">Kotlin &amp; Python DSA</span><span class="brand-sub">LeetCode Top Interview 150</span></span>
+    </a>
+    <nav class="header-actions" aria-label="Site">
+      <a class="icon-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="icon-btn-label">GitHub</span></a>
+      <a class="icon-btn" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" aria-label="Articles on Medium" title="Articles on Medium"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg><span class="icon-btn-label">Medium</span></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></svg><span class="icon-btn-label">LinkedIn</span></a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="container problem-layout with-toc">
+  <div class="problem-main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">46. Permutations</li></ol></nav>
+<header class="problem-head">
+  <p class="problem-num">#46</p>
+  <h1>Permutations</h1>
+  <div class="problem-meta">
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
+    <span class="meta-item">Solved <time datetime="2026-12-27">2026-12-27</time></span>
+  </div>
+  <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/permutations/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
+</header>
+<section class="lang-stats" aria-label="Submission stats"><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</div>
+  <dl><div><dt>Runtime</dt><dd>—</dd></div><div><dt>Memory</dt><dd>—</dd></div></dl>
+</div><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</div>
+  <dl><div><dt>Runtime</dt><dd>—</dd></div><div><dt>Memory</dt><dd>—</dd></div></dl>
+</div></section>
+<figure class="cover"><a href="assets/lc46-cover.png" class="zoom"><img src="assets/lc46-cover.png" alt="Permutations cover image" width="1200" height="627" decoding="async" fetchpriority="high"></a></figure>
+<article class="prose article-body">
+<p>Six distinct numbers have 720 possible arrangements. Any solution that returns every arrangement has to produce all 720, so the useful design decision is how to generate each one without repeating a number or corrupting a branch that has already finished.</p>
+<p>LeetCode 46 is a good exercise in managing mutable state across recursive calls. The implementation can reuse one working list throughout the search, provided that every choice is undone when the recursive call returns.</p>
+<h2 id="the-problem"><a class="anchor" href="#the-problem" aria-label="Link to this section">#</a>The problem</h2>
+<p>Return every ordering of the integers in <code>nums</code>. Each ordering must use all the input values exactly once. The order of the returned list does not matter.</p>
+<p>For <code>nums = [1, 2, 3]</code>, one valid result is:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">[</span>
+<span class="ln">  [1, 2, 3], [1, 3, 2],</span>
+<span class="ln">  [2, 1, 3], [2, 3, 1],</span>
+<span class="ln">  [3, 1, 2], [3, 2, 1]</span>
+<span class="ln">]</span></code></pre></div>
+<p>The problem is rated Medium. Its constraints are:</p>
+<ul>
+<li>The array contains 1 to 6 elements.</li>
+<li>Each integer is between -10 and 10, inclusive.</li>
+<li>Every input value is distinct.</li>
+</ul>
+<p>The last constraint matters. Choosing a different index always chooses a different value, so we do not need a separate mechanism to deduplicate equal values.</p>
+<p><a href="https://leetcode.com/problems/permutations/" target="_blank" rel="noopener">Official problem: LeetCode 46, Permutations</a></p>
+<h2 id="why-not-generate-every-possible-sequence-first"><a class="anchor" href="#why-not-generate-every-possible-sequence-first" aria-label="Link to this section">#</a>Why not generate every possible sequence first?</h2>
+<p>A straightforward exhaustive approach fills each of the <code>n</code> positions with any of the <code>n</code> values. It then checks whether the completed sequence uses each value once.</p>
+<p>For three values, that produces 27 candidates, including invalid sequences such as <code>[1, 1, 2]</code>. Only six candidates are valid. At six values, it produces 46,656 candidates for 720 valid arrangements.</p>
+<p>The unnecessary work starts when a value is selected for a second time. There is no reason to finish that candidate. If we track which indices are already part of the current arrangement, we can prevent that branch from being created.</p>
+<h2 id="build-one-position-at-a-time"><a class="anchor" href="#build-one-position-at-a-time" aria-label="Link to this section">#</a>Build one position at a time</h2>
+<p>Backtracking is a search technique that makes a choice, explores the possibilities that follow from it, and reverses the choice before trying an alternative.</p>
+<p>The implementation uses three pieces of state:</p>
+<ul>
+<li><code>result</code>: the completed permutations. Each entry is an independent copy.</li>
+<li><code>path</code>: the partial permutation being built. Its length also tells us which position we are filling.</li>
+<li><code>used</code>: a Boolean array indexed by the original input. A true entry means that index is already in <code>path</code>.</li>
+</ul>
+<p>At each call to <code>backtrack()</code>, first check whether the path is complete. If it is, save a copy and return. Otherwise, loop over the input indices. Skip those already marked used. For an available index, mark it, append its value to the path, recurse, remove the last value, and clear the mark.</p>
+<p>The removal and reset are necessary because the next iteration is a sibling branch. It should begin from the same state as the previous iteration did.</p>
+<h2 id="walk-through-the-recursive-search"><a class="anchor" href="#walk-through-the-recursive-search" aria-label="Link to this section">#</a>Walk through the recursive search</h2>
+<p>Start with <code>nums = [1, 2, 3]</code>, an empty path and <code>used = [false, false, false]</code>. The following animation follows the actual loops, including checks that skip an occupied index.</p>
+<figure class="figure"><a href="assets/lc46-backtracking-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc46-backtracking-flow.gif" alt="Illustrative backtracking flow for input 1, 2, 3. The active step, path, used flags and saved permutations change as the search runs."></a><figcaption>The search chooses an unused index, saves a full path, and restores state before exploring each alternative.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc46-backtracking-flow-fallback.png" class="zoom"><img src="assets/lc46-backtracking-flow-fallback.png" alt="Permutations illustration" width="1080" height="1350" loading="lazy" decoding="async"></a></figure>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>path</th>
+<th>used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>[]</td>
+<td>F F F</td>
+</tr>
+<tr>
+<td>Choose index 0</td>
+<td>[1]</td>
+<td>T F F</td>
+</tr>
+<tr>
+<td>Choose index 1</td>
+<td>[1, 2]</td>
+<td>T T F</td>
+</tr>
+<tr>
+<td>Choose index 2</td>
+<td>[1, 2, 3]</td>
+<td>T T T</td>
+</tr>
+<tr>
+<td>Save first result</td>
+<td>[1, 2, 3]</td>
+<td>T T T</td>
+</tr>
+<tr>
+<td>Undo index 2</td>
+<td>[1, 2]</td>
+<td>T T F</td>
+</tr>
+<tr>
+<td>Undo index 1</td>
+<td>[1]</td>
+<td>T F F</td>
+</tr>
+<tr>
+<td>Choose index 2</td>
+<td>[1, 3]</td>
+<td>T F T</td>
+</tr>
+<tr>
+<td>Choose index 1</td>
+<td>[1, 3, 2]</td>
+<td>T T T</td>
+</tr>
+<tr>
+<td>Save second result</td>
+<td>[1, 3, 2]</td>
+<td>T T T</td>
+</tr>
+</tbody>
+</table></div>
+<p>F and T mean false and true. When the call with <code>path = [1, 2]</code> finishes its loop, it returns to the call with <code>path = [1]</code>. That caller undoes index 1 and continues with index 2.</p>
+<p>At this point, predict what the next completed arrangement will be after the entire branch starting with 1 is exhausted. The original call resumes its loop at index 1, so the next permutation is <code>[2, 1, 3]</code>.</p>
+<p>The remaining calls save <code>[2, 3, 1]</code>, <code>[3, 1, 2]</code>, and <code>[3, 2, 1]</code>. When the root call finishes, <code>path</code> is empty again and all three flags are false. The result retains all six arrangements.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 46. Permutations</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/permutations/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Build permutations with backtracking and a used array. At each step, pick</span></span>
+<span class="ln"><span class="tok-c">//   a number that is not used yet, mark it, recurse, then unmark it and remove</span></span>
+<span class="ln"><span class="tok-c">//   it from the path. When the path length equals the input length, record a</span></span>
+<span class="ln"><span class="tok-c">//   copy.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(n * n!) time, O(n) auxiliary space (excluding output)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">permute</span>(nums: <span class="tok-t">IntArray</span>): <span class="tok-t">List</span>&lt;<span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt;&gt; {</span>
+<span class="ln">        <span class="tok-k">val</span> result = mutableListOf&lt;<span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt;&gt;()</span>
+<span class="ln">        <span class="tok-k">val</span> path = mutableListOf&lt;<span class="tok-t">Int</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">val</span> used = <span class="tok-t">BooleanArray</span>(nums.size)</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">fun</span> <span class="tok-f">backtrack</span>() {</span>
+<span class="ln">            <span class="tok-k">if</span> (path.size == nums.size) {</span>
+<span class="ln">                result.<span class="tok-f">add</span>(path.<span class="tok-f">toList</span>())</span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">for</span> (i <span class="tok-k">in</span> nums.indices) {</span>
+<span class="ln">                <span class="tok-k">if</span> (used[i]) <span class="tok-k">continue</span></span>
+<span class="ln">                used[i] = <span class="tok-l">true</span></span>
+<span class="ln">                path.<span class="tok-f">add</span>(nums[i])</span>
+<span class="ln">                <span class="tok-f">backtrack</span>()</span>
+<span class="ln">                path.<span class="tok-f">removeAt</span>(path.size - <span class="tok-n">1</span>)</span>
+<span class="ln">                used[i] = <span class="tok-l">false</span></span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>()</span>
+<span class="ln">        <span class="tok-k">return</span> result</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The Boolean array is indexed by position, rather than by the integer value itself. That also works for negative values and avoids building a set on every recursive call.</p>
+<p><code>path.toList()</code> creates a snapshot of the elements at the leaf. Storing <code>path</code> directly would save a reference to the same mutable list each time. Later removals would change the entries already added to <code>result</code>.</p>
+<p>The last path element is removed by index because the last appended value is the choice that belongs to the current loop iteration.</p>
+<p><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0046-permutations.kt" target="_blank" rel="noopener">Full Kotlin solution</a></p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 46. Permutations</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/permutations/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Build permutations with backtracking and a used array. At each step, pick</span></span>
+<span class="ln"><span class="tok-c">#   a number that is not used yet, mark it, recurse, then unmark it and remove</span></span>
+<span class="ln"><span class="tok-c">#   it from the path. When the path length equals the input length, record a</span></span>
+<span class="ln"><span class="tok-c">#   copy.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(n * n!) time, O(n) auxiliary space (excluding output)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">permute</span>(<span class="tok-l">self</span>, nums: <span class="tok-t">List</span>[int]) -&gt; <span class="tok-t">List</span>[<span class="tok-t">List</span>[int]]:</span>
+<span class="ln">        result = []</span>
+<span class="ln">        path = []</span>
+<span class="ln">        used = [<span class="tok-l">False</span>] * <span class="tok-b">len</span>(nums)</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">def</span> <span class="tok-f">backtrack</span>() -&gt; <span class="tok-l">None</span>:</span>
+<span class="ln">            <span class="tok-k">if</span> <span class="tok-b">len</span>(path) == <span class="tok-b">len</span>(nums):</span>
+<span class="ln">                result.<span class="tok-f">append</span>(path[:])</span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            <span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-b">range</span>(<span class="tok-b">len</span>(nums)):</span>
+<span class="ln">                <span class="tok-k">if</span> used[i]:</span>
+<span class="ln">                    <span class="tok-k">continue</span></span>
+<span class="ln">                used[i] = <span class="tok-l">True</span></span>
+<span class="ln">                path.<span class="tok-f">append</span>(nums[i])</span>
+<span class="ln">                <span class="tok-f">backtrack</span>()</span>
+<span class="ln">                path.<span class="tok-f">pop</span>()</span>
+<span class="ln">                used[i] = <span class="tok-l">False</span></span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>()</span>
+<span class="ln">        <span class="tok-k">return</span> result</span></code></pre></div>
+<p>LeetCode provides the <code>List</code> type in its Python environment. For standalone Python execution, add <code>from typing import List</code> before this repository code.</p>
+<p>The slice <code>path[:]</code> performs the same snapshot operation as Kotlin's <code>toList()</code>. The list's <code>pop()</code> removes the most recent choice. The Boolean flag must then be reset before the loop advances.</p>
+<p><a href="https://github.com/synchz/leetcode/blob/main/python/0046-permutations.py" target="_blank" rel="noopener">Full Python solution</a></p>
+<h2 id="why-the-algorithm-is-correct"><a class="anchor" href="#why-the-algorithm-is-correct" aria-label="Link to this section">#</a>Why the algorithm is correct</h2>
+<p>At the beginning of every recursive call, the following invariant holds: <code>path</code> contains exactly the values from the indices marked true in <code>used</code>, in the order in which they were selected. No index appears twice.</p>
+<p>Initially, both the path and the set of marked indices are empty. When we choose an unused index and append its value, the invariant remains true. A recursive call receives one more chosen index. After that call returns, removing the appended value and clearing the corresponding flag restore the caller's original state.</p>
+<p>When the path reaches length <code>n</code>, it contains <code>n</code> distinct input indices, so it contains every input value exactly once. Every saved path is therefore a valid permutation.</p>
+<p>For completeness, consider any valid permutation. Its first index is considered at the root. At the corresponding child, its second index is still unused, so that choice is also considered. Continuing this argument through all <code>n</code> positions gives a leaf representing that permutation. The algorithm explores all such choices.</p>
+<p>Two distinct leaves must differ at some chosen index. Because the input values are distinct, their resulting value sequences differ too. Each permutation is saved exactly once.</p>
+<p>Recursion terminates because every recursive step increases <code>path.size</code> (or <code>len(path)</code>) by one, and a call at length <code>n</code> returns immediately. Every loop considers only <code>n</code> indices.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let <code>n = nums.length</code> (or <code>len(nums)</code>) and let <code>n!</code> denote the number of permutations of <code>n</code> distinct elements.</p>
+<p>For the generate-and-validate approach, there are <code>n^n</code> length-<code>n</code> candidates. Checking each candidate for unique indices using a Boolean array takes O(n) time, giving O(n * n^n) total time for that implementation. Generating recursively with one working sequence and a temporary validation array requires O(n) auxiliary space, plus the output.</p>
+<p>For the backtracking implementation:</p>
+<p>At depth <code>d</code>, the number of calls is <code>n! / (n-d)!</code>. There are exactly <code>n!</code> leaf calls at depth <code>n</code>. Across all internal depths, the number of calls is O(n!), since the sum of the reciprocal factorials is bounded by a constant.</p>
+<p>Each internal call loops over all <code>n</code> input indices in this implementation, including the marked ones. Looking up and updating an array flag is constant time, and operations at the end of a dynamic list take amortized constant time. The loop work is O(n * n!).</p>
+<p>Each leaf also copies <code>n</code> values into a new list, for O(n * n!) additional work. The final time complexity is therefore <strong>Theta(n * n!)</strong>. It matches the lower bound for writing out every permutation explicitly.</p>
+<p>Auxiliary space, excluding returned results, is <strong>O(n)</strong>: the path, flags and at most <code>n + 1</code> active recursive calls are all linear in input size. The output itself holds <code>n!</code> lists with <code>n</code> elements each, so it requires <strong>Theta(n * n!)</strong> storage. Including the output, total space is Theta(n * n!).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Time</th>
+<th>Auxiliary space</th>
+<th>Output storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generate and validate</td>
+<td>O(n * n^n)</td>
+<td>O(n)</td>
+<td>Theta(n * n!)</td>
+</tr>
+<tr>
+<td>Backtracking with used flags</td>
+<td>Theta(n * n!)</td>
+<td>O(n)</td>
+<td>Theta(n * n!)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[1]</td>
+<td>[[1]]</td>
+</tr>
+<tr>
+<td>[0, 1]</td>
+<td>[[0, 1], [1, 0]]</td>
+</tr>
+<tr>
+<td>[-10, 0, 10]</td>
+<td>Six unique permutations, each containing all three values</td>
+</tr>
+<tr>
+<td>[3, 1, 2]</td>
+<td>Six unique permutations; the input does not need to be sorted</td>
+</tr>
+<tr>
+<td>[1, 2, 3, 4, 5, 6]</td>
+<td>720 unique permutations of length six</td>
+</tr>
+</tbody>
+</table></div>
+<p>An empty array is outside the problem's constraints. With duplicates, the distinct-input assumption no longer holds: two different index sequences may produce identical value sequences.</p>
+<h2 id="the-failure-mode-to-remember"><a class="anchor" href="#the-failure-mode-to-remember" aria-label="Link to this section">#</a>The failure mode to remember</h2>
+<p>Forgetting to reset <code>used[i]</code> after recursion prevents later branches from selecting that index. Forgetting to remove the last path element leaves a choice from the previous branch in the next branch. Both errors break state restoration, even though the recursion may still return.</p>
+<p>A useful way to reason about this function is to treat each recursive iteration as a small transaction on the working state. When it returns normally, the caller's path and flags should look exactly as they did before the choice. The only intentional permanent change is the addition of completed results.</p>
+<h2 id="trade-offs-and-an-interview-follow-up"><a class="anchor" href="#trade-offs-and-an-interview-follow-up" aria-label="Link to this section">#</a>Trade-offs and an interview follow-up</h2>
+<p>An alternative is in-place swap backtracking. Fix position <code>d</code> by swapping each index from <code>d</code> onward into that position, recurse, and swap back afterward. That removes the need for a separate used array, but modifies the input during the search and still needs O(n) recursion space and O(n) copying per result. Both approaches have the same asymptotic time and auxiliary space bounds.</p>
+<p>For teaching and code review, the used-array version makes the constraint explicit and leaves the input untouched. If the task changes to streaming one permutation at a time rather than returning a list, the same search can emit snapshots individually and avoid retaining all results at once.</p>
+<p>For duplicate values, consider <a href="https://leetcode.com/problems/permutations-ii/" target="_blank" rel="noopener">LeetCode 47, Permutations II</a>. The state restoration idea remains, but the algorithm must additionally avoid equivalent choices at the same recursion depth.</p>
+</article>
+
+<section class="code-section" id="code" aria-labelledby="code-heading">
+  <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
+  <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
+  <div class="tabpanel" role="tabpanel" id="code-kotlin" aria-labelledby="tab-kotlin">
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0046-permutations.kt</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/kotlin/0046-permutations.kt" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-kotlin"><span class="ln"><span class="tok-c">// 46. Permutations</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/permutations/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Build permutations with backtracking and a used array. At each step, pick</span></span>
+<span class="ln"><span class="tok-c">//   a number that is not used yet, mark it, recurse, then unmark it and remove</span></span>
+<span class="ln"><span class="tok-c">//   it from the path. When the path length equals the input length, record a</span></span>
+<span class="ln"><span class="tok-c">//   copy.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(n * n!) time, O(n) auxiliary space (excluding output)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">permute</span>(nums: <span class="tok-t">IntArray</span>): <span class="tok-t">List</span>&lt;<span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt;&gt; {</span>
+<span class="ln">        <span class="tok-k">val</span> result = mutableListOf&lt;<span class="tok-t">List</span>&lt;<span class="tok-t">Int</span>&gt;&gt;()</span>
+<span class="ln">        <span class="tok-k">val</span> path = mutableListOf&lt;<span class="tok-t">Int</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">val</span> used = <span class="tok-t">BooleanArray</span>(nums.size)</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">fun</span> <span class="tok-f">backtrack</span>() {</span>
+<span class="ln">            <span class="tok-k">if</span> (path.size == nums.size) {</span>
+<span class="ln">                result.<span class="tok-f">add</span>(path.<span class="tok-f">toList</span>())</span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">for</span> (i <span class="tok-k">in</span> nums.indices) {</span>
+<span class="ln">                <span class="tok-k">if</span> (used[i]) <span class="tok-k">continue</span></span>
+<span class="ln">                used[i] = <span class="tok-l">true</span></span>
+<span class="ln">                path.<span class="tok-f">add</span>(nums[i])</span>
+<span class="ln">                <span class="tok-f">backtrack</span>()</span>
+<span class="ln">                path.<span class="tok-f">removeAt</span>(path.size - <span class="tok-n">1</span>)</span>
+<span class="ln">                used[i] = <span class="tok-l">false</span></span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>()</span>
+<span class="ln">        <span class="tok-k">return</span> result</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+</div><div class="tabpanel" role="tabpanel" id="code-python" aria-labelledby="tab-python" data-inactive>
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0046-permutations.py</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/python/0046-permutations.py" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-python"><span class="ln"><span class="tok-c"># 46. Permutations</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/permutations/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Build permutations with backtracking and a used array. At each step, pick</span></span>
+<span class="ln"><span class="tok-c">#   a number that is not used yet, mark it, recurse, then unmark it and remove</span></span>
+<span class="ln"><span class="tok-c">#   it from the path. When the path length equals the input length, record a</span></span>
+<span class="ln"><span class="tok-c">#   copy.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(n * n!) time, O(n) auxiliary space (excluding output)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">permute</span>(<span class="tok-l">self</span>, nums: <span class="tok-t">List</span>[int]) -&gt; <span class="tok-t">List</span>[<span class="tok-t">List</span>[int]]:</span>
+<span class="ln">        result = []</span>
+<span class="ln">        path = []</span>
+<span class="ln">        used = [<span class="tok-l">False</span>] * <span class="tok-b">len</span>(nums)</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">def</span> <span class="tok-f">backtrack</span>() -&gt; <span class="tok-l">None</span>:</span>
+<span class="ln">            <span class="tok-k">if</span> <span class="tok-b">len</span>(path) == <span class="tok-b">len</span>(nums):</span>
+<span class="ln">                result.<span class="tok-f">append</span>(path[:])</span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            <span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-b">range</span>(<span class="tok-b">len</span>(nums)):</span>
+<span class="ln">                <span class="tok-k">if</span> used[i]:</span>
+<span class="ln">                    <span class="tok-k">continue</span></span>
+<span class="ln">                used[i] = <span class="tok-l">True</span></span>
+<span class="ln">                path.<span class="tok-f">append</span>(nums[i])</span>
+<span class="ln">                <span class="tok-f">backtrack</span>()</span>
+<span class="ln">                path.<span class="tok-f">pop</span>()</span>
+<span class="ln">                used[i] = <span class="tok-l">False</span></span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>()</span>
+<span class="ln">        <span class="tok-k">return</span> result</span></code></pre></div>
+</div>
+</section>
+<aside class="star-cta" aria-label="Support this project">
+  <span class="star-cta-icon"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.19L12 17.2l-5.56 2.91 1.06-6.19L3 9.53l6.22-.9L12 3Z"/></svg></span>
+  <p class="star-cta-text"><strong>Found this solution helpful?</strong> A star on GitHub is appreciated.</p>
+  <a class="btn star-cta-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Star on GitHub</a>
+</aside>
+<nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0045-jump-game-ii/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">45. Jump Game II</span></a><a class="pn-link pn-next" href="../../problems/0048-rotate-image/" rel="next"><span class="pn-label">Next</span><span class="pn-title">48. Rotate Image</span></a></nav>
+  </div>
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-problem">The problem</a></li><li class="toc-l2"><a href="#why-not-generate-every-possible-sequence-first">Why not generate every possible sequence first?</a></li><li class="toc-l2"><a href="#build-one-position-at-a-time">Build one position at a time</a></li><li class="toc-l2"><a href="#walk-through-the-recursive-search">Walk through the recursive search</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-algorithm-is-correct">Why the algorithm is correct</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#the-failure-mode-to-remember">The failure mode to remember</a></li><li class="toc-l2"><a href="#trade-offs-and-an-interview-follow-up">Trade-offs and an interview follow-up</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Kotlin &amp; Python DSA · LeetCode Top Interview 150</p>
+    <p><a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · Solutions in Kotlin &amp; Python</p>
+  </div>
+</footer>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+  <img alt="">
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

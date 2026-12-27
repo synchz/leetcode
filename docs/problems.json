@@ -48,6 +48,14 @@
     "article": true
   },
   {
+    "number": 17,
+    "title": "Letter Combinations of a Phone Number",
+    "difficulty": "Medium",
+    "date": "2026-12-26",
+    "slug": "0017-letter-combinations-of-a-phone-number",
+    "article": false
+  },
+  {
     "number": 19,
     "title": "Remove Nth Node From End of List",
     "difficulty": "Medium",
@@ -80,6 +88,14 @@
     "article": true
   },
   {
+    "number": 39,
+    "title": "Combination Sum",
+    "difficulty": "Medium",
+    "date": "2026-12-27",
+    "slug": "0039-combination-sum",
+    "article": false
+  },
+  {
     "number": 42,
     "title": "Trapping Rain Water",
     "difficulty": "Hard",
@@ -93,6 +109,14 @@
     "difficulty": "Medium",
     "date": "2026-12-03",
     "slug": "0045-jump-game-ii",
+    "article": true
+  },
+  {
+    "number": 46,
+    "title": "Permutations",
+    "difficulty": "Medium",
+    "date": "2026-12-27",
+    "slug": "0046-permutations",
     "article": true
   },
   {
@@ -173,6 +197,14 @@
     "difficulty": "Hard",
     "date": "2026-12-09",
     "slug": "0076-minimum-window-substring",
+    "article": true
+  },
+  {
+    "number": 77,
+    "title": "Combinations",
+    "difficulty": "Medium",
+    "date": "2026-12-27",
+    "slug": "0077-combinations",
     "article": true
   },
   {
@@ -278,6 +310,14 @@
     "date": "2026-12-19",
     "slug": "0124-binary-tree-maximum-path-sum",
     "article": true
+  },
+  {
+    "number": 127,
+    "title": "Word Ladder",
+    "difficulty": "Hard",
+    "date": "2026-12-25",
+    "slug": "0127-word-ladder",
+    "article": false
   },
   {
     "number": 128,
@@ -424,6 +464,14 @@
     "article": false
   },
   {
+    "number": 208,
+    "title": "Implement Trie (Prefix Tree)",
+    "difficulty": "Medium",
+    "date": "2026-12-25",
+    "slug": "0208-implement-trie-prefix-tree",
+    "article": false
+  },
+  {
     "number": 209,
     "title": "Minimum Size Subarray Sum",
     "difficulty": "Medium",
@@ -437,6 +485,22 @@
     "difficulty": "Medium",
     "date": "2026-12-23",
     "slug": "0210-course-schedule-ii",
+    "article": false
+  },
+  {
+    "number": 211,
+    "title": "Design Add and Search Words Data Structure",
+    "difficulty": "Medium",
+    "date": "2026-12-26",
+    "slug": "0211-design-add-and-search-words-data-structure",
+    "article": false
+  },
+  {
+    "number": 212,
+    "title": "Word Search II",
+    "difficulty": "Hard",
+    "date": "2026-12-26",
+    "slug": "0212-word-search-ii",
     "article": false
   },
   {
@@ -504,11 +568,35 @@
     "article": true
   },
   {
+    "number": 399,
+    "title": "Evaluate Division",
+    "difficulty": "Medium",
+    "date": "2026-12-24",
+    "slug": "0399-evaluate-division",
+    "article": false
+  },
+  {
+    "number": 433,
+    "title": "Minimum Genetic Mutation",
+    "difficulty": "Medium",
+    "date": "2026-12-24",
+    "slug": "0433-minimum-genetic-mutation",
+    "article": false
+  },
+  {
     "number": 452,
     "title": "Minimum Number of Arrows to Burst Balloons",
     "difficulty": "Medium",
     "date": "2026-12-13",
     "slug": "0452-minimum-number-of-arrows-to-burst-balloons",
     "article": true
+  },
+  {
+    "number": 909,
+    "title": "Snakes and Ladders",
+    "difficulty": "Medium",
+    "date": "2026-12-24",
+    "slug": "0909-snakes-and-ladders",
+    "article": false
   }
 ]

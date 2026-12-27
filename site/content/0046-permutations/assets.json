@@ -1,0 +1,15 @@
+{
+  "lc46-backtracking-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "lc46-backtracking-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc46-backtracking-flow-fallback.png"
+  },
+  "lc46-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  }
+}
