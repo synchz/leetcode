@@ -83,6 +83,7 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-26 | 17 | [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) | Medium | 2 | [Kotlin](kotlin/0017-letter-combinations-of-a-phone-number.kt), [Python](python/0017-letter-combinations-of-a-phone-number.py) |
 | 2026-12-27 | 77 | [Combinations](https://leetcode.com/problems/combinations/) | Medium | 2 | [Kotlin](kotlin/0077-combinations.kt), [Python](python/0077-combinations.py) |
 | 2026-12-27 | 46 | [Permutations](https://leetcode.com/problems/permutations/) | Medium | 2 | [Kotlin](kotlin/0046-permutations.kt), [Python](python/0046-permutations.py) |
+| 2026-12-27 | 39 | [Combination Sum](https://leetcode.com/problems/combination-sum/) | Medium | 2 | [Kotlin](kotlin/0039-combination-sum.kt), [Python](python/0039-combination-sum.py) |
 
 ## License
 

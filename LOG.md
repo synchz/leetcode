@@ -182,3 +182,5 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-25 | 6 | 6 |
 | 2026-12-26 | 8 | 6 |
 | 2026-12-27 | 4 | 6 |
+| 2026-12-27 | 39. Combination Sum | Python | Accepted | 2 ms | 19.57 MB | 2 |
+| 2026-12-27 | 39. Combination Sum | Kotlin | Accepted | 21 ms | 52.66 MB | 0 |
