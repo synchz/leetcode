@@ -83,6 +83,7 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-27 | 46 | [Permutations](https://leetcode.com/problems/permutations/) | Medium | 2 | [Kotlin](kotlin/0046-permutations.kt), [Python](python/0046-permutations.py) |
 | 2026-12-27 | 39 | [Combination Sum](https://leetcode.com/problems/combination-sum/) | Medium | 2 | [Kotlin](kotlin/0039-combination-sum.kt), [Python](python/0039-combination-sum.py) |
 | 2026-12-28 | 52 | [N-Queens II](https://leetcode.com/problems/n-queens-ii/) | Hard | 4 | [Kotlin](kotlin/0052-n-queens-ii.kt), [Python](python/0052-n-queens-ii.py) |
+| 2026-12-28 | 22 | [Generate Parentheses](https://leetcode.com/problems/generate-parentheses/) | Medium | 2 | [Kotlin](kotlin/0022-generate-parentheses.kt), [Python](python/0022-generate-parentheses.py) |
 
 ## License
 
