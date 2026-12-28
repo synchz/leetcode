@@ -151,6 +151,10 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-27 | 77. Combinations | Kotlin | Accepted | 36 ms | 127.54 MB | 0 |
 | 2026-12-27 | 46. Permutations | Python | Accepted | 1 ms | 19.43 MB | 2 |
 | 2026-12-27 | 46. Permutations | Kotlin | Accepted | 7 ms | 51.77 MB | 0 |
+| 2026-12-27 | 39. Combination Sum | Python | Accepted | 2 ms | 19.57 MB | 2 |
+| 2026-12-27 | 39. Combination Sum | Kotlin | Accepted | 21 ms | 52.66 MB | 0 |
+| 2026-12-28 | 52. N-Queens II | Python | Accepted | 6 ms | 19.30 MB | 4 |
+| 2026-12-28 | 52. N-Queens II | Kotlin | Accepted | 1 ms | 44.99 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -181,6 +185,5 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-24 | 6 | 6 |
 | 2026-12-25 | 6 | 6 |
 | 2026-12-26 | 8 | 6 |
-| 2026-12-27 | 4 | 6 |
-| 2026-12-27 | 39. Combination Sum | Python | Accepted | 2 ms | 19.57 MB | 2 |
-| 2026-12-27 | 39. Combination Sum | Kotlin | Accepted | 21 ms | 52.66 MB | 0 |
+| 2026-12-27 | 6 | 6 |
+| 2026-12-28 | 4 | 6 |
