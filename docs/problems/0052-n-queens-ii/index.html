@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>52. N-Queens II · Kotlin &amp; Python DSA</title>
+<meta name="description" content="LeetCode 52 asks for a number. The related N-Queens problem asks for every valid board. That change in the return type matters: we can count each complete placement without constructing or copying a chessboard.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="52. N-Queens II · Kotlin &amp; Python DSA">
+<meta property="og:description" content="LeetCode 52 asks for a number. The related N-Queens problem asks for every valid board. That change in the return type matters: we can count each complete placement without constructing or copying a chessboard.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t='dark';try{if(localStorage.getItem('theme')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');})();</script>
+</head>
+<body class="page-problem">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">{ }</span>
+      <span class="brand-text"><span class="brand-title">Kotlin &amp; Python DSA</span><span class="brand-sub">LeetCode Top Interview 150</span></span>
+    </a>
+    <nav class="header-actions" aria-label="Site">
+      <a class="icon-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="icon-btn-label">GitHub</span></a>
+      <a class="icon-btn" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" aria-label="Articles on Medium" title="Articles on Medium"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg><span class="icon-btn-label">Medium</span></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></svg><span class="icon-btn-label">LinkedIn</span></a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="container problem-layout with-toc">
+  <div class="problem-main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">52. N-Queens II</li></ol></nav>
+<header class="problem-head">
+  <p class="problem-num">#52</p>
+  <h1>N-Queens II</h1>
+  <div class="problem-meta">
+    <span class="badge diff diff-hard">Hard</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
+    <span class="meta-item">Solved <time datetime="2026-12-28">2026-12-28</time></span>
+  </div>
+  <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/n-queens-ii/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
+</header>
+<section class="lang-stats" aria-label="Submission stats"><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</div>
+  <dl><div><dt>Runtime</dt><dd>—</dd></div><div><dt>Memory</dt><dd>—</dd></div></dl>
+</div><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</div>
+  <dl><div><dt>Runtime</dt><dd>—</dd></div><div><dt>Memory</dt><dd>—</dd></div></dl>
+</div></section>
+<figure class="cover"><a href="assets/lc52-cover.png" class="zoom"><img src="assets/lc52-cover.png" alt="N-Queens II cover image" width="1200" height="628" decoding="async" fetchpriority="high"></a></figure>
+<article class="prose article-body">
+<p>LeetCode 52 asks for a number. The related N-Queens problem asks for every valid board. That change in the return type matters: we can count each complete placement without constructing or copying a chessboard.</p>
+<h2 id="what-are-we-counting"><a class="anchor" href="#what-are-we-counting" aria-label="Link to this section">#</a>What are we counting?</h2>
+<p>Given an integer <code>n</code>, place exactly <code>n</code> queens on an <code>n × n</code> chessboard. No two queens may share a row, column or diagonal. Return the number of distinct valid placements.</p>
+<p>For <code>n = 4</code>, the answer is <code>2</code>. Using zero-based column indices, the two placements are <code>[1, 3, 0, 2]</code> and <code>[2, 0, 3, 1]</code>. Each position in the list represents a row.</p>
+<p>The problem is rated Hard, and the constraint is <code>1 &lt;= n &lt;= 9</code>. The function returns an integer, not a collection of boards.</p>
+<h2 id="why-search-one-row-at-a-time"><a class="anchor" href="#why-search-one-row-at-a-time" aria-label="Link to this section">#</a>Why search one row at a time?</h2>
+<p>A valid arrangement must have exactly one queen in every row. If two queens occupied the same row, they would attack each other. If a row were empty, another row would need two queens to fit all <code>n</code> queens.</p>
+<p>This lets us reduce the search to a choice of column for each row.</p>
+<p>A straightforward approach tries all <code>n^n</code> column sequences and validates each complete placement by comparing every pair of queens. But if queens in the first two rows already attack each other, filling the remaining rows cannot repair that conflict.</p>
+<p>Instead, check each placement before descending to the next row. A failed condition removes the entire branch from the search. This is backtracking: choose a candidate, explore the choices that remain, then undo the candidate to explore a different branch.</p>
+<h2 id="detect-attacks-without-scanning-the-board"><a class="anchor" href="#detect-attacks-without-scanning-the-board" aria-label="Link to this section">#</a>Detect attacks without scanning the board</h2>
+<p>For zero-based coordinates <code>(row, col)</code>, two queens attack each other if their columns match, if their row minus column values match, or if their row plus column values match. We do not need to check rows because the recursion enforces one queen per row.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Index</th>
+<th>Array length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cols</code></td>
+<td><code>col</code></td>
+<td><code>n</code></td>
+</tr>
+<tr>
+<td><code>diag</code></td>
+<td><code>row - col + n - 1</code></td>
+<td><code>2*n - 1</code></td>
+</tr>
+<tr>
+<td><code>anti</code></td>
+<td><code>row + col</code></td>
+<td><code>2*n - 1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The offset <code>n - 1</code> makes the first diagonal index nonnegative. Both diagonal arrays have indices from <code>0</code> through <code>2*n - 2</code>.</p>
+<p>For example, on a 4 × 4 board, a queen at <code>(0, 1)</code> marks <code>cols[1]</code>, <code>diag[2]</code> and <code>anti[1]</code>. The square <code>(1, 2)</code> also has diagonal index <code>2</code>, so it is unavailable even though column 2 is free. The square <code>(1, 0)</code> shares anti-diagonal index 1.</p>
+<p>Checking all three markers takes constant time. That saves us from comparing the new candidate with every queen already placed.</p>
+<h2 id="walk-through-n-4"><a class="anchor" href="#walk-through-n-4" aria-label="Link to this section">#</a>Walk through n = 4</h2>
+<p>Start with all markers false and <code>count = 0</code>. The recursion scans columns from 0 to 3 at each row. The lists below are a teaching aid; neither implementation stores them.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Columns chosen by row</th>
+<th style="text-align: right">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Place at row 0, column 0, then row 1, column 2</td>
+<td>[0, 2]</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>Row 2 has no legal candidate; undo row 1</td>
+<td>[0]</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>Try row 1, column 3, then row 2, column 1</td>
+<td>[0, 3, 1]</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>Row 3 has no legal candidate; undo this branch</td>
+<td>[]</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>Place at row 0, column 1, then row 1, column 3</td>
+<td>[1, 3]</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>Place at row 2, column 0</td>
+<td>[1, 3, 0]</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>Place at row 3, column 2; reach row 4</td>
+<td>[1, 3, 0, 2]</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td>Undo and continue until the next complete placement</td>
+<td>[2, 0, 3, 1]</td>
+<td style="text-align: right">2</td>
+</tr>
+<tr>
+<td>Exhaust the remaining branches</td>
+<td>[]</td>
+<td style="text-align: right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>At the state <code>[1, 3, 0]</code>, which column can row 3 use? Columns 0, 1 and 3 are occupied. Column 2 has <code>d = 4</code> and <code>a = 5</code>, neither of which is occupied.</p>
+<p>After marking those indices, the next call receives <code>row = 4</code>. All four queens have been placed, so it increments the count and returns.</p>
+<figure class="figure"><a href="assets/lc52-backtracking.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc52-backtracking.gif" alt="Animated backtracking flow for n = 4, showing candidate checks, queen placement, undo operations, two complete placements and a final count of 2."></a></figure>
+<figure class="figure figure-wide"><a href="assets/lc52-backtracking-fallback.png" class="zoom"><img src="assets/lc52-backtracking-fallback.png" alt="N-Queens II illustration" width="1200" height="970" loading="lazy" decoding="async"></a></figure>
+
+<p>Reaching a solution does not end the search. The caller clears the marks for its last queen, then resumes its loop. Eventually the search returns to an empty board with a count of 2.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">totalNQueens</span>(n: <span class="tok-t">Int</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> cols = <span class="tok-t">BooleanArray</span>(n)</span>
+<span class="ln">        <span class="tok-k">val</span> diag = <span class="tok-t">BooleanArray</span>(<span class="tok-n">2</span> * n - <span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-k">val</span> anti = <span class="tok-t">BooleanArray</span>(<span class="tok-n">2</span> * n - <span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-k">var</span> count = <span class="tok-n">0</span></span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">fun</span> <span class="tok-f">backtrack</span>(row: <span class="tok-t">Int</span>) {</span>
+<span class="ln">            <span class="tok-k">if</span> (row == n) {</span>
+<span class="ln">                count++</span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">for</span> (col <span class="tok-k">in</span> <span class="tok-n">0</span> until n) {</span>
+<span class="ln">                <span class="tok-k">val</span> d = row - col + n - <span class="tok-n">1</span></span>
+<span class="ln">                <span class="tok-k">val</span> a = row + col</span>
+<span class="ln">                <span class="tok-k">if</span> (cols[col] || diag[d] || anti[a]) <span class="tok-k">continue</span></span>
+<span class="ln">                cols[col] = <span class="tok-l">true</span></span>
+<span class="ln">                diag[d] = <span class="tok-l">true</span></span>
+<span class="ln">                anti[a] = <span class="tok-l">true</span></span>
+<span class="ln">                <span class="tok-f">backtrack</span>(row + <span class="tok-n">1</span>)</span>
+<span class="ln">                cols[col] = <span class="tok-l">false</span></span>
+<span class="ln">                diag[d] = <span class="tok-l">false</span></span>
+<span class="ln">                anti[a] = <span class="tok-l">false</span></span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>(<span class="tok-n">0</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> count</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The arrays belong to the outer function, so recursive calls share the same state. Kotlin's local function can update <code>count</code> directly.</p>
+<p>The call to <code>backtrack(row + 1)</code> must happen after setting all three markers. Clearing them happens after that call returns. Reversing this order would either permit conflicting placements or leave a previous branch's markers behind.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">totalNQueens</span>(<span class="tok-l">self</span>, n: int) -&gt; int:</span>
+<span class="ln">        cols = [<span class="tok-l">False</span>] * n</span>
+<span class="ln">        diag = [<span class="tok-l">False</span>] * (<span class="tok-n">2</span> * n - <span class="tok-n">1</span>)</span>
+<span class="ln">        anti = [<span class="tok-l">False</span>] * (<span class="tok-n">2</span> * n - <span class="tok-n">1</span>)</span>
+<span class="ln">        count = <span class="tok-n">0</span></span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">def</span> <span class="tok-f">backtrack</span>(row: int) -&gt; <span class="tok-l">None</span>:</span>
+<span class="ln">            <span class="tok-k">nonlocal</span> count</span>
+<span class="ln">            <span class="tok-k">if</span> row == n:</span>
+<span class="ln">                count += <span class="tok-n">1</span></span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            <span class="tok-k">for</span> col <span class="tok-k">in</span> <span class="tok-b">range</span>(n):</span>
+<span class="ln">                d = row - col + n - <span class="tok-n">1</span></span>
+<span class="ln">                a = row + col</span>
+<span class="ln">                <span class="tok-k">if</span> cols[col] <span class="tok-k">or</span> diag[d] <span class="tok-k">or</span> anti[a]:</span>
+<span class="ln">                    <span class="tok-k">continue</span></span>
+<span class="ln">                cols[col] = diag[d] = anti[a] = <span class="tok-l">True</span></span>
+<span class="ln">                <span class="tok-f">backtrack</span>(row + <span class="tok-n">1</span>)</span>
+<span class="ln">                cols[col] = diag[d] = anti[a] = <span class="tok-l">False</span></span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>(<span class="tok-n">0</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> count</span></code></pre></div>
+<p>Python uses lists of Boolean values for the same occupancy state. The chained assignments set or clear all three entries. The declaration <code>nonlocal count</code> allows the nested function to reassign the integer in the surrounding function. Without it, <code>count += 1</code> would raise an <code>UnboundLocalError</code>.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let <code>n</code> be the board dimension.</p>
+<p>The straightforward approach that generates every column sequence before checking conflicts has <code>n^n</code> candidates. Pairwise validation takes at most O(n²) per candidate, giving an O(n² × n^n) upper bound. Generating one sequence at a time needs O(n) auxiliary space, including its recursion stack.</p>
+<p>For the occupancy-array implementation, a valid partial placement of length <code>k</code> has at most <code>n! / (n-k)!</code> possible column sequences because columns cannot repeat. Diagonal pruning reduces this number further.</p>
+<p>There are at most O(n!) recursive calls across all depths: summing those permutation counts gives <code>n! × (1 + 1/1! + ... + 1/n!)</code>, which is less than <code>3 × n!</code>.</p>
+<p>Each nonterminal call scans all <code>n</code> columns, including ones that are already occupied. Each check, mark and undo is O(1). A conservative worst-case time upper bound for this exact code is therefore <strong>O(n × n!)</strong>. O(n!) describes the bound on the number of recursive states; treating each state as constant work would omit its column loop. This bound is not a claim that the actual search visits all permutations.</p>
+<p>The arrays use <code>n + 2(2n - 1) = 5n - 2</code> Boolean entries. The deepest call chain contains <code>n + 1</code> calls. Together they require O(n) auxiliary space. The returned integer occupies O(1) space, and no list of solutions is allocated.</p>
+<h2 id="edge-cases-and-mistakes-worth-checking"><a class="anchor" href="#edge-cases-and-mistakes-worth-checking" aria-label="Link to this section">#</a>Edge cases and mistakes worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align: right">Expected count</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right">1</td>
+<td>A single queen cannot attack another queen.</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right">0</td>
+<td>Every placement of two queens conflicts.</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right">0</td>
+<td>No complete legal placement exists.</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right">2</td>
+<td>The two arrangements shown in the walkthrough.</td>
+</tr>
+<tr>
+<td>9</td>
+<td style="text-align: right">352</td>
+<td>Upper end of the supported input range.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common mistake is to omit the offset in <code>row - col + n - 1</code>. In Kotlin, a negative array index throws an exception. Python interprets negative indices from the end of the list. With this exact array length, consistently using the unshifted difference would still give distinct slots, but the offset makes the indexing explicit and portable. Mixing shifted and unshifted indices would corrupt the state.</p>
+<p>A second mistake is to return from the entire search after the first complete placement. That solves an existence problem, not the counting problem. Only the current recursive call should return.</p>
+<p>The arrays are a practical choice for the given constraint. They make the invariant visible and keep the implementation easy to review. For larger search spaces, a bitmask can represent used columns and diagonals and iterate only through available positions. That avoids scanning blocked columns, although the search remains combinatorial. Symmetry pruning is another option, provided reflected boards are counted separately and the center column for odd <code>n</code> is handled correctly.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/n-queens-ii/" target="_blank" rel="noopener">LeetCode 52. N-Queens II</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0052-n-queens-ii.kt" target="_blank" rel="noopener">Kotlin solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0052-n-queens-ii.py" target="_blank" rel="noopener">Python solution</a></li>
+</ul>
+</article>
+
+<section class="code-section" id="code" aria-labelledby="code-heading">
+  <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
+  <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
+  <div class="tabpanel" role="tabpanel" id="code-kotlin" aria-labelledby="tab-kotlin">
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0052-n-queens-ii.kt</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/kotlin/0052-n-queens-ii.kt" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-kotlin"><span class="ln"><span class="tok-c">// 52. N-Queens II</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/n-queens-ii/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Hard</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Backtrack row by row, tracking used columns and both diagonals in boolean</span></span>
+<span class="ln"><span class="tok-c">//   arrays (row - col + n - 1 and row + col index the diagonals). Place a queen</span></span>
+<span class="ln"><span class="tok-c">//   only where its column and diagonals are free, recurse to the next row, then</span></span>
+<span class="ln"><span class="tok-c">//   undo. Each time all n rows are filled, count one solution.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(n!) time, O(n) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">totalNQueens</span>(n: <span class="tok-t">Int</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> cols = <span class="tok-t">BooleanArray</span>(n)</span>
+<span class="ln">        <span class="tok-k">val</span> diag = <span class="tok-t">BooleanArray</span>(<span class="tok-n">2</span> * n - <span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-k">val</span> anti = <span class="tok-t">BooleanArray</span>(<span class="tok-n">2</span> * n - <span class="tok-n">1</span>)</span>
+<span class="ln">        <span class="tok-k">var</span> count = <span class="tok-n">0</span></span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">fun</span> <span class="tok-f">backtrack</span>(row: <span class="tok-t">Int</span>) {</span>
+<span class="ln">            <span class="tok-k">if</span> (row == n) {</span>
+<span class="ln">                count++</span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">for</span> (col <span class="tok-k">in</span> <span class="tok-n">0</span> until n) {</span>
+<span class="ln">                <span class="tok-k">val</span> d = row - col + n - <span class="tok-n">1</span></span>
+<span class="ln">                <span class="tok-k">val</span> a = row + col</span>
+<span class="ln">                <span class="tok-k">if</span> (cols[col] || diag[d] || anti[a]) <span class="tok-k">continue</span></span>
+<span class="ln">                cols[col] = <span class="tok-l">true</span></span>
+<span class="ln">                diag[d] = <span class="tok-l">true</span></span>
+<span class="ln">                anti[a] = <span class="tok-l">true</span></span>
+<span class="ln">                <span class="tok-f">backtrack</span>(row + <span class="tok-n">1</span>)</span>
+<span class="ln">                cols[col] = <span class="tok-l">false</span></span>
+<span class="ln">                diag[d] = <span class="tok-l">false</span></span>
+<span class="ln">                anti[a] = <span class="tok-l">false</span></span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>(<span class="tok-n">0</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> count</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+</div><div class="tabpanel" role="tabpanel" id="code-python" aria-labelledby="tab-python" data-inactive>
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0052-n-queens-ii.py</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/python/0052-n-queens-ii.py" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-python"><span class="ln"><span class="tok-c"># 52. N-Queens II</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/n-queens-ii/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Hard</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Backtrack row by row, tracking used columns and both diagonals in boolean</span></span>
+<span class="ln"><span class="tok-c">#   arrays (row - col + n - 1 and row + col index the diagonals). Place a queen</span></span>
+<span class="ln"><span class="tok-c">#   only where its column and diagonals are free, recurse to the next row, then</span></span>
+<span class="ln"><span class="tok-c">#   undo. Each time all n rows are filled, count one solution.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(n!) time, O(n) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">totalNQueens</span>(<span class="tok-l">self</span>, n: int) -&gt; int:</span>
+<span class="ln">        cols = [<span class="tok-l">False</span>] * n</span>
+<span class="ln">        diag = [<span class="tok-l">False</span>] * (<span class="tok-n">2</span> * n - <span class="tok-n">1</span>)</span>
+<span class="ln">        anti = [<span class="tok-l">False</span>] * (<span class="tok-n">2</span> * n - <span class="tok-n">1</span>)</span>
+<span class="ln">        count = <span class="tok-n">0</span></span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">def</span> <span class="tok-f">backtrack</span>(row: int) -&gt; <span class="tok-l">None</span>:</span>
+<span class="ln">            <span class="tok-k">nonlocal</span> count</span>
+<span class="ln">            <span class="tok-k">if</span> row == n:</span>
+<span class="ln">                count += <span class="tok-n">1</span></span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            <span class="tok-k">for</span> col <span class="tok-k">in</span> <span class="tok-b">range</span>(n):</span>
+<span class="ln">                d = row - col + n - <span class="tok-n">1</span></span>
+<span class="ln">                a = row + col</span>
+<span class="ln">                <span class="tok-k">if</span> cols[col] <span class="tok-k">or</span> diag[d] <span class="tok-k">or</span> anti[a]:</span>
+<span class="ln">                    <span class="tok-k">continue</span></span>
+<span class="ln">                cols[col] = diag[d] = anti[a] = <span class="tok-l">True</span></span>
+<span class="ln">                <span class="tok-f">backtrack</span>(row + <span class="tok-n">1</span>)</span>
+<span class="ln">                cols[col] = diag[d] = anti[a] = <span class="tok-l">False</span></span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>(<span class="tok-n">0</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> count</span></code></pre></div>
+</div>
+</section>
+<aside class="star-cta" aria-label="Support this project">
+  <span class="star-cta-icon"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.19L12 17.2l-5.56 2.91 1.06-6.19L3 9.53l6.22-.9L12 3Z"/></svg></span>
+  <p class="star-cta-text"><strong>Found this solution helpful?</strong> A star on GitHub is appreciated.</p>
+  <a class="btn star-cta-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Star on GitHub</a>
+</aside>
+<nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0049-group-anagrams/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">49. Group Anagrams</span></a><a class="pn-link pn-next" href="../../problems/0054-spiral-matrix/" rel="next"><span class="pn-label">Next</span><span class="pn-title">54. Spiral Matrix</span></a></nav>
+  </div>
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#what-are-we-counting">What are we counting?</a></li><li class="toc-l2"><a href="#why-search-one-row-at-a-time">Why search one row at a time?</a></li><li class="toc-l2"><a href="#detect-attacks-without-scanning-the-board">Detect attacks without scanning the board</a></li><li class="toc-l2"><a href="#walk-through-n-4">Walk through n = 4</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-and-mistakes-worth-checking">Edge cases and mistakes worth checking</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Kotlin &amp; Python DSA · LeetCode Top Interview 150</p>
+    <p><a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · Solutions in Kotlin &amp; Python</p>
+  </div>
+</footer>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+  <img alt="">
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

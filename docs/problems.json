@@ -72,6 +72,14 @@
     "article": true
   },
   {
+    "number": 22,
+    "title": "Generate Parentheses",
+    "difficulty": "Medium",
+    "date": "2026-12-28",
+    "slug": "0022-generate-parentheses",
+    "article": true
+  },
+  {
     "number": 30,
     "title": "Substring with Concatenation of All Words",
     "difficulty": "Hard",
@@ -133,6 +141,14 @@
     "difficulty": "Medium",
     "date": "2026-12-11",
     "slug": "0049-group-anagrams",
+    "article": true
+  },
+  {
+    "number": 52,
+    "title": "N-Queens II",
+    "difficulty": "Hard",
+    "date": "2026-12-28",
+    "slug": "0052-n-queens-ii",
     "article": true
   },
   {

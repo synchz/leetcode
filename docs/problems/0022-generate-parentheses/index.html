@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22. Generate Parentheses · Kotlin &amp; Python DSA</title>
+<meta name="description" content="When building a string of parentheses, the most useful check happens before adding the next character. If the prefix already contains more closing parentheses than opening ones, nothing we append can make that prefix valid.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="22. Generate Parentheses · Kotlin &amp; Python DSA">
+<meta property="og:description" content="When building a string of parentheses, the most useful check happens before adding the next character. If the prefix already contains more closing parentheses than opening ones, nothing we append can make that prefix valid.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t='dark';try{if(localStorage.getItem('theme')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');})();</script>
+</head>
+<body class="page-problem">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">{ }</span>
+      <span class="brand-text"><span class="brand-title">Kotlin &amp; Python DSA</span><span class="brand-sub">LeetCode Top Interview 150</span></span>
+    </a>
+    <nav class="header-actions" aria-label="Site">
+      <a class="icon-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="icon-btn-label">GitHub</span></a>
+      <a class="icon-btn" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" aria-label="Articles on Medium" title="Articles on Medium"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg><span class="icon-btn-label">Medium</span></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></svg><span class="icon-btn-label">LinkedIn</span></a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="container problem-layout with-toc">
+  <div class="problem-main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">22. Generate Parentheses</li></ol></nav>
+<header class="problem-head">
+  <p class="problem-num">#22</p>
+  <h1>Generate Parentheses</h1>
+  <div class="problem-meta">
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
+    <span class="meta-item">Solved <time datetime="2026-12-28">2026-12-28</time></span>
+  </div>
+  <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/generate-parentheses/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
+</header>
+<section class="lang-stats" aria-label="Submission stats"><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</div>
+  <dl><div><dt>Runtime</dt><dd>—</dd></div><div><dt>Memory</dt><dd>—</dd></div></dl>
+</div><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</div>
+  <dl><div><dt>Runtime</dt><dd>—</dd></div><div><dt>Memory</dt><dd>—</dd></div></dl>
+</div></section>
+<figure class="cover"><a href="assets/lc22-cover.png" class="zoom"><img src="assets/lc22-cover.png" alt="Generate Parentheses cover image" width="1920" height="1080" decoding="async" fetchpriority="high"></a></figure>
+<article class="prose article-body">
+<p>When building a string of parentheses, the most useful check happens before adding the next character. If the prefix already contains more closing parentheses than opening ones, nothing we append can make that prefix valid.</p>
+<p>LeetCode 22 is a good example of how to move validation into the search itself.</p>
+<h2 id="what-are-we-generating"><a class="anchor" href="#what-are-we-generating" aria-label="Link to this section">#</a>What are we generating?</h2>
+<p>Given an integer <code>n</code>, return every distinct balanced string containing exactly <code>n</code> pairs of parentheses. Each string has length <code>2n</code>. Every opening parenthesis must have a matching closing parenthesis that appears later.</p>
+<p>For <code>n = 3</code>, the five valid strings are:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">((()))</span>
+<span class="ln">(()())</span>
+<span class="ln">(())()</span>
+<span class="ln">()(())</span>
+<span class="ln">()()()</span></code></pre></div>
+<p>For <code>n = 1</code>, the only answer is <code>[&quot;()&quot;]</code>. The official constraint is <code>1 &lt;= n &lt;= 8</code>, and the problem is rated Medium.</p>
+<h2 id="why-generating-every-string-wastes-work"><a class="anchor" href="#why-generating-every-string-wastes-work" aria-label="Link to this section">#</a>Why generating every string wastes work</h2>
+<p>A straightforward solution makes two choices at each of the <code>2n</code> positions, then validates the resulting string. Validation can use a running balance: increment it for an opening parenthesis and decrement it for a closing parenthesis. Reject a string if the balance becomes negative or finishes above zero.</p>
+<p>For three pairs, this creates 64 candidates to find five answers. At eight pairs, it creates 65,536 candidates to find 1,430 answers. These are candidate counts, not execution benchmarks.</p>
+<p>The problem with waiting until the end is that many prefixes are already impossible. A string beginning with a closing parenthesis cannot become valid regardless of its remaining characters. A prefix containing more than <code>n</code> opening parentheses cannot be part of an answer either.</p>
+<p>We can check both conditions before making the recursive call.</p>
+<h2 id="two-counters-are-enough"><a class="anchor" href="#two-counters-are-enough" aria-label="Link to this section">#</a>Two counters are enough</h2>
+<p>Maintain a mutable path of characters and two counters:</p>
+<ul>
+<li><code>open</code> counts the opening parentheses already placed.</li>
+<li><code>close</code> counts the closing parentheses already placed.</li>
+</ul>
+<p>Every recursive call maintains <code>0 &lt;= close &lt;= open &lt;= n</code>. The path has length <code>open + close</code>.</p>
+<p>There are two independent decisions:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Condition</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Append <code>(</code></td>
+<td><code>open &lt; n</code></td>
+<td>There is an unused opening parenthesis.</td>
+</tr>
+<tr>
+<td>Append <code>)</code></td>
+<td><code>close &lt; open</code></td>
+<td>There is an unmatched opening parenthesis to close.</td>
+</tr>
+</tbody>
+</table></div>
+<p>When the path reaches length <code>2n</code>, save a string snapshot of it. Otherwise, try the opening branch first, then the closing branch when allowed.</p>
+<p>Each branch appends a character, calls the search recursively and removes that character when the call returns. Removing it restores the path so the next branch starts from the correct prefix.</p>
+<p>These conditions need separate <code>if</code> statements. At a prefix such as <code>(</code>, both decisions are valid. Choosing only one would lose some answers.</p>
+<h2 id="walk-through-n-3"><a class="anchor" href="#walk-through-n-3" aria-label="Link to this section">#</a>Walk through n = 3</h2>
+<p>Start with an empty path and both counters at zero. The root can only append an opening parenthesis. The algorithm always tries opening before closing, so the first complete path is <code>((()))</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th style="text-align: right">open</th>
+<th style="text-align: right">close</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td>Only opening is allowed.</td>
+</tr>
+<tr>
+<td><code>(</code></td>
+<td style="text-align: right">1</td>
+<td style="text-align: right">0</td>
+<td>Both are allowed. Explore opening first.</td>
+</tr>
+<tr>
+<td><code>((</code></td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">0</td>
+<td>Both are allowed. Explore opening first.</td>
+</tr>
+<tr>
+<td><code>(((</code></td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">0</td>
+<td>Opening limit reached. Append closing.</td>
+</tr>
+<tr>
+<td><code>((()</code></td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">1</td>
+<td>Append closing.</td>
+</tr>
+<tr>
+<td><code>((())</code></td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">2</td>
+<td>Append closing.</td>
+</tr>
+<tr>
+<td><code>((()))</code></td>
+<td style="text-align: right">3</td>
+<td style="text-align: right">3</td>
+<td>Save the string and return.</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure"><a href="assets/lc22-backtracking-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc22-backtracking-flow.gif" alt="Animated recursive flowchart showing the two branching conditions, the current path and the five generated strings for n = 3."></a><figcaption>The search tries opening first, restores the path after every recursive call and records each complete string once.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc22-backtracking-flow-fallback.png" class="zoom"><img src="assets/lc22-backtracking-flow-fallback.png" alt="Generate Parentheses illustration" width="1440" height="960" loading="lazy" decoding="async"></a></figure>
+
+<p>After saving the first result, the calls unwind. The path eventually returns to <code>((</code>, with two opening parentheses and zero closing parentheses.</p>
+<p>What can the search do next at <code>((</code>? The opening branch has already finished, but the closing branch has not. Since <code>0 &lt; 2</code>, the next character is <code>)</code>, producing <code>(()</code>.</p>
+<p>From there, opening is allowed again. The first result from this branch is <code>(()())</code>. After that branch returns, closing at <code>(()</code> produces <code>(())</code>, which must open again because the counts are equal.</p>
+<p>At the end of the traversal, the result list contains, in this exact order, <code>((()))</code>, <code>(()())</code>, <code>(())()</code>, <code>()(())</code> and <code>()()()</code>.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>The Kotlin version uses a single <code>StringBuilder</code> shared by the recursive calls.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">generateParenthesis</span>(n: <span class="tok-t">Int</span>): <span class="tok-t">List</span>&lt;<span class="tok-t">String</span>&gt; {</span>
+<span class="ln">        <span class="tok-k">val</span> result = mutableListOf&lt;<span class="tok-t">String</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">val</span> sb = <span class="tok-t">StringBuilder</span>()</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">fun</span> <span class="tok-f">backtrack</span>(<span class="tok-k">open</span>: <span class="tok-t">Int</span>, close: <span class="tok-t">Int</span>) {</span>
+<span class="ln">            <span class="tok-k">if</span> (sb.length == <span class="tok-n">2</span> * n) {</span>
+<span class="ln">                result.<span class="tok-f">add</span>(sb.<span class="tok-f">toString</span>())</span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">if</span> (<span class="tok-k">open</span> &lt; n) {</span>
+<span class="ln">                sb.<span class="tok-f">append</span>(<span class="tok-s">&#x27;(&#x27;</span>)</span>
+<span class="ln">                <span class="tok-f">backtrack</span>(<span class="tok-k">open</span> + <span class="tok-n">1</span>, close)</span>
+<span class="ln">                sb.<span class="tok-f">deleteCharAt</span>(sb.length - <span class="tok-n">1</span>)</span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">if</span> (close &lt; <span class="tok-k">open</span>) {</span>
+<span class="ln">                sb.<span class="tok-f">append</span>(<span class="tok-s">&#x27;)&#x27;</span>)</span>
+<span class="ln">                <span class="tok-f">backtrack</span>(<span class="tok-k">open</span>, close + <span class="tok-n">1</span>)</span>
+<span class="ln">                sb.<span class="tok-f">deleteCharAt</span>(sb.length - <span class="tok-n">1</span>)</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>(<span class="tok-n">0</span>, <span class="tok-n">0</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> result</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The parameters belong to individual calls, but <code>sb</code> is shared. We therefore need to restore the builder after each recursive branch. Deleting its last character is sufficient because the deeper call has already restored everything it appended.</p>
+<p>At the base case, <code>sb.toString()</code> creates an immutable snapshot. Storing the mutable builder itself would not preserve the contents of each result.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>Python follows the same operation order with a list of individual characters.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">from</span> typing <span class="tok-k">import</span> <span class="tok-t">List</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">generateParenthesis</span>(<span class="tok-l">self</span>, n: int) -&gt; <span class="tok-t">List</span>[str]:</span>
+<span class="ln">        result = []</span>
+<span class="ln">        path = []</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">def</span> <span class="tok-f">backtrack</span>(open_count: int, close_count: int) -&gt; <span class="tok-l">None</span>:</span>
+<span class="ln">            <span class="tok-k">if</span> <span class="tok-b">len</span>(path) == <span class="tok-n">2</span> * n:</span>
+<span class="ln">                result.<span class="tok-f">append</span>(<span class="tok-s">&quot;&quot;</span>.<span class="tok-f">join</span>(path))</span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            <span class="tok-k">if</span> open_count &lt; n:</span>
+<span class="ln">                path.<span class="tok-f">append</span>(<span class="tok-s">&quot;(&quot;</span>)</span>
+<span class="ln">                <span class="tok-f">backtrack</span>(open_count + <span class="tok-n">1</span>, close_count)</span>
+<span class="ln">                path.<span class="tok-f">pop</span>()</span>
+<span class="ln">            <span class="tok-k">if</span> close_count &lt; open_count:</span>
+<span class="ln">                path.<span class="tok-f">append</span>(<span class="tok-s">&quot;)&quot;</span>)</span>
+<span class="ln">                <span class="tok-f">backtrack</span>(open_count, close_count + <span class="tok-n">1</span>)</span>
+<span class="ln">                path.<span class="tok-f">pop</span>()</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>(<span class="tok-n">0</span>, <span class="tok-n">0</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> result</span></code></pre></div>
+<p>Appending and popping at the end of a list avoids rebuilding a full string at every recursive step. Joining the characters produces a separate string only when a complete answer is ready.</p>
+<p>The explicit <code>List</code> import makes this snippet usable outside the LeetCode environment. The search logic matches the repository implementation.</p>
+<h2 id="why-this-returns-exactly-the-valid-strings"><a class="anchor" href="#why-this-returns-exactly-the-valid-strings" aria-label="Link to this section">#</a>Why this returns exactly the valid strings</h2>
+<p>The invariant holds at the root because both counts are zero.</p>
+<p>Suppose it holds for the current path. The opening branch increments <code>open</code> only when it is below <code>n</code>, so the upper bound remains valid. The closing branch increments <code>close</code> only when it is below <code>open</code>, so the balance never becomes negative. Neither operation changes the relative order of existing characters.</p>
+<p>A path of length <code>2n</code> satisfies <code>open + close = 2n</code>. Since neither count exceeds <code>n</code>, both must equal <code>n</code>. Combined with the prefix invariant, this proves every saved string is balanced.</p>
+<p>For completeness, take any valid string and follow its characters from left to right. Each opening character satisfies the opening condition, and each closing character satisfies the closing condition before it is appended. The algorithm explores both allowed branches, so it reaches that string.</p>
+<p>No two paths through the search produce the same string because each branch fixes a different character at a particular position. The recursion terminates because every descent increases the path length by one, up to <code>2n</code>.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let <code>n</code> be the number of pairs and <code>C_n</code> be the number of valid strings. This is the nth Catalan number:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">C_n = (2n choose n) / (n + 1)</span>
+<span class="ln">C_n = Θ(4^n / n^(3/2))</span></code></pre></div>
+<p>The exhaustive approach visits all <code>4^n</code> complete strings. Checking each in O(n) time gives O(n * 4^n) worst-case time. A mutable path and recursion require O(n) auxiliary space, excluding the returned strings.</p>
+<p>For backtracking, every visited prefix is extendable to a valid answer: finish adding the remaining opening parentheses, then add the remaining closing parentheses. Every prefix thus lies on at least one root-to-answer path of length <code>2n</code>.</p>
+<p>There are at most <code>1 + 2n * C_n</code> visited nodes, so the traversal with constant-time or amortized constant-time append and removal costs O(n * C_n). At each of the <code>C_n</code> leaves, creating a string copies <code>2n</code> characters. This gives an output-sensitive time bound of Θ(n * C_n), equivalent to Θ(4^n / sqrt(n)). We cannot avoid the cost of writing that output if the interface requires all strings.</p>
+<p>The result storage is Θ(n * C_n), including string contents and list references. Beyond the output, the mutable path and recursion stack each use O(n) space. Maximum call depth is <code>2n + 1</code>, including the root.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Worst-case time</th>
+<th>Auxiliary space</th>
+<th>Output space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enumerate, then validate</td>
+<td>O(n * 4^n)</td>
+<td>O(n)</td>
+<td>Θ(n * C_n)</td>
+</tr>
+<tr>
+<td>Backtracking with pruning</td>
+<td>Θ(n * C_n)</td>
+<td>O(n)</td>
+<td>Θ(n * C_n)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="edge-cases-and-interview-follow-up"><a class="anchor" href="#edge-cases-and-interview-follow-up" aria-label="Link to this section">#</a>Edge cases and interview follow-up</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n = 1</code></td>
+<td><code>[&quot;()&quot;]</code></td>
+</tr>
+<tr>
+<td><code>n = 2</code></td>
+<td><code>[&quot;(())&quot;, &quot;()()&quot;]</code></td>
+</tr>
+<tr>
+<td><code>n = 3</code></td>
+<td>Five strings, in the order shown above.</td>
+</tr>
+<tr>
+<td><code>n = 8</code></td>
+<td>1,430 distinct balanced strings of length 16.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A common mistake is allowing closing whenever <code>close &lt; n</code>. That only checks the total number of closing parentheses, not whether there is an opening parenthesis available to match. Another is forgetting to remove a character after a recursive call, leaving the next branch with a corrupted prefix.</p>
+<p>If the interviewer asks only for the count, generating all strings is unnecessary. A dynamic programming recurrence using Catalan numbers can count the results in O(n²) arithmetic operations and O(n) storage. If the strings are required one at a time, a generator or callback can avoid retaining the whole result list. It cannot avoid the time needed to produce every string.</p>
+<p>The useful pattern is to identify constraints that apply to partial solutions. If a prefix cannot be extended into a valid answer, there is no reason to explore the subtree below it.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/generate-parentheses/" target="_blank" rel="noopener">LeetCode 22. Generate Parentheses</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0022-generate-parentheses.kt" target="_blank" rel="noopener">Kotlin solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0022-generate-parentheses.py" target="_blank" rel="noopener">Python solution</a></li>
+</ul>
+</article>
+
+<section class="code-section" id="code" aria-labelledby="code-heading">
+  <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
+  <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
+  <div class="tabpanel" role="tabpanel" id="code-kotlin" aria-labelledby="tab-kotlin">
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0022-generate-parentheses.kt</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/kotlin/0022-generate-parentheses.kt" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-kotlin"><span class="ln"><span class="tok-c">// 22. Generate Parentheses</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/generate-parentheses/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Build the string one character at a time, tracking how many open and close</span></span>
+<span class="ln"><span class="tok-c">//   parentheses have been used. Add &quot;(&quot; while open &lt; n, and add &quot;)&quot; only while</span></span>
+<span class="ln"><span class="tok-c">//   close &lt; open so the prefix stays valid. When the length hits 2n, record it.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(4^n / sqrt(n)) time, O(n) auxiliary space (excluding output)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">generateParenthesis</span>(n: <span class="tok-t">Int</span>): <span class="tok-t">List</span>&lt;<span class="tok-t">String</span>&gt; {</span>
+<span class="ln">        <span class="tok-k">val</span> result = mutableListOf&lt;<span class="tok-t">String</span>&gt;()</span>
+<span class="ln">        <span class="tok-k">val</span> sb = <span class="tok-t">StringBuilder</span>()</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">fun</span> <span class="tok-f">backtrack</span>(<span class="tok-k">open</span>: <span class="tok-t">Int</span>, close: <span class="tok-t">Int</span>) {</span>
+<span class="ln">            <span class="tok-k">if</span> (sb.length == <span class="tok-n">2</span> * n) {</span>
+<span class="ln">                result.<span class="tok-f">add</span>(sb.<span class="tok-f">toString</span>())</span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">if</span> (<span class="tok-k">open</span> &lt; n) {</span>
+<span class="ln">                sb.<span class="tok-f">append</span>(<span class="tok-s">&#x27;(&#x27;</span>)</span>
+<span class="ln">                <span class="tok-f">backtrack</span>(<span class="tok-k">open</span> + <span class="tok-n">1</span>, close)</span>
+<span class="ln">                sb.<span class="tok-f">deleteCharAt</span>(sb.length - <span class="tok-n">1</span>)</span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">if</span> (close &lt; <span class="tok-k">open</span>) {</span>
+<span class="ln">                sb.<span class="tok-f">append</span>(<span class="tok-s">&#x27;)&#x27;</span>)</span>
+<span class="ln">                <span class="tok-f">backtrack</span>(<span class="tok-k">open</span>, close + <span class="tok-n">1</span>)</span>
+<span class="ln">                sb.<span class="tok-f">deleteCharAt</span>(sb.length - <span class="tok-n">1</span>)</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>(<span class="tok-n">0</span>, <span class="tok-n">0</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> result</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+</div><div class="tabpanel" role="tabpanel" id="code-python" aria-labelledby="tab-python" data-inactive>
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0022-generate-parentheses.py</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/python/0022-generate-parentheses.py" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-python"><span class="ln"><span class="tok-c"># 22. Generate Parentheses</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/generate-parentheses/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Build the string one character at a time, tracking how many open and close</span></span>
+<span class="ln"><span class="tok-c">#   parentheses have been used. Add &quot;(&quot; while open &lt; n, and add &quot;)&quot; only while</span></span>
+<span class="ln"><span class="tok-c">#   close &lt; open so the prefix stays valid. When the length hits 2n, record it.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(4^n / sqrt(n)) time, O(n) auxiliary space (excluding output)</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">generateParenthesis</span>(<span class="tok-l">self</span>, n: int) -&gt; <span class="tok-t">List</span>[str]:</span>
+<span class="ln">        result = []</span>
+<span class="ln">        path = []</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">def</span> <span class="tok-f">backtrack</span>(open_count: int, close_count: int) -&gt; <span class="tok-l">None</span>:</span>
+<span class="ln">            <span class="tok-k">if</span> <span class="tok-b">len</span>(path) == <span class="tok-n">2</span> * n:</span>
+<span class="ln">                result.<span class="tok-f">append</span>(<span class="tok-s">&quot;&quot;</span>.<span class="tok-f">join</span>(path))</span>
+<span class="ln">                <span class="tok-k">return</span></span>
+<span class="ln">            <span class="tok-k">if</span> open_count &lt; n:</span>
+<span class="ln">                path.<span class="tok-f">append</span>(<span class="tok-s">&quot;(&quot;</span>)</span>
+<span class="ln">                <span class="tok-f">backtrack</span>(open_count + <span class="tok-n">1</span>, close_count)</span>
+<span class="ln">                path.<span class="tok-f">pop</span>()</span>
+<span class="ln">            <span class="tok-k">if</span> close_count &lt; open_count:</span>
+<span class="ln">                path.<span class="tok-f">append</span>(<span class="tok-s">&quot;)&quot;</span>)</span>
+<span class="ln">                <span class="tok-f">backtrack</span>(open_count, close_count + <span class="tok-n">1</span>)</span>
+<span class="ln">                path.<span class="tok-f">pop</span>()</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-f">backtrack</span>(<span class="tok-n">0</span>, <span class="tok-n">0</span>)</span>
+<span class="ln">        <span class="tok-k">return</span> result</span></code></pre></div>
+</div>
+</section>
+<aside class="star-cta" aria-label="Support this project">
+  <span class="star-cta-icon"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.19L12 17.2l-5.56 2.91 1.06-6.19L3 9.53l6.22-.9L12 3Z"/></svg></span>
+  <p class="star-cta-text"><strong>Found this solution helpful?</strong> A star on GitHub is appreciated.</p>
+  <a class="btn star-cta-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Star on GitHub</a>
+</aside>
+<nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0020-valid-parentheses/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">20. Valid Parentheses</span></a><a class="pn-link pn-next" href="../../problems/0030-substring-with-concatenation-of-all-words/" rel="next"><span class="pn-label">Next</span><span class="pn-title">30. Substring with Concatenation of All Words</span></a></nav>
+  </div>
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#what-are-we-generating">What are we generating?</a></li><li class="toc-l2"><a href="#why-generating-every-string-wastes-work">Why generating every string wastes work</a></li><li class="toc-l2"><a href="#two-counters-are-enough">Two counters are enough</a></li><li class="toc-l2"><a href="#walk-through-n-3">Walk through n = 3</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-this-returns-exactly-the-valid-strings">Why this returns exactly the valid strings</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-and-interview-follow-up">Edge cases and interview follow-up</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Kotlin &amp; Python DSA · LeetCode Top Interview 150</p>
+    <p><a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · Solutions in Kotlin &amp; Python</p>
+  </div>
+</footer>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+  <img alt="">
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
