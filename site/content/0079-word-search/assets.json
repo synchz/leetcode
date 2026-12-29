@@ -1,0 +1,15 @@
+{
+  "lc79-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "lc79-word-search-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "lc79-word-search-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc79-word-search-flow-fallback.png"
+  }
+}

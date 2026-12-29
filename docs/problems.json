@@ -224,6 +224,14 @@
     "article": true
   },
   {
+    "number": 79,
+    "title": "Word Search",
+    "difficulty": "Medium",
+    "date": "2026-12-29",
+    "slug": "0079-word-search",
+    "article": true
+  },
+  {
     "number": 80,
     "title": "Remove Duplicates from Sorted Array II",
     "difficulty": "Medium",
@@ -397,6 +405,14 @@
     "difficulty": "Medium",
     "date": "2026-12-17",
     "slug": "0146-lru-cache",
+    "article": true
+  },
+  {
+    "number": 148,
+    "title": "Sort List",
+    "difficulty": "Medium",
+    "date": "2026-12-29",
+    "slug": "0148-sort-list",
     "article": true
   },
   {
@@ -589,6 +605,14 @@
     "difficulty": "Medium",
     "date": "2026-12-24",
     "slug": "0399-evaluate-division",
+    "article": false
+  },
+  {
+    "number": 427,
+    "title": "Construct Quad Tree",
+    "difficulty": "Medium",
+    "date": "2026-12-29",
+    "slug": "0427-construct-quad-tree",
     "article": false
   },
   {

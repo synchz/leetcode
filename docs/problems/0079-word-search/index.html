@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>79. Word Search · Kotlin &amp; Python DSA</title>
+<meta name="description" content="A search can reach the same cell through two different paths. In Word Search, whether that cell remains available depends on the path you are currently exploring. A single visited array that stays marked for the entire search will discard valid possibilities.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="79. Word Search · Kotlin &amp; Python DSA">
+<meta property="og:description" content="A search can reach the same cell through two different paths. In Word Search, whether that cell remains available depends on the path you are currently exploring. A single visited array that stays marked for the entire search will discard valid possibilities.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t='dark';try{if(localStorage.getItem('theme')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');})();</script>
+</head>
+<body class="page-problem">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">{ }</span>
+      <span class="brand-text"><span class="brand-title">Kotlin &amp; Python DSA</span><span class="brand-sub">LeetCode Top Interview 150</span></span>
+    </a>
+    <nav class="header-actions" aria-label="Site">
+      <a class="icon-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="icon-btn-label">GitHub</span></a>
+      <a class="icon-btn" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" aria-label="Articles on Medium" title="Articles on Medium"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg><span class="icon-btn-label">Medium</span></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></svg><span class="icon-btn-label">LinkedIn</span></a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="container problem-layout with-toc">
+  <div class="problem-main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">79. Word Search</li></ol></nav>
+<header class="problem-head">
+  <p class="problem-num">#79</p>
+  <h1>Word Search</h1>
+  <div class="problem-meta">
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
+    <span class="meta-item">Solved <time datetime="2026-12-29">2026-12-29</time></span>
+  </div>
+  <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/word-search/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
+</header>
+<section class="lang-stats" aria-label="Submission stats"><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</div>
+  <dl><div><dt>Runtime</dt><dd>—</dd></div><div><dt>Memory</dt><dd>—</dd></div></dl>
+</div><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</div>
+  <dl><div><dt>Runtime</dt><dd>—</dd></div><div><dt>Memory</dt><dd>—</dd></div></dl>
+</div></section>
+<figure class="cover"><a href="assets/lc79-cover.png" class="zoom"><img src="assets/lc79-cover.png" alt="Word Search cover image" width="1920" height="1080" decoding="async" fetchpriority="high"></a></figure>
+<article class="prose article-body">
+<p>A search can reach the same cell through two different paths. In Word Search, whether that cell remains available depends on the path you are currently exploring. A single visited array that stays marked for the entire search will discard valid possibilities.</p>
+<p>The solution is depth-first search (DFS) with backtracking. Each recursive call owns a temporary change to the grid and restores it before returning.</p>
+<h2 id="the-problem"><a class="anchor" href="#the-problem" aria-label="Link to this section">#</a>The problem</h2>
+<p>Given a rectangular character grid and a target word, determine whether you can spell the word by moving between horizontally or vertically adjacent cells. You cannot visit the same cell twice within one spelling path. Return a Boolean, not the path itself.</p>
+<p>Consider the second example from <a href="https://leetcode.com/problems/word-search/" target="_blank" rel="noopener">LeetCode 79</a>:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">board = [</span>
+<span class="ln">    [A, B, C, E],</span>
+<span class="ln">    [S, F, C, S],</span>
+<span class="ln">    [A, D, E, E]</span>
+<span class="ln">]</span>
+<span class="ln">word = &quot;SEE&quot;</span>
+<span class="ln">output = true</span></code></pre></div>
+<p>The grid contains 1 to 6 rows and columns, the word has 1 to 15 characters, and both inputs use uppercase and lowercase English letters. Matching is case sensitive.</p>
+<p>The critical constraint is cell reuse. Two occurrences of the same letter are fine if they come from different cells.</p>
+<h2 id="deriving-the-search"><a class="anchor" href="#deriving-the-search" aria-label="Link to this section">#</a>Deriving the search</h2>
+<p>One straightforward approach is to enumerate every simple path of the required length, build its string, and compare that string with the word. This wastes work when a path already disagrees with the first or second character.</p>
+<p>Instead, compare the next character as soon as you reach a cell. An invalid prefix cannot become a valid complete word, regardless of which cells you visit next.</p>
+<p>BFS can also enumerate paths, but a queue containing only coordinates and a word index is insufficient. Each state needs its own visited history. Copying or retaining those histories increases memory use. For this Boolean search, DFS is a better fit because it explores one candidate path at a time and needs only the active call stack.</p>
+<p>Define <code>dfs(r, c, i)</code> as a search for the remaining suffix starting at <code>word[i]</code>, with <code>(r, c)</code> as the next candidate cell.</p>
+<ul>
+<li>If <code>i == word.length</code>, every letter has been matched. Return true.</li>
+<li>If the coordinates are outside the grid or the character differs, return false.</li>
+<li>Otherwise, save the character, replace it with <code>#</code>, and try the four adjacent cells with index <code>i + 1</code>.</li>
+<li>Restore the saved character before returning the result.</li>
+</ul>
+<p>The grid doubles as the visited structure. Because the alphabet is restricted to English letters, <code>#</code> cannot match any character from the target.</p>
+<p>The outer loops try every cell matching the first letter. It is possible for the first matching cell to fail while a later one succeeds.</p>
+<h2 id="walkthrough-searching-for-see"><a class="anchor" href="#walkthrough-searching-for-see" aria-label="Link to this section">#</a>Walkthrough: searching for SEE</h2>
+<p>Use zero-based coordinates. The implementations visit neighbors in this order: down, up, right, left.</p>
+<figure class="figure"><a href="assets/lc79-word-search-flow.gif" class="zoom"><img loading="lazy" decoding="async" src="assets/lc79-word-search-flow.gif" alt="Animated DFS flowchart showing the SEE search, including rejected neighbors, temporary marks, success and restored grid."></a><figcaption>The search marks only the current path. A failed branch does not make a cell permanently unavailable.</figcaption></figure>
+<figure class="figure figure-wide"><a href="assets/lc79-word-search-flow-fallback.png" class="zoom"><img src="assets/lc79-word-search-flow-fallback.png" alt="Word Search illustration" width="1240" height="1060" loading="lazy" decoding="async"></a></figure>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Candidate or action</th>
+<th>Active path</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Match S at (1,0), mark it</td>
+<td>S</td>
+<td>Continue</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Try (2,0), (0,0), (1,1), (1,-1)</td>
+<td>S</td>
+<td>A, A, F and out of bounds all fail</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Restore (1,0)</td>
+<td>Empty</td>
+<td>First start fails</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Match S at (1,3), mark it</td>
+<td>S</td>
+<td>Continue</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Move down to E at (2,3), mark it</td>
+<td>SE</td>
+<td>Need one more E</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Try (3,3), (1,3), (2,4)</td>
+<td>SE</td>
+<td>Out of bounds, marked S, out of bounds</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Move left to E at (2,2), mark it</td>
+<td>SEE</td>
+<td>Full word matched</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Call dfs(3,2,3)</td>
+<td>SEE</td>
+<td>Base case returns true</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Restore (2,2), then (2,3), then (1,3)</td>
+<td>Empty</td>
+<td>Return true</td>
+</tr>
+</tbody>
+</table></div>
+<p>At step 6, the upward neighbor is the S we already used. Its temporary value is <code>#</code>, so the character comparison rejects it. The remaining neighbor on the left is the second E.</p>
+<p>Notice that the final recursive call is outside the board. Why is this still successful?</p>
+<p>In this implementation, <code>i</code> represents the next unconsumed index. Once it equals the word length, no additional cell is required. The base case must run before the coordinate check. Moving that check below the bounds check would break the intended terminal contract.</p>
+<p>The successful path is (1,3), (2,3), (2,2). All three original characters are restored as the recursive calls return.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<p>The following is the repository implementation.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">exist</span>(board: <span class="tok-t">Array</span>&lt;<span class="tok-t">CharArray</span>&gt;, word: <span class="tok-t">String</span>): <span class="tok-t">Boolean</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> rows = board.size</span>
+<span class="ln">        <span class="tok-k">val</span> cols = board[<span class="tok-n">0</span>].size</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">fun</span> <span class="tok-f">dfs</span>(r: <span class="tok-t">Int</span>, c: <span class="tok-t">Int</span>, i: <span class="tok-t">Int</span>): <span class="tok-t">Boolean</span> {</span>
+<span class="ln">            <span class="tok-k">if</span> (i == word.length) <span class="tok-k">return</span> <span class="tok-l">true</span></span>
+<span class="ln">            <span class="tok-k">if</span> (r &lt; <span class="tok-n">0</span> || r &gt;= rows || c &lt; <span class="tok-n">0</span> || c &gt;= cols || board[r][c] != word[i]) {</span>
+<span class="ln">                <span class="tok-k">return</span> <span class="tok-l">false</span></span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">val</span> saved = board[r][c]</span>
+<span class="ln">            board[r][c] = <span class="tok-s">&#x27;#&#x27;</span></span>
+<span class="ln">            <span class="tok-k">val</span> found = <span class="tok-f">dfs</span>(r + <span class="tok-n">1</span>, c, i + <span class="tok-n">1</span>) || <span class="tok-f">dfs</span>(r - <span class="tok-n">1</span>, c, i + <span class="tok-n">1</span>) ||</span>
+<span class="ln">                <span class="tok-f">dfs</span>(r, c + <span class="tok-n">1</span>, i + <span class="tok-n">1</span>) || <span class="tok-f">dfs</span>(r, c - <span class="tok-n">1</span>, i + <span class="tok-n">1</span>)</span>
+<span class="ln">            board[r][c] = saved</span>
+<span class="ln">            <span class="tok-k">return</span> found</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">for</span> (r <span class="tok-k">in</span> <span class="tok-n">0</span> until rows) {</span>
+<span class="ln">            <span class="tok-k">for</span> (c <span class="tok-k">in</span> <span class="tok-n">0</span> until cols) {</span>
+<span class="ln">                <span class="tok-k">if</span> (board[r][c] == word[<span class="tok-n">0</span>] &amp;&amp; <span class="tok-f">dfs</span>(r, c, <span class="tok-n">0</span>)) <span class="tok-k">return</span> <span class="tok-l">true</span></span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-l">false</span></span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>Kotlin's <code>||</code> operator short-circuits, so the remaining neighbor calls are skipped after one returns true. The result is stored in <code>found</code> rather than returned immediately. This allows the restoration statement to execute on both successful and failed searches.</p>
+<p>The bounds checks precede <code>board[r][c]</code>, so invalid coordinates cannot cause an array access. A <code>CharArray</code> supports direct character replacement without creating a new row.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<p>The same search works with a list of mutable rows. The type import is included for standalone execution outside LeetCode.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-k">from</span> typing <span class="tok-k">import</span> <span class="tok-t">List</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">exist</span>(<span class="tok-l">self</span>, board: <span class="tok-t">List</span>[<span class="tok-t">List</span>[str]], word: str) -&gt; bool:</span>
+<span class="ln">        rows = <span class="tok-b">len</span>(board)</span>
+<span class="ln">        cols = <span class="tok-b">len</span>(board[<span class="tok-n">0</span>])</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">def</span> <span class="tok-f">dfs</span>(r: int, c: int, i: int) -&gt; bool:</span>
+<span class="ln">            <span class="tok-k">if</span> i == <span class="tok-b">len</span>(word):</span>
+<span class="ln">                <span class="tok-k">return</span> <span class="tok-l">True</span></span>
+<span class="ln">            <span class="tok-k">if</span> r &lt; <span class="tok-n">0</span> <span class="tok-k">or</span> r &gt;= rows <span class="tok-k">or</span> c &lt; <span class="tok-n">0</span> <span class="tok-k">or</span> c &gt;= cols <span class="tok-k">or</span> board[r][c] != word[i]:</span>
+<span class="ln">                <span class="tok-k">return</span> <span class="tok-l">False</span></span>
+<span class="ln">            saved = board[r][c]</span>
+<span class="ln">            board[r][c] = <span class="tok-s">&quot;#&quot;</span></span>
+<span class="ln">            found = (<span class="tok-f">dfs</span>(r + <span class="tok-n">1</span>, c, i + <span class="tok-n">1</span>) <span class="tok-k">or</span> <span class="tok-f">dfs</span>(r - <span class="tok-n">1</span>, c, i + <span class="tok-n">1</span>) <span class="tok-k">or</span></span>
+<span class="ln">                     <span class="tok-f">dfs</span>(r, c + <span class="tok-n">1</span>, i + <span class="tok-n">1</span>) <span class="tok-k">or</span> <span class="tok-f">dfs</span>(r, c - <span class="tok-n">1</span>, i + <span class="tok-n">1</span>))</span>
+<span class="ln">            board[r][c] = saved</span>
+<span class="ln">            <span class="tok-k">return</span> found</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">for</span> r <span class="tok-k">in</span> <span class="tok-b">range</span>(rows):</span>
+<span class="ln">            <span class="tok-k">for</span> c <span class="tok-k">in</span> <span class="tok-b">range</span>(cols):</span>
+<span class="ln">                <span class="tok-k">if</span> board[r][c] == word[<span class="tok-n">0</span>] <span class="tok-k">and</span> <span class="tok-f">dfs</span>(r, c, <span class="tok-n">0</span>):</span>
+<span class="ln">                    <span class="tok-k">return</span> <span class="tok-l">True</span></span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-l">False</span></span></code></pre></div>
+<p>Python's <code>or</code> also short-circuits. The nested function closes over the board and word. Neither implementation constructs a new string for every path; both advance an integer index instead.</p>
+<p>Keep each row as a mutable list of single-character strings in Python. A list of immutable strings would not support the assignment used here.</p>
+<h2 id="why-backtracking-is-correct"><a class="anchor" href="#why-backtracking-is-correct" aria-label="Link to this section">#</a>Why backtracking is correct</h2>
+<p>The invariant at entry to <code>dfs(r, c, i)</code> is that the active path contains exactly <code>i</code> distinct cells spelling the first <code>i</code> characters of the word. Those cells are marked with <code>#</code>. The next candidate, if there is one, is adjacent to the previous cell (or any starting cell when <code>i = 0</code>).</p>
+<p>Initially the path is empty, so the invariant holds. For an invalid candidate the function returns false without changing the grid. A valid candidate matches the next letter and cannot be one of the marked cells. Marking it extends the path by one distinct adjacent cell, preserving the invariant for each recursive call.</p>
+<p>If <code>i == word.length</code>, the invariant gives a complete valid spelling. This proves that a true return cannot describe an invalid path.</p>
+<p>Conversely, take any valid spelling path. The outer loops eventually try its first cell unless an earlier search has already succeeded. At each subsequent step the correct neighbor is among the four choices, has the required character, and has not been used on this path. Earlier failed branches restore their marks. Therefore the search can follow every valid path until the base case, proving completeness.</p>
+<p>Every matched recursive step increases <code>i</code>, and an invalid candidate returns immediately. The search terminates no later than the word length in accepted cells (plus one terminal or rejected call). Restoration preserves the caller's state, including on a successful short-circuit.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let <code>m</code> be the number of rows, <code>n</code> the number of columns and <code>L</code> the word length.</p>
+<p>The outer loops examine at most <code>m * n</code> cells. For a matching start, the first cell has at most four neighbors; after that, the previous cell is marked, so at most three neighbors can extend a simple path. Some remaining calls still test invalid coordinates, wrong letters or marked cells, but the work per expanded node is constant.</p>
+<p>For L &gt;= 2, the number of possible full paths from one start is bounded by 4 * 3^(L-2), and summing over shorter prefixes and counting their rejected calls keeps the same exponential order. A convenient upper bound that also handles L = 1 is O(m * n * 3^L). It is not a tight runtime prediction for every board: mismatches and boundaries often cut the search much earlier.</p>
+<p>A path cannot contain more than m * n distinct cells. The maximum recursion depth is at most min(L, m * n) + 1, so auxiliary space is O(min(L, m * n)), conventionally stated as O(L). The grid is modified and restored in place; there is no separate O(m * n) visited matrix. The Boolean output occupies O(1) space.</p>
+<p>For comparison:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Worst-case upper bound</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enumerate simple paths, compare a length-L string at the leaves</td>
+<td>O(m * n * L * 3^L)</td>
+<td>O(L) with one mutable path and in-place marks</td>
+</tr>
+<tr>
+<td>DFS with prefix checking and a separate visited matrix</td>
+<td>O(m * n * 3^L)</td>
+<td>O(m * n + L)</td>
+</tr>
+<tr>
+<td>DFS with prefix checking and in-place marks</td>
+<td>O(m * n * 3^L)</td>
+<td>O(L)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first row assumes you maintain a mutable path and do an O(L) comparison at each leaf. Copying partial strings or keeping all paths adds more work and storage.</p>
+<h2 id="edge-cases-that-matter"><a class="anchor" href="#edge-cases-that-matter" aria-label="Link to this section">#</a>Edge cases that matter</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Board / word</th>
+<th>Expected</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[[A]] / A</td>
+<td>true</td>
+<td>The next call hits the completion condition even if it is out of bounds.</td>
+</tr>
+<tr>
+<td>[[A]] / AA</td>
+<td>false</td>
+<td>A cell cannot be reused.</td>
+</tr>
+<tr>
+<td>[[A,B]] / BA</td>
+<td>true</td>
+<td>Starting cells are not restricted to the top left.</td>
+</tr>
+<tr>
+<td>[[A,X],[X,B]] / AB</td>
+<td>false</td>
+<td>Diagonal moves are not allowed.</td>
+</tr>
+<tr>
+<td>[[a]] / A</td>
+<td>false</td>
+<td>Matching is case sensitive.</td>
+</tr>
+<tr>
+<td>Official example board / ABCB</td>
+<td>false</td>
+<td>The path would need to reuse a B or find another adjacent B.</td>
+</tr>
+<tr>
+<td>Official example board / ABCCED</td>
+<td>true</td>
+<td>Several successive moves form a valid path.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Also verify that the board equals its original contents after both true and false results. Returning directly from the first successful neighbor before restoration is a common mistake. It leaves temporary marks behind, which can affect subsequent calls using the same board.</p>
+<h2 id="useful-pruning-for-larger-grids"><a class="anchor" href="#useful-pruning-for-larger-grids" aria-label="Link to this section">#</a>Useful pruning for larger grids</h2>
+<p>There are inexpensive checks worth considering before the recursive search:</p>
+<ul>
+<li>If L exceeds m * n, return false.</li>
+<li>Count occurrences of each required letter. If the board contains fewer copies than the word requires, return false before exploring.</li>
+<li>If the last letter is rarer than the first, search for the reversed word. Every valid path is reversible because adjacency is symmetric, and this can reduce the number of starting positions.</li>
+</ul>
+<p>These are optional extensions, not behavior added to the repository implementations. Frequency counting costs O(m * n + L) time and O(1) additional space under the fixed alphabet; explicitly reversing the word costs O(L) time and space. They do not remove the exponential worst-case bound.</p>
+<p>For the stated limits, I prefer the in-place DFS because the mutation is local and reversible. If the caller requires an immutable board or concurrent readers need to see it unchanged during the search, use a separate visited matrix instead.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/word-search/" target="_blank" rel="noopener">LeetCode 79: Word Search</a> (Medium, Top Interview 150)</li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0079-word-search.kt" target="_blank" rel="noopener">Kotlin solution</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0079-word-search.py" target="_blank" rel="noopener">Python solution</a></li>
+</ul>
+</article>
+
+<section class="code-section" id="code" aria-labelledby="code-heading">
+  <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
+  <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
+  <div class="tabpanel" role="tabpanel" id="code-kotlin" aria-labelledby="tab-kotlin">
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0079-word-search.kt</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/kotlin/0079-word-search.kt" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-kotlin"><span class="ln"><span class="tok-c">// 79. Word Search</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/word-search/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Start a depth-first search from every cell that matches word[0]. While a</span></span>
+<span class="ln"><span class="tok-c">//   cell is on the current path, mark it as used and try its four neighbors for</span></span>
+<span class="ln"><span class="tok-c">//   the next character, then restore it on the way back. Return true as soon as</span></span>
+<span class="ln"><span class="tok-c">//   the whole word is matched.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(m * n * 3^L) time, O(L) auxiliary space for the recursion</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">exist</span>(board: <span class="tok-t">Array</span>&lt;<span class="tok-t">CharArray</span>&gt;, word: <span class="tok-t">String</span>): <span class="tok-t">Boolean</span> {</span>
+<span class="ln">        <span class="tok-k">val</span> rows = board.size</span>
+<span class="ln">        <span class="tok-k">val</span> cols = board[<span class="tok-n">0</span>].size</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">fun</span> <span class="tok-f">dfs</span>(r: <span class="tok-t">Int</span>, c: <span class="tok-t">Int</span>, i: <span class="tok-t">Int</span>): <span class="tok-t">Boolean</span> {</span>
+<span class="ln">            <span class="tok-k">if</span> (i == word.length) <span class="tok-k">return</span> <span class="tok-l">true</span></span>
+<span class="ln">            <span class="tok-k">if</span> (r &lt; <span class="tok-n">0</span> || r &gt;= rows || c &lt; <span class="tok-n">0</span> || c &gt;= cols || board[r][c] != word[i]) {</span>
+<span class="ln">                <span class="tok-k">return</span> <span class="tok-l">false</span></span>
+<span class="ln">            }</span>
+<span class="ln">            <span class="tok-k">val</span> saved = board[r][c]</span>
+<span class="ln">            board[r][c] = <span class="tok-s">&#x27;#&#x27;</span></span>
+<span class="ln">            <span class="tok-k">val</span> found = <span class="tok-f">dfs</span>(r + <span class="tok-n">1</span>, c, i + <span class="tok-n">1</span>) || <span class="tok-f">dfs</span>(r - <span class="tok-n">1</span>, c, i + <span class="tok-n">1</span>) ||</span>
+<span class="ln">                <span class="tok-f">dfs</span>(r, c + <span class="tok-n">1</span>, i + <span class="tok-n">1</span>) || <span class="tok-f">dfs</span>(r, c - <span class="tok-n">1</span>, i + <span class="tok-n">1</span>)</span>
+<span class="ln">            board[r][c] = saved</span>
+<span class="ln">            <span class="tok-k">return</span> found</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">for</span> (r <span class="tok-k">in</span> <span class="tok-n">0</span> until rows) {</span>
+<span class="ln">            <span class="tok-k">for</span> (c <span class="tok-k">in</span> <span class="tok-n">0</span> until cols) {</span>
+<span class="ln">                <span class="tok-k">if</span> (board[r][c] == word[<span class="tok-n">0</span>] &amp;&amp; <span class="tok-f">dfs</span>(r, c, <span class="tok-n">0</span>)) <span class="tok-k">return</span> <span class="tok-l">true</span></span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-l">false</span></span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+</div><div class="tabpanel" role="tabpanel" id="code-python" aria-labelledby="tab-python" data-inactive>
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0079-word-search.py</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/python/0079-word-search.py" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-python"><span class="ln"><span class="tok-c"># 79. Word Search</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/word-search/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Start a depth-first search from every cell that matches word[0]. While a</span></span>
+<span class="ln"><span class="tok-c">#   cell is on the current path, mark it as used and try its four neighbors for</span></span>
+<span class="ln"><span class="tok-c">#   the next character, then restore it on the way back. Return true as soon as</span></span>
+<span class="ln"><span class="tok-c">#   the whole word is matched.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(m * n * 3^L) time, O(L) auxiliary space for the recursion</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">exist</span>(<span class="tok-l">self</span>, board: <span class="tok-t">List</span>[<span class="tok-t">List</span>[str]], word: str) -&gt; bool:</span>
+<span class="ln">        rows = <span class="tok-b">len</span>(board)</span>
+<span class="ln">        cols = <span class="tok-b">len</span>(board[<span class="tok-n">0</span>])</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">def</span> <span class="tok-f">dfs</span>(r: int, c: int, i: int) -&gt; bool:</span>
+<span class="ln">            <span class="tok-k">if</span> i == <span class="tok-b">len</span>(word):</span>
+<span class="ln">                <span class="tok-k">return</span> <span class="tok-l">True</span></span>
+<span class="ln">            <span class="tok-k">if</span> r &lt; <span class="tok-n">0</span> <span class="tok-k">or</span> r &gt;= rows <span class="tok-k">or</span> c &lt; <span class="tok-n">0</span> <span class="tok-k">or</span> c &gt;= cols <span class="tok-k">or</span> board[r][c] != word[i]:</span>
+<span class="ln">                <span class="tok-k">return</span> <span class="tok-l">False</span></span>
+<span class="ln">            saved = board[r][c]</span>
+<span class="ln">            board[r][c] = <span class="tok-s">&quot;#&quot;</span></span>
+<span class="ln">            found = (<span class="tok-f">dfs</span>(r + <span class="tok-n">1</span>, c, i + <span class="tok-n">1</span>) <span class="tok-k">or</span> <span class="tok-f">dfs</span>(r - <span class="tok-n">1</span>, c, i + <span class="tok-n">1</span>) <span class="tok-k">or</span></span>
+<span class="ln">                     <span class="tok-f">dfs</span>(r, c + <span class="tok-n">1</span>, i + <span class="tok-n">1</span>) <span class="tok-k">or</span> <span class="tok-f">dfs</span>(r, c - <span class="tok-n">1</span>, i + <span class="tok-n">1</span>))</span>
+<span class="ln">            board[r][c] = saved</span>
+<span class="ln">            <span class="tok-k">return</span> found</span>
+<span class="ln"></span>
+<span class="ln">        <span class="tok-k">for</span> r <span class="tok-k">in</span> <span class="tok-b">range</span>(rows):</span>
+<span class="ln">            <span class="tok-k">for</span> c <span class="tok-k">in</span> <span class="tok-b">range</span>(cols):</span>
+<span class="ln">                <span class="tok-k">if</span> board[r][c] == word[<span class="tok-n">0</span>] <span class="tok-k">and</span> <span class="tok-f">dfs</span>(r, c, <span class="tok-n">0</span>):</span>
+<span class="ln">                    <span class="tok-k">return</span> <span class="tok-l">True</span></span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-l">False</span></span></code></pre></div>
+</div>
+</section>
+<aside class="star-cta" aria-label="Support this project">
+  <span class="star-cta-icon"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.19L12 17.2l-5.56 2.91 1.06-6.19L3 9.53l6.22-.9L12 3Z"/></svg></span>
+  <p class="star-cta-text"><strong>Found this solution helpful?</strong> A star on GitHub is appreciated.</p>
+  <a class="btn star-cta-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Star on GitHub</a>
+</aside>
+<nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0077-combinations/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">77. Combinations</span></a><a class="pn-link pn-next" href="../../problems/0080-remove-duplicates-from-sorted-array-ii/" rel="next"><span class="pn-label">Next</span><span class="pn-title">80. Remove Duplicates from Sorted Array II</span></a></nav>
+  </div>
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#the-problem">The problem</a></li><li class="toc-l2"><a href="#deriving-the-search">Deriving the search</a></li><li class="toc-l2"><a href="#walkthrough-searching-for-see">Walkthrough: searching for SEE</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-backtracking-is-correct">Why backtracking is correct</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-that-matter">Edge cases that matter</a></li><li class="toc-l2"><a href="#useful-pruning-for-larger-grids">Useful pruning for larger grids</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Kotlin &amp; Python DSA · LeetCode Top Interview 150</p>
+    <p><a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · Solutions in Kotlin &amp; Python</p>
+  </div>
+</footer>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+  <img alt="">
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
