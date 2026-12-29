@@ -161,6 +161,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-29 | 79. Word Search | Kotlin | Accepted | 146 ms | 46.36 MB | 0 |
 | 2026-12-29 | 148. Sort List | Python | Accepted | 157 ms | 40.46 MB | 2 |
 | 2026-12-29 | 148. Sort List | Kotlin | Accepted | 9 ms | 67.24 MB | 0 |
+| 2026-12-29 | 427. Construct Quad Tree | Python | Accepted | 88 ms | 20.96 MB | 2 |
+| 2026-12-29 | 427. Construct Quad Tree | Kotlin | Accepted | 153 ms | 50.64 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -193,4 +195,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-26 | 8 | 6 |
 | 2026-12-27 | 6 | 6 |
 | 2026-12-28 | 6 | 6 |
-| 2026-12-29 | 4 | 6 |
+| 2026-12-29 | 6 | 6 |
