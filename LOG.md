@@ -157,6 +157,10 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-28 | 52. N-Queens II | Kotlin | Accepted | 1 ms | 44.99 MB | 0 |
 | 2026-12-28 | 22. Generate Parentheses | Python | Accepted | 0 ms | 19.10 MB | 2 |
 | 2026-12-28 | 22. Generate Parentheses | Kotlin | Accepted | 1 ms | 49.40 MB | 0 |
+| 2026-12-29 | 79. Word Search | Python | Accepted | 4722 ms | 19.18 MB | 2 |
+| 2026-12-29 | 79. Word Search | Kotlin | Accepted | 146 ms | 46.36 MB | 0 |
+| 2026-12-29 | 148. Sort List | Python | Accepted | 157 ms | 40.46 MB | 2 |
+| 2026-12-29 | 148. Sort List | Kotlin | Accepted | 9 ms | 67.24 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -189,3 +193,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-26 | 8 | 6 |
 | 2026-12-27 | 6 | 6 |
 | 2026-12-28 | 6 | 6 |
+| 2026-12-29 | 4 | 6 |
