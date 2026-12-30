@@ -165,6 +165,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-29 | 427. Construct Quad Tree | Kotlin | Accepted | 153 ms | 50.64 MB | 0 |
 | 2026-12-30 | 53. Maximum Subarray | Kotlin | Accepted | 3 ms | 86.34 MB | 2 |
 | 2026-12-30 | 53. Maximum Subarray | Python | Accepted | 46 ms | 31.33 MB | 0 |
+| 2026-12-30 | 23. Merge k Sorted Lists | Python | Accepted | 7 ms | 23.52 MB | 4 |
+| 2026-12-30 | 23. Merge k Sorted Lists | Kotlin | Accepted | 14 ms | 50.1 MB | 0 |
 
 ## Daily points (target 6)
 
@@ -198,4 +200,4 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-27 | 6 | 6 |
 | 2026-12-28 | 6 | 6 |
 | 2026-12-29 | 6 | 6 |
-| 2026-12-30 | 2 | 6 |
+| 2026-12-30 | 6 | 6 |
