@@ -1,0 +1,21 @@
+{
+  "lc23-cover.png": {
+    "role": "cover",
+    "placement": "top",
+    "alt": "Three sorted lists enter a min-heap through their heads 1, 1 and 2. The minimum is selected, eventually producing 1, 1, 2, 3, 4, 4, 5, 6. The heap requires space proportional to the initially nonempty lists.",
+    "caption": "A min-heap tracks the first unprocessed node from each active list."
+  },
+  "lc23-heap-merge-fallback.png": {
+    "role": "inline",
+    "placement": "inline",
+    "alt": "Table with eight selection steps, showing the popped entry, inserted successor, resulting heap and growing output. The initial candidates are 1:0, 1:1 and 2:2 and the final heap is empty.",
+    "caption": "The complete trace of candidate removal and replenishment."
+  },
+  "lc23-heap-merge.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc23-heap-merge-fallback.png",
+    "alt": "Animated flowchart showing heap decisions, the selected node, its successor and the committed output for all eight selections.",
+    "caption": "The active flowchart step and candidate queue show how the algorithm consumes all eight nodes in order."
+  }
+}

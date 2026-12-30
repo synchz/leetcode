@@ -1,0 +1,15 @@
+{
+  "lc53-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "lc53-kadane-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "lc53-kadane-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc53-kadane-flow-fallback.png"
+  }
+}

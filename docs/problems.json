@@ -80,6 +80,14 @@
     "article": true
   },
   {
+    "number": 23,
+    "title": "Merge k Sorted Lists",
+    "difficulty": "Hard",
+    "date": "2026-12-30",
+    "slug": "0023-merge-k-sorted-lists",
+    "article": true
+  },
+  {
     "number": 30,
     "title": "Substring with Concatenation of All Words",
     "difficulty": "Hard",
@@ -149,6 +157,14 @@
     "difficulty": "Hard",
     "date": "2026-12-28",
     "slug": "0052-n-queens-ii",
+    "article": true
+  },
+  {
+    "number": 53,
+    "title": "Maximum Subarray",
+    "difficulty": "Medium",
+    "date": "2026-12-30",
+    "slug": "0053-maximum-subarray",
     "article": true
   },
   {
