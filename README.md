@@ -87,6 +87,7 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-29 | 79 | [Word Search](https://leetcode.com/problems/word-search/) | Medium | 2 | [Kotlin](kotlin/0079-word-search.kt), [Python](python/0079-word-search.py) |
 | 2026-12-29 | 148 | [Sort List](https://leetcode.com/problems/sort-list/) | Medium | 2 | [Kotlin](kotlin/0148-sort-list.kt), [Python](python/0148-sort-list.py) |
 | 2026-12-29 | 427 | [Construct Quad Tree](https://leetcode.com/problems/construct-quad-tree/) | Medium | 2 | [Kotlin](kotlin/0427-construct-quad-tree.kt), [Python](python/0427-construct-quad-tree.py) |
+| 2026-12-30 | 53 | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) | Medium | 2 | [Kotlin](kotlin/0053-maximum-subarray.kt), [Python](python/0053-maximum-subarray.py) |
 
 ## License
 
