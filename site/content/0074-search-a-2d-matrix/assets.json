@@ -1,0 +1,15 @@
+{
+  "lc74-binary-search-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "lc74-binary-search-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc74-binary-search-flow-fallback.png"
+  },
+  "lc74-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  }
+}

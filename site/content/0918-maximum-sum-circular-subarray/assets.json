@@ -1,0 +1,15 @@
+{
+  "lc918-cover.png": {
+    "role": "cover",
+    "placement": "top"
+  },
+  "lc918-dual-kadane-flow-fallback.png": {
+    "role": "inline",
+    "placement": "inline"
+  },
+  "lc918-dual-kadane-flow.gif": {
+    "role": "inline",
+    "placement": "after-walkthrough",
+    "fallback": "after-image:lc918-dual-kadane-flow-fallback.png"
+  }
+}

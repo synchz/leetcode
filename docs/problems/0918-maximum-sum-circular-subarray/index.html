@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>918. Maximum Sum Circular Subarray · Kotlin &amp; Python DSA</title>
+<meta name="description" content="The maximum subarray of [5, -3, 5] has a sum of 7 if you treat it as a regular array. Connect the last element to the first, and the answer becomes 10.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="918. Maximum Sum Circular Subarray · Kotlin &amp; Python DSA">
+<meta property="og:description" content="The maximum subarray of [5, -3, 5] has a sum of 7 if you treat it as a regular array. Connect the last element to the first, and the answer becomes 10.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t='dark';try{if(localStorage.getItem('theme')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');})();</script>
+</head>
+<body class="page-problem">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">{ }</span>
+      <span class="brand-text"><span class="brand-title">Kotlin &amp; Python DSA</span><span class="brand-sub">LeetCode Top Interview 150</span></span>
+    </a>
+    <nav class="header-actions" aria-label="Site">
+      <a class="icon-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="icon-btn-label">GitHub</span></a>
+      <a class="icon-btn" href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener" aria-label="Articles on Medium" title="Articles on Medium"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg><span class="icon-btn-label">Medium</span></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85ZM4.85 13.4V6.17h-2.4v7.23ZM3.65 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25Zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.26c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.23 0 7.23Z"/></svg><span class="icon-btn-label">LinkedIn</span></a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="container problem-layout with-toc">
+  <div class="problem-main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Problems</a></li><li aria-current="page">918. Maximum Sum Circular Subarray</li></ol></nav>
+<header class="problem-head">
+  <p class="problem-num">#918</p>
+  <h1>Maximum Sum Circular Subarray</h1>
+  <div class="problem-meta">
+    <span class="badge diff diff-medium">Medium</span><span class="badge article-badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3 1.75C3 .78 3.78 0 4.75 0h6.5C12.22 0 13 .78 13 1.75v12.5c0 .97-.78 1.75-1.75 1.75h-6.5C3.78 16 3 15.22 3 14.25Zm2.5 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Zm0 3a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5Z"/></svg>Article</span>
+    <span class="meta-item">Solved <time datetime="2026-12-31">2026-12-31</time></span>
+  </div>
+  <div class="problem-actions"><a class="btn btn-primary" href="https://leetcode.com/problems/maximum-sum-circular-subarray/" target="_blank" rel="noopener">Open on LeetCode<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><a class="btn" href="#code">Jump to code</a></div>
+</header>
+<section class="lang-stats" aria-label="Submission stats"><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</div>
+  <dl><div><dt>Runtime</dt><dd>—</dd></div><div><dt>Memory</dt><dd>—</dd></div></dl>
+</div><div class="lang-stat">
+  <div class="lang-stat-head"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</div>
+  <dl><div><dt>Runtime</dt><dd>—</dd></div><div><dt>Memory</dt><dd>—</dd></div></dl>
+</div></section>
+<figure class="cover"><a href="assets/lc918-cover.png" class="zoom"><img src="assets/lc918-cover.png" alt="Maximum Sum Circular Subarray cover image" width="1920" height="1080" decoding="async" fetchpriority="high"></a></figure>
+<article class="prose article-body">
+<p>The maximum subarray of <code>[5, -3, 5]</code> has a sum of 7 if you treat it as a regular array. Connect the last element to the first, and the answer becomes 10.</p>
+<p>The useful observation is that a subarray crossing the boundary leaves a contiguous segment behind. If we minimize the sum of that excluded segment, we maximize the sum of the elements we keep.</p>
+<h2 id="understand-the-boundary"><a class="anchor" href="#understand-the-boundary" aria-label="Link to this section">#</a>Understand the boundary</h2>
+<p>LeetCode 918 is a Medium problem in the Top Interview 150 collection. Given an integer array <code>nums</code> of length <code>n</code>, find the greatest sum among contiguous, nonempty segments when the array is treated as a ring.</p>
+<p>You can start at any index, move forward, and continue from index 0 after index <code>n - 1</code>. You cannot use an index twice, so the segment length must be between 1 and <code>n</code>.</p>
+<p>For the input <code>[5, -3, 5]</code>, the best segment starts at index 2 and continues to index 0. It contains two distinct elements, both equal to 5.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">Input:  nums = [5, -3, 5]</span>
+<span class="ln">Output: 10</span></code></pre></div>
+<p>The <a href="https://leetcode.com/problems/maximum-sum-circular-subarray/" target="_blank" rel="noopener">official problem</a> allows <code>1 &lt;= n &lt;= 30,000</code> and values from <code>-30,000</code> to <code>30,000</code>, inclusive. The array is never empty.</p>
+<h2 id="what-the-straightforward-approach-repeats"><a class="anchor" href="#what-the-straightforward-approach-repeats" aria-label="Link to this section">#</a>What the straightforward approach repeats</h2>
+<p>Start at every index and extend a running sum one element at a time, stopping after <code>n</code> elements.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">best = nums[0]</span>
+<span class="ln"></span>
+<span class="ln">for start in 0 .. n-1:</span>
+<span class="ln">    running = 0</span>
+<span class="ln">    for length in 1 .. n:</span>
+<span class="ln">        running += nums[(start + length - 1) % n]</span>
+<span class="ln">        best = max(best, running)</span></code></pre></div>
+<p>This visits every permitted start and length, including segments that wrap around. It also handles an array of negative values because the initial answer is an actual element.</p>
+<p>The problem is the amount of repeated work. Adjacent starting positions explore many of the same elements. Even with an incrementally maintained sum, there are exactly <code>n * n</code> iterations. At the upper bound of 30,000 elements, that is 900 million iterations.</p>
+<p>Duplicating the array and running ordinary Kadane's algorithm is tempting, but it does not enforce the length restriction. For example, ordinary Kadane on <code>[5, 5]</code> formed by duplicating <code>[5]</code> would return 10, reusing the only original index. The correct result is 5.</p>
+<h2 id="split-the-answer-into-two-shapes"><a class="anchor" href="#split-the-answer-into-two-shapes" aria-label="Link to this section">#</a>Split the answer into two shapes</h2>
+<p>Every allowed segment either lies inside the original array or crosses the boundary.</p>
+<p>For the first shape, ordinary Kadane's algorithm gives the best nonempty linear segment. Call its sum <code>best</code>.</p>
+<p>For the second shape, a proper segment crossing the boundary includes a suffix and a prefix. The part between them is an excluded contiguous segment. Its sum is subtracted from the total array sum.</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">total = 5 + (-3) + 5 = 7</span>
+<span class="ln">worst = -3</span>
+<span class="ln">total - worst = 10</span></code></pre></div>
+<p>If we remove a segment with the smallest possible sum, the remaining elements have the greatest possible complementary sum. We can find that minimum with a second Kadane recurrence.</p>
+<p>There is an important qualification: removing the entire array would leave no elements. We will handle that case before choosing the answer.</p>
+<h2 id="maintain-both-kadane-states-in-one-scan"><a class="anchor" href="#maintain-both-kadane-states-in-one-scan" aria-label="Link to this section">#</a>Maintain both Kadane states in one scan</h2>
+<p>At each element, a contiguous segment ending there has two choices. It can start at the current element, or it can extend a segment ending at the preceding element.</p>
+<p>For the maximum sum ending at the current index:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">curMax = max(x, curMax + x)</span>
+<span class="ln">best = max(best, curMax)</span></code></pre></div>
+<p>For the minimum sum ending at that index, apply the same argument with the comparison reversed:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">curMin = min(x, curMin + x)</span>
+<span class="ln">worst = min(worst, curMin)</span></code></pre></div>
+<p>The full prefix sum is maintained separately. None of these variables needs an array of previous states.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variable (Kotlin)</th>
+<th>What it stores after processing x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>total</td>
+<td>Sum of every element visited</td>
+</tr>
+<tr>
+<td>curMax</td>
+<td>Maximum sum of a nonempty segment ending at x</td>
+</tr>
+<tr>
+<td>best</td>
+<td>Maximum segment sum anywhere in the processed prefix</td>
+</tr>
+<tr>
+<td>curMin</td>
+<td>Minimum sum of a nonempty segment ending at x</td>
+</tr>
+<tr>
+<td>worst</td>
+<td>Minimum segment sum anywhere in the processed prefix</td>
+</tr>
+</tbody>
+</table></div>
+<p>Initialize <code>total</code>, <code>curMax</code> and <code>curMin</code> to zero. The first iteration then sets the ending states to the first value. Initialize <code>best</code> and <code>worst</code> to <code>nums[0]</code>, so an empty segment is never recorded as an answer.</p>
+<p>Each new ending state must be calculated before updating its corresponding global extreme. The maximum and minimum tracks are independent, so they can share the same loop.</p>
+<h2 id="walk-through-5-3-5"><a class="anchor" href="#walk-through-5-3-5" aria-label="Link to this section">#</a>Walk through [5, -3, 5]</h2>
+<p>Initially the total and both ending states are zero, while <code>best</code> and <code>worst</code> are 5.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Index</th>
+<th style="text-align: right">x</th>
+<th style="text-align: right">total</th>
+<th style="text-align: right">curMax</th>
+<th style="text-align: right">best</th>
+<th style="text-align: right">curMin</th>
+<th style="text-align: right">worst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">5</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right">-3</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">-3</td>
+<td style="text-align: right">-3</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right">5</td>
+<td style="text-align: right">7</td>
+<td style="text-align: right">7</td>
+<td style="text-align: right">7</td>
+<td style="text-align: right">2</td>
+<td style="text-align: right">-3</td>
+</tr>
+</tbody>
+</table></div>
+<p>At index 1, the maximum ending sum extends the previous segment: <code>max(-3, 5 - 3) = 2</code>. The minimum ending sum starts over: <code>min(-3, 5 - 3) = -3</code>.</p>
+<p>Before processing the last 5, predict what happens to <code>curMin</code>. Does it start a new segment with sum 5, or extend the previous minimum?</p>
+<p>It extends the previous segment because <code>-3 + 5 = 2</code> is smaller than 5. The global minimum remains -3, even though the minimum ending at index 2 is now 2. This difference between the ending state and the global state is essential.</p>
+<p>![Animated flowchart of both Kadane states for [5, -3, 5], showing each updated value and the final comparison of 7 versus 10.](assets/lc918-dual-kadane-flow.gif)</p>
+<p><em>The maximum and minimum recurrences visit the same three elements. The excluded middle element has sum -3, leaving a circular sum of 10.</em></p>
+<p>After the scan:</p>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Text</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-text"><span class="ln">best          = 7</span>
+<span class="ln">total - worst = 7 - (-3) = 10</span>
+<span class="ln">answer        = max(7, 10) = 10</span></code></pre></div>
+<p>The winning segment visits index 2 first and then index 0, so the same original index is never counted twice.</p>
+<figure class="figure figure-wide"><a href="assets/lc918-dual-kadane-flow.gif" class="zoom"><img src="assets/lc918-dual-kadane-flow.gif" alt="Maximum Sum Circular Subarray illustration" width="1440" height="810" loading="lazy" decoding="async"></a></figure>
+<h2 id="why-an-all-negative-array-needs-a-guard"><a class="anchor" href="#why-an-all-negative-array-needs-a-guard" aria-label="Link to this section">#</a>Why an all-negative array needs a guard</h2>
+<p>Take <code>[-3, -2, -3]</code>. The best linear segment is <code>[-2]</code>, with sum -2. The minimum segment is the entire array, with sum -8.</p>
+<p>The total is also -8, so <code>total - worst</code> becomes 0. That value would represent an empty complement and is illegal.</p>
+<p>The condition <code>best &lt; 0</code> means that every element is strictly negative. Any segment containing multiple elements is then smaller than at least one of its individual elements. The answer is simply <code>best</code>.</p>
+<p>Use <code>best &lt; 0</code> rather than checking whether the complementary sum is zero. A zero can be a legitimate answer, as in <code>[-2, 0, -3]</code>.</p>
+<p>If <code>best == 0</code>, returning 0 is valid because a nonempty linear segment already attains it. Even if the minimum segment is the whole array, the invalid zero complement cannot increase the answer.</p>
+<h2 id="kotlin-implementation"><a class="anchor" href="#kotlin-implementation" aria-label="Link to this section">#</a>Kotlin implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Kotlin</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-kotlin"><span class="ln"><span class="tok-c">// 918. Maximum Sum Circular Subarray</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/maximum-sum-circular-subarray/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Run Kadane once for the best normal subarray and once for the smallest one.</span></span>
+<span class="ln"><span class="tok-c">//   A wrapping subarray is the total minus the smallest subarray in the middle.</span></span>
+<span class="ln"><span class="tok-c">//   If every number is negative that would leave an empty subarray, so return</span></span>
+<span class="ln"><span class="tok-c">//   the normal Kadane maximum instead.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(n) time, O(1) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">maxSubarraySumCircular</span>(nums: <span class="tok-t">IntArray</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">var</span> total = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> curMax = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> curMin = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> best = nums[<span class="tok-n">0</span>]</span>
+<span class="ln">        <span class="tok-k">var</span> worst = nums[<span class="tok-n">0</span>]</span>
+<span class="ln">        <span class="tok-k">for</span> (x <span class="tok-k">in</span> nums) {</span>
+<span class="ln">            total += x</span>
+<span class="ln">            curMax = <span class="tok-f">maxOf</span>(x, curMax + x)</span>
+<span class="ln">            best = <span class="tok-f">maxOf</span>(best, curMax)</span>
+<span class="ln">            curMin = <span class="tok-f">minOf</span>(x, curMin + x)</span>
+<span class="ln">            worst = <span class="tok-f">minOf</span>(worst, curMin)</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">if</span> (best &lt; <span class="tok-n">0</span>) <span class="tok-k">return</span> best</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-f">maxOf</span>(best, total - worst)</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+<p>The Kotlin implementation uses <code>IntArray</code>, avoiding boxing for the input elements. The five scalar integers are enough to maintain both recurrences.</p>
+<p>All intermediate sums fit into Kotlin's signed 32-bit <code>Int</code> under the published limits. Any segment or prefix contains at most 30,000 values of magnitude at most 30,000, giving an absolute sum no greater than 900,000,000. The final subtraction is also safe: it represents the sum of the complement of an actual minimum segment, or zero if that segment is the whole array. With larger bounds, switch these accumulators to <code>Long</code>.</p>
+<p><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0918-maximum-sum-circular-subarray.kt" target="_blank" rel="noopener">View the Kotlin solution on GitHub</a>.</p>
+<h2 id="python-implementation"><a class="anchor" href="#python-implementation" aria-label="Link to this section">#</a>Python implementation</h2>
+<div class="codeblock"><div class="codeblock-bar"><span class="codeblock-lang">Python</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hl language-python"><span class="ln"><span class="tok-c"># 918. Maximum Sum Circular Subarray</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/maximum-sum-circular-subarray/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Run Kadane once for the best normal subarray and once for the smallest one.</span></span>
+<span class="ln"><span class="tok-c">#   A wrapping subarray is the total minus the smallest subarray in the middle.</span></span>
+<span class="ln"><span class="tok-c">#   If every number is negative that would leave an empty subarray, so return</span></span>
+<span class="ln"><span class="tok-c">#   the normal Kadane maximum instead.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(n) time, O(1) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">maxSubarraySumCircular</span>(<span class="tok-l">self</span>, nums: list[int]) -&gt; int:</span>
+<span class="ln">        total = cur_max = cur_min = <span class="tok-n">0</span></span>
+<span class="ln">        best = worst = nums[<span class="tok-n">0</span>]</span>
+<span class="ln">        <span class="tok-k">for</span> x <span class="tok-k">in</span> nums:</span>
+<span class="ln">            total += x</span>
+<span class="ln">            cur_max = <span class="tok-b">max</span>(x, cur_max + x)</span>
+<span class="ln">            best = <span class="tok-b">max</span>(best, cur_max)</span>
+<span class="ln">            cur_min = <span class="tok-b">min</span>(x, cur_min + x)</span>
+<span class="ln">            worst = <span class="tok-b">min</span>(worst, cur_min)</span>
+<span class="ln">        <span class="tok-k">if</span> best &lt; <span class="tok-n">0</span>:</span>
+<span class="ln">            <span class="tok-k">return</span> best</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-b">max</span>(best, total - worst)</span></code></pre></div>
+<p>Python's <code>cur_max</code> and <code>cur_min</code> represent the same states as Kotlin's <code>curMax</code> and <code>curMin</code>. The initialization uses chained assignment to bind immutable integers; subsequent assignments update each variable independently.</p>
+<p>The built-in <code>max</code> and <code>min</code> compare two values at a time. No slices, reversed copies, or secondary arrays are created. Python integers are arbitrary precision, although the problem's bounds keep these values small.</p>
+<p><a href="https://github.com/synchz/leetcode/blob/main/python/0918-maximum-sum-circular-subarray.py" target="_blank" rel="noopener">View the Python solution on GitHub</a>.</p>
+<h2 id="why-the-algorithm-is-correct"><a class="anchor" href="#why-the-algorithm-is-correct" aria-label="Link to this section">#</a>Why the algorithm is correct</h2>
+<p>First, consider any nonempty linear segment ending at index <code>i</code>. If its length is one, its sum is <code>nums[i]</code>. Otherwise, removing the last element leaves a nonempty linear segment ending at <code>i - 1</code>.</p>
+<p>By induction on the index, taking the greater of starting and extending calculates the greatest possible ending sum. Taking the smaller calculates the least possible ending sum. The base case is the first element, when both ending sums equal that element.</p>
+<p>After updating the global extrema, <code>best</code> and <code>worst</code> respectively contain the largest and smallest sums among every nonempty linear segment in the processed prefix. The running total equals the sum of the prefix. These invariants hold through the last iteration.</p>
+<p>Now consider the ring. A segment that covers the whole ring has sum <code>total</code> and is already covered by the linear candidate. A proper wrapping segment has a nonempty linear complement. Its sum is <code>total - excludedSum</code>, which is at most <code>total - worst</code>.</p>
+<p>If a minimum segment is proper, its complement is a valid circular segment, even when that complement is linear because the excluded segment reaches an endpoint. In this case, the candidate <code>total - worst</code> is attainable. Together with <code>best</code>, the comparison covers every possible answer.</p>
+<p>If a minimum segment is the entire array, its complement is empty and the candidate is zero. When <code>best &gt;= 0</code>, that zero cannot beat the valid linear candidate. When <code>best &lt; 0</code>, all elements are negative, and the guard returns the greatest single element instead.</p>
+<p>The loop processes exactly <code>n</code> elements and stops. It returns the maximum valid sum in either case.</p>
+<h2 id="time-and-space-complexity"><a class="anchor" href="#time-and-space-complexity" aria-label="Link to this section">#</a>Time and space complexity</h2>
+<p>Let <code>n</code> be the number of elements in the input array.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Worst-case time</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enumerate starts and lengths</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Dual Kadane recurrence</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The enumeration visits <code>n</code> lengths at each of <code>n</code> starts. It needs only a running sum, counters, and one answer.</p>
+<p>The optimized method makes one pass. Each iteration does a fixed number of additions, comparisons and assignments, with no sorting, copying, recursion or hashing. Its running time is linear even for all-negative arrays because the guard comes after the scan. Five accumulators and the iteration state use constant auxiliary space under the problem's bounded integer model.</p>
+<p>The input storage is excluded from auxiliary space. The result is one integer, which takes constant output space.</p>
+<h2 id="edge-cases-worth-checking"><a class="anchor" href="#edge-cases-worth-checking" aria-label="Link to this section">#</a>Edge cases worth checking</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align: right">Expected</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[1, -2, 3, -2]</td>
+<td style="text-align: right">3</td>
+<td>The best segment is linear</td>
+</tr>
+<tr>
+<td>[5, -3, 5]</td>
+<td style="text-align: right">10</td>
+<td>The best segment wraps</td>
+</tr>
+<tr>
+<td>[-3, -2, -3]</td>
+<td style="text-align: right">-2</td>
+<td>Empty complement must not win</td>
+</tr>
+<tr>
+<td>[-2, 0, -3]</td>
+<td style="text-align: right">0</td>
+<td>A nonempty zero segment is valid</td>
+</tr>
+<tr>
+<td>[5]</td>
+<td style="text-align: right">5</td>
+<td>One index may be used only once</td>
+</tr>
+<tr>
+<td>[-5]</td>
+<td style="text-align: right">-5</td>
+<td>Single negative element</td>
+</tr>
+<tr>
+<td>[0, 0]</td>
+<td style="text-align: right">0</td>
+<td>Ties and a valid zero sum</td>
+</tr>
+<tr>
+<td>[2, 3, 4]</td>
+<td style="text-align: right">9</td>
+<td>The entire ring is allowed</td>
+</tr>
+<tr>
+<td>[30000 repeated 30000 times]</td>
+<td style="text-align: right">900000000</td>
+<td>Upper bound on the sum</td>
+</tr>
+</tbody>
+</table></div>
+<p>One mistake is to initialize <code>best</code> to zero. An input such as <code>[-5]</code> would lose its negative maximum. Another is to subtract <code>curMin</code> rather than <code>worst</code> from the total. The segment with the smallest sum can finish before the final element, as it does in the walkthrough.</p>
+<p>For a sum-only problem I prefer the dual Kadane method over a doubled array and a monotonic queue. There is less state to track, and the complement gives a direct correctness argument. A monotonic queue becomes useful when the interviewer adds a maximum allowed segment length smaller than <code>n</code>. In that version, prefix sums and a bounded set of candidate starts let you enforce the new length constraint.</p>
+<p>If the requirement changes to returning the segment itself, the same recurrences can track starting positions and the endpoints of each global extreme. The winning complement can then be represented by its start and length, or by a suffix and prefix. Materializing the elements would require additional output space proportional to their count.</p>
+<h2 id="references"><a class="anchor" href="#references" aria-label="Link to this section">#</a>References</h2>
+<ul>
+<li><a href="https://leetcode.com/problems/maximum-sum-circular-subarray/" target="_blank" rel="noopener">LeetCode 918: Maximum Sum Circular Subarray</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/kotlin/0918-maximum-sum-circular-subarray.kt" target="_blank" rel="noopener">Kotlin source</a></li>
+<li><a href="https://github.com/synchz/leetcode/blob/main/python/0918-maximum-sum-circular-subarray.py" target="_blank" rel="noopener">Python source</a></li>
+</ul>
+<figure class="figure figure-wide"><a href="assets/lc918-dual-kadane-flow-fallback.png" class="zoom"><img src="assets/lc918-dual-kadane-flow-fallback.png" alt="Maximum Sum Circular Subarray illustration" width="1440" height="810" loading="lazy" decoding="async"></a></figure>
+
+</article>
+
+<section class="code-section" id="code" aria-labelledby="code-heading">
+  <h2 id="code-heading"><a class="anchor" href="#code" aria-label="Link to this section">#</a>Solutions</h2>
+  <div class="tabs" role="tablist" aria-label="Solution language"><button type="button" role="tab" class="tab" id="tab-kotlin" aria-controls="code-kotlin" aria-selected="true" tabindex="0"><span class="lang-dot lang-kotlin" aria-hidden="true"></span>Kotlin</button><button type="button" role="tab" class="tab" id="tab-python" aria-controls="code-python" aria-selected="false" tabindex="-1"><span class="lang-dot lang-python" aria-hidden="true"></span>Python</button></div>
+  <div class="tabpanel" role="tabpanel" id="code-kotlin" aria-labelledby="tab-kotlin">
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0918-maximum-sum-circular-subarray.kt</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/kotlin/0918-maximum-sum-circular-subarray.kt" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-kotlin"><span class="ln"><span class="tok-c">// 918. Maximum Sum Circular Subarray</span></span>
+<span class="ln"><span class="tok-c">// https://leetcode.com/problems/maximum-sum-circular-subarray/</span></span>
+<span class="ln"><span class="tok-c">// Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c">// List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Approach:</span></span>
+<span class="ln"><span class="tok-c">//   Run Kadane once for the best normal subarray and once for the smallest one.</span></span>
+<span class="ln"><span class="tok-c">//   A wrapping subarray is the total minus the smallest subarray in the middle.</span></span>
+<span class="ln"><span class="tok-c">//   If every number is negative that would leave an empty subarray, so return</span></span>
+<span class="ln"><span class="tok-c">//   the normal Kadane maximum instead.</span></span>
+<span class="ln"><span class="tok-c">//</span></span>
+<span class="ln"><span class="tok-c">// Complexity: O(n) time, O(1) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span> {</span>
+<span class="ln">    <span class="tok-k">fun</span> <span class="tok-f">maxSubarraySumCircular</span>(nums: <span class="tok-t">IntArray</span>): <span class="tok-t">Int</span> {</span>
+<span class="ln">        <span class="tok-k">var</span> total = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> curMax = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> curMin = <span class="tok-n">0</span></span>
+<span class="ln">        <span class="tok-k">var</span> best = nums[<span class="tok-n">0</span>]</span>
+<span class="ln">        <span class="tok-k">var</span> worst = nums[<span class="tok-n">0</span>]</span>
+<span class="ln">        <span class="tok-k">for</span> (x <span class="tok-k">in</span> nums) {</span>
+<span class="ln">            total += x</span>
+<span class="ln">            curMax = <span class="tok-f">maxOf</span>(x, curMax + x)</span>
+<span class="ln">            best = <span class="tok-f">maxOf</span>(best, curMax)</span>
+<span class="ln">            curMin = <span class="tok-f">minOf</span>(x, curMin + x)</span>
+<span class="ln">            worst = <span class="tok-f">minOf</span>(worst, curMin)</span>
+<span class="ln">        }</span>
+<span class="ln">        <span class="tok-k">if</span> (best &lt; <span class="tok-n">0</span>) <span class="tok-k">return</span> best</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-f">maxOf</span>(best, total - worst)</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre></div>
+</div><div class="tabpanel" role="tabpanel" id="code-python" aria-labelledby="tab-python" data-inactive>
+  <div class="codeblock code-file"><div class="codeblock-bar"><span class="codeblock-lang">0918-maximum-sum-circular-subarray.py</span>
+  <span class="bar-actions"><a class="raw-link" href="https://github.com/synchz/leetcode/blob/main/python/0918-maximum-sum-circular-subarray.py" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg></a><button type="button" class="copy-btn" data-copy>Copy</button></span></div>
+  <pre><code class="hl numbered language-python"><span class="ln"><span class="tok-c"># 918. Maximum Sum Circular Subarray</span></span>
+<span class="ln"><span class="tok-c"># https://leetcode.com/problems/maximum-sum-circular-subarray/</span></span>
+<span class="ln"><span class="tok-c"># Difficulty: Medium</span></span>
+<span class="ln"><span class="tok-c"># List: Top Interview 150</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Approach:</span></span>
+<span class="ln"><span class="tok-c">#   Run Kadane once for the best normal subarray and once for the smallest one.</span></span>
+<span class="ln"><span class="tok-c">#   A wrapping subarray is the total minus the smallest subarray in the middle.</span></span>
+<span class="ln"><span class="tok-c">#   If every number is negative that would leave an empty subarray, so return</span></span>
+<span class="ln"><span class="tok-c">#   the normal Kadane maximum instead.</span></span>
+<span class="ln"><span class="tok-c">#</span></span>
+<span class="ln"><span class="tok-c"># Complexity: O(n) time, O(1) space</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-k">class</span> <span class="tok-t">Solution</span>:</span>
+<span class="ln">    <span class="tok-k">def</span> <span class="tok-f">maxSubarraySumCircular</span>(<span class="tok-l">self</span>, nums: list[int]) -&gt; int:</span>
+<span class="ln">        total = cur_max = cur_min = <span class="tok-n">0</span></span>
+<span class="ln">        best = worst = nums[<span class="tok-n">0</span>]</span>
+<span class="ln">        <span class="tok-k">for</span> x <span class="tok-k">in</span> nums:</span>
+<span class="ln">            total += x</span>
+<span class="ln">            cur_max = <span class="tok-b">max</span>(x, cur_max + x)</span>
+<span class="ln">            best = <span class="tok-b">max</span>(best, cur_max)</span>
+<span class="ln">            cur_min = <span class="tok-b">min</span>(x, cur_min + x)</span>
+<span class="ln">            worst = <span class="tok-b">min</span>(worst, cur_min)</span>
+<span class="ln">        <span class="tok-k">if</span> best &lt; <span class="tok-n">0</span>:</span>
+<span class="ln">            <span class="tok-k">return</span> best</span>
+<span class="ln">        <span class="tok-k">return</span> <span class="tok-b">max</span>(best, total - worst)</span></code></pre></div>
+</div>
+</section>
+<aside class="star-cta" aria-label="Support this project">
+  <span class="star-cta-icon"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.19L12 17.2l-5.56 2.91 1.06-6.19L3 9.53l6.22-.9L12 3Z"/></svg></span>
+  <p class="star-cta-text"><strong>Found this solution helpful?</strong> A star on GitHub is appreciated.</p>
+  <a class="btn star-cta-btn" href="https://github.com/synchz/leetcode" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Star on GitHub</a>
+</aside>
+<nav class="prev-next" aria-label="Problem navigation"><a class="pn-link pn-prev" href="../../problems/0909-snakes-and-ladders/" rel="prev"><span class="pn-label">Previous</span><span class="pn-title">909. Snakes and Ladders</span></a><span class="pn-link pn-next is-empty"></span></nav>
+  </div>
+  <aside class="toc-wrap"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-l2"><a href="#understand-the-boundary">Understand the boundary</a></li><li class="toc-l2"><a href="#what-the-straightforward-approach-repeats">What the straightforward approach repeats</a></li><li class="toc-l2"><a href="#split-the-answer-into-two-shapes">Split the answer into two shapes</a></li><li class="toc-l2"><a href="#maintain-both-kadane-states-in-one-scan">Maintain both Kadane states in one scan</a></li><li class="toc-l2"><a href="#walk-through-5-3-5">Walk through [5, -3, 5]</a></li><li class="toc-l2"><a href="#why-an-all-negative-array-needs-a-guard">Why an all-negative array needs a guard</a></li><li class="toc-l2"><a href="#kotlin-implementation">Kotlin implementation</a></li><li class="toc-l2"><a href="#python-implementation">Python implementation</a></li><li class="toc-l2"><a href="#why-the-algorithm-is-correct">Why the algorithm is correct</a></li><li class="toc-l2"><a href="#time-and-space-complexity">Time and space complexity</a></li><li class="toc-l2"><a href="#edge-cases-worth-checking">Edge cases worth checking</a></li><li class="toc-l2"><a href="#references">References</a></li><li class="toc-l2"><a href="#code">Solutions</a></li></ol></nav></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Kotlin &amp; Python DSA · LeetCode Top Interview 150</p>
+    <p><a href="https://github.com/synchz/leetcode" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://medium.com/@ai.prikshit" target="_blank" rel="noopener">Medium</a> · <a href="https://www.linkedin.com/in/prikshit-k/" target="_blank" rel="noopener">LinkedIn</a> · Solutions in Kotlin &amp; Python</p>
+  </div>
+</footer>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+  <img alt="">
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -224,6 +224,14 @@
     "article": true
   },
   {
+    "number": 74,
+    "title": "Search a 2D Matrix",
+    "difficulty": "Medium",
+    "date": "2026-12-31",
+    "slug": "0074-search-a-2d-matrix",
+    "article": true
+  },
+  {
     "number": 76,
     "title": "Minimum Window Substring",
     "difficulty": "Hard",
@@ -456,6 +464,14 @@
     "article": true
   },
   {
+    "number": 162,
+    "title": "Find Peak Element",
+    "difficulty": "Medium",
+    "date": "2026-12-31",
+    "slug": "0162-find-peak-element",
+    "article": false
+  },
+  {
     "number": 167,
     "title": "Two Sum II - Input Array Is Sorted",
     "difficulty": "Medium",
@@ -654,5 +670,13 @@
     "date": "2026-12-24",
     "slug": "0909-snakes-and-ladders",
     "article": false
+  },
+  {
+    "number": 918,
+    "title": "Maximum Sum Circular Subarray",
+    "difficulty": "Medium",
+    "date": "2026-12-31",
+    "slug": "0918-maximum-sum-circular-subarray",
+    "article": true
   }
 ]
