@@ -89,6 +89,8 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-29 | 427 | [Construct Quad Tree](https://leetcode.com/problems/construct-quad-tree/) | Medium | 2 | [Kotlin](kotlin/0427-construct-quad-tree.kt), [Python](python/0427-construct-quad-tree.py) |
 | 2026-12-30 | 53 | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) | Medium | 2 | [Kotlin](kotlin/0053-maximum-subarray.kt), [Python](python/0053-maximum-subarray.py) |
 | 2026-12-30 | 23 | [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/) | Hard | 4 | [Kotlin](kotlin/0023-merge-k-sorted-lists.kt), [Python](python/0023-merge-k-sorted-lists.py) |
+| 2026-12-31 | 918 | [Maximum Sum Circular Subarray](https://leetcode.com/problems/maximum-sum-circular-subarray/) | Medium | 2 | [Kotlin](kotlin/0918-maximum-sum-circular-subarray.kt), [Python](python/0918-maximum-sum-circular-subarray.py) |
+| 2026-12-31 | 74 | [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/) | Medium | 2 | [Kotlin](kotlin/0074-search-a-2d-matrix.kt), [Python](python/0074-search-a-2d-matrix.py) |
 
 ## License
 
