@@ -91,6 +91,7 @@ Scoring: Easy 1, Medium 2, Hard 4. Target 6 points a day. Backfilled second-lang
 | 2026-12-30 | 23 | [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/) | Hard | 4 | [Kotlin](kotlin/0023-merge-k-sorted-lists.kt), [Python](python/0023-merge-k-sorted-lists.py) |
 | 2026-12-31 | 918 | [Maximum Sum Circular Subarray](https://leetcode.com/problems/maximum-sum-circular-subarray/) | Medium | 2 | [Kotlin](kotlin/0918-maximum-sum-circular-subarray.kt), [Python](python/0918-maximum-sum-circular-subarray.py) |
 | 2026-12-31 | 74 | [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/) | Medium | 2 | [Kotlin](kotlin/0074-search-a-2d-matrix.kt), [Python](python/0074-search-a-2d-matrix.py) |
+| 2026-12-31 | 162 | [Find Peak Element](https://leetcode.com/problems/find-peak-element/) | Medium | 2 | [Kotlin](kotlin/0162-find-peak-element.kt), [Python](python/0162-find-peak-element.py) |
 
 ## License
 
